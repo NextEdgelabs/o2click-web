@@ -1,0 +1,53 @@
+<!-- <ng-sidebar-container style="height: 100vh;background-color: #f8fcff;">
+    <ng-sidebar [(opened)]="_opened" mode="over" [keyClose]="false" position="left" [dock]="false" [dockedSize]="'50px'"
+        [autoCollapseHeight]="500" [autoCollapseWidth]="500" [closeOnClickOutside]="false" [closeOnClickBackdrop]="true"
+        [showBackdrop]="true" [animate]="true" [trapFocus]="false" [autoFocus]="true" [ariaLabel]="'Menu'">
+        <app-left-sidebar (closeSideForm)="_toggleOpened()"></app-left-sidebar>
+    </ng-sidebar> -->
+<div ng-sidebar-content>
+    <div class="display-flex">
+        <div class="Header main-content">
+            <div class="header-wrap">
+                <div class="menu-field">
+                    <input type="text" class="search" placeholder="Search">
+                    <div class="user">
+                        <img class="user__img" src="../../../assets/img/avatar-1.jpg" alt="" sizes="" srcset="">
+                        <div class="user__info">
+                            <h2 class="user__info-name">Rakesh Sharma</h2>
+                            <p class="user__info-role">Admin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar">
+            <div class="display-flex align-items-center justify-content-start m-3" style="height: 9vh; color:#FA7C59; font-size: 1.5rem; font-weight: 500;margin-left: 2rem !important;">
+                Logo
+            </div>
+            <div class="components">
+                <div *ngFor="let data of this.appService.sidebarOptions">
+
+                    <div *ngIf="data!=null && data!=undefined"
+                        [ngClass]="{'selected':data['isSelected'],'unselected':!data['isSelected']}">
+                        <div class="div-style" [routerLink]="data['route']"
+                            (click)="this.appService.gotoComponent(data['title'])">
+                            <img style="height: 1.5em;" [src]="data['svgUrl']" class="img" alt=""
+                                srcset=""><span>{{data['title']}}</span>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- <div class="slidebar-btn">
+                    <img class="slidebar-btn-img1" src="../../../assets/img/logout.svg" alt="" sizes="" srcset="">
+                    <button class="slidebar-btn-1"> Help</button>
+                    <img class="slidebar-btn-img2" src="../../../assets/img/logout.svg" alt="" sizes="" srcset="">
+                    <button class="slidebar-btn-2">Logout</button>
+                </div> -->
+            </div>
+
+        </div>
+    </div>
+    <div class="main-content ">
+        <ng-content select="[mainContent]"></ng-content>
+    </div>
+</div>

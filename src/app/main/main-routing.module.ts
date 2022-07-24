@@ -1,0 +1,54 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { EmployeesComponent } from './employees/employees.component';
+import { HeaderComponent } from './header/header.component';
+import { HelpComponent } from './help/help.component';
+import { InboxComponent } from './inbox/inbox.component';
+import { ServicesComponent } from './services/services.component';
+import { SettingComponent } from './setting/setting.component';
+import { UsersComponent } from './users/users.component';
+import { WorkOrderComponent } from './work-order/work-order.component';
+
+
+const routes: Routes = [
+  {
+    path: 'dashboard',
+    component: DashboardComponent
+  },
+ {
+    path: 'workorders',
+    component: WorkOrderComponent
+  },
+  {
+    path:'inbox',
+    component:InboxComponent
+  },
+  {
+    path:'services',
+    component:ServicesComponent
+  },
+  {
+    path:'help',
+    component:HelpComponent
+  },
+  {
+    path:'settings',
+    component:SettingComponent
+  },
+  {
+    path:'users',
+    component:UsersComponent
+  },
+  {
+    path:'employees',
+    component:EmployeesComponent
+  }
+ 
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class MainRoutingModule { }

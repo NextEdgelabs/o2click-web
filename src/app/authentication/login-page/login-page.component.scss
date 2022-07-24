@@ -1,0 +1,121 @@
+.container {
+
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 1fr;
+  height: 100vh;
+
+
+  &__left {
+    background-color: #FFF2EE;
+    grid-column: 1/6;
+    grid-row: 1/-1;
+    height: 100%;
+    border-radius: 1.5rem 0px 0px 1.5rem;
+
+    display: grid;
+    grid-template-columns: minmax(min-content, max-content);
+    grid-template-rows: min-content minmax(5rem, min-content) min-content min-content;
+    padding: 2rem;
+    grid-row-gap: 1.5rem;
+    justify-content: center;
+
+    .primary_heading {
+      color: #FA7C59;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 6rem;
+    }
+
+    .img {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(7, 4.8vw);
+      &-1{
+        width: 100%;
+        grid-column: 2/8;
+      }
+    }
+
+    .secondary_heading {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 2.8rem;
+      color: #3E3E3E;
+      justify-self: center;
+    }
+
+    .para {
+      text-align: center;
+      color: #5E5E5E;
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+  }
+
+
+  .container__right {
+    background-color: #ffffff;
+    grid-column: 6/-1;
+    grid-row: 1/-1;
+    border-radius: 0px 1.5rem 1.5rem 0px;
+
+    .container__form {
+
+
+      display: grid;
+      grid-template-rows: 1fr repeat(3, minmax(5rem, min-content)) 1fr;
+      height: 100%;
+      grid-gap: 3rem;
+
+      &-1 {
+        grid-row: 2;
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto;
+      }
+
+      &-2 {
+        grid-row: 3;
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto;
+      }
+
+      &-btn {
+        grid-row: 4;
+        margin-top: 2rem !important;
+        margin: 0 auto;
+        height: 4rem;
+        width: 28rem;
+        background: #FA7C59;
+        border-radius: 10px;
+        border: none;
+        color: white;
+      }
+
+      .form-control {
+        height: 4rem;
+        width: 28rem;
+        border-radius: 5px;
+        border: none;
+        font-size: 1.3rem;
+        padding: 1.5rem;
+        font-weight: 600;
+        color: #434343;
+        background: #FAF0E9;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .label {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #434343;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+
+
+}

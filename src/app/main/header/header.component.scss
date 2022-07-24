@@ -1,0 +1,323 @@
+* {
+    font-family: "Noto Sans", sans-serif;
+}
+
+.Header {
+
+    -webkit-box-shadow: 0px 1px 2px 0px rgba(207, 207, 207, 1);
+    -moz-box-shadow: 0px 1px 2px 0px rgba(207, 207, 207, 1);
+    box-shadow: 0px 1px 2px 0px rgba(207, 207, 207, 1);
+    background-color: white;
+}
+
+.main-content {
+    margin-left: 190px;
+    width: calc(100% - 190px);
+    // width: 100%;
+    // background-color: rgb(234, 234, 234) !important;
+}
+
+.header-wrap {
+    display: flex;
+}
+
+.header-right-search-icon {
+    display: none;
+}
+
+.header-logo {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.logo {
+    margin-right: 20px;
+    margin-left: 20px;
+    height: 2em;
+}
+
+.header-logo>h2 {
+    font-family: "Rubik", sans-serif;
+    font-size: 25px;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    margin: 0 5px;
+    margin: 0 20px;
+}
+
+.header-nav>div {
+    padding: 10px 15px;
+    /* font-family: "Source Sans Pro", sans-serif; */
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.header-search {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.search-log {
+    position: absolute;
+    top: 11px;
+    left: 20px;
+}
+
+.navlogo {
+    width: 35px;
+    padding-right: 15px;
+}
+
+.profileuserImg {
+    width: 40px;
+    border-radius: 50%;
+    margin: 0 10px;
+}
+
+.header-nav:hover {
+    .search-input {
+        padding: 10px 30px;
+        width: 100%;
+    }
+}
+
+.header-nav>div>ul>li {
+    list-style: none;
+    padding: 10px;
+}
+
+.header-nav>div>ul>li>a {
+    text-decoration: none;
+    color: black;
+}
+
+.user-profile {
+    display: none;
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px 0px rgba(172, 172, 172, 0.75);
+    -webkit-box-shadow: 0px 0px 5px 0px rgba(177, 177, 177, 0.75);
+    -moz-box-shadow: 0px 0px 5px 0px rgba(163, 163, 163, 0.75);
+}
+
+.user-profile>div {
+    font-size: 14px;
+}
+
+.profile-username>span {
+    color: rgb(179, 179, 179);
+    font-size: 11px;
+}
+
+.profile-logo-container {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+// .profile-logo-container ul,
+// .profile-logo-container ul {
+//     position: absolute;
+//     top: 50px;
+//     right: 30px;
+// }
+
+// .profile-logo-container:hover {
+//     .user-profile {
+//         display: flex;
+//         align-items: center;
+//     }
+// }
+
+.menu-field {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+    padding:  1.5rem;
+    
+    .search {
+        grid-column: 1/4;
+        height: 4rem;
+        width: 35rem;
+        border-radius: 5px;
+        border: none;
+        font-size: 1.3rem;
+        padding: 1.5rem;
+        font-weight: 500;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .user {
+        grid-column: 10/-1;
+        display: flex;
+        justify-self: end;
+        &__img {
+            width: 4rem;
+            margin-right: 1.8rem;
+            border-radius: 6rem;
+        }
+        &__info{
+            display: grid;
+    
+            &-name{
+                font-size: 1.5rem;
+                font-weight: 600;
+            }
+            &-role{
+                font-size: 1.2rem;
+                font-weight: 500;
+            }
+        }
+    }
+
+}
+
+.dropdown-learning {
+    position: relative;
+    cursor: pointer;
+}
+
+.learning-dropdown-wrap {
+    display: none;
+    position: absolute;
+    top: 45px;
+    left: 1px;
+    transition: all 0.5s ease;
+    padding: 10px;
+    font-size: 14px;
+    width: 200px;
+    background: #ffffff;
+    box-shadow: 0px 0px 5px 0px rgba(172, 172, 172, 0.75);
+    -webkit-box-shadow: 0px 0px 5px 0px rgba(177, 177, 177, 0.75);
+    -moz-box-shadow: 0px 0px 5px 0px rgba(163, 163, 163, 0.75);
+    border-radius: 10px;
+}
+
+.learning-dropdown-wrap>div {
+    border-bottom: 1px solid rgb(223, 223, 223);
+    padding: 7px 0px;
+}
+
+.learning-dropdown-wrap>div>a {
+    text-decoration: none;
+    color: black;
+}
+
+.learning-dropdown-wrap>div>a:hover {
+    color: #4c6fff;
+}
+
+.dropdown-learning:hover {
+    .learning-dropdown-wrap {
+        display: block;
+    }
+}
+
+// -------------------------------------------------------------
+.menu-hoverlist {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 20px;
+    width: 150px;
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px 0px rgba(172, 172, 172, 0.75);
+    -webkit-box-shadow: 0px 0px 5px 0px rgba(177, 177, 177, 0.75);
+    -moz-box-shadow: 0px 0px 5px 0px rgba(163, 163, 163, 0.75);
+    transition: all 0.5s ease;
+}
+
+.menuhover-icons {
+    width: 16px;
+}
+
+.nav-page>a {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    text-decoration: none;
+    color: black;
+    font-size: 14px;
+}
+
+.nav-page>a:hover {
+    color: #4c6fff;
+}
+
+.nav-page>a>img {
+    margin-right: 15px;
+}
+
+.menu-checkbox {
+    display: none;
+}
+
+.login {
+    display: block;
+}
+
+#check:checked~.menu-hoverlist {
+    display: block;
+}
+
+@media (max-width: 750px) {
+    .header-logo {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .header-wrap {
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: start;
+    }
+
+    .main-content {
+        margin-left: 0px;
+        width: 100%;
+        // background-color: rgb(234, 234, 234) !important;
+    }
+
+    .menu-field {
+        display: none;
+        // margin: 20px;
+    }
+
+    .header-right-search-icon {
+        display: block;
+        margin: 20px;
+    }
+
+    .header-nav {
+        display: none;
+    }
+
+    .login {
+        display: none;
+    }
+}
+
+// ----Sidebar class
+::ng-deep aside {
+    background-color: #fff;
+    box-shadow: 0 0 2.5em rgba(85, 85, 85, 0.5);
+    width: 20vw;
+}
+
+::ng-deep .ng-sidebar__content {
+    overflow: hidden !important;
+}

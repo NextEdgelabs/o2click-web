@@ -1,0 +1,49 @@
+@mixin clearfix {
+  &::after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+}
+
+//MEDIA QUERY MANAGER
+/*
+0-600px           phone
+600px -900px      tab-port
+900px-1200px      tab-land
+1200px-1800px     our code
+above 1800px      big-desktop
+
+BREAKPOINT parameter choices
+phone
+tab-port
+tab-land
+big-desktop
+
+1em=16px
+*/
+
+
+@mixin respond($breakpoint) {
+  @if $breakpoint== point {
+    //600px
+    @media (max-width: 37.5em) {
+      @content;
+    }
+  } @else if $breakpoint==tab-port {
+    //900px
+    @media (max-width: 56.25em) {
+      @content;
+    }
+  } @else if $breakpoint==tab-land {
+    //1200px
+    @media (max-width: 75em) {
+      @content;
+    }
+  } @else if $breakpoint== big-desktop {
+    //1800px
+    @media (max-width: 112.5em) {
+      @content;
+    }
+  }
+}

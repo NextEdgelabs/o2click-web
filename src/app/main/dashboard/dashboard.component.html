@@ -1,0 +1,62 @@
+<div class="container">
+    <div class="container__top">
+        <div class="container__top__content">
+            <h1 class="container__top__content--heading">Site Statistics</h1>
+            <div class="container__top__content__box box-1">
+                <h4>Total Orders</h4>
+                <h3>102</h3>
+            </div>
+            <div class="container__top__content__box box-2">
+                <h4>Total User</h4>
+                <h3>102303</h3>
+            </div>
+            <div class="container__top__content__box box-3">
+                <h4>Employee</h4>
+                <h3>13</h3>
+            </div>
+            <div class="container__top__content__box box-4">
+                <h4>Total Revenue</h4>
+                <h3>102342</h3>
+            </div>
+        </div>
+    </div>
+    <div class="container__mid">
+        <div class="container__mid__content">
+            <h1 class="container__mid__content--heading">Order Statistics</h1>
+            <div class="container__mid__content__box box-1">
+                <h4>This Month Orders</h4>
+                <h3>114</h3>
+            </div>
+            <div class="container__mid__content__box box-2">
+                <h4>Today's Task</h4>
+                <h3>10</h3>
+            </div>
+            <div class="container__mid__content__box box-3">
+                <h4>Pending</h4>
+                <h3>35</h3>
+            </div>
+            <div class="container__mid__content__box box-4">
+                <h4>Complete</h4>
+                <h3>56</h3>
+            </div>
+        </div>
+    </div>
+    <div class="container__bottom">
+        <div class="container__bottom__1">
+            <canvas class="canvas" baseChart
+            [datasets]="lineChartData"
+            [labels]="lineChartLabels"
+            [legend]="lineChartLegend"
+            [type]="lineChartType">
+    </canvas>
+        </div>
+        <div class="container__bottom__2">
+            <canvas class="canvas" baseChart
+            [datasets]="lineChartData"
+            [labels]="lineChartLabels"
+            [legend]="lineChartLegend"
+            [type]="lineChartType">
+    </canvas>
+        </div>
+    </div>
+</div>
