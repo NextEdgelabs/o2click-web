@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25.979" height="25.979" viewBox="0 0 25.979 25.979">
+  <g id="Component_5_1" data-name="Component 5 – 1" transform="translate(0.15 0.15)">
+    <g id="play-button_1_" data-name="play-button (1)">
+      <g id="Group_53" data-name="Group 53">
+        <g id="Group_52" data-name="Group 52">
+          <path id="Path_2" data-name="Path 2" d="M12.839,0A12.839,12.839,0,1,0,25.679,12.839,12.854,12.854,0,0,0,12.839,0Zm0,24.609a11.77,11.77,0,1,1,11.77-11.77A11.783,11.783,0,0,1,12.839,24.609Z" fill="#8a8a8a" stroke="#8a8a8a" stroke-width="0.3"/>
+          <path id="Path_3" data-name="Path 3" d="M22.564,15.983l-7.49-4.815a.535.535,0,0,0-.824.45v9.63a.535.535,0,0,0,.824.45l7.49-4.815a.535.535,0,0,0,0-.9ZM15.32,20.268V12.6l5.965,3.835Z" transform="translate(-4.62 -3.594)" fill="#8a8a8a" stroke="#8a8a8a" stroke-width="0.3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

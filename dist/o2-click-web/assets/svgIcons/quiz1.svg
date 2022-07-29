@@ -1,0 +1,17 @@
+<svg id="Component_247_14" data-name="Component 247 – 14" xmlns="http://www.w3.org/2000/svg" width="16.708" height="21.825" viewBox="0 0 16.708 21.825">
+  <g id="Group_3835" data-name="Group 3835" transform="translate(0.304 -3.93)">
+    <g id="idea_5_" data-name="idea (5)" transform="translate(-5.536 -1.418)">
+      <g id="Group_3822" data-name="Group 3822">
+        <g id="Group_3821" data-name="Group 3821">
+          <path id="Path_2391" data-name="Path 2391" d="M13.587,5.348a8.341,8.341,0,0,0-3.96,15.689V23.82a.867.867,0,0,0,.867.867H16.68a.867.867,0,0,0,.867-.867V21.059a8.355,8.355,0,0,0-3.96-15.711ZM16.68,20.082c-.307.142-.363.1-.363.443v2.993H10.828V20.525c0-.343-.267-.3-.58-.443A7.122,7.122,0,0,1,6.365,13.7a7.712,7.712,0,0,1,7.221-7.232c3.65,0,7.282,3.847,7.282,7.5A7.084,7.084,0,0,1,16.68,20.082Z"/>
+        </g>
+      </g>
+      <g id="Group_3824" data-name="Group 3824">
+        <g id="Group_3823" data-name="Group 3823">
+          <path id="Path_2392" data-name="Path 2392" d="M16.1,25.439h-5.03a.867.867,0,1,0,0,1.734H16.1a.867.867,0,0,0,0-1.734Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text id="_" data-name="?" transform="translate(6 13.239)" font-size="12" font-family="SegoeUI-Semibold, Segoe UI" font-weight="600" letter-spacing="0.02em"><tspan x="0" y="0">?</tspan></text>
+</svg>
