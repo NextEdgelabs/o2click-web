@@ -1,0 +1,101 @@
+<div class="container">
+    <div class="container__left">
+        <div class="user">
+            <img class="user__img" [src]="workDetails.customer.avatar" alt="" sizes="" srcset="">
+            <div class="user__name">{{workDetails.customer.fullName}}</div>
+        </div>
+        <div class="line"></div>
+        <div class="Number">
+            <p class="para1">Mobile Number:</p>
+            <p class="para2">+{{workDetails.customer.phone}}</p>
+        </div>
+        <div class="payment">
+            <p class="para1">Payment</p>
+            <p class="para2">{{workDetails.amount}}</p>
+        </div>
+        <div class="duedate">
+            <p class="para1">Due Date:</p>
+            <p class="para2">{{workDetails.dueDate |date}}</p>
+        </div>
+        <div class="address">
+            <p style="justify-self: start; align-self: flex-start;" class="para1">Address:</p>
+            <p style="justify-self: start; align-self: flex-start;" class="para2">
+                {{workDetails.customer.currentAddress.residence}}{{workDetails.customer.currentAddress.area}}{{workDetails.customer.currentAddress.city}}
+                {{workDetails.customer.currentAddress.state}}{{workDetails.customer.currentAddress.pincode}}</p>
+        </div>
+    </div>
+    <div class="container__right" >
+        <div class="container__right-1">
+            <div class="row1-item1">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M7.99967 14.6667C11.6663 14.6667 14.6663 11.6667 14.6663 8.00004C14.6663 4.33337 11.6663 1.33337 7.99967 1.33337C4.33301 1.33337 1.33301 4.33337 1.33301 8.00004C1.33301 11.6667 4.33301 14.6667 7.99967 14.6667Z"
+                        stroke="#ACACB4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M7.99609 5.33337H8.00208" stroke="#ACACB4" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M7.99609 8V11.3333" stroke="#ACACB4" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <p>Updates of application from empoyee will appear here</p>
+            </div>
+            <div class="row1-item2">
+                <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="25" cy="25" r="25" fill="#FFF8F3" />
+                    <path
+                        d="M29 15H21C17 15 15 17 15 21V34C15 34.55 15.45 35 16 35H29C33 35 35 33 35 29V21C35 17 33 15 29 15Z"
+                        stroke="#5E5E5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M20 22.5H30" stroke="#5E5E5E" stroke-width="1.5" stroke-miterlimit="10"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M20 27.5H27" stroke="#5E5E5E" stroke-width="1.5" stroke-miterlimit="10"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <button class="row1-item3">New</button>
+        </div>
+        <div class="container__right-2">
+
+            <p>Assigned to :-{{assignedEmployeeName}}</p>
+
+            <button class="btn-details">Details</button>
+
+        </div>
+        <div class="container__right-3">
+
+            <h3>Description</h3>
+            <p>Here You can get help with your form filling, its mostly useful for first timers or someone who doesnt know which department to file the task to. Here You can get help with your form filling, its mostly useful for first timers or someone who doesnt know which department to file the task to.</p>
+
+        </div>
+        <div class="container__right-4">
+            <h3>Due Date</h3>
+            <div class="date-detail">
+                <p class="para1">Due Date For <b> User</b>: </p>
+                <p class="para">{{workDetails.customerDueDate | date}}</p>
+                <button class="btn btn-1">Update</button>
+                <p class="para2">Due Date For <b>Employee</b>: </p>
+                <p class="para">{{workDetails.employeeDueDate| date}}</p>
+                <button class="btn btn-2">Update</button>
+            </div>
+        </div>
+        <div class="container__right-5">
+            <h3>Instruction</h3>
+            <div class="search">{{workDetails.instructions}}</div>
+        </div>
+        <div class="container__right-6">
+
+            <p class="para1">Document</p>
+            <p class="para2">Audio Notes</p>
+            <button class="btn btn-1"> View Document</button>
+            <button class="btn btn-2">Listen Audio Note</button>
+
+        </div>
+        <div class="container__right-7">
+            
+            <p>Past Service</p>
+
+            <button class="btn-details">View</button>
+        </div>
+        <div class="container__right-8">
+            <button class="btn" (click)="assignTask()">Assign Task </button>
+        </div>
+    </div>
+</div>

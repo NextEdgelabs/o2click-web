@@ -44,8 +44,6 @@
 }
 
 .sidebar .div-style {
-
-    margin-left: 1em;
     cursor: pointer;
     color: black;
     display: flex;
@@ -72,7 +70,8 @@
 
 .sidebar .components .selected .div-style span {
     color: $secondary-color;
-    font-size: 13px;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .slidebar-btn {
@@ -115,6 +114,7 @@
 
 .sidebar .components .selected .div-style img {
     margin-right: 1em;
+     filter: invert(54%) sepia(61%) saturate(1273%) hue-rotate(327deg) brightness(110%) contrast(96%);
 }
 
 .sidebar .components .unselected {
@@ -129,13 +129,18 @@
 
 .sidebar .components .unselected .div-style img {
     margin-right: 1em;
-    filter: invert(12%) sepia(0%) saturate(1426%) hue-rotate(276deg) brightness(104%) contrast(78%);
+    
 }
 
 .components {
     margin-bottom: 10px;
+    padding: 0 2rem;
     height: calc(100vh - 64px);
     // height: calc(100vh - 64px - 70px);
+}
+
+.child:nth-child(7){
+    margin-bottom: 21rem !important;
 }
 
 .components::-webkit-scrollbar {

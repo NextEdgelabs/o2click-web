@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { webApi } from './api';
+import { data } from 'jquery';
+
 
 export const firebaseConfig = {
   apiKey: 'AIzaSyBa08SXQh6cIpz6NLUq0iOLjaG76ESLXJA',
@@ -20,6 +21,7 @@ export class AppService {
   userDetail: any;
   validUsersDetail: any;
   usersDetailForSignUp: any;
+  information:any;
 
   constructor(
     private _httpClient: HttpClient,
@@ -36,55 +38,55 @@ export class AppService {
   sidebarOptions: any = [
     {
       title: 'Dashboard',
-      svgUrl: '../assets/svgIcons/users.svg',
+      svgUrl: '../assets/svgIcons/home.svg',
       route: '/main/dashboard',
       isSelected: false,
     },
     {
       title: 'Work Orders',
-      svgUrl: '../assets/svgIcons/mycourse1.svg',
+      svgUrl: '../assets/svgIcons/workorder.svg',
       route: '/main/workOrders',
       isSelected: false,
     },
     {
       title: 'Inbox',
-      svgUrl: '../assets/svgIcons/quiz1.svg',
+      svgUrl: '../assets/svgIcons/inbox.svg',
       route: '/main/inbox',
       isSelected: false,
     },
     {
       title: 'Employees',
-      svgUrl: '../assets/svgIcons/offers.svg',
+      svgUrl: '../assets/svgIcons/employee.svg',
       route: '/main/employees',
       isSelected: false,
     },
     {
       title: 'Users',
-      svgUrl: '../assets/svgIcons/users.svg',
+      svgUrl: '../assets/svgIcons/usericon.svg',
       route: '/main/users',
       isSelected: false,
     },
     {
       title: 'Services',
-      svgUrl: '../assets/img/banner.png',
+      svgUrl: '../assets/svgIcons/service.svg',
       route: '/admin/services',
       isSelected: false,
     },
     {
       title: 'Settings',
-      svgUrl: '../assets/svgIcons/help.svg',
+      svgUrl: '../assets/svgIcons/setting.svg',
       route: '/main/settings',
       isSelected: false,
     },
     {
       title: 'Help',
-      svgUrl: '../assets/img/logout.svg',
+      svgUrl: '../assets/svgIcons/helpicon.svg',
       route: '/main/logout',
       isSelected: false,
     },
     {
       title: 'Logout',
-      svgUrl: '../assets/img/logout.svg',
+      svgUrl: '../assets/svgIcons/logouticon.svg',
       route: '/main/logout',
       isSelected: false,
     },
@@ -149,4 +151,25 @@ export class AppService {
       );
     });
 
-   }}
+  }
+
+  getMethod(url: string) {
+    return new Promise((resolve) => {
+      this._httpClient.get(url).subscribe(
+        (data) => resolve(data),
+        (err) => resolve(err)
+      );
+    });
+
+  }
+
+  setData(data: any) {
+    return this.information = data
+  }
+  getData(){
+    return this.information
+  }
+
+}
+
+

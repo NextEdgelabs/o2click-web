@@ -18,7 +18,13 @@ const routes: Routes = [
   },
  {
     path: 'workorders',
-    component: WorkOrderComponent
+    component: WorkOrderComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./work-order/work-order.module').then(m => m.WorkOrderModule)
+      },
+    ],
   },
   {
     path:'inbox',

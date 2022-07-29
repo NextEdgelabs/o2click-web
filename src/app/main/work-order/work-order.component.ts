@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ChartDataset, ChartType } from 'chart.js';
+import { AppService } from '../../app.service';
+import { API } from '../../api'
+import { WorkOrder } from './work-order';
+import { Router } from '@angular/router';
+
 
 
 
@@ -10,29 +15,9 @@ import { ChartDataset, ChartType } from 'chart.js';
 })
 export class WorkOrderComponent implements OnInit {
 
-  constructor() { }
+  constructor(){}
   
-
-  lineChartData: ChartDataset[] = [
-    { data: [85, 72, 78, 75, 77, 75], label: 'Crude oil prices' },
-  ];
-  lineChartLabels =['January', 'February', 'March', 'April', 'May', 'June'];
-  lineChartOptions = {
-    responsive: true,
-  };
-  lineChartColors= [
-    {
-      borderColor: 'black',
-      backgroundColor: 'rgba(255,255,0,0.28)',
-    },
-  ];
-  lineChartLegend = true;
-  lineChartPlugins = [];
-  lineChartType:ChartType = 'line';
-
-
-  ngOnInit(): void {
+  ngOnInit(){
     
   }
-
 }

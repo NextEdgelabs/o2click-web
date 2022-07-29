@@ -1,0 +1,152 @@
+<div class="container">
+    <div class="container__top">
+        <div class="container__top__content">
+            <h1 class="container__top__content--heading">Site Statistics</h1>
+            <div class="container__top__content__box box-1">
+                <div class="heading">
+                    <h4>Assigned</h4>
+                </div>
+
+                <div class="bar">
+                    <img src="../../../assets/img/bar.png" alt="" srcset="">
+                    <div class="bar__typo">
+                        <p class="typo-1">50</p>
+                        <p class="typo-2">Todays</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container__top__content__box box-2">
+                <div class="heading">
+                    <h4>Inprogress</h4>
+                </div>
+                <div class="bar">
+                    <img src="../../../assets/img/bar.png" alt="" srcset="">
+                    <div class="bar__typo">
+                        <p class="typo-1">50</p>
+                        <p class="typo-2">Todays</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container__top__content__box box-3">
+                <div class="heading">
+                    <h4>Overdue</h4>
+                </div>
+
+                <div class="bar">
+                    <img src="../../../assets/img/bar.png" alt="" srcset="">
+                    <div class="bar__typo">
+                        <p class="typo-1">50</p>
+                        <p class="typo-2">Todays</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container__top__content__box box-4">
+                <div class="heading">
+                    <h4>Completed</h4>
+                </div>
+
+                <div class="bar">
+                    <img src="../../../assets/img/bar.png" alt="" srcset="">
+                    <div class="bar__typo">
+                        <p class="typo-1">50</p>
+                        <p class="typo-2">Todays</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container__bottom">
+        <mat-tab-group mat-align-tabs="start" animationDuration="0ms">
+            <mat-tab class="tab" label="New">
+                <div class="list">
+                    <div class="list__heading">
+                        <div class="list__heading-1 align">Sr No.</div>
+                        <div class="list__heading-2 align">Name</div>
+                        <div class="list__heading-3 align">Number</div>
+                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
+                        <div class="list__heading-5"></div>
+                    </div>
+                    <div class="list__item" *ngFor="let customer of workOrder">
+                        <div class="align">1</div>
+                        <div class="align"> {{customer.customer.fullName}} </div>
+                        <div class="align"> {{customer.customer.phone}} </div>
+                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Assigned">
+                <div class="list">
+                    <div class="list__heading">
+                        <div class="list__heading-1 align">Sr No.</div>
+                        <div class="list__heading-2 align">Name</div>
+                        <div class="list__heading-3 align">Number</div>
+                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
+                        <div class="list__heading-5"></div>
+                    </div>
+                    <div class="list__item" *ngFor="let customer of workOrder">
+                        <div class="align">1</div>
+                        <div class="align"> {{customer.customer.fullName}} </div>
+                        <div class="align"> {{customer.customer.phone}} </div>
+                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Inprogress">
+                <div class="list">
+                    <div class="list__heading">
+                        <div class="list__heading-1 align">Sr No.</div>
+                        <div class="list__heading-2 align">Name</div>
+                        <div class="list__heading-3 align">Number</div>
+                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
+                        <div class="list__heading-5"></div>
+                    </div>
+                    <div class="list__item" *ngFor="let customer of workOrder">
+                        <div class="align">1</div>
+                        <div class="align"> {{customer.customer.fullName}} </div>
+                        <div class="align"> {{customer.customer.phone}} </div>
+                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Overdue">
+                <div class="list">
+                    <div class="list__heading">
+                        <div class="list__heading-1 align">Sr No.</div>
+                        <div class="list__heading-2 align">Name</div>
+                        <div class="list__heading-3 align">Number</div>
+                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
+                        <div class="list__heading-5"></div>
+                    </div>
+                    <div class="list__item" *ngFor="let customer of workOrder">
+                        <div class="align">1</div>
+                        <div class="align"> {{customer.customer.fullName}} </div>
+                        <div class="align"> {{customer.customer.phone}} </div>
+                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Completed">
+                <div class="list">
+                    <div class="list__heading">
+                        <div class="list__heading-1 align">Sr No.</div>
+                        <div class="list__heading-2 align">Name</div>
+                        <div class="list__heading-3 align">Number</div>
+                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
+                        <div class="list__heading-5"></div>
+                    </div>
+                    <div class="list__item" *ngFor="let customer of workOrder">
+                        <div class="align">1</div>
+                        <div class="align"> {{customer.customer.fullName}} </div>
+                        <div class="align"> {{customer.customer.phone}} </div>
+                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                    </div>
+                </div>
+            </mat-tab>
+            </mat-tab-group>
+    </div>
+</div>
