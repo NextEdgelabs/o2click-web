@@ -14,7 +14,10 @@
       assignTask:'/api/adminEmployee/assignTask',
 
       //fetch the details of employee to whom task is assigned
-      fetchAssignedEmployee:'/api/adminEmployee/fetchAssignedEmployee'
+      fetchAssignedEmployee:'/api/adminEmployee/fetchAssignedEmployee',
+
+      //adding employee
+      addEmployee: '/api/adminEmployee/addEmployee'
     },
   };
   
