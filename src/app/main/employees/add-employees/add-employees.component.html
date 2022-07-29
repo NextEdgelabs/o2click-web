@@ -1,0 +1,25 @@
+<div class="container">
+    <form class="container__form" #f="ngForm">
+        <div class="mb-3 container__form-1">
+            <label style="font-size: 12px;" for="exampleInputEMail">Add Employee Name</label>
+            <input autofocus="false" type="text" class="form-control" ngModel name="name" required>
+        </div>
+        <div class="mb-3 container__form-2">
+            <label style="font-size: 12px;" for="exampleInputEMail">Email ID</label>
+            <input type="text" class="form-control"  ngModel name="phone" required>
+        </div>
+        <div class="mb-3 container__form-3">
+            <label style="font-size: 12px;" for="exampleInputEMail">Phone Number</label>
+            <input type="email" class="form-control"  ngModel name="email" required>
+        </div>
+        <div class="mb-3 container__form-4">
+            <label style="font-size: 12px;" for="exampleInputEMail">Add Employee ID</label>
+            <input type="email" class="form-control"  ngModel name="email" required>
+        </div>
+        
+         <!-- <div class= "container__form--btns" >
+            <button type="submit"  class="container__form--btn-1" [disabled]="!f.touched">Cancel </button>
+            <button type="submit" class="container__form--btn-2" [disabled]="f.invalid">Add</button>
+        </div> -->
+    </form>
+</div>

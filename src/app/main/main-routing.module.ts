@@ -48,7 +48,13 @@ const routes: Routes = [
   },
   {
     path:'employees',
-    component:EmployeesComponent
+    component:EmployeesComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./employees/employees.module').then(m => m.EmployeesModule)
+      },
+    ],
   }
  
 ];
