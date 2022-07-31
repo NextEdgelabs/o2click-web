@@ -32,7 +32,13 @@ const routes: Routes = [
   },
   {
     path:'services',
-    component:ServicesComponent
+    component:ServicesComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./services/services.module').then(m => m.ServicesModule)
+      },
+    ],
   },
   {
     path:'help',

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
-import { WorkOrderRoutingModule } from './work-order.routing.module';
+import { WorkOrderRoutingModule } from './work-order-routing.module';
 import { WorkOrderListComponent } from './work-order-list/work-order-list.component';
 import { OrderDetailsComponent } from './order-details/order-details.component';
 import { MainModule } from '../main.module';
