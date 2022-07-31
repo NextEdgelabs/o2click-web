@@ -1,40 +1,41 @@
 <div class="container">
+    <h1 style="grid-column: 1/-1;color: #3E3E3E; font-size: 1.8rem;">Add Employee </h1>
     <form class="container__form" (ngSubmit)="onSubmit(f)" #f="ngForm" >
         <div class="mb-3 container__form-1">
-            <label style="font-size: 12px;" for="exampleInputEMail">Add Employee Name</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Employee Name</label>
             <input autofocus="false" type="text" class="form-control" ngModel name="fullName" required>
         </div>
         <div class="mb-3 container__form-2">
-            <label style="font-size: 12px;" for="exampleInputEMail">Email ID</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Email ID</label>
             <input type="email" class="form-control" ngModel name="email" required>
         </div>
         <div class="mb-3 container__form-3">
-            <label style="font-size: 12px;" for="exampleInputEMail">Phone Number</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Phone Number</label>
             <input type="number" class="form-control" ngModel name="phone" required>
         </div>
         <div class="mb-3 container__form-4">
-            <label style="font-size: 12px;" for="exampleInputEMail">Add <Address></Address></label>
-            <input type="text" class="form-control" ngModel name="empAddress" required>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Address</label>
+            <input style="height: 7rem;" type="text" class="form-control" ngModel name="empAddress" required>
         </div>
-        <h1>Bank Details</h1>
+        <h1 class="h1">Add Bank Details</h1>
         <div class="mb-3 container__form-5">
-            <label style="font-size: 12px;" for="exampleInputEMail">Account Holder Name</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Account Holder Name</label>
             <input type="text" class="form-control" ngModel name="fullName" required>
         </div>
         <div class="mb-3 container__form-6">
-            <label style="font-size: 12px;" for="exampleInputEMail">Account Number</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Account Number</label>
             <input type="number" class="form-control" ngModel name="accountNumber" required>
         </div>
         <div class="mb-3 container__form-7">
-            <label style="font-size: 12px;" for="exampleInputEMail">Bank Name</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Bank Name</label>
             <input type="text" class="form-control" ngModel name="bankName" required>
         </div>
         <div class="mb-3 container__form-8">
-            <label style="font-size: 12px;" for="exampleInputEMail">Bank IFSC Code</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Bank IFSC Code</label>
             <input type="text" class="form-control" ngModel name="IFSCCode" required>
         </div>
         <div class="mb-3 container__form-9">
-            <label style="font-size: 12px;" for="exampleInputEMail">UPI ID</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">UPI ID</label>
             <input type="text" class="form-control" ngModel name="upiId" required>
         </div>
         <div class="align">
