@@ -1,0 +1,78 @@
+<div *ngIf="isLoading" class="container">
+    <mat-spinner></mat-spinner>
+</div>
+
+<div *ngIf="!isLoading" class="container">
+    <div class="container__UserDetails__left">
+        <div class="user">
+            <img class="user__img" src="../../../../assets/img/avatar-1.jpg" alt="" sizes="" srcset="">
+            <div class="user__name">{{userDetails.fullName}}</div>
+        </div>
+        <div class="line"></div>
+        <div class="Number">
+            <p class="para1">Mobile Number:</p>
+            <p class="para2">{{userDetails.phone}}</p>
+        </div>
+        <div class="address">
+            <p style="justify-self: start; align-self: flex-start;" class="para1">Address:</p>
+            <p style="justify-self: start; align-self: flex-start;" class="para2">
+               </p>
+        </div>
+    </div>
+   
+    <div  class="container__UserDetails__right" >
+        <div class="container__UserDetails__right-1">
+
+            <h3>Description</h3>
+            <p>{{PendingService[0].query}}</p>
+
+        </div>
+        <div class="container__UserDetails__right-2">
+            <p class="para1">Payment</p>
+            <p class="para2">Due Date</p>
+            <button class="btn btn-1">{{PendingService[0].amount}}</button>
+            <button class="btn btn-2">{{PendingService[0].customerDueDate | date}}</button>
+        </div>
+        <div class="container__UserDetails__right-3">
+            <h3>Instruction</h3>
+            <div class="search">{{PendingService[0].instruction}}</div>
+        </div>
+        <div class="container__UserDetails__right-4">
+
+            <p class="para1">Document</p>
+            <p class="para2">Audio Notes</p>
+            <button class="btn btn-1"> View Document</button>
+            <button class="btn btn-2">Listen Audio Note</button>
+
+        </div>
+        
+       
+    </div>
+    <div class="container__User">
+        <div class="list">
+            <div class="header">
+                <h1>Enroll Services</h1>
+            </div>
+            <div class="list__heading">
+                <div class="list__heading-1 align">Sr No.</div>
+                <div class="list__heading-2 align">Service</div>
+                <div class="list__heading-3 align">Employee</div>
+                <div class="list__heading-4 align">Number</div>
+                <div class="list__heading-5 align">Payment</div>
+                <div class="list__heading-6 align">Status</div>
+
+            </div>
+            <div class="listItem">
+                <div class="list__items" *ngFor="let user of userServiceDetails">
+                    <div class="align">1</div>
+                    <div class="align list__items-2">{{user.service.name}}</div>
+                    <div class="align list__items-3">{{user.employee?.fullName? user.employee?.fullName :'-'}}</div>
+                    <div class="align list__items-4">{{user.employee?.phone? user.employee?.phone : '-' }}</div>
+                    <div class="align list__items-5">{{user.amount}}</div>
+                    <div class="align list__items-6">{{user.customerServiceStatus}}</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

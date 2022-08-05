@@ -6,7 +6,7 @@
     
     position: fixed;
     left: 0;
-    width: 190px;
+    width: 230px;
     height: 100%;
     transition: 0.5s;
     transition-property: left;
@@ -139,8 +139,8 @@
     // height: calc(100vh - 64px - 70px);
 }
 
-.child:nth-child(7){
-    margin-bottom: 21rem !important;
+.child:nth-child(9){
+    margin-bottom: 13rem !important;
 }
 
 .components::-webkit-scrollbar {

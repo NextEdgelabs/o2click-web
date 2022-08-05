@@ -1,1 +1,20 @@
-<p>add-services works!</p>
+<div class="container">
+    <h1 style="grid-column: 1/-1;color: #3E3E3E; font-size: 1.8rem;">Add Service</h1>
+    <form class="container__AddServiceform" (ngSubmit)="onSubmit(f)" #f="ngForm" >
+        <div class="mb-3 container__AddServiceform-1">
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Service Name</label>
+            <input autofocus="false" type="text" class="form-control" ngModel name="name" required>
+        </div>
+        <div class="mb-3 container__AddServiceform-2">
+            <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Add Description</label>
+            <input style="height: 8rem; align-self: start;" type="email" class="form-control" ngModel name="description" required>
+        </div>
+        <div class="mb-3 container__AddServiceform-3">
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Charges (Ex. GST)</label>
+            <input type="number" class="form-control" ngModel name="price" required>
+        </div>
+        <div class="align">
+            <button type="submit" class="container__AddServiceform--btn-1" [disabled]="f.invalid">Save</button>
+        </div>
+    </form>
+</div>

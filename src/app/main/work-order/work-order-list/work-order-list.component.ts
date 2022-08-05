@@ -53,8 +53,8 @@ export class WorkOrderListComponent implements OnInit {
 
   goToDetails(data:any){
     console.log(data);
-    this.route.navigate(['/main/workorders/order-details'])
     this.service.setData(data)
+    this.route.navigate(['/main/workorders/order-details'])
   }
 
 

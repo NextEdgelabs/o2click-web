@@ -55,11 +55,13 @@ import {MatTableModule} from '@angular/material/table';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {MatTreeModule} from '@angular/material/tree';
+import { TransactionComponent } from './transaction/transaction.component';
+import { BannerComponent } from './banner/banner.component';
 
 
 @NgModule({
     declarations: [
-        MainComponent, HeaderComponent, DashboardComponent, WorkOrderComponent, InboxComponent, EmployeesComponent, UsersComponent, ServicesComponent, SettingComponent, HelpComponent
+        MainComponent, HeaderComponent, DashboardComponent, WorkOrderComponent, InboxComponent, EmployeesComponent, UsersComponent, ServicesComponent, SettingComponent, HelpComponent, TransactionComponent, BannerComponent
     ],
     imports: [
         CommonModule,

@@ -1,0 +1,57 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { AppService } from 'src/app/app.service';
+import { API } from '../../../api'
+
+@Component({
+  selector: 'app-users-details',
+  templateUrl: './users-details.component.html',
+  styleUrls: ['./users-details.component.scss']
+})
+export class UsersDetailsComponent implements OnInit {
+  isLoading: boolean = true;
+  userDetails: any;
+  userServiceDetails: any;
+  PendingService: any = [];
+  newArr: any;
+  constructor(private service: AppService, private route: Router) { }
+
+  ngOnInit(): void {
+    this.userDetails = this.service.getUserData()
+    console.log(this.userDetails)
+    if (this.userDetails == null) {
+      this.route.navigate(['main/users']);
+    }
+    this.getData();
+  }
+  getData() {
+    this.isLoading = true;
+    try {
+      let URL = '';
+      let param = {
+        id: this.userDetails._id,
+      }
+      URL = `${API.domain + API.endPoint.fetchUserEnrollService}`;
+
+      this.service.postMethod(param, URL).then((data: any) => {
+        console.log(data);
+        this.userServiceDetails = data.result;
+        this.userServiceDetails.forEach((element: any) => {
+
+          if (element.customerServiceStatus == 'Pending') {
+
+            this.PendingService.push(element);
+            
+          }
+        });
+        this.PendingService.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        console.log(this.PendingService)
+        this.isLoading = false;
+      });
+
+    } catch (err) {
+      console.log(err);
+      this.isLoading = false;
+    }
+  }
+}

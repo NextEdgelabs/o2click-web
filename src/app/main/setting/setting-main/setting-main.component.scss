@@ -1,0 +1,58 @@
+.container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    height: 93vh;
+    grid-gap: 1.5rem;
+    background-color: #F5F5F5;
+    padding: 2.5rem 3rem;
+}
+
+.box {
+    grid-column: 1/-1;
+    grid-row: 1/span 11;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    border-radius: .5rem;
+    display: grid;
+    padding: 3rem;
+    grid-template-rows: min-content min-content 5rem min-content ;
+
+    &__heading {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #3E3E3E;
+    }
+
+    &__para {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: #3E3E3E;
+        margin-bottom: 1.5rem;
+    }
+
+    &__buttonBoxs {
+        background-color: #F8F9FD;
+        border-radius: 8px;
+        align-self: center;
+        width: 35%;
+        height: 5.5rem;
+        padding: 1rem;
+        display: grid;
+        column-gap: 1.5rem;
+        grid-template-columns: repeat(4, 1fr);
+
+        .btnsOfSetting {
+             border: none;
+           // background-color: transparent;
+            background-color: #FA7C59;
+            border-radius: 8px;
+            color: white;
+        }
+    }
+
+    &__line {
+        margin: 1.5rem 0;
+        border: 1px solid #D9D9D9;
+    }
+}

@@ -9,7 +9,7 @@ import { AppService } from 'src/app/app.service';
 })
 export class EmployeesListComponent implements OnInit {
 
-  Employees:any
+  Employees:any=[]
   constructor(private service: AppService) { }
 
   ngOnInit(): void {

@@ -1,12 +1,12 @@
 import { ThisReceiver } from '@angular/compiler';
-import { Component, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { Component, OnInit ,Inject, Injector, Injectable } from '@angular/core';
+import { NgForm } from '@angular/forms';
+import { API } from '../../api';
+import { ToastrService } from 'ngx-toastr';
+import { AppService } from 'src/app/app.service';
+
 import { Router } from '@angular/router';
+import { param } from 'jquery';
 
 
 @Component({
@@ -17,17 +17,113 @@ import { Router } from '@angular/router';
 export class LoginPageComponent implements OnInit {
 
   windowRef: any;
+  isSendOTPClicked: boolean = false;
+  constructor(private route: Router, private service: AppService, @Inject(Injector) private injector: Injector) { }
 
-  loginForm: FormGroup = new FormGroup({
-    mobileNo: new FormControl('', [Validators.required]),
-  });
-  constructor(private route:Router) { }
+  private get toastrService(): ToastrService {
+    return this.injector.get(ToastrService);
+  }
 
   ngOnInit(): void {
-    
+
   }
-  goToDashboard(){
-    this.route.navigate(['/main/dashboard']);
+  onSubmit(form: NgForm) {
+
+    try {
+      let param = {
+        mobileNo: form.value.mobileNo
+      }
+      let URL = `${API.domain + API.endPoint.isMobileNoExist}`;
+      this.service.postMethod(param, URL).then((data: any) => {
+        if (data['success'] == true) {
+          this.service.validUsersDetail = data.result
+          console.log(this.service.validUsersDetail)
+          this.sendOtpToUser(param);
+        }
+        else {
+          this.showWarningToaster('Not a valid Admin', 'Invalid User');
+        }
+      });
+
+    } catch (err) {
+      console.log(err);
+      this.showWarningToaster(
+        'Unable to login at this moment.Please try again',
+        'Alert'
+      );
+    }
   }
+
+  sendOtpToUser(param: any) {
+    try {
+      let URL = `${API.domain + API.endPoint.sendOTPtoUser}`;
+      this.service.postMethod(param, URL).then((data: any) => {
+        if (data['result']['type'] == 'success') {
+          this.isSendOTPClicked = true;
+
+          // this.service.validUsersDetail['accessToken'] = data['accessToken'];
+        } else {
+          this.showWarningToaster('Unable to login at this moment.Please try again', 'Alert');
+          this.isSendOTPClicked = false;
+        }
+
+      })
+
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  verifyOtp(form: NgForm) {
+    try {
+      let param = {
+        mobileNo: form.value.mobileNo,
+        otp: form.value.otp
+      }
+      let URL = `${API.domain + API.endPoint.verifyOtp}`;
+      this.service.postMethod(param, URL).then((data: any) => {
+        if (data['result']['type'] == 'success') {
+          //console.log(this.service.validUsersDetail)
+          if (this.service.validUsersDetail != null) {
+            localStorage.setItem(
+              'O2-click-WEB',
+              JSON.stringify({
+                userId: this.service.validUsersDetail['_id'],
+                name: this.service.validUsersDetail['name'],
+                phone: this.service.validUsersDetail['phone'],
+                email: this.service.validUsersDetail['email'],
+                role: this.service.validUsersDetail['employeeType']
+              })
+            );
+            this.route.navigate(['/main/dashboard']);
+            this.showSuccessToaster('Logged in successfully.', 'Success');
+          }
+          else {
+            this.showWarningToaster('Incorret OTP', 'Alert');
+          }
+
+        
+        }
+        else {
+          this.showWarningToaster('Incorret OTP', 'Alert');
+        }
+
+      })
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title);
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title);
+  }
+  showErrorToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.error(message, title);
+  }
+
 
 }

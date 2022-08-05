@@ -1,1 +1,36 @@
-<p>services-list works!</p>
+<div class="container">
+    <div class="container__Service">
+        <div class="list">
+            <div class="header">
+                <h1>List Of Services</h1>
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11.129" cy="11.129" r="8.12903" stroke="#84858E" stroke-width="1.5" />
+                <path d="M16.9355 16.9354L20.5 20.4999" stroke="#84858E" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <input type="text" class="search" placeholder="Search">
+                <button class="btn" routerLink="/main/services/add-services">Add Services</button>
+                
+            </div>
+            <div class="list__heading">
+                <div class="list__heading-1 align">Sr No.</div>
+                <div class="list__heading-2 align">Service</div>
+                <div class="list__heading-3 align">Charges(Ex.GST)</div>
+                <div class="list__heading-4 align">Created Date</div>
+                <div class="list__heading-5 align">Action</div>
+                
+            </div>
+            <div class="listItem">
+                <div class="list__items" *ngFor="let service of services">
+                    <div class="align">1</div>
+                    <div class="align list__items-2">{{service.name}}</div>
+                    <div class="align list__items-3">{{service.price}}</div>
+                    <div class="align list__items-4">{{service.createdAt | date}}</div>
+                    <button class="align btn list__items-5" (click)="goToDetails(service)">Details</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -21,7 +21,9 @@ export class AppService {
   userDetail: any;
   validUsersDetail: any;
   usersDetailForSignUp: any;
-  information:any;
+  information: any;
+  serviceDetailsData: any;
+  userDetailData: any;
 
   constructor(
     private _httpClient: HttpClient,
@@ -40,7 +42,7 @@ export class AppService {
       title: 'Dashboard',
       svgUrl: '../assets/svgIcons/home.svg',
       route: '/main/dashboard',
-      isSelected: false,
+      isSelected: true,
     },
     {
       title: 'Work Orders',
@@ -52,6 +54,12 @@ export class AppService {
       title: 'Inbox',
       svgUrl: '../assets/svgIcons/inbox.svg',
       route: '/main/inbox',
+      isSelected: false,
+    },
+    {
+      title: 'Transaction',
+      svgUrl: '../assets/svgIcons/wallet.svg',
+      route: '/main/transaction',
       isSelected: false,
     },
     {
@@ -70,6 +78,12 @@ export class AppService {
       title: 'Services',
       svgUrl: '../assets/svgIcons/service.svg',
       route: '/admin/services',
+      isSelected: false,
+    },
+    {
+      title: 'Banner',
+      svgUrl: '../assets/svgIcons/banner.svg',
+      route: '/admin/banner',
       isSelected: false,
     },
     {
@@ -113,6 +127,9 @@ export class AppService {
       case 'Inbox':
         this.router.navigate(['/main/inbox']);
         break;
+      case 'Transaction':
+        this.router.navigate(['/main/transaction']);
+        break;
 
       case 'Employees':
         this.router.navigate(['/main/employees']);
@@ -123,6 +140,9 @@ export class AppService {
 
       case 'Services':
         this.router.navigate(['/main/services']);
+        break;
+      case 'Banner':
+        this.router.navigate(['/main/banner']);
         break;
       case 'Settings':
         this.router.navigate(['/main/settings']);
@@ -166,8 +186,22 @@ export class AppService {
   setData(data: any) {
     return this.information = data
   }
-  getData(){
+  getData() {
     return this.information
+  }
+
+  setServiceDetailsData(data: any) {
+    return this.serviceDetailsData = data;
+  }
+  getServiceDetailsData() {
+    return this.serviceDetailsData
+  }
+
+  setUserData(data: any) {
+    return this.userDetailData = data
+  }
+  getUserData() {
+    return this.userDetailData;
   }
 
 }

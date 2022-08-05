@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { BannerComponent } from './banner/banner.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { EmployeesComponent } from './employees/employees.component';
 import { HeaderComponent } from './header/header.component';
@@ -7,6 +8,7 @@ import { HelpComponent } from './help/help.component';
 import { InboxComponent } from './inbox/inbox.component';
 import { ServicesComponent } from './services/services.component';
 import { SettingComponent } from './setting/setting.component';
+import { TransactionComponent } from './transaction/transaction.component';
 import { UsersComponent } from './users/users.component';
 import { WorkOrderComponent } from './work-order/work-order.component';
 
@@ -46,11 +48,23 @@ const routes: Routes = [
   },
   {
     path:'settings',
-    component:SettingComponent
+    component:SettingComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./setting/setting.module').then(m => m.SettingModule)
+      },
+    ],
   },
   {
     path:'users',
-    component:UsersComponent
+    component:UsersComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./users/users.module').then(m => m.UsersModule)
+      },
+    ],
   },
   {
     path:'employees',
@@ -61,6 +75,15 @@ const routes: Routes = [
         loadChildren: () => import('./employees/employees.module').then(m => m.EmployeesModule)
       },
     ],
+  },
+
+  {
+    path:'transaction',
+    component:TransactionComponent
+  },
+  {
+    path:'banner',
+    component:BannerComponent
   }
  
 ];

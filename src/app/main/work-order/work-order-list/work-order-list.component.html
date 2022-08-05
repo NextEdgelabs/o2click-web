@@ -71,7 +71,7 @@
                         <div class="align"> {{customer.customer.fullName}} </div>
                         <div class="align"> {{customer.customer.phone}} </div>
                         <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                        <button class="align btn" (click)="goToDetails(customer)">Details</button>
                     </div>
                 </div>
             </mat-tab>
@@ -89,7 +89,7 @@
                         <div class="align"> {{customer.customer.fullName}} </div>
                         <div class="align"> {{customer.customer.phone}} </div>
                         <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                        <button class="align btn" (click)="goToDetails(customer)">Details</button>
                     </div>
                 </div>
             </mat-tab>
@@ -107,7 +107,7 @@
                         <div class="align"> {{customer.customer.fullName}} </div>
                         <div class="align"> {{customer.customer.phone}} </div>
                         <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                        <button class="align btn" (click)="goToDetails(customer)">Details</button>
                     </div>
                 </div>
             </mat-tab>
@@ -125,7 +125,7 @@
                         <div class="align"> {{customer.customer.fullName}} </div>
                         <div class="align"> {{customer.customer.phone}} </div>
                         <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                        <button class="align btn" (click)="goToDetails(customer)">Details</button>
                     </div>
                 </div>
             </mat-tab>
@@ -138,15 +138,17 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of workOrder">
-                        <div class="align">1</div>
-                        <div class="align"> {{customer.customer.fullName}} </div>
-                        <div class="align"> {{customer.customer.phone}} </div>
-                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn"  (click)="goToDetails(customer)">Details</button>
+                    <div class="listItem">
+                        <div class="list__item" *ngFor="let customer of workOrder">
+                            <div class="align">1</div>
+                            <div class="align"> {{customer.customer.fullName}} </div>
+                            <div class="align"> {{customer.customer.phone}} </div>
+                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                        </div>
                     </div>
                 </div>
             </mat-tab>
-            </mat-tab-group>
+        </mat-tab-group>
     </div>
 </div>

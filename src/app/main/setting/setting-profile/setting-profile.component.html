@@ -1,0 +1,27 @@
+<div class="box">
+    <h2 class="box__heading">My Profile</h2>
+    <div class="box__profile">
+        <img class="icon" src="../../../../assets/img/avatar-1.jpg" alt="" srcset="">
+        <button class="btn">Change</button>
+        <button class="btn  btn--2">Remove</button>
+    </div>
+    <div class="box__line"></div>
+
+     <form class="box__form"  #f="ngForm" >
+        <div class="mb-3 box__form-1">
+            <label style="font-size: 1.3rem; color: #3E3E3E;" for="exampleInputEMail">Your full name</label>
+            <input autofocus="false" type="text" class="form-control" ngModel name="fullName" required>
+        </div>
+        <div class="mb-3 box__form-2">
+            <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">Your email id</label>
+            <input type="email" class="form-control" ngModel name="email" required>
+        </div>
+        <div class="mb-3 box__form-3">
+            <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">Your Address</label>
+            <textarea style="height: 7.5rem !important;" type="text" class="form-control" ngModel name="phone" required></textarea>
+        </div>
+        <div class="align">
+            <button type="submit" class="box__form--btn-1" >Update Profile</button>
+        </div>
+    </form>
+</div>

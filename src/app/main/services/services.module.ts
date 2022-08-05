@@ -6,12 +6,16 @@ import { ServicesRoutingModule } from './service-routing.module';
 import { MainModule } from '../main.module';
 import { ServicesListComponent } from './services-list/services-list.component';
 import { AddServicesComponent } from './add-services/add-services.component';
+import { ServicesDetailsComponent } from './services-details/services-details.component';
+import { ServicesEditDetailsComponent } from './services-edit-details/services-edit-details.component';
 
 
 @NgModule({
     declarations: [
     ServicesListComponent,
-    AddServicesComponent
+    AddServicesComponent,
+    ServicesDetailsComponent,
+    ServicesEditDetailsComponent
   ],
     imports: [
         CommonModule,
