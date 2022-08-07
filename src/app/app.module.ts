@@ -9,6 +9,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import {MainModule} from './main/main.module'
 
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { ToastrModule } from 'ngx-toastr';
 @NgModule({
   declarations: [
     AppComponent,
@@ -20,7 +21,8 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
     HttpClientModule,
     BrowserAnimationsModule,
     MatTabsModule,
-    MainModule
+    MainModule,
+    ToastrModule.forRoot()
   ],
   providers: [],
   bootstrap: [AppComponent]

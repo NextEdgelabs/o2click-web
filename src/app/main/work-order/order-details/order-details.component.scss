@@ -95,7 +95,7 @@
 
     &__right {
         grid-column: 5/-1;
-        overflow:scroll;
+        overflow: scroll;
         grid-row: 1/-1;
         background-color: white;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
@@ -168,7 +168,7 @@
             padding: .5rem;
 
             p {
-                grid-column: 1/7;
+                grid-column: 1/5;
                 justify-self: start;
                 align-self: center;
                 color: #3E3E3E;
@@ -177,24 +177,30 @@
                 padding: 0 1rem;
             }
 
+            .buttons {
+                grid-column: 5/-1;
+                justify-self: end;
+                align-self: center;
+            }
+
             .btn-details {
-                grid-column: 7/-1;
+
                 background-color: #3F4567;
                 border-radius: 8px;
                 width: 10.3rem;
                 justify-self: center;
                 align-self: center;
                 height: 3.5rem;
-                justify-self: end;
-                align-self: center;
+
                 color: white;
                 font-size: 1.3rem;
                 font-weight: 500;
                 border: none;
             }
 
-
-
+            .btn2 {
+                margin-right: 1rem;
+            }
         }
 
         &-3 {
@@ -251,15 +257,16 @@
                     align-self: center;
                     font-size: 1.3rem;
                     font-weight: 500;
-                    
+
                 }
 
                 .btn-1 {
                     grid-column: 7/-1;
                 }
-                .para{
+
+                .para {
                     color: #3E3E3E;
-                    font-weight:500;
+                    font-weight: 500;
                     font-size: 1.3rem;
                     justify-self: center;
                     align-self: center;
@@ -272,7 +279,7 @@
                     align-self: center;
                     color: #5E5E5E;
                     font-size: 1.3rem;
-                    font-weight:500;
+                    font-weight: 500;
                 }
 
                 .btn-2 {
@@ -345,7 +352,8 @@
                 font-size: 1.2rem;
                 font-weight: 500;
             }
-            img{
+
+            img {
                 position: absolute;
                 top: 2.5rem;
                 left: 2rem;
@@ -438,6 +446,25 @@
         font-size: 2rem;
     }
 
+    ::ng-deep .mat-form-field-appearance-legacy .mat-form-field-underline {
+        background-color: unset !important;
+    }
 
+    ::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+        background-color: unset !important;
+    }
+
+    ::ng-deep .mat-form-field-infix {
+        padding: unset !important;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+    }
+    ::ng-deep .mat-select {
+        width: unset!important;
+    }
+    // ::ng-deep .mat-select-value-text{
+    //     display: none;
+    // }
 
 }

@@ -12,38 +12,82 @@ import { Router } from '@angular/router';
 export class WorkOrderListComponent implements OnInit {
 
   
-  workOrder:any;
+  newWorkOrder:any = [];
+  assignedWorkOrder:any = [];
+  inprogressWorkOrder:any = [];
+  overdueWorkOrder:any = [];
+  completedWorkOrder:any =[];
 
-  constructor(private service: AppService , private route:Router) { }
-
-
-  lineChartData: ChartDataset[] = [
-    { data: [85, 72, 78, 75, 77, 75], label: 'Crude oil prices' },
-  ];
-  lineChartLabels = ['January', 'February', 'March', 'April', 'May', 'June'];
-  lineChartOptions = {
-    responsive: true,
-  };
-  lineChartColors = [
-    {
-      borderColor: 'black',
-      backgroundColor: 'rgba(255,255,0,0.28)',
-    },
-  ];
-  lineChartLegend = true;
-  lineChartPlugins = [];
-  lineChartType: ChartType = 'line';
-
-
+  constructor(private service: AppService , private route:Router) {}
   ngOnInit(): void {
+    this.getNewWorkOrder();
+    this.getAssignedWorkOrder();
+    this.getCompletedWorkOrder();
+    this.getInprogressWorkOrder();
+    this.getDueWorkOrder();
+  }
+
+  getNewWorkOrder(){
     try {
       let URL = '';
+      let param ={
+        status : 'Pending'
+      }
+      URL = `${API.domain + API.endPoint.fetchNewRequest}`;
 
-      URL = `${API.domain + API.endPoint.fetchAllRequest}`;
+      this.service.postMethod(param,URL).then((data: any) => {
+        console.log(data)
+        this.newWorkOrder=data.result
+      });
+
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  getAssignedWorkOrder(){
+    try {
+      let URL = '';
+      let param ={
+        status : 'Assigned'
+      }
+      URL = `${API.domain + API.endPoint.fetchAssignedRequest}`;
+
+      this.service.postMethod(param,URL).then((data: any) => {
+        console.log(data)
+        this.assignedWorkOrder=data.result
+      });
+
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  getInprogressWorkOrder(){
+    try {
+      let URL = '';
+      let param ={
+        status : 'Inprogress'
+      }
+      URL = `${API.domain + API.endPoint.fetchInprogressRequest}`;
+
+      this.service.postMethod(param,URL).then((data: any) => {
+        console.log(data)
+        this.inprogressWorkOrder=data.result
+      });
+
+    } catch (err) {
+      console.log(err)
+    }
+
+  }
+  getDueWorkOrder(){
+    try {
+      let URL = '';
+      
+      URL = `${API.domain + API.endPoint.fetchOverdueRequest}`;
 
       this.service.getMethod(URL).then((data: any) => {
         console.log(data)
-        this.workOrder=data.result
+        this.overdueWorkOrder=data.result
       });
 
     } catch (err) {
@@ -51,10 +95,46 @@ export class WorkOrderListComponent implements OnInit {
     }
   }
 
+
+  getCompletedWorkOrder(){
+    try {
+      let URL = '';
+      let param ={
+        status : 'Completed'
+      }
+      URL = `${API.domain + API.endPoint.fetchCompletedRequest}`;
+
+      this.service.postMethod(param,URL).then((data: any) => {
+        console.log(data)
+        this.completedWorkOrder=data.result
+      });
+
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+
+
+
+
+
+
   goToDetails(data:any){
-    console.log(data);
-    this.service.setData(data)
-    this.route.navigate(['/main/workorders/order-details'])
+    // console.log(data);
+    // this.service.setData(data)
+    // this.route.navigate(['/main/workorders/order-details'])
+    try{
+
+      let URL = '';
+      let param ={
+        workOrderId: data._id
+      }
+      URL = `${API.domain + API.endPoint.fetchDetailsWithId+`/${param.workOrderId}`}`;
+
+    }catch(err){
+      console.log(err);
+    }
   }
 
 

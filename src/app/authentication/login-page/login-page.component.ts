@@ -18,11 +18,11 @@ export class LoginPageComponent implements OnInit {
 
   windowRef: any;
   isSendOTPClicked: boolean = false;
-  constructor(private route: Router, private service: AppService, @Inject(Injector) private injector: Injector) { }
+  constructor(private route: Router, private service: AppService, private toastrService: ToastrService) { }
 
-  private get toastrService(): ToastrService {
-    return this.injector.get(ToastrService);
-  }
+  // private get toastrService(): ToastrService {
+  //   return this.injector.get(ToastrService);
+  // }
 
   ngOnInit(): void {
 
@@ -41,13 +41,13 @@ export class LoginPageComponent implements OnInit {
           this.sendOtpToUser(param);
         }
         else {
-          this.showWarningToaster('Not a valid Admin', 'Invalid User');
+          this.showErrorToaster('Not a valid Admin or Manager', 'Invalid User');
         }
       });
 
     } catch (err) {
       console.log(err);
-      this.showWarningToaster(
+      this.showErrorToaster(
         'Unable to login at this moment.Please try again',
         'Alert'
       );
@@ -99,7 +99,7 @@ export class LoginPageComponent implements OnInit {
             this.showSuccessToaster('Logged in successfully.', 'Success');
           }
           else {
-            this.showWarningToaster('Incorret OTP', 'Alert');
+            this.showErrorToaster('Incorret OTP', 'Alert');
           }
 
         

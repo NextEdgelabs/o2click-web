@@ -66,7 +66,7 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of workOrder">
+                    <div class="list__item" *ngFor="let customer of newWorkOrder">
                         <div class="align">1</div>
                         <div class="align"> {{customer.customer.fullName}} </div>
                         <div class="align"> {{customer.customer.phone}} </div>
@@ -84,7 +84,7 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of workOrder">
+                    <div class="list__item" *ngFor="let customer of assignedWorkOrder">
                         <div class="align">1</div>
                         <div class="align"> {{customer.customer.fullName}} </div>
                         <div class="align"> {{customer.customer.phone}} </div>
@@ -102,7 +102,7 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of workOrder">
+                    <div class="list__item" *ngFor="let customer of inprogressWorkOrder">
                         <div class="align">1</div>
                         <div class="align"> {{customer.customer.fullName}} </div>
                         <div class="align"> {{customer.customer.phone}} </div>
@@ -120,7 +120,7 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of workOrder">
+                    <div class="list__item" *ngFor="let customer of overdueWorkOrder">
                         <div class="align">1</div>
                         <div class="align"> {{customer.customer.fullName}} </div>
                         <div class="align"> {{customer.customer.phone}} </div>
@@ -139,7 +139,7 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div class="listItem">
-                        <div class="list__item" *ngFor="let customer of workOrder">
+                        <div class="list__item" *ngFor="let customer of completedWorkOrder">
                             <div class="align">1</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>

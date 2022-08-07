@@ -6,7 +6,22 @@ export const API = {
 
   endPoint: {
     //TEMPLATES
-    fetchAllRequest: '/api/adminService/fetchAllRequest',
+    // fetchAllRequest: '/api/adminService/fetchAllRequest',
+    // fetch new request
+    fetchNewRequest: '/api/adminService/fetchNewRequest',
+
+    // fetch Assigned request
+    fetchAssignedRequest: '/api/adminService/fetchAssignedRequest',
+
+    // fetch Inprogress request
+    fetchInprogressRequest: '/api/adminService/fetchInprogressRequest',
+
+    // fetch Overdue request
+    fetchOverdueRequest: '/api/adminService/fetchOverdueRequest',
+
+    // fetch Completed request
+    fetchCompletedRequest: '/api/adminService/fetchCompletedRequest',
+
 
     //fetch All Employees
     fetchAllEmployees: '/api/adminEmployee/fetchAllEmployee',
@@ -41,7 +56,14 @@ export const API = {
     //send otp to user
     sendOTPtoUser: '/api/auth/sendOTPtoUser',
 
-    verifyOtp:'/api/auth/verifyOTPofUser'
+    // verify OTP
+    verifyOtp: '/api/auth/verifyOTPofUser',
+
+    //Set Final status of service
+    setFinalServiceStatus : '/api/adminService/setFinalServiceStatus',
+
+    //fetch details with respect to their id
+    fetchDetailsWithId : '/api/adminService/fetchworkOrderWithId'
   },
 
 };

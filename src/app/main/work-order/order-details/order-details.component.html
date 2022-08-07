@@ -20,10 +20,10 @@
         <div class="address">
             <p style="justify-self: start; align-self: flex-start;" class="para1">Address:</p>
             <p style="justify-self: start; align-self: flex-start;" class="para2">
-               </p>
+            </p>
         </div>
     </div>
-    <div class="container__right" >
+    <div class="container__right">
         <div class="container__right-1">
             <div class="row1-item1">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -35,7 +35,7 @@
                     <path d="M7.99609 8V11.3333" stroke="#ACACB4" stroke-width="1.5" stroke-linecap="round"
                         stroke-linejoin="round" />
                 </svg>
-                <p>Updates of application from empoyee will appear here</p>
+                <p>Updates of application </p>
             </div>
             <div class="row1-item2">
                 <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -49,21 +49,41 @@
                         stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </div>
-            <button class="row1-item3">New</button>
+            <button *ngIf="workDetails.employeeServiceStatus == 'Pending'" class="row1-item3">New</button>
+            <mat-form-field class="row1-item3" *ngIf="workDetails.employeeServiceStatus != 'Pending'">
+                <!-- <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Update Status</label> -->
+                <mat-select ngModel name="status" #val (valueChange)="setServiceStatus(val)" [(value)]="workDetails.customerServiceStatus">
+                    <mat-option value="Inprogress">Inprogress</mat-option>
+                    <mat-option value="Stuck">Stuck</mat-option>
+                    <mat-option value="Completed">Complete</mat-option>
+                </mat-select>
+            </mat-form-field>
+            
         </div>
+
+
         <div class="container__right-2">
 
             <p>Assigned to :-{{assignedEmployeeName}}</p>
-
-            <button class="btn-details">Details</button>
+            <div class="buttons">
+                <button *ngIf="workDetails.employeeServiceStatus != 'Pending' && workDetails.employeeServiceStatus != 'Completed'"
+                    class="btn-details btn2" (click)="reassignEmployee()">Reassign</button>
+                <button class="btn-details">Details</button>
+            </div>
 
         </div>
+
+
         <div class="container__right-3">
 
             <h3>Description</h3>
-            <p>Here You can get help with your form filling, its mostly useful for first timers or someone who doesnt know which department to file the task to. Here You can get help with your form filling, its mostly useful for first timers or someone who doesnt know which department to file the task to.</p>
+            <p>Here You can get help with your form filling, its mostly useful for first timers or someone who doesnt
+                know which department to file the task to. Here You can get help with your form filling, its mostly
+                useful for first timers or someone who doesnt know which department to file the task to.</p>
 
         </div>
+
+
         <div class="container__right-4">
             <h3>Due Date</h3>
             <div class="date-detail">
@@ -75,10 +95,14 @@
                 <button class="btn btn-2">Update</button>
             </div>
         </div>
+
+
         <div class="container__right-5">
             <h3>Instruction</h3>
             <div class="search">{{workDetails.instructions}}</div>
         </div>
+
+
         <div class="container__right-6">
 
             <p class="para1">Document</p>
@@ -87,14 +111,20 @@
             <button class="btn btn-2">Listen Audio Note</button>
 
         </div>
+
+
         <div class="container__right-7">
-            
+
             <p>Past Service</p>
 
             <button class="btn-details">View</button>
         </div>
-        <div class="container__right-8">
+
+
+        <div class="container__right-8" *ngIf="workDetails.employeeServiceStatus != 'Assigned'">
             <button class="btn" (click)="assignTask()">Assign Task </button>
         </div>
+
+
     </div>
 </div>

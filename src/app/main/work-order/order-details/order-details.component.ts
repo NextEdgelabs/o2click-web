@@ -12,7 +12,8 @@ import { AssignTaskComponent } from '../assign-task/assign-task.component';
 })
 export class OrderDetailsComponent implements OnInit {
 
-  workDetails: any;
+  workDetails: any= [];
+  
   address: any;
   assignedEmployeeName:any
   constructor(private service: AppService, private route: Router, private matDialog: MatDialog,) { }
@@ -62,5 +63,42 @@ export class OrderDetailsComponent implements OnInit {
 
   }
 
+  reassignEmployee(){
+    const dialogConfigAssgin = new MatDialogConfig();
+    dialogConfigAssgin.data = {};
+    dialogConfigAssgin.width = '75vw';
+    dialogConfigAssgin.maxWidth = '60vw';
+    dialogConfigAssgin.maxHeight = '20rem';
+    let dialogRefedit = this.matDialog.open(AssignTaskComponent ,{ panelClass: 'custom-dialog-container' });
+    dialogRefedit.updatePosition(dialogConfigAssgin.position);
+    dialogRefedit.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
+      if (res == null) {
+        return;
+      }
+    });
+  }
+
+  setServiceStatus(data:any){
+    try{
+      let URL = '';
+      let param ={
+        service_Id: this.workDetails._id,
+        status: data.value
+      }
+      URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
+      this.service.postMethod(param, URL).then((data:any)=>{
+        console.log(data);
+        if(data['success']){
+          this.workDetails.employeeServiceStatus=data.value;
+        }
+      })
+    }catch(err){
+      console.log(err);
+    }
+  }
 
 }
