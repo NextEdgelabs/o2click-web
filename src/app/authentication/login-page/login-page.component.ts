@@ -18,6 +18,8 @@ export class LoginPageComponent implements OnInit {
 
   windowRef: any;
   isSendOTPClicked: boolean = false;
+  toggleOtp: boolean = false;
+  isSendOTPLoading: boolean = false;
   constructor(private route: Router, private service: AppService, private toastrService: ToastrService) { }
 
   // private get toastrService(): ToastrService {
@@ -28,7 +30,7 @@ export class LoginPageComponent implements OnInit {
 
   }
   onSubmit(form: NgForm) {
-
+    this.isSendOTPLoading=true;
     try {
       let param = {
         mobileNo: form.value.mobileNo
@@ -42,11 +44,13 @@ export class LoginPageComponent implements OnInit {
         }
         else {
           this.showErrorToaster('Not a valid Admin or Manager', 'Invalid User');
+          this.isSendOTPLoading=false;
         }
       });
 
     } catch (err) {
       console.log(err);
+      this.isSendOTPLoading=false;
       this.showErrorToaster(
         'Unable to login at this moment.Please try again',
         'Alert'
@@ -55,22 +59,31 @@ export class LoginPageComponent implements OnInit {
   }
 
   sendOtpToUser(param: any) {
+    this.isSendOTPLoading=true;
+
     try {
       let URL = `${API.domain + API.endPoint.sendOTPtoUser}`;
       this.service.postMethod(param, URL).then((data: any) => {
         if (data['result']['type'] == 'success') {
           this.isSendOTPClicked = true;
+          this.toggleOtp = true;
+          this.isSendOTPLoading=false;
 
           // this.service.validUsersDetail['accessToken'] = data['accessToken'];
         } else {
           this.showWarningToaster('Unable to login at this moment.Please try again', 'Alert');
           this.isSendOTPClicked = false;
+          this.isSendOTPLoading=false;
+
         }
 
       })
 
     } catch (err) {
       console.log(err);
+      this.isSendOTPClicked = false;
+      this.isSendOTPLoading=false;
+
     }
   }
 

@@ -57,6 +57,9 @@
     </div>
     <div class="container__bottom">
         <mat-tab-group mat-align-tabs="start" animationDuration="0ms">
+
+            <!-- new workorders list -->
+
             <mat-tab class="tab" label="New">
                 <div class="list">
                     <div class="list__heading">
@@ -66,15 +69,20 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of newWorkOrder">
-                        <div class="align">1</div>
-                        <div class="align"> {{customer.customer.fullName}} </div>
-                        <div class="align"> {{customer.customer.phone}} </div>
-                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                    <div class="listItem">
+                        <div class="list__item" *ngFor="let customer of newWorkOrder">
+                            <div class="align">1</div>
+                            <div class="align"> {{customer.customer.fullName}} </div>
+                            <div class="align"> {{customer.customer.phone}} </div>
+                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                        </div>
                     </div>
                 </div>
             </mat-tab>
+
+
+            <!-- Assinged workorders list -->
             <mat-tab label="Assigned">
                 <div class="list">
                     <div class="list__heading">
@@ -84,15 +92,20 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of assignedWorkOrder">
-                        <div class="align">1</div>
-                        <div class="align"> {{customer.customer.fullName}} </div>
-                        <div class="align"> {{customer.customer.phone}} </div>
-                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                    <div class="listItem">
+                        <div class="list__item" *ngFor="let customer of assignedWorkOrder">
+                            <div class="align">1</div>
+                            <div class="align"> {{customer.customer.fullName}} </div>
+                            <div class="align"> {{customer.customer.phone}} </div>
+                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                        </div>
                     </div>
                 </div>
             </mat-tab>
+
+
+            <!-- Inprogress workorders list -->
             <mat-tab label="Inprogress">
                 <div class="list">
                     <div class="list__heading">
@@ -102,15 +115,20 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of inprogressWorkOrder">
-                        <div class="align">1</div>
-                        <div class="align"> {{customer.customer.fullName}} </div>
-                        <div class="align"> {{customer.customer.phone}} </div>
-                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                    <div class="listItem">
+                        <div class="list__item" *ngFor="let customer of inprogressWorkOrder">
+                            <div class="align">1</div>
+                            <div class="align"> {{customer.customer.fullName}} </div>
+                            <div class="align"> {{customer.customer.phone}} </div>
+                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                        </div>
                     </div>
                 </div>
             </mat-tab>
+
+
+            <!-- Overdue workorders list -->
             <mat-tab label="Overdue">
                 <div class="list">
                     <div class="list__heading">
@@ -120,15 +138,21 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div class="list__item" *ngFor="let customer of overdueWorkOrder">
-                        <div class="align">1</div>
-                        <div class="align"> {{customer.customer.fullName}} </div>
-                        <div class="align"> {{customer.customer.phone}} </div>
-                        <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                        <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                    <div class="listItem">
+                        <div class="list__item" *ngFor="let customer of overdueWorkOrder">
+                            <div class="align">1</div>
+                            <div class="align"> {{customer.customer.fullName}} </div>
+                            <div class="align"> {{customer.customer.phone}} </div>
+                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                        </div>
                     </div>
                 </div>
             </mat-tab>
+
+
+
+            <!-- Completed workorders list -->
             <mat-tab label="Completed">
                 <div class="list">
                     <div class="list__heading">

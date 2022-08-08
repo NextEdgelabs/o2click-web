@@ -12,13 +12,21 @@
         <form class="container__form"   #f="ngForm">
             <div class="container__form-1">
                 <label  class="label" for="exampleInputEMail">Mobile Number:</label>
-                <input autofocus="false" type="text" class="form-control" placeholder="Enter your Phone number" ngModel name="mobileNo" required>
+                <input autofocus="false" type="text" maxlength="10" class="form-control" placeholder="Enter your Phone number" ngModel name="mobileNo" required>
             </div>
-            <div class="container__form-2">
+            <div class="container__form-2" *ngIf="toggleOtp">
                 <label class="label" for="exampleInputEMail">Enter your Otp:</label>
-                <input type="text" class="form-control" placeholder="Enter your otp " ngModel name="otp" required>
+                <input type="text" class="form-control" maxlength="6" placeholder="Enter your otp " ngModel name="otp" required>
             </div>
-            <button *ngIf="!isSendOTPClicked" class="container__form-btn"  (click)="onSubmit(f)">Get Otp</button>
+            <button *ngIf="!isSendOTPClicked" class="container__form-btn"  (click)="onSubmit(f)">
+                <div *ngIf="!isSendOTPLoading">
+                    Get Otp
+                </div>
+                <div *ngIf="isSendOTPLoading">
+                    <mat-progress-spinner mode="indeterminate" diameter="20" style="margin:0 auto;">
+                    </mat-progress-spinner>
+                </div>
+            </button>
             <button *ngIf="isSendOTPClicked" class="container__form-btn"  (click)="verifyOtp(f)">Verify otp</button>
         </form>
     </div>

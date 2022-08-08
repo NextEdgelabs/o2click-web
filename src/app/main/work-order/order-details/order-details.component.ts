@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { AppService } from 'src/app/app.service';
 import { API } from '../../../api'
@@ -11,65 +11,74 @@ import { AssignTaskComponent } from '../assign-task/assign-task.component';
   styleUrls: ['./order-details.component.scss']
 })
 export class OrderDetailsComponent implements OnInit {
-
-  workDetails: any= [];
-  
+  isLoading: boolean = true;
+  workDetails: any = [];
+  workOrderId: any;
   address: any;
-  assignedEmployeeName:any
-  constructor(private service: AppService, private route: Router, private matDialog: MatDialog,) { }
+  assignedEmployeeName: any
+  constructor(private service: AppService, private route: Router, private matDialog: MatDialog, private _Activatedroute: ActivatedRoute) { }
 
   ngOnInit(): void {
-
-
-    this.workDetails = this.service.getData()
-    if (this.workDetails == null) {
-      this.route.navigate(['main/workorders'])
-    }
-    try {
-      let URL = '';
-      let param = {
-        id: this.workDetails.employee,
-      }
-      URL = `${API.domain + API.endPoint.fetchAssignedEmployee}`;
-
-      this.service.postMethod(param, URL).then((data: any) => {
-        console.log(data);
-        this.assignedEmployeeName=data.result.fullName
-        console.log(this.assignedEmployeeName)
-      });
-
-    } catch (err) {
-      console.log(err)
-    }
+    this.workOrderId = this._Activatedroute.snapshot.paramMap.get("id");
+    this.getDetails();
+    // this.fetchAssignedEmployee()
   }
+
+
+  // fetchAssignedEmployee() {
+  //   try {
+  //     let URL = '';
+  //     let param = {
+  //       id: this.workDetails.employee,
+  //     }
+  //     URL = `${API.domain + API.endPoint.fetchAssignedEmployee}`;
+
+  //     this.service.postMethod(param, URL).then((data: any) => {
+  //       console.log(data);
+  //       this.assignedEmployeeName = data.result.fullName
+  //       console.log(this.assignedEmployeeName)
+  //     });
+
+  //   } catch (err) {
+  //     console.log(err)
+  //   }
+  // }
 
   assignTask() {
     const dialogConfigAssgin = new MatDialogConfig();
-    dialogConfigAssgin.data = {};
+    dialogConfigAssgin.data = { source: this.workOrderId };
+    console.log(dialogConfigAssgin.data);
+    dialogConfigAssgin.panelClass = 'custom-dialog-container';
     dialogConfigAssgin.width = '75vw';
     dialogConfigAssgin.maxWidth = '60vw';
     dialogConfigAssgin.maxHeight = '20rem';
-    let dialogRefedit = this.matDialog.open(AssignTaskComponent ,{ panelClass: 'custom-dialog-container' });
-    dialogRefedit.updatePosition(dialogConfigAssgin.position);
-    dialogRefedit.afterClosed().subscribe((result: undefined) => {
+    let dialogRef = this.matDialog.open(AssignTaskComponent, dialogConfigAssgin);
+    dialogRef.updatePosition(dialogConfigAssgin.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
       if (result != undefined) {
       }
     });
-    dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
       if (res == null) {
         return;
+      } else {
+        console.log(res);
+        this.workDetails = res['result'];
+        // this.workDetails.employee = res['result']['employee'];
+        // this.workDetails.employeeServiceStatus = res['result']['employee'];
       }
     });
 
   }
-
-  reassignEmployee(){
+ 
+  reassignEmployee() {
     const dialogConfigAssgin = new MatDialogConfig();
-    dialogConfigAssgin.data = {};
+    dialogConfigAssgin.data = { employeeId: this.workDetails.employee['_id'] };
     dialogConfigAssgin.width = '75vw';
     dialogConfigAssgin.maxWidth = '60vw';
     dialogConfigAssgin.maxHeight = '20rem';
-    let dialogRefedit = this.matDialog.open(AssignTaskComponent ,{ panelClass: 'custom-dialog-container' });
+    dialogConfigAssgin.panelClass="custom-dialog-container";
+    let dialogRefedit = this.matDialog.open(AssignTaskComponent, dialogConfigAssgin);
     dialogRefedit.updatePosition(dialogConfigAssgin.position);
     dialogRefedit.afterClosed().subscribe((result: undefined) => {
       if (result != undefined) {
@@ -82,21 +91,40 @@ export class OrderDetailsComponent implements OnInit {
     });
   }
 
-  setServiceStatus(data:any){
-    try{
+  setServiceStatus(data: any) {
+    try {
       let URL = '';
-      let param ={
+      let param = {
         service_Id: this.workDetails._id,
         status: data.value
       }
       URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
-      this.service.postMethod(param, URL).then((data:any)=>{
+      this.service.postMethod(param, URL).then((data: any) => {
         console.log(data);
-        if(data['success']){
-          this.workDetails.employeeServiceStatus=data.value;
+        if (data['success']) {
+          this.workDetails.employeeServiceStatus = data.value;
         }
       })
-    }catch(err){
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  getDetails() {
+    this.isLoading = true;
+    try {
+      let URL = '';
+      URL = `${API.domain + API.endPoint.fetchDetailsWithId + `/${this.workOrderId}`}`;
+      this.service.getMethod(URL).then((data: any) => {
+        if (data['success']) {
+          this.workDetails = data.result;
+          console.log(this.workDetails);
+          this.isLoading = false;
+        }
+      })
+
+    } catch (err) {
+      this.workDetails = []
       console.log(err);
     }
   }

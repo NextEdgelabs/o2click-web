@@ -1,7 +1,11 @@
-<div class="container">
+<div *ngIf="isLoading" class="container">
+    
+</div>
+<div *ngIf="!isLoading" class="container">
     <div class="container__left">
         <div class="user">
-            <img class="user__img" [src]="workDetails.customer.avatar" alt="" sizes="" srcset="">
+            <!-- [src]="workDetails.customer.avatar" -->
+            <img class="user__img" src="../../../../assets/img/avatar-1.jpg" alt="" sizes="" srcset="">
             <div class="user__name">{{workDetails.customer.fullName}}</div>
         </div>
         <div class="line"></div>
@@ -35,7 +39,7 @@
                     <path d="M7.99609 8V11.3333" stroke="#ACACB4" stroke-width="1.5" stroke-linecap="round"
                         stroke-linejoin="round" />
                 </svg>
-                <p>Updates of application </p>
+                <p>{{workDetails.employeeServiceStatus}}</p>
             </div>
             <div class="row1-item2">
                 <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -64,7 +68,7 @@
 
         <div class="container__right-2">
 
-            <p>Assigned to :-{{assignedEmployeeName}}</p>
+            <p>Assigned to :-{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employee.fullName}}</p>
             <div class="buttons">
                 <button *ngIf="workDetails.employeeServiceStatus != 'Pending' && workDetails.employeeServiceStatus != 'Completed'"
                     class="btn-details btn2" (click)="reassignEmployee()">Reassign</button>
@@ -88,10 +92,10 @@
             <h3>Due Date</h3>
             <div class="date-detail">
                 <p class="para1">Due Date For <b> User</b>: </p>
-                <p class="para">{{workDetails.customerDueDate | date}}</p>
+                <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.customerDueDate | date}}</p>
                 <button class="btn btn-1">Update</button>
                 <p class="para2">Due Date For <b>Employee</b>: </p>
-                <p class="para">{{workDetails.employeeDueDate| date}}</p>
+                <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employeeDueDate | date}}</p>
                 <button class="btn btn-2">Update</button>
             </div>
         </div>
@@ -121,7 +125,7 @@
         </div>
 
 
-        <div class="container__right-8" *ngIf="workDetails.employeeServiceStatus != 'Assigned'">
+        <div class="container__right-8" *ngIf="workDetails.employeeServiceStatus == 'Pending'">
             <button class="btn" (click)="assignTask()">Assign Task </button>
         </div>
 

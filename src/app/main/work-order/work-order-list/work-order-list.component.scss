@@ -2,7 +2,7 @@
     background-color: #F5F5F5;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: repeat(14, 1fr);
+    grid-template-rows: repeat(9, minmax(3.5rem, max-content));;
     height: 100%;
     padding: 2.5rem 3rem;
     grid-gap: 1.2rem;
@@ -151,7 +151,7 @@
             .listItem {
                 grid-column: 1/-1;
                 overflow: scroll;
-                height: 30vh;
+                // height: 30vh;
                 display: grid;
                 grid-template-columns: repeat(8, 1fr);
                 position: relative;
