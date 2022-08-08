@@ -4,6 +4,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { AppService } from 'src/app/app.service';
 import { API } from '../../../api'
 import { AssignTaskComponent } from '../assign-task/assign-task.component';
+import { ResponseUploadFileComponent } from '../response-upload-file/response-upload-file.component';
 
 @Component({
   selector: 'app-order-details',
@@ -128,6 +129,32 @@ export class OrderDetailsComponent implements OnInit {
       this.workDetails = []
       console.log(err);
     }
+  }
+
+  openDialog(){
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = { source: this.workOrderId };
+    console.log(dialogConfig.data);
+    dialogConfig.panelClass = 'custom-dialog-container';
+    dialogConfig.width = '75vw';
+    dialogConfig.maxWidth = '60vw';
+    dialogConfig.maxHeight = '20rem';
+    let dialogRef = this.matDialog.open(ResponseUploadFileComponent, dialogConfig);
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
+      if (res == null) {
+        return;
+      } else {
+        console.log(res);
+        // this.workDetails = res['result'];
+        // this.workDetails.employee = res['result']['employee'];
+        // this.workDetails.employeeServiceStatus = res['result']['employee'];
+      }
+    });
   }
 
 }

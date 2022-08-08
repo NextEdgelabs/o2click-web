@@ -56,10 +56,10 @@
             <button *ngIf="workDetails.employeeServiceStatus == 'Pending'" class="row1-item3">New</button>
             <mat-form-field class="row1-item3" *ngIf="workDetails.employeeServiceStatus != 'Pending'">
                 <!-- <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Update Status</label> -->
-                <mat-select ngModel name="status" #val (valueChange)="setServiceStatus(val)" [(ngModel)]="workDetails.customerServiceStatus">
-                    <mat-option value="Inprogress">Inprogress</mat-option>
-                    <mat-option value="Stuck">Stuck</mat-option>
-                    <mat-option value="Completed">Complete</mat-option>
+                <mat-select ngModel name="status" #val  [(ngModel)]="workDetails.customerServiceStatus">
+                    <mat-option value="Inprogress" (click)="setServiceStatus(val)">Inprogress</mat-option>
+                    <mat-option value="Stuck" (click)="setServiceStatus(val)">Stuck</mat-option>
+                    <mat-option value="Completed" (click)="openDialog()">Complete</mat-option>
                 </mat-select>
             </mat-form-field>
             

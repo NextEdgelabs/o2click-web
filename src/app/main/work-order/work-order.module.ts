@@ -7,12 +7,17 @@ import { WorkOrderListComponent } from './work-order-list/work-order-list.compon
 import { OrderDetailsComponent } from './order-details/order-details.component';
 import { MainModule } from '../main.module';
 import { AssignTaskComponent } from './assign-task/assign-task.component';
+import { ResponseConfirmationComponent } from './response-confirmation/response-confirmation.component';
+import { ResponseUploadFileComponent } from './response-upload-file/response-upload-file.component';
+
 
 @NgModule({
     declarations: [
         WorkOrderListComponent,
         OrderDetailsComponent,
-        AssignTaskComponent
+        AssignTaskComponent,
+        ResponseConfirmationComponent,
+        ResponseUploadFileComponent,
     ],
     imports: [
         CommonModule,

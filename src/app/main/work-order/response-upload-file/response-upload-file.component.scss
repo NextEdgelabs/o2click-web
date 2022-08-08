@@ -1,0 +1,31 @@
+.container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, 3rem);
+    padding: 1rem;
+
+    h1 {
+        grid-column: 1/-1;
+    }
+
+    #textarea {
+        grid-column: 1/6;
+        grid-row: 2/span 3;
+
+    }
+
+    .btn {
+        border: none;
+        justify-self: center;
+        text-transform: uppercase;
+        align-self: center;
+        color: white;
+        width: 18.2rem;
+        height: 4rem;
+        background-color: #FA7C59;
+        font-size: 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        outline-style: none;
+    }
+}
