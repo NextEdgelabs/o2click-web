@@ -56,7 +56,7 @@
             <button *ngIf="workDetails.employeeServiceStatus == 'Pending'" class="row1-item3">New</button>
             <mat-form-field class="row1-item3" *ngIf="workDetails.employeeServiceStatus != 'Pending'">
                 <!-- <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Update Status</label> -->
-                <mat-select ngModel name="status" #val (valueChange)="setServiceStatus(val)" [(value)]="workDetails.customerServiceStatus">
+                <mat-select ngModel name="status" #val (valueChange)="setServiceStatus(val)" [(ngModel)]="workDetails.customerServiceStatus">
                     <mat-option value="Inprogress">Inprogress</mat-option>
                     <mat-option value="Stuck">Stuck</mat-option>
                     <mat-option value="Completed">Complete</mat-option>
@@ -68,7 +68,7 @@
 
         <div class="container__right-2">
 
-            <p>Assigned to :-{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employee.fullName}}</p>
+            <p>Assigned to :  {{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employee.fullName}}</p>
             <div class="buttons">
                 <button *ngIf="workDetails.employeeServiceStatus != 'Pending' && workDetails.employeeServiceStatus != 'Completed'"
                     class="btn-details btn2" (click)="reassignEmployee()">Reassign</button>
