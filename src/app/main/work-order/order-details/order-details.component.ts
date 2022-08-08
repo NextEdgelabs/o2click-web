@@ -102,7 +102,8 @@ export class OrderDetailsComponent implements OnInit {
       this.service.postMethod(param, URL).then((data: any) => {
         console.log(data);
         if (data['success']) {
-          this.workDetails.employeeServiceStatus = data.value;
+          this.workDetails.employeeServiceStatus = data['result']['employeeServiceStatus'];
+          console.log(this.workDetails.employeeServiceStatus);
         }
       })
     } catch (err) {

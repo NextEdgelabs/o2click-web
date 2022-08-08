@@ -11,16 +11,16 @@
         </div>
         <div class="mb-3 container__form-3">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Phone Number</label>
-            <input type="number" class="form-control" ngModel name="phone" required>
+            <input type="text" maxlength="10" class="form-control" ngModel name="phone" required >
         </div>
         <div class="mb-3 container__form-4">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Address</label>
-            <textarea style="height: 7rem;" type="text" class="form-control" ngModel name="empAddress" required></textarea>
+            <textarea style="height: 7rem; padding: 1rem;" type="text" class="form-control" ngModel name="empAddress" required></textarea>
         </div>
         <div class="mb-3 container__form-5">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add employee type</label>
-            <mat-form-field class="form-control">
-                <mat-select #data ngModel name="employeeType" (valueChange)="selected(data.value)">
+            <mat-form-field class="form-control" >
+                <mat-select #data ngModel name="employeeType" (valueChange)="selected(data.value)" required>
                     <mat-option value="Admin">Admin</mat-option>
                     <mat-option value="Employee">Employee</mat-option>
                     <mat-option value="Manager">Manager</mat-option>
@@ -31,7 +31,7 @@
         <div class="mb-3 container__form-6">
             <label *ngIf="isManager" style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Service type</label>
             <mat-form-field *ngIf="isManager" class="form-control" >
-                <mat-select ngModel name="service">
+                <mat-select ngModel name="service" required>
                     <mat-option value="{{service._id}}" *ngFor="let service of services">{{service.name}}</mat-option>
                 </mat-select>
             </mat-form-field>
@@ -44,7 +44,7 @@
         </div>
         <div class="mb-3 container__form-8">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Account Number</label>
-            <input type="number" class="form-control" ngModel name="accountNumber" required>
+            <input type="text" maxlength="12" class="form-control" ngModel name="accountNumber" required >
         </div>
         <div class="mb-3 container__form-9">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Bank Name</label>
