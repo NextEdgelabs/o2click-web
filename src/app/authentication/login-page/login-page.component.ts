@@ -27,7 +27,7 @@ export class LoginPageComponent implements OnInit {
   // }
   userDetail:any;
   ngOnInit(): void {
-    this.userDetail = JSON.parse(localStorage.getItem('TGV2WebAdminDetails')!);
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
     if (this.userDetail == null) {
       this.route.navigate(['/auth/login']);
     } else{
