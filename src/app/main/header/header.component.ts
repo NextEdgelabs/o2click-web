@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
+import { DropDownItem } from '../1component/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-header',
@@ -9,7 +10,39 @@ import { AppService } from 'src/app/app.service';
 })
 export class HeaderComponent implements OnInit {
   _opened: boolean = false;
+  dropDownItem: Array<DropDownItem> = [
+    {
+      label: 'Profile',
+      value: 'Profile',
+      prefixIcon: '../../../assets/img/user.png',
+      suffixText: '',
+      defaultSelected: false,
+    },
 
+    {
+      label: 'Notification',
+      value: 'Notification',
+      prefixIcon: '../../../assets/img/setting.png',
+      suffixText: '',
+      defaultSelected: false,
+    },
+
+    {
+      label: 'Logout',
+      value: 'Logout',
+      prefixIcon: '../../../assets/img/logout.png',
+      suffixText: '',
+      defaultSelected: false,
+      isSeperator: true,
+    },
+  ];
+  dropDownStyle: any = {
+    width: '200px',
+  };
+  suffixStyle: any = {
+    'background-color': '#1cbb8c',
+    color: '#00000',
+  };
   constructor(
     public routes: ActivatedRoute,
     private router: Router,

@@ -1,0 +1,105 @@
+// Card CSS
+.card1 {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 0 solid #f1f5f7;
+    border-radius: 0.25rem;
+    margin-bottom: 24px;
+    margin-right: 12px;
+    margin-left: 12px;
+    -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.card1-body {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    padding: 0.5rem 1.25rem;
+}
+
+.card1-title {
+    // margin-bottom: 0.5rem;
+    font-size: 12px;
+    line-height: 25px;
+    margin: 0 0 7px 0;
+    font-weight: 600;
+    max-width: 270px;
+    word-break: break-all;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card1-subtitle {
+    // margin-bottom: 0.5rem;
+    font-size: 11px;
+    line-height: 23px;
+    font-weight: 400;
+    color: #79859c;
+    cursor: pointer;
+}
+
+.card1-title-desc {
+    margin-bottom: 2px;
+    font-size: 13px;
+    line-height: 23px;
+}
+
+.card1-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card1-footer {
+    padding: 0.625rem 1.25rem;
+    background-color: #f1f5f7;
+    border-top: 0 solid #f1f5f7;
+}
+
+.card1-btn-right-position {
+    position: absolute;
+    top: 15px;
+    right: 10px;
+}
+
+.card1-btn-left-position {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+}
+
+.card1-img,
+.card1-img-top,
+.card1-img-bottom {
+    width: 100%;
+}
+
+.card1-img,
+.card1-img-top {
+    border-top-right-radius: 0.25rem;
+    border-top-left-radius: 0.25rem;
+}
+
+.card1-img,
+.card1-img-bottom {
+    border-bottom-left-radius: 0.25rem;
+    border-bottom-right-radius: 0.25rem;
+}
+
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}

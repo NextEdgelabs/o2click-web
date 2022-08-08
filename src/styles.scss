@@ -26,6 +26,10 @@ $bp-phone: 37.5em; // 600px;
 
 html {
     font-size: 62.5%;
+    height: 100%;    
+    overflow: hidden;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
 
     @media only screen and (max-width: $bp-tab-land) {
         font-size: 56.2%
@@ -68,11 +72,4 @@ html {
     border: 1px solid #ffffff;
   }
 
-body {
-    height: 100%;
-    
-    
-    overflow: hidden;
-    box-sizing: border-box;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
-}
+

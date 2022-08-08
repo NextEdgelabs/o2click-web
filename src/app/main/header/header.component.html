@@ -17,26 +17,28 @@
                     </svg>
 
                     <input type="text" class="search" placeholder="Search">
-                   
+
 
                     <div class="user">
-                        <svg style="margin-right:1.5rem; width:4.6rem;justify-self: center;" width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="25" cy="25" r="25" fill="#F8F9FD" />
-                            <path
-                                d="M25.0199 33.53C22.6899 33.53 20.3599 33.16 18.1499 32.42C17.3099 32.13 16.6699 31.54 16.3899 30.77C16.0999 30 16.1999 29.15 16.6599 28.39L17.8099 26.48C18.0499 26.08 18.2699 25.28 18.2699 24.81V21.92C18.2699 18.2 21.2999 15.17 25.0199 15.17C28.7399 15.17 31.7699 18.2 31.7699 21.92V24.81C31.7699 25.27 31.9899 26.08 32.2299 26.49L33.3699 28.39C33.7999 29.11 33.8799 29.98 33.5899 30.77C33.2999 31.56 32.6699 32.16 31.8799 32.42C29.6799 33.16 27.3499 33.53 25.0199 33.53ZM25.0199 16.67C22.1299 16.67 19.7699 19.02 19.7699 21.92V24.81C19.7699 25.54 19.4699 26.62 19.0999 27.25L17.9499 29.16C17.7299 29.53 17.6699 29.92 17.7999 30.25C17.9199 30.59 18.2199 30.85 18.6299 30.99C22.8099 32.39 27.2399 32.39 31.4199 30.99C31.7799 30.87 32.0599 30.6 32.1899 30.24C32.3199 29.88 32.2899 29.49 32.0899 29.16L30.9399 27.25C30.5599 26.6 30.2699 25.53 30.2699 24.8V21.92C30.2699 19.02 27.9199 16.67 25.0199 16.67Z"
-                                fill="#3E3E3E" />
-                            <path
-                                d="M26.8796 16.9401C26.8096 16.9401 26.7396 16.9301 26.6696 16.9101C26.3796 16.8301 26.0996 16.7701 25.8296 16.7301C24.9796 16.6201 24.1596 16.6801 23.3896 16.9101C23.1096 17.0001 22.8096 16.9101 22.6196 16.7001C22.4296 16.4901 22.3696 16.1901 22.4796 15.9201C22.8896 14.8701 23.8896 14.1801 25.0296 14.1801C26.1696 14.1801 27.1696 14.8601 27.5796 15.9201C27.6796 16.1901 27.6296 16.4901 27.4396 16.7001C27.2896 16.8601 27.0796 16.9401 26.8796 16.9401Z"
-                                fill="#3E3E3E" />
-                            <path
-                                d="M25.0195 35.8101C24.0295 35.8101 23.0695 35.4101 22.3695 34.7101C21.6695 34.0101 21.2695 33.0501 21.2695 32.0601H22.7695C22.7695 32.6501 23.0095 33.2301 23.4295 33.6501C23.8495 34.0701 24.4295 34.3101 25.0195 34.3101C26.2595 34.3101 27.2695 33.3001 27.2695 32.0601H28.7695C28.7695 34.1301 27.0895 35.8101 25.0195 35.8101Z"
-                                fill="#3E3E3E" />
-                        </svg>
-                        <img class="user__img" src="../../../assets/img/avatar-1.jpg" alt="" sizes="" srcset="">
-                        <div class="user__info">
-                            <h2 class="user__info-name">Rakesh Sharma</h2>
-                            <p class="user__info-role">Admin</p>
-                        </div>
+
+                        <img src="../../../assets/svgIcons/notification.svg" style="height: 4em;" alt="" srcset="">
+
+
+                        <app-dropdown (callBackFunction)="callBackHandler($event)" dropDownType="Menu"
+                            [dropDownItem]="dropDownItem" dropDownLabel="Select Item" [dropDownStyle]="dropDownStyle"
+                            [suffixStyle]="suffixStyle">
+                            <div toggleContent class="display-flex align-items-center" style="cursor: pointer;">
+                                <img class="user__img" src="../../../assets/img/avatar-1.jpg"
+                                    style="margin-right: 10px;" alt="" sizes="" srcset="">
+                                <div class="user__info">
+                                    <h2 class="user__info-name">Rakesh Sharma</h2>
+                                    <p class="user__info-role">Admin</p>
+                                </div>
+                                <img src="../../../assets/img/next.png" style="height: 15px;width: 15px;margin-left: 10px;" alt=""
+                                    srcset="">
+                            </div>
+                        </app-dropdown>
+                      
                     </div>
                 </div>
             </div>
