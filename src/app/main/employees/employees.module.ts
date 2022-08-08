@@ -7,6 +7,7 @@ import { MainModule } from '../main.module';
 import { EmployeesListComponent } from './employees-list/employees-list.component';
 import { AddEmployeesComponent } from './add-employees/add-employees.component';
 
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 
 @NgModule({
     declarations: [
@@ -18,6 +19,7 @@ import { AddEmployeesComponent } from './add-employees/add-employees.component';
         FormsModule,
         EmployessRoutingModule,
         MainModule,
+        NgMultiSelectDropDownModule,
     ],
 
     providers: [],

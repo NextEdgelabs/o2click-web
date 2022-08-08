@@ -2,61 +2,71 @@
     <h1 style="grid-column: 1/-1;color: #3E3E3E; font-size: 1.8rem;">Add Employee </h1>
     <form class="container__form" (ngSubmit)="onSubmit(f)" #f="ngForm">
         <div class="mb-3 container__form-1">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Employee Name</label>
-            <input autofocus="false" type="text" class="form-control" ngModel name="fullName" required>
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Add Employee Name</label>
+            <input autofocus="false" placeholder="Enter employee name" type="text" class="form-control" ngModel name="fullName" required>
         </div>
         <div class="mb-3 container__form-2">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Email ID</label>
-            <input type="email" class="form-control" ngModel name="email" required>
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Email ID</label>
+            <input type="email" class="form-control" placeholder="Enter email id" ngModel name="email" required>
         </div>
         <div class="mb-3 container__form-3">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Phone Number</label>
-            <input type="text" maxlength="10" class="form-control" ngModel name="phone" required >
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Phone Number</label>
+            <input type="text" maxlength="10" placeholder="Enter phone number" class="form-control" ngModel name="phone" required>
         </div>
         <div class="mb-3 container__form-4">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Address</label>
-            <textarea style="height: 7rem; padding: 1rem;" type="text" class="form-control" ngModel name="empAddress" required></textarea>
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Address</label>
+            <textarea style="height: 7rem; padding: 1rem;" placeholder="Enter employee address" type="text" class="form-control" ngModel name="empAddress"
+                required></textarea>
         </div>
         <div class="mb-3 container__form-5">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add employee type</label>
-            <mat-form-field class="form-control" >
-                <mat-select #data ngModel name="employeeType" (valueChange)="selected(data.value)" required>
-                    <mat-option value="Admin">Admin</mat-option>
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Add employee type</label>
+            <mat-form-field class="form-control">
+                <mat-select #data ngModel name="employeeType" (valueChange)="selected(data.value)" value="Select Role" required>
+                    <mat-option value="Select Role" [disabled]="true">Select Role</mat-option>
+                    <!-- <mat-option value="Admin">Admin</mat-option> -->
                     <mat-option value="Employee">Employee</mat-option>
-                    <mat-option value="Manager">Manager</mat-option>
+                    <mat-option *ngIf="userDetails['role']=='Admin'" value="Manager">Manager</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
+        <div class="mb-3 container__form-12" *ngIf="isManager">
+            <label for="accessList" style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;margin-bottom: 1em;" class="required" >Select Access List</label>
+            <ng-multiselect-dropdown style="width: 100%;" class="form-control" [placeholder]="'Select Access List'"
+                [ngModelOptions]="{standalone: true}" [settings]="lngDropdownSettings" [data]="listOfRights"
+                [(ngModel)]="selectedRights">
+            </ng-multiselect-dropdown>
+        </div>
 
         <div class="mb-3 container__form-6">
-            <label *ngIf="isManager" style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Service type</label>
-            <mat-form-field *ngIf="isManager" class="form-control" >
+            <label *ngIf="isManager" style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Add Service
+                type</label>
+            <mat-form-field *ngIf="isManager" class="form-control">
                 <mat-select ngModel name="service" required>
                     <mat-option value="{{service._id}}" *ngFor="let service of services">{{service.name}}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
         <h1 class="h1">Add Bank Details</h1>
-        
+
         <div class="mb-3 container__form-7">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Account Holder Name</label>
-            <input type="text" class="form-control" ngModel name="fullName" required>
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Account Holder Name</label>
+            <input type="text" class="form-control" ngModel name="fullName" placeholder="Enter account holder name" required>
         </div>
         <div class="mb-3 container__form-8">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Account Number</label>
-            <input type="text" maxlength="12" class="form-control" ngModel name="accountNumber" required >
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Account Number</label>
+            <input type="text" maxlength="12" class="form-control" ngModel name="accountNumber" placeholder="Enter account number" required>
         </div>
         <div class="mb-3 container__form-9">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Bank Name</label>
-            <input type="text" class="form-control" ngModel name="bankName" required>
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Bank Name</label>
+            <input type="text" class="form-control" ngModel name="bankName" placeholder="Enter bank name" required>
         </div>
         <div class="mb-3 container__form-10">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Bank IFSC Code</label>
-            <input type="text" class="form-control" ngModel name="IFSCCode" required>
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Bank IFSC Code</label>
+            <input type="text" class="form-control" ngModel name="IFSCCode" placeholder="Enter bank IFSC Code" required>
         </div>
         <div class="mb-3 container__form-11">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">UPI ID</label>
-            <input type="text" class="form-control" ngModel name="upiId" required>
+            <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required"  for="exampleInputEMail">UPI ID</label>
+            <input type="text" class="form-control" ngModel name="upiId" placeholder="Enter UPI ID" required>
         </div>
         <div class="align">
             <button type="submit" class="container__form--btn-1" [disabled]="f.invalid">Save</button>
