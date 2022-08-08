@@ -1,5 +1,6 @@
 .container {
-  height: 100vh;
+  // height: 100vh;
+  height: calc(100vh - 76px);
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: repeat(12, 1fr);
@@ -39,13 +40,15 @@
     &-4 {
       grid-row: 3;
       grid-column: 1/-1;
-    }
-
-    
+    }    
 
     &-5 {
       grid-row: 4;
-      grid-column: 1/-1;
+      grid-column: 1/-7;
+    }
+    &-12 {
+      grid-row: 4;
+      grid-column:6/-1;
     }
     
 
@@ -94,7 +97,11 @@
     }
 
 
-
+    .required:after {
+      content: " *";
+      color: red;
+      font-size: 14px;
+    }
 
     .form-control {
       width: 100%;

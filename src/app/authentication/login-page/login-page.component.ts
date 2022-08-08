@@ -25,8 +25,15 @@ export class LoginPageComponent implements OnInit {
   // private get toastrService(): ToastrService {
   //   return this.injector.get(ToastrService);
   // }
-
+  userDetail:any;
   ngOnInit(): void {
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+    if (this.userDetail == null) {
+      this.route.navigate(['/auth/login']);
+    } else{
+      this.route.navigate(['/main/dashboard']);
+
+    }
 
   }
   onSubmit(form: NgForm) {
@@ -105,7 +112,8 @@ export class LoginPageComponent implements OnInit {
                 name: this.service.validUsersDetail['name'],
                 phone: this.service.validUsersDetail['phone'],
                 email: this.service.validUsersDetail['email'],
-                role: this.service.validUsersDetail['employeeType']
+                role: this.service.validUsersDetail['employeeType'],
+                accessControlList: this.service.validUsersDetail['accessControlList']
               })
             );
             this.route.navigate(['/main/dashboard']);

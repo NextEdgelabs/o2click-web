@@ -70,11 +70,7 @@ export class HeaderComponent implements OnInit {
         // this.gotoMyNotification();
         break;
       case 'Logout':
-        //console.log('Logout Clicked');
-        // this.appService.listOfSideBar.forEach((element: any) => {
-        //   element['isSelected'] = false;
-        // });
-        localStorage.removeItem('TGV2WebAdminDetails');
+        localStorage.removeItem('O2-click-WEB');
         this.router.navigate(['/auth/login']);
 
         break;

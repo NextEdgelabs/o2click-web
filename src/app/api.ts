@@ -25,6 +25,7 @@ export const API = {
 
     //fetch All Employees
     fetchAllEmployees: '/api/adminEmployee/fetchAllEmployee',
+    fetchEmployee: '/api/adminEmployee/fetchEmployee',
 
     //Assigning task to employee
     assignTask: '/api/adminEmployee/assignTask',

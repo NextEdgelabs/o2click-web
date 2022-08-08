@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { data } from 'jquery';
+import { API } from './api';
 
 
 export const firebaseConfig = {
@@ -19,6 +20,8 @@ export const firebaseConfig = {
 })
 export class AppService {
   userDetail: any;
+  userInfo: any;
+
   validUsersDetail: any;
   usersDetailForSignUp: any;
   information: any;
@@ -31,7 +34,7 @@ export class AppService {
     private router: Router
   ) {
     // this.sideBar();
-    this.userDetail = JSON.parse(localStorage.getItem('TGV2WebAdminDetails')!);
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
   get windowRef() {
     return window;
@@ -92,20 +95,90 @@ export class AppService {
       route: '/main/settings',
       isSelected: false,
     },
-    {
-      title: 'Help',
-      svgUrl: '../assets/svgIcons/helpicon.svg',
-      route: '/main/logout',
-      isSelected: false,
-    },
-    {
-      title: 'Logout',
-      svgUrl: '../assets/svgIcons/logouticon.svg',
-      route: '/main/logout',
-      isSelected: false,
-    },
   ];
 
+  sideBarCopy = [...this.sidebarOptions];
+
+  userDetails: any;
+  async sideBar() {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+
+    if (this.userDetails == null) {
+      this.router.navigate(['/auth/login']);
+      return false;
+    } else {
+      this.sidebarOptions = [...this.sideBarCopy];
+      this.sidebarOptions.forEach((data: any) => {
+        if (data != null && data != undefined) {
+          data['isSelected'] = false;
+        }
+      });
+      const param = {
+        email: this.userDetails['email'].trim(),
+      };
+      const URL = `${API.domain + API.endPoint.fetchEmployee}`;
+      await this.postMethod(param, URL).then((data: any) => {
+        if (data['success']) {
+          if (data['result'] != null) {
+            this.userInfo = data['result'];
+            var list: any = [];
+            if (this.userInfo != null) {
+              if (this.userInfo['accessControlList'].length > 0) {
+                this.userInfo['accessControlList'].forEach((access: any) => {
+                  var side = this.sidebarOptions.filter(
+                    (sidebar: any) => sidebar['title'] == access
+                  );
+                  list.push(side[0]);
+                });
+                this.sidebarOptions = [...list];
+                // this.gotoComponent(this.sidebarOptions [0]['title']);
+              }
+              return true;
+            } else {
+              this.router.navigate(['/auth/login']);
+              return false;
+            }
+          }
+        }
+        return true;
+      });
+      return true;
+    }
+  }
+  async setSideBarState(urlPath: any) {
+    let valid = await this.sideBar();
+    if (!valid) {
+      return;
+    }
+    if (urlPath == undefined) {
+      this.sidebarOptions[0].isSelected = true;
+    } else {
+      let valid = this.checkIfUrlIsValid();
+      if (!valid) {
+        this.gotoComponent(this.sidebarOptions[0].title);
+        this.sidebarOptions[0]['isSelected'] = true;
+      } else {
+        this.sidebarOptions.forEach((option: any) => {
+          if (option != null && option != undefined) {
+            if (option.route == '/' + urlPath[3] + '/' + urlPath[4]) {
+              option['isSelected'] = true;
+            }
+          }
+        });
+      }
+    }
+  }
+  checkIfUrlIsValid() {
+    let urlPath = window.location.href.split('/');
+    let index = this.sidebarOptions.findIndex(
+      (data: any) => data['route'] == '/' + urlPath[3] + '/' + urlPath[4]
+    );
+    if (index == -1) {
+      return false;
+    } else {
+      return true;
+    }
+  }
   gotoComponent(title: String) {
     this.sidebarOptions.forEach((option: any) => {
       if (option != null && option != undefined) {
@@ -207,3 +280,16 @@ export class AppService {
 }
 
 
+
+    // {
+    //   title: 'Help',
+    //   svgUrl: '../assets/svgIcons/helpicon.svg',
+    //   route: '/main/logout',
+    //   isSelected: false,
+    // },
+    // {
+    //   title: 'Logout',
+    //   svgUrl: '../assets/svgIcons/logouticon.svg',
+    //   route: '/main/logout',
+    //   isSelected: false,
+    // },
