@@ -6,7 +6,7 @@ import { EmployessRoutingModule } from './employees-routing.module';
 import { MainModule } from '../main.module';
 import { EmployeesListComponent } from './employees-list/employees-list.component';
 import { AddEmployeesComponent } from './add-employees/add-employees.component';
-
+import {MatFormFieldModule} from '@angular/material/form-field';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 
 @NgModule({
@@ -19,7 +19,8 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
         FormsModule,
         EmployessRoutingModule,
         MainModule,
-        NgMultiSelectDropDownModule,
+        MatFormFieldModule,
+        NgMultiSelectDropDownModule
     ],
 
     providers: [],

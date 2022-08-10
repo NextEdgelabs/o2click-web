@@ -64,7 +64,10 @@ export const API = {
     setFinalServiceStatus : '/api/adminService/setFinalServiceStatus',
 
     //fetch details with respect to their id
-    fetchDetailsWithId : '/api/adminService/fetchworkOrderWithId'
+    fetchDetailsWithId : '/api/adminService/fetchworkOrderWithId',
+
+    //set completed respose
+    setCompletedResponse : '/api/adminService/setCompletedResponse' 
   },
 
 };

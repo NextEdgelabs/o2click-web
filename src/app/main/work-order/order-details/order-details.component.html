@@ -1,5 +1,5 @@
 <div *ngIf="isLoading" class="container">
-    
+
 </div>
 <div *ngIf="!isLoading" class="container">
     <div class="container__left">
@@ -27,7 +27,7 @@
             </p>
         </div>
     </div>
-    <div class="container__right">
+    <div *ngIf="!isOpen" class="container__right">
         <div class="container__right-1">
             <div class="row1-item1">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -56,27 +56,67 @@
             <button *ngIf="workDetails.employeeServiceStatus == 'Pending'" class="row1-item3">New</button>
             <mat-form-field class="row1-item3" *ngIf="workDetails.employeeServiceStatus != 'Pending'">
                 <!-- <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Update Status</label> -->
-                <mat-select ngModel name="status" #val  [(ngModel)]="workDetails.customerServiceStatus">
+                <mat-select ngModel name="status" #val [(ngModel)]="workDetails.customerServiceStatus">
                     <mat-option value="Inprogress" (click)="setServiceStatus(val)">Inprogress</mat-option>
                     <mat-option value="Stuck" (click)="setServiceStatus(val)">Stuck</mat-option>
                     <mat-option value="Completed" (click)="openDialog()">Complete</mat-option>
                 </mat-select>
             </mat-form-field>
-            
+
         </div>
 
 
         <div class="container__right-2">
 
-            <p>Assigned to :  {{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employee.fullName}}</p>
+            <p>Assigned to : {{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employee.fullName}}</p>
             <div class="buttons">
-                <button *ngIf="workDetails.employeeServiceStatus != 'Pending' && workDetails.employeeServiceStatus != 'Completed'"
+                <button
+                    *ngIf="workDetails.employeeServiceStatus != 'Pending' && workDetails.employeeServiceStatus != 'Completed'"
                     class="btn-details btn2" (click)="reassignEmployee()">Reassign</button>
                 <button class="btn-details">Details</button>
             </div>
 
         </div>
 
+        <div *ngIf="workDetails.employeeServiceStatus == 'Completed' && workDetails.feedback != null"
+            class="container__right-3">
+
+            <h3 style="color: #3E3E3E;">Feedback & Service Ratings</h3>
+            <div class="rating">
+                <div *ngFor="let _ of [].constructor(workDetails.feedback['rating'])">
+                    <img src="../../../../assets/svgIcons/star.svg" alt="" srcset="">
+                </div>
+                <div *ngFor="let _ of [].constructor(5-workDetails.feedback['rating'])">
+                    <img src="../../../../assets/svgIcons/hollowStar.svg" alt="" sizes="" srcset="">
+                </div>
+            </div>
+
+            <p style="border-radius: 0 0px 8px 8px;">
+                {{workDetails.feedback['feedback']}}
+            </p>
+
+        </div>
+
+        <div *ngIf="workDetails.employeeServiceStatus == 'Completed'" class="container__right-3">
+
+            <h3 style="color: #3E3E3E;">Final Response</h3>
+
+            <div style="background-color: #FFF8F3; padding: 1.5rem; grid-column: 1/-1;">
+                <p style="background-color: unset;">{{workDetails.finalResponse.text == 'null'? 'No response text' :
+                    workDetails.finalResponse.text}}</p>
+                <div
+                    style="background-color: white; padding:1rem; height: 5.7rem; grid-column: 1/-1; display: grid; grid-template-columns: min-content repeat(8,1fr);">
+                    <img style="grid-column: 1/2; align-self: center;" src="../../../../assets/svgIcons/document.svg"
+                        alt="" srcset="">
+                    <p style="background-color: white; grid-column: 2/9; grid-row: 1;  align-self: center;">Doucment x
+                        {{workDetails.finalResponse.documents.length}}</p>
+                    <button
+                        style="width:7rem; border:none; border-radius: 5px; outline: none; height:4rem; background-color:#FA7C59; color: white; grid-column: 9/-1; grid-row: 1;  align-self: center;"
+                        class="btn-details" (click)="openView()">View</button>
+                </div>
+            </div>
+
+        </div>
 
         <div class="container__right-3">
 
@@ -88,20 +128,22 @@
         </div>
 
 
-        <div class="container__right-4">
+        <div *ngIf="workDetails.employeeServiceStatus != 'Completed'" class="container__right-4">
             <h3>Due Date</h3>
             <div class="date-detail">
                 <p class="para1">Due Date For <b> User</b>: </p>
-                <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.customerDueDate | date}}</p>
+                <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.customerDueDate |
+                    date}}</p>
                 <button class="btn btn-1">Update</button>
                 <p class="para2">Due Date For <b>Employee</b>: </p>
-                <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employeeDueDate | date}}</p>
+                <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employeeDueDate |
+                    date}}</p>
                 <button class="btn btn-2">Update</button>
             </div>
         </div>
 
 
-        <div class="container__right-5">
+        <div *ngIf="workDetails.employeeServiceStatus != 'Completed'" class="container__right-5">
             <h3>Instruction</h3>
             <div class="search">{{workDetails.instructions}}</div>
         </div>
@@ -117,7 +159,7 @@
         </div>
 
 
-        <div class="container__right-7">
+        <div *ngIf="workDetails.employeeServiceStatus != 'Completed'" class="container__right-7">
 
             <p>Past Service</p>
 
@@ -130,5 +172,14 @@
         </div>
 
 
+    </div>
+    <div *ngIf="isOpen" class="container__right right2">
+        <div class="back">
+            <img src="../../../../assets/svgIcons/backArrow.svg" alt="" srcset="" (click)="closeView()">
+            <p>Document</p>
+        </div>
+        <div class="img_box">
+            <img [src]="workDetails.finalResponse.documents[0].fileUrl" alt="" srcset="">
+        </div>
     </div>
 </div>

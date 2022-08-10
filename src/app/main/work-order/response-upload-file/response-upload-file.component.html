@@ -1,5 +1,19 @@
 <div class="container">
     <h1>Enter Final Response</h1>
-    <textarea name="" placeholder="Type here..." id="textarea"></textarea>
-    <button type="button" class="btn">Send</button>
+    <textarea name="" placeholder="Type here..." id="textarea" #f [(ngModel)]="text"></textarea>
+    <!-- <div *ngIf="selectedFileContent==null">         -->
+        <label for="upload" class="img"> <img src="../../../../assets/svgIcons/upload.svg" alt=""></label>
+        <input type="file" for="upload" id="upload" style="display: none;" multiple (change)="displayAttachedFile($event)">
+    <!-- </div> -->
+    <div *ngIf="selectedFileContent1st!=null">
+        <div *ngIf="selectedFileContentExtension=='png' || selectedFileContentExtension=='jpg' 
+        || selectedFileContentExtension=='jpeg' ||selectedFileContentExtension=='svg'">
+            <img [src]="defaultFileContent" alt="" srcset="" style="height: 5em;">
+        </div>
+        <div *ngIf="selectedFileContentExtension=='pdf' ">
+            <img src="../../../../assets/img/bar.png" alt="" srcset="" style="height: 2em;">
+        </div>
+    </div>
+    <button type="button" class="btn" (click)="confirmationDialog()">Send</button>
+   
 </div>

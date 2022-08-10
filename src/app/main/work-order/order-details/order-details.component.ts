@@ -13,6 +13,7 @@ import { ResponseUploadFileComponent } from '../response-upload-file/response-up
 })
 export class OrderDetailsComponent implements OnInit {
   isLoading: boolean = true;
+  isOpen:Boolean = false
   workDetails: any = [];
   workOrderId: any;
   address: any;
@@ -25,6 +26,12 @@ export class OrderDetailsComponent implements OnInit {
     // this.fetchAssignedEmployee()
   }
 
+  openView(){
+    this.isOpen = true;
+  }
+  closeView(){
+    this.isOpen = false;
+  }
 
   // fetchAssignedEmployee() {
   //   try {
@@ -97,7 +104,7 @@ export class OrderDetailsComponent implements OnInit {
       let URL = '';
       let param = {
         service_Id: this.workDetails._id,
-        status: data.value
+        status: data
       }
       URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
       this.service.postMethod(param, URL).then((data: any) => {
@@ -149,10 +156,11 @@ export class OrderDetailsComponent implements OnInit {
       if (res == null) {
         return;
       } else {
-        console.log(res);
-        // this.workDetails = res['result'];
-        // this.workDetails.employee = res['result']['employee'];
-        // this.workDetails.employeeServiceStatus = res['result']['employee'];
+        console.log(res)
+        if (res['yes']) {
+          var status = "Completed"
+          this.setServiceStatus(status);
+        }
       }
     });
   }
