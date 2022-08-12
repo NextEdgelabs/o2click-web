@@ -1,0 +1,81 @@
+<!-- <div class="container">
+
+</div> -->
+<div class="container">
+    <div class="container__left">
+        <div class="container__left__header">
+            <h2 class="container__left__header-heading">Inbox</h2>
+            <p class="container__left__header-SubHeading">Employees</p>
+        </div>
+        <div class="container__left__line"></div>
+        <div class="container__left__employee">
+            <img class="user-img" src="../../../../assets/img/avatar-1.jpg" alt="" sizes="" srcset="">
+            <p>Mahesh Sharma</p>
+        </div>
+    </div>
+    <div class="container__right">
+
+        <!-- Header -->
+        <div class="container__right__header">
+            <img class="container__right__header__user-img" src="../../../../assets/img/avatar-1.jpg" alt="" sizes=""
+                srcset="">
+            <div class="user-info">
+                <h2 class="container__right__header__heading">Mahesh Sharma</h2>
+                <p class="container__right__header__para">Online</p>
+            </div>
+            <button class="container__right__header__btn">Details</button>
+        </div>
+
+        <!-- Chat Box -->
+        <div class="container__right__chat-box">
+            <div class="message" *ngFor="let message of listOfMessages"
+                [ngStyle]="{'background-color':message.sender === '123' ? '#677AF3' : '#ffff' ,'color':message.sender === '123' ? '#ffff' : '#3E3E3E' ,'justify-self':message.sender === '123' ? 'end' : 'start' ,'border-radius':message.sender === '123' ? '12px 12px 0px 12px' : '12px 12px 12px 0px' ,'width':message.type === 'text' || message.type === 'audio'  ? '29rem' : '19rem' , 'height':message.type === 'text' || message.type === 'audio'  ? '7rem' : '19rem'}">
+
+                <p *ngIf="message.type == 'text'" class="message-content">{{message.content}}</p>
+                <p *ngIf="message.type == 'image'" style="grid-column: 1/5; align-self:center; font-size: 1.2rem; font-weight: 400;">Document list</p>
+                <img *ngIf="message.type == 'audio' && message.sender ==  '234'" class="message-content" src="../../../../assets/svgIcons/audio.svg" alt="" srcset="">
+
+                <img *ngIf="message.type == 'audio' && message.sender ==  '123'" class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="">
+                
+                <button style="cursor: pointer;" class="option" mat-icon-button [matMenuTriggerFor]="menu"
+                    aria-label="Example icon-button with a menu">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                    <button mat-menu-item>
+                        <mat-icon>dialpad</mat-icon>
+                        <span>Redial</span>
+                    </button>
+                    <button mat-menu-item disabled>
+                        <mat-icon>voicemail</mat-icon>
+                        <span>Check voice mail</span>
+                    </button>
+                    <button mat-menu-item>
+                        <mat-icon>notifications_off</mat-icon>
+                        <span>Disable alerts</span>
+                    </button>
+                </mat-menu>
+                <div *ngIf="message.type == 'image'" class="message-content">
+                    <img class="image-content" [src]="message.content" alt="" srcset="">
+                </div>
+                <p class="time">7:01AM <img class="tick" src="../../../../assets/svgIcons/twotick.svg" alt="" srcset="">
+                </p>
+            </div>
+            <div>
+
+            </div>
+        </div>
+
+
+        <!-- Chat box controller -->
+        <div class="container__right__chat-controller">
+
+            <input placeholder="Type here...">
+            <img class="img-1" src="../../../../assets/svgIcons/addDocument.svg" alt="" srcset="">
+            <img class="img-2" src="../../../../assets/svgIcons/gallery.svg" alt="" srcset="">
+            <img class="img-3" src="../../../../assets/svgIcons/mic.svg" alt="" srcset="">
+
+            <button class="btn">Publish</button>
+        </div>
+    </div>
+</div>

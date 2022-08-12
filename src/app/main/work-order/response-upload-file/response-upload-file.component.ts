@@ -105,13 +105,9 @@ export class ResponseUploadFileComponent implements OnInit {
                   let data = result.json();
                   data.then((res) => {
                     if (res['success']) {
-                      //   this.isLoading = false;
-                      this.dialogRef.close();
-                      //   this.addVideoForm.reset();
-                      //   this.cancel(res['result']);
-                      // } else {
-                      //   this.isLoading = false;
-                      //   this.cancel('Error');
+                      this.closeActivityAtDialog.emit({ result: true });
+
+                     dialogRef.close();
                     }
                   });
                 }

@@ -30,7 +30,13 @@ const routes: Routes = [
   },
   {
     path:'inbox',
-    component:InboxComponent
+    component:InboxComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./inbox/inbox.module').then(m => m.InboxModule)
+      },
+    ],
   },
   {
     path:'services',

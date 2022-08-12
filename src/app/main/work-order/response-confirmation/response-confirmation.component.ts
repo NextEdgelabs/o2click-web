@@ -22,8 +22,8 @@ export class ResponseConfirmationComponent implements OnInit {
     this.closeActivityAtDialog.emit(null);
   }
   okhandler() {
-    this.dialogRef.close();
     this.closeActivityAtDialog.emit({ yes: true });
+    this.dialogRef.close();
   }
 
 }

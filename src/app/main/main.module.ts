@@ -112,6 +112,7 @@ import { TagComponent } from './1component/tag/tag.component';
         A11yModule,
         CdkStepperModule,
         CdkTableModule,
+        
         CdkTreeModule,
         DragDropModule,
         MatAutocompleteModule,

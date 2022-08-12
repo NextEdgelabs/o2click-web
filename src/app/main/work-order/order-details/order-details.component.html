@@ -27,7 +27,7 @@
             </p>
         </div>
     </div>
-    <div *ngIf="!isOpen" class="container__right">
+    <div *ngIf="defaultView" class="container__right">
         <div class="container__right-1">
             <div class="row1-item1">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -42,16 +42,7 @@
                 <p>{{workDetails.employeeServiceStatus}}</p>
             </div>
             <div class="row1-item2">
-                <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="25" cy="25" r="25" fill="#FFF8F3" />
-                    <path
-                        d="M29 15H21C17 15 15 17 15 21V34C15 34.55 15.45 35 16 35H29C33 35 35 33 35 29V21C35 17 33 15 29 15Z"
-                        stroke="#5E5E5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M20 22.5H30" stroke="#5E5E5E" stroke-width="1.5" stroke-miterlimit="10"
-                        stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M20 27.5H27" stroke="#5E5E5E" stroke-width="1.5" stroke-miterlimit="10"
-                        stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+                <img src="../../../../assets/svgIcons/messageIcon.svg" (click)="OpenChatBox()" alt="" srcset="">
             </div>
             <button *ngIf="workDetails.employeeServiceStatus == 'Pending'" class="row1-item3">New</button>
             <mat-form-field class="row1-item3" *ngIf="workDetails.employeeServiceStatus != 'Pending'">
@@ -112,7 +103,7 @@
                         {{workDetails.finalResponse.documents.length}}</p>
                     <button
                         style="width:7rem; border:none; border-radius: 5px; outline: none; height:4rem; background-color:#FA7C59; color: white; grid-column: 9/-1; grid-row: 1;  align-self: center;"
-                        class="btn-details" (click)="openView()">View</button>
+                        class="btn-details" (click)="openDocumentView()">View</button>
                 </div>
             </div>
 
@@ -173,13 +164,82 @@
 
 
     </div>
-    <div *ngIf="isOpen" class="container__right right2">
+    <div *ngIf="isDocumentViewOpen" class="container__right right2">
         <div class="back">
-            <img src="../../../../assets/svgIcons/backArrow.svg" alt="" srcset="" (click)="closeView()">
+            <img src="../../../../assets/svgIcons/backArrow.svg" alt="" srcset="" (click)="closeDocumentView()">
             <p>Document</p>
         </div>
         <div class="img_box">
             <img [src]="workDetails.finalResponse.documents[0].fileUrl" alt="" srcset="">
+        </div>
+    </div>
+    
+    <div *ngIf="isChatBoxOpen" class="container__chatBoxRight">
+
+        <!-- Header -->
+        <div class="container__chatBoxRight__header">
+           <div style="display: flex;" >
+            <img style="padding:1rem;" src="../../../../assets/svgIcons/backArrow.svg" alt="" srcset="" (click)="closeChatBoxView()">
+            <img class="container__chatBoxRight__header__user-img" src="../../../../assets/img/avatar-1.jpg" alt="" sizes=""
+                srcset="">
+           </div>
+            <div class="user-info">
+                <h2 class="container__chatBoxRight__header__heading">Mahesh Sharma</h2>
+                <p class="container__chatBoxRight__header__para">Online</p>
+            </div>
+            <button class="container__chatBoxRight__header__btn">Details</button>
+        </div>
+
+        <!-- Chat Box -->
+        <div class="container__chatBoxRight__chat-box">
+            <div class="message" *ngFor="let message of listOfMessages"
+                [ngStyle]="{'background-color':message.sender === '123' ? '#677AF3' : '#ffff' ,'color':message.sender === '123' ? '#ffff' : '#3E3E3E' ,'justify-self':message.sender === '123' ? 'end' : 'start' ,'border-radius':message.sender === '123' ? '12px 12px 0px 12px' : '12px 12px 12px 0px' ,'width':message.type === 'text' || message.type === 'audio'  ? '29rem' : '19rem' , 'height':message.type === 'text' || message.type === 'audio'  ? '7rem' : '19rem'}">
+
+                <p *ngIf="message.type == 'text'" class="message-content">{{message.content}}</p>
+                <p *ngIf="message.type == 'image'" style="grid-column: 1/5; align-self:center; font-size: 1.2rem; font-weight: 400;">Document list</p>
+                <img *ngIf="message.type == 'audio' && message.sender ==  '234'" class="message-content" src="../../../../assets/svgIcons/audio.svg" alt="" srcset="">
+
+                <img *ngIf="message.type == 'audio' && message.sender ==  '123'" class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="">
+                
+                <button style="cursor: pointer;" class="option" mat-icon-button [matMenuTriggerFor]="menu"
+                    aria-label="Example icon-button with a menu">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                    <button mat-menu-item>
+                        <mat-icon>dialpad</mat-icon>
+                        <span>Redial</span>
+                    </button>
+                    <button mat-menu-item disabled>
+                        <mat-icon>voicemail</mat-icon>
+                        <span>Check voice mail</span>
+                    </button>
+                    <button mat-menu-item>
+                        <mat-icon>notifications_off</mat-icon>
+                        <span>Disable alerts</span>
+                    </button>
+                </mat-menu>
+                <div *ngIf="message.type == 'image'" class="message-content">
+                    <img class="image-content" [src]="message.content" alt="" srcset="">
+                </div>
+                <p class="time">7:01AM <img class="tick" src="../../../../assets/svgIcons/twotick.svg" alt="" srcset="">
+                </p>
+            </div>
+            <div>
+
+            </div>
+        </div>
+
+
+        <!-- Chat box controller -->
+        <div class="container__chatBoxRight__chat-controller">
+
+            <input placeholder="Type here...">
+            <img class="img-1" src="../../../../assets/svgIcons/addDocument.svg" alt="" srcset="">
+            <img class="img-2" src="../../../../assets/svgIcons/gallery.svg" alt="" srcset="">
+            <img class="img-3" src="../../../../assets/svgIcons/mic.svg" alt="" srcset="">
+
+            <button class="btn">Publish</button>
         </div>
     </div>
 </div>

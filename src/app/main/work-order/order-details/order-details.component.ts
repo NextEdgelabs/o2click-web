@@ -13,9 +13,49 @@ import { ResponseUploadFileComponent } from '../response-upload-file/response-up
 })
 export class OrderDetailsComponent implements OnInit {
   isLoading: boolean = true;
-  isOpen:Boolean = false
+  isChatBoxOpen:Boolean = false;
+  defaultView: Boolean = true;
+  isDocumentViewOpen: Boolean = false;
   workDetails: any = [];
   workOrderId: any;
+  listOfMessages: any = [
+    {
+      type: 'text',
+      content: 'What do you want know more about consultation services ? ',
+      sender: '123',
+      dateTime: new Date(),
+    },
+    {
+      type: 'text',
+      content: 'Hi how are you?',
+      sender: '234',
+      dateTime: new Date(),
+    },
+    {
+      type: 'audio',
+      content: 'https://printent.s3.ap-south-1.amazonaws.com/audio_1.mp3',
+      sender: '123',
+      dateTime: new Date(),
+    },
+    {
+      type: 'text',
+      content: 'Hi how are you?',
+      sender: '234',
+      dateTime: new Date(),
+    },
+    {
+      type: 'image',
+      content: 'https://printent.s3.ap-south-1.amazonaws.com/Screenshot%20%281%29.png',
+      sender: '123',
+      dateTime: new Date(),
+    },
+    {
+      type: 'text',
+      content: 'Hi how are you?',
+      sender: '234',
+      dateTime: new Date(),
+    },
+  ];
   address: any;
   assignedEmployeeName: any
   constructor(private service: AppService, private route: Router, private matDialog: MatDialog, private _Activatedroute: ActivatedRoute) { }
@@ -25,14 +65,27 @@ export class OrderDetailsComponent implements OnInit {
     this.getDetails();
     // this.fetchAssignedEmployee()
   }
-
-  openView(){
-    this.isOpen = true;
+  closeDocumentView(){
+    this.isChatBoxOpen =false;
+    this.defaultView = true;
+    this.isDocumentViewOpen = false;
   }
-  closeView(){
-    this.isOpen = false;
+  openDocumentView(){
+    this.isDocumentViewOpen = true;
+    this.isChatBoxOpen =false;
+    this.defaultView = false;
   }
 
+  OpenChatBox(){
+    this.isChatBoxOpen =true;
+    this.defaultView = false;
+    this.isDocumentViewOpen = false;
+  }
+  closeChatBoxView(){
+    this.isChatBoxOpen =false;
+    this.defaultView = true;
+    this.isDocumentViewOpen = false;
+  }
   // fetchAssignedEmployee() {
   //   try {
   //     let URL = '';
@@ -78,14 +131,14 @@ export class OrderDetailsComponent implements OnInit {
     });
 
   }
- 
+
   reassignEmployee() {
     const dialogConfigAssgin = new MatDialogConfig();
     dialogConfigAssgin.data = { employeeId: this.workDetails.employee['_id'] };
     dialogConfigAssgin.width = '75vw';
     dialogConfigAssgin.maxWidth = '60vw';
     dialogConfigAssgin.maxHeight = '20rem';
-    dialogConfigAssgin.panelClass="custom-dialog-container";
+    dialogConfigAssgin.panelClass = "custom-dialog-container";
     let dialogRefedit = this.matDialog.open(AssignTaskComponent, dialogConfigAssgin);
     dialogRefedit.updatePosition(dialogConfigAssgin.position);
     dialogRefedit.afterClosed().subscribe((result: undefined) => {
@@ -138,7 +191,7 @@ export class OrderDetailsComponent implements OnInit {
     }
   }
 
-  openDialog(){
+  openDialog() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: this.workOrderId };
     console.log(dialogConfig.data);
@@ -157,7 +210,7 @@ export class OrderDetailsComponent implements OnInit {
         return;
       } else {
         console.log(res)
-        if (res['yes']) {
+        if (res['result']) {
           var status = "Completed"
           this.setServiceStatus(status);
         }

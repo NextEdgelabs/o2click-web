@@ -1,0 +1,28 @@
+import { NgModule } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { InboxRoutingModule } from './inbox-routing.module';
+
+import { MainModule } from '../main.module';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { InboxMainComponent } from './inbox-main/inbox-main.component';
+import { DropdownComponent } from '../1component/dropdown/dropdown.component';
+
+@NgModule({
+    declarations: [
+
+    InboxMainComponent
+  ],
+    imports: [
+        CommonModule,
+        FormsModule,
+        InboxRoutingModule,
+        MainModule,
+        MatFormFieldModule,
+        NgMultiSelectDropDownModule,
+    ],
+
+    providers: [],
+})
+export class InboxModule { }
