@@ -245,7 +245,14 @@ export class AppService {
     });
 
   }
-
+  postMethodWithToken(param: any, url: string, httpHeaders: any) {
+    return new Promise((resolve) => {
+      this._httpClient.post(url, param, { headers: httpHeaders }).subscribe(
+        (data) => resolve(data),
+        (err) => resolve(err)
+      );
+    });
+  }
   getMethod(url: string) {
     return new Promise((resolve) => {
       this._httpClient.get(url).subscribe(

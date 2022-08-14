@@ -22,6 +22,9 @@ export const API = {
     // fetch Completed request
     fetchCompletedRequest: '/api/adminService/fetchCompletedRequest',
 
+    // fetch Chat APIs
+    fetchMessageOfOrderChat: '/api/chat/fetchMessageOfOrderChat',
+
 
     //fetch All Employees
     fetchAllEmployees: '/api/adminEmployee/fetchAllEmployee',

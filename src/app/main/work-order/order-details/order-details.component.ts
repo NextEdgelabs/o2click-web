@@ -5,6 +5,7 @@ import { AppService } from 'src/app/app.service';
 import { API } from '../../../api'
 import { AssignTaskComponent } from '../assign-task/assign-task.component';
 import { ResponseUploadFileComponent } from '../response-upload-file/response-upload-file.component';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-order-details',
@@ -13,7 +14,7 @@ import { ResponseUploadFileComponent } from '../response-upload-file/response-up
 })
 export class OrderDetailsComponent implements OnInit {
   isLoading: boolean = true;
-  isChatBoxOpen:Boolean = false;
+  isChatBoxOpen: Boolean = false;
   defaultView: Boolean = true;
   isDocumentViewOpen: Boolean = false;
   workDetails: any = [];
@@ -58,31 +59,37 @@ export class OrderDetailsComponent implements OnInit {
   ];
   address: any;
   assignedEmployeeName: any
-  constructor(private service: AppService, private route: Router, private matDialog: MatDialog, private _Activatedroute: ActivatedRoute) { }
+
+  userDetail: any
+  constructor(private service: AppService, private route: Router, private matDialog: MatDialog, private _Activatedroute: ActivatedRoute) {
+
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
+
     this.workOrderId = this._Activatedroute.snapshot.paramMap.get("id");
-    this.getDetails();
+    this.fetchMessageOfOrderChat();
     // this.fetchAssignedEmployee()
   }
-  closeDocumentView(){
-    this.isChatBoxOpen =false;
+  closeDocumentView() {
+    this.isChatBoxOpen = false;
     this.defaultView = true;
     this.isDocumentViewOpen = false;
   }
-  openDocumentView(){
+  openDocumentView() {
     this.isDocumentViewOpen = true;
-    this.isChatBoxOpen =false;
+    this.isChatBoxOpen = false;
     this.defaultView = false;
   }
 
-  OpenChatBox(){
-    this.isChatBoxOpen =true;
+  OpenChatBox() {
+    this.isChatBoxOpen = true;
     this.defaultView = false;
     this.isDocumentViewOpen = false;
   }
-  closeChatBoxView(){
-    this.isChatBoxOpen =false;
+  closeChatBoxView() {
+    this.isChatBoxOpen = false;
     this.defaultView = true;
     this.isDocumentViewOpen = false;
   }
@@ -187,6 +194,29 @@ export class OrderDetailsComponent implements OnInit {
 
     } catch (err) {
       this.workDetails = []
+      console.log(err);
+    }
+  }
+
+  fetchMessageOfOrderChat() {
+    try {
+      let param = {};
+      let URL = '';
+      URL = `${API.domain + API.endPoint.fetchMessageOfOrderChat}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
+        if (data['success']) {
+          this.listOfMessages = data.result;
+          console.log(this.listOfMessages);
+        }
+        this.getDetails();
+      })
+
+    } catch (err) {
+      this.listOfMessages = [];
+      this.getDetails();
       console.log(err);
     }
   }
