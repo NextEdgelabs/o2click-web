@@ -42,44 +42,44 @@ export class InboxMainComponent implements OnInit {
     color: '#00000',
   };
 
-listOfMessages:any=[
-  {
-    type:'text',
-    content:'What do you want know more about consultation services ? ',
-    sender:'123',
-    dateTime:new Date(),
-  },
-  {
-    type:'text',
-    content:'Hi how are you?',
-    sender:'234',
-    dateTime:new Date(),
-  },
-  {
-    type:'audio',
-    content:'https://printent.s3.ap-south-1.amazonaws.com/audio_1.mp3',
-    sender:'123',
-    dateTime:new Date(),
-  },
-  {
-    type:'text',
-    content:'Hi how are you?',
-    sender:'234',
-    dateTime:new Date(),
-  },
-  {
-    type:'image',
-    content:'https://printent.s3.ap-south-1.amazonaws.com/Screenshot%20%281%29.png',
-    sender:'123',
-    dateTime:new Date(),
-  },
-  {
-    type:'text',
-    content:'Hi how are you?',
-    sender:'234',
-    dateTime:new Date(),
-  },
-];
+  listOfMessages: any = [
+    {
+      type: 'text',
+      content: 'What do you want know more about consultation services ? ',
+      sender: '123',
+      dateTime: new Date(),
+    },
+    {
+      type: 'text',
+      content: 'Hi how are you?',
+      sender: '234',
+      dateTime: new Date(),
+    },
+    {
+      type: 'audio',
+      content: 'https://printent.s3.ap-south-1.amazonaws.com/audio_1.mp3',
+      sender: '123',
+      dateTime: new Date(),
+    },
+    {
+      type: 'text',
+      content: 'Hi how are you?',
+      sender: '234',
+      dateTime: new Date(),
+    },
+    {
+      type: 'image',
+      content: 'https://printent.s3.ap-south-1.amazonaws.com/Screenshot%20%281%29.png',
+      sender: '123',
+      dateTime: new Date(),
+    },
+    {
+      type: 'text',
+      content: 'Hi how are you?',
+      sender: '234',
+      dateTime: new Date(),
+    },
+  ];
   constructor() { }
 
   ngOnInit(): void {
