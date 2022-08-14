@@ -45,8 +45,9 @@ export class LoginPageComponent implements OnInit {
       let URL = `${API.domain + API.endPoint.isMobileNoExist}`;
       this.service.postMethod(param, URL).then((data: any) => {
         if (data['success'] == true) {
-          this.service.validUsersDetail = data.result
-          console.log(this.service.validUsersDetail)
+          this.service.validUsersDetail = data.result;
+          this.service.validUsersDetail['accessToken'] = data.accessToken;
+          console.log(this.service.validUsersDetail);
           this.sendOtpToUser(param);
         }
         else {
@@ -113,6 +114,7 @@ export class LoginPageComponent implements OnInit {
                 phone: this.service.validUsersDetail['phone'],
                 email: this.service.validUsersDetail['email'],
                 role: this.service.validUsersDetail['employeeType'],
+                accessToken: this.service.validUsersDetail['accessToken'],
                 accessControlList: this.service.validUsersDetail['accessControlList']
               })
             );

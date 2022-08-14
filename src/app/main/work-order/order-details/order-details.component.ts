@@ -6,6 +6,8 @@ import { API } from '../../../api'
 import { AssignTaskComponent } from '../assign-task/assign-task.component';
 import { ResponseUploadFileComponent } from '../response-upload-file/response-upload-file.component';
 import { HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { MessageInfo, MessageService } from '../message.service';
 
 @Component({
   selector: 'app-order-details',
@@ -17,51 +19,60 @@ export class OrderDetailsComponent implements OnInit {
   isChatBoxOpen: Boolean = false;
   defaultView: Boolean = true;
   isDocumentViewOpen: Boolean = false;
+
+  isMessageSendLoading: Boolean = false;
   workDetails: any = [];
   workOrderId: any;
-  listOfMessages: any = [
-    {
-      type: 'text',
-      content: 'What do you want know more about consultation services ? ',
-      sender: '123',
-      dateTime: new Date(),
-    },
-    {
-      type: 'text',
-      content: 'Hi how are you?',
-      sender: '234',
-      dateTime: new Date(),
-    },
-    {
-      type: 'audio',
-      content: 'https://printent.s3.ap-south-1.amazonaws.com/audio_1.mp3',
-      sender: '123',
-      dateTime: new Date(),
-    },
-    {
-      type: 'text',
-      content: 'Hi how are you?',
-      sender: '234',
-      dateTime: new Date(),
-    },
-    {
-      type: 'image',
-      content: 'https://printent.s3.ap-south-1.amazonaws.com/Screenshot%20%281%29.png',
-      sender: '123',
-      dateTime: new Date(),
-    },
-    {
-      type: 'text',
-      content: 'Hi how are you?',
-      sender: '234',
-      dateTime: new Date(),
-    },
-  ];
+  textMessage: string = '';
+  // listOfMessages: any = [
+  //   {
+  //     type: 'text',
+  //     content: 'What do you want know more about consultation services ? ',
+  //     sender: '123',
+  //     dateTime: new Date(),
+  //   },
+  //   {
+  //     type: 'text',
+  //     content: 'Hi how are you?',
+  //     sender: '234',
+  //     dateTime: new Date(),
+  //   },
+  //   {
+  //     type: 'audio',
+  //     content: 'https://printent.s3.ap-south-1.amazonaws.com/audio_1.mp3',
+  //     sender: '123',
+  //     dateTime: new Date(),
+  //   },
+  //   {
+  //     type: 'text',
+  //     content: 'Hi how are you?',
+  //     sender: '234',
+  //     dateTime: new Date(),
+  //   },
+  //   {
+  //     type: 'image',
+  //     content: 'https://printent.s3.ap-south-1.amazonaws.com/Screenshot%20%281%29.png',
+  //     sender: '123',
+  //     dateTime: new Date(),
+  //   },
+  //   {
+  //     type: 'text',
+  //     content: 'Hi how are you?',
+  //     sender: '234',
+  //     dateTime: new Date(),
+  //   },
+  // ];
+
+  listOfMessage$: Observable<any> | undefined;
+
+
   address: any;
   assignedEmployeeName: any
+  myHeaders = new Headers();
+  formdata = new FormData();
 
   userDetail: any
-  constructor(private service: AppService, private route: Router, private matDialog: MatDialog, private _Activatedroute: ActivatedRoute) {
+  constructor(private service: AppService, private route: Router, private matDialog: MatDialog, public ms: MessageService, private _Activatedroute: ActivatedRoute) {
 
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
@@ -69,7 +80,9 @@ export class OrderDetailsComponent implements OnInit {
   ngOnInit(): void {
 
     this.workOrderId = this._Activatedroute.snapshot.paramMap.get("id");
-    this.fetchMessageOfOrderChat();
+    this.ms.workOrderId = this.workOrderId;
+    // this.ms.getMessageInitially();
+    this.getDetails();
     // this.fetchAssignedEmployee()
   }
   closeDocumentView() {
@@ -85,6 +98,10 @@ export class OrderDetailsComponent implements OnInit {
 
   OpenChatBox() {
     this.isChatBoxOpen = true;
+    if (this.isChatBoxOpen) {
+      this.ms.getMessageInitially();
+    }
+    this.fetchMessageOfOrderChat();
     this.defaultView = false;
     this.isDocumentViewOpen = false;
   }
@@ -188,39 +205,100 @@ export class OrderDetailsComponent implements OnInit {
         if (data['success']) {
           this.workDetails = data.result;
           console.log(this.workDetails);
-          this.isLoading = false;
         }
+        // this.fetchMessageOfOrderChat();
+        this.isLoading = false;
       })
 
     } catch (err) {
-      this.workDetails = []
+      this.workDetails = [];
+      // this.fetchMessageOfOrderChat();
+      this.isLoading = false;
       console.log(err);
     }
   }
 
   fetchMessageOfOrderChat() {
     try {
-      let param = {};
-      let URL = '';
-      URL = `${API.domain + API.endPoint.fetchMessageOfOrderChat}`;
-      const httpHeaders = new HttpHeaders({
-        Authorization: `Bearer ${this.userDetail['accessToken']}`,
-      });
-      this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
-        if (data['success']) {
-          this.listOfMessages = data.result;
-          console.log(this.listOfMessages);
-        }
-        this.getDetails();
-      })
+      // let param = { orderId: this.workOrderId };
+      // let URL = '';
+      // URL = `${API.domain + API.endPoint.fetchMessageOfOrderChat}`;
+      // const httpHeaders = new HttpHeaders({
+      //   Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      // });
+      // this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
+      //   if (data['success']) {
+      //     this.listOfMessages = data.result;
+      //     console.log(this.listOfMessages);
+      //   }
+      //   this.getDetails();
+      // });
+      this.listOfMessage$ = this.ms.getAllMessages();
+      this.isLoading = false;
 
     } catch (err) {
-      this.listOfMessages = [];
-      this.getDetails();
+      this.isLoading = false;
       console.log(err);
     }
   }
+  async sendMessage() {
+    this.isMessageSendLoading = true;
 
+    if (this.textMessage == '') {
+      return false;
+    }
+    // if (this.selectedImage != null) {
+    //   this.formdata.set('image', this.selectedImage);
+    // }
+    let content: any = {
+      type: 'Text',
+      text: this.textMessage
+    };
+
+    this.formdata.set('sender', this.userDetail['userId']);
+    this.formdata.set('sentBy', this.userDetail['role']);
+    this.formdata.set('workOrderId', this.workOrderId);
+    this.formdata.set('content', JSON.stringify(content));
+
+    this.myHeaders.set(
+      'Authorization',
+      `Bearer ${this.userDetail['accessToken']}`
+    );
+    var requestOptions: RequestInit = {
+      method: 'POST',
+      headers: this.myHeaders,
+      body: this.formdata,
+      redirect: 'follow',
+    };
+    let URL: any;
+    URL = `${API.domain + API.endPoint.createNewMessage}`;
+    try {
+      fetch(URL, requestOptions)
+        .then((result) => {
+          if (result) {
+            let data = result.json();
+            data.then((res) => {
+              if (res['success']) {
+                this.isMessageSendLoading = false;
+
+                this.textMessage = '';
+              } else {
+                this.isMessageSendLoading = false;
+              }
+            });
+          }
+        })
+        .catch((error) => {
+          this.isMessageSendLoading = false;
+          console.log('error', error);
+        });
+
+      return;
+    } catch (error) {
+      this.isMessageSendLoading = false;
+    }
+    return;
+  }
   openDialog() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: this.workOrderId };

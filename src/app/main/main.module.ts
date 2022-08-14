@@ -73,6 +73,7 @@ import { IconComponent } from './1component/icon/icon.component';
 import { InputGroupComponent } from './1component/input-group/input-group.component';
 import { PieChartComponent } from './1component/pie-chart/pie-chart.component';
 import { TagComponent } from './1component/tag/tag.component';
+import { MessageService } from './work-order/message.service';
 
 
 @NgModule({
@@ -106,7 +107,7 @@ import { TagComponent } from './1component/tag/tag.component';
         NgChartsModule,
         MatTabsModule
     ],
-    providers: [],
+    providers: [MessageService],
     exports: [
         MatTabsModule,
         A11yModule,
