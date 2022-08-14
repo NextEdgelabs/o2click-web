@@ -209,11 +209,11 @@
                     <img *ngIf="message.content['type'] == 'Audio' && message.sender ==  userDetail['userId']"
                         class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="">
 
-                    <button style="cursor: pointer;" class="option" mat-icon-button [matMenuTriggerFor]="menu"
+                    <button style="cursor: pointer;" class="option" mat-icon-button [matMenuTriggerFor]="menu" *ngIf="message.sentBy != 'Customer'"
                         aria-label="Example icon-button with a menu">
                         <mat-icon>more_vert</mat-icon>
                     </button>
-                    <mat-menu #menu="matMenu">
+                    <mat-menu #menu="matMenu" >
                         <button mat-menu-item *ngIf="message.sentBy == 'Employee'">
                             <span>Approve</span>
                         </button>
