@@ -209,11 +209,11 @@
                     <img *ngIf="message.content['type'] == 'Audio' && message.sender ==  userDetail['userId']"
                         class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="">
 
-                    <button style="cursor: pointer;" class="option" mat-icon-button [matMenuTriggerFor]="menu" *ngIf="message.sentBy != 'Customer'"
-                        aria-label="Example icon-button with a menu">
+                    <button style="cursor: pointer;" class="option" mat-icon-button [matMenuTriggerFor]="menu"
+                        *ngIf="message.sentBy != 'Customer'" aria-label="Example icon-button with a menu">
                         <mat-icon>more_vert</mat-icon>
                     </button>
-                    <mat-menu #menu="matMenu" >
+                    <mat-menu #menu="matMenu">
                         <button mat-menu-item *ngIf="message.sentBy == 'Employee'">
                             <span>Approve</span>
                         </button>
@@ -247,7 +247,16 @@
             <img class="img-2" src="../../../../assets/svgIcons/gallery.svg" alt="" srcset="">
             <img class="img-3" src="../../../../assets/svgIcons/mic.svg" alt="" srcset="">
 
-            <button class="btn" (click)="textMessage==''?null:sendMessage()">Publish</button>
+            <button class="btn" (click)="textMessage==''?null:sendMessage()">
+
+                <div *ngIf="isMessageSendLoading">
+                    <mat-progress-spinner mode="indeterminate" diameter="20" style="margin:0 auto;">
+                    </mat-progress-spinner>
+                </div>
+                <div *ngIf="!isMessageSendLoading">
+                    Send
+                </div>
+            </button>
         </div>
     </div>
 </div>
