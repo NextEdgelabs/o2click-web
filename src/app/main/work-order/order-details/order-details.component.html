@@ -193,20 +193,20 @@
 
         <!-- Chat Box -->
         <div class="container__chatBoxRight__chat-box" #content [scrollTop]="content.scrollHeight">
-            <div *ngIf="listOfMessage$ | async as listOfMessage">
+            <div class="chat-div" *ngIf="listOfMessage$ | async as listOfMessage">
 
                 <div class="message" *ngFor="let message of listOfMessage['result']"
                     [ngStyle]="{'background-color':message.sender === userDetail['userId'] ? '#677AF3' : '#ffff' ,'color':message.sender === userDetail['userId'] ? '#ffff' : '#3E3E3E' ,'justify-self':message.sender === userDetail['userId'] ? 'end' : 'start' ,'border-radius':message.sender === userDetail['userId'] ? '12px 12px 0px 12px' : '12px 12px 12px 0px' }">
                     <!-- 'width':message.content['type'] === 'Text' || message.content['type'] === 'audio'  ? '29rem' : '19rem' , 'height':message.content['type'] === 'text' || message.content['type'] === 'audio'  ? '7rem' : '19rem' -->
 
                     <p *ngIf="message.content['type'] == 'Text'" class="message-content">{{message.content['text']}}</p>
-                    <p *ngIf="message.content['type'] == 'image'"
+                    <p *ngIf="message.content['type'] == 'Image'"
                         style="grid-column: 1/5; align-self:center; font-size: 1.2rem; font-weight: 400;">Document list
                     </p>
-                    <img *ngIf="message.content['type'] == 'audio' && message.sender ==  '234'" class="message-content"
+                    <img *ngIf="message.content['type'] == 'Audio' && message.sender ==  '234'" class="message-content"
                         src="../../../../assets/svgIcons/audio.svg" alt="" srcset="">
 
-                    <img *ngIf="message.content['type'] == 'audio' && message.sender ==  userDetail['userId']"
+                    <img *ngIf="message.content['type'] == 'Audio' && message.sender ==  userDetail['userId']"
                         class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="">
 
                     <button style="cursor: pointer;" class="option" mat-icon-button [matMenuTriggerFor]="menu"
@@ -214,7 +214,7 @@
                         <mat-icon>more_vert</mat-icon>
                     </button>
                     <mat-menu #menu="matMenu">
-                        <button mat-menu-item>
+                        <button mat-menu-item *ngIf="message.sentBy == 'Employee'">
                             <span>Approve</span>
                         </button>
                         <button mat-menu-item>

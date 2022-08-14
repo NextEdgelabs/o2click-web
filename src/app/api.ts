@@ -25,6 +25,8 @@ export const API = {
     // fetch Chat APIs
     createNewMessage: '/api/chat/createNewMessage',
     fetchMessageOfOrderChat: '/api/chat/fetchMessageOfOrderChat',
+    approveMessageStatus: '/api/chat/approveMessageStatus',
+    deleteMessage: '/api/chat/deleteMessage',
 
 
     //fetch All Employees
