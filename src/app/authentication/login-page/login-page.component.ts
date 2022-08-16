@@ -110,7 +110,7 @@ export class LoginPageComponent implements OnInit {
               'O2-click-WEB',
               JSON.stringify({
                 userId: this.service.validUsersDetail['_id'],
-                name: this.service.validUsersDetail['name'],
+                fullName: this.service.validUsersDetail['fullName'],
                 phone: this.service.validUsersDetail['phone'],
                 email: this.service.validUsersDetail['email'],
                 role: this.service.validUsersDetail['employeeType'],
