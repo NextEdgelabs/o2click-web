@@ -43,12 +43,15 @@ export class HeaderComponent implements OnInit {
     'background-color': '#1cbb8c',
     color: '#00000',
   };
+  userDetail:any;
   constructor(
     public routes: ActivatedRoute,
     private router: Router,
     public appService: AppService
   ) {
-    if (this.appService.userDetail != null) {
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+
+    if (this.userDetail != null) {
       // this.as.setSideBarState(window.location.href.split('/'));
     } else {
       // this.router.navigate(['/layout/course']);
