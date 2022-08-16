@@ -1,8 +1,8 @@
 
 
 export const API = {
-  domain: 'http://localhost:7200', //DEV
-  // domain: 'http://3.109.198.135:7200', //Prod
+  // domain: 'http://localhost:7200', //DEV
+  domain: 'http://3.109.198.135:7200', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -67,19 +67,19 @@ export const API = {
     verifyOtp: '/api/auth/verifyOTPofUser',
 
     //Set Final status of service
-    setFinalServiceStatus : '/api/adminService/setFinalServiceStatus',
+    setFinalServiceStatus: '/api/adminService/setFinalServiceStatus',
 
     //fetch details with respect to their id
-    fetchDetailsWithId : '/api/adminService/fetchworkOrderWithId',
+    fetchDetailsWithId: '/api/adminService/fetchworkOrderWithId',
 
     //set completed respose
-    setCompletedResponse : '/api/adminService/setCompletedResponse' ,
+    setCompletedResponse: '/api/adminService/setCompletedResponse',
 
     //approve the employee messagee
-    setIsApprovedTrue : '/api/chat/approveMessageStatus',
+    setIsApprovedTrue: '/api/chat/approveMessageStatus',
 
     //upload doucment in message model
-    uploadDocToMessageModel : '/api/chat/uploadDocToMessageModel',
+    uploadDocToMessageModel: '/api/chat/uploadDocToMessageModel',
   }
 
 };
