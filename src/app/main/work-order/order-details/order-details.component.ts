@@ -8,6 +8,8 @@ import { ResponseUploadFileComponent } from '../response-upload-file/response-up
 import { HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MessageInfo, MessageService } from '../message.service';
+import { ApprovalConfirmationComponent } from '../approval-confirmation/approval-confirmation.component';
+import { MediaDialogComponent } from '../../inbox/media-dialog/media-dialog.component';
 
 @Component({
   selector: 'app-order-details',
@@ -176,13 +178,17 @@ export class OrderDetailsComponent implements OnInit {
     });
   }
 
-  setServiceStatus(data: any) {
+  setServiceStatus(event: any) {
+   
     try {
+      let data  = event.value;
       let URL = '';
       let param = {
         service_Id: this.workDetails._id,
         status: data
       }
+      console.log(data)
+      console.log(param)
       URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
       this.service.postMethod(param, URL).then((data: any) => {
         console.log(data);
@@ -241,6 +247,7 @@ export class OrderDetailsComponent implements OnInit {
       console.log(err);
     }
   }
+
   async sendMessage() {
     this.isMessageSendLoading = true;
 
@@ -299,6 +306,7 @@ export class OrderDetailsComponent implements OnInit {
     }
     return;
   }
+
   openDialog() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: this.workOrderId };
@@ -326,4 +334,62 @@ export class OrderDetailsComponent implements OnInit {
     });
   }
 
+  openApprovalDialog(param:any){
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = { source: param };
+    console.log(dialogConfig.data);
+    dialogConfig.panelClass = 'custom-dialog-container';
+    dialogConfig.width = '75vw';
+    dialogConfig.maxWidth = '60vw';
+    dialogConfig.maxHeight = '20rem';
+    let dialogRef = this.matDialog.open(ApprovalConfirmationComponent, dialogConfig);
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
+      if (res == null) {
+        return;
+      } else {
+        console.log(res)
+        if (res['result']) {
+          var status = "Completed"
+          this.setServiceStatus(status);
+        }
+      }
+    });
+  }
+
+  openInsetDocumentDialog(event:any){
+    let param = {
+      doc:event.target.files[0],
+      workOrderId : this.workOrderId
+    }
+    console.log(param);
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = { source: param};
+    console.log(dialogConfig.data);
+    // dialogConfig.panelClass = 'custom-dialog-container';
+    // dialogConfig.width = '75vw';
+    // dialogConfig.maxWidth = '60vw';
+    // dialogConfig.maxHeight = '20rem';
+    let dialogRef = this.matDialog.open(MediaDialogComponent, dialogConfig);
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
+      if (res == null) {
+        return;
+      } else {
+        console.log(res)
+        if (res['result']) {
+          var status = "Completed"
+          this.setServiceStatus(status);
+        }
+      }
+    });
+  }
 }

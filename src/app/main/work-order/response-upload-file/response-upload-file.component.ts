@@ -41,7 +41,7 @@ export class ResponseUploadFileComponent implements OnInit {
   }
 
   displayAttachedFile(event: any) {
-    this.selectedFileContent = event.target.files;
+    //this.selectedFileContent = event.target.files;
     this.selectedFileContent1st = event.target.files[0];
     console.log(this.selectedFileContent1st);
     this.selectedFileContentName = this.selectedFileContent1st['name'];

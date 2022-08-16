@@ -1,0 +1,57 @@
+.close-img-div {
+    background-color: lightgrey;
+    width: 2.5em;
+    height: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2em;
+    cursor: pointer;
+}
+
+.main-container {
+    padding: 2em;
+    text-align: center;
+}
+
+.media-div {
+    margin: 1em;
+}
+
+.caption-div {
+    margin-top: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fileName {
+    margin: 1em;
+    word-break: break-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.input-style {
+    padding: 10px 16px;
+    background-color: #e3e3e3;
+    border-radius: 8px;
+    width: 95%;
+    border: none;
+    outline-style: none;
+    // height: 3em;
+}
+
+.send-btn {
+    border: none;
+    color: white;
+    background-color: #23A455;
+    padding: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    width: 6em;
+    border-radius: 5px;
+    cursor: pointer;
+}

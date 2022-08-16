@@ -49,7 +49,7 @@
                 <!-- <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Update Status</label> -->
                 <mat-select ngModel name="status" #val [(ngModel)]="workDetails.customerServiceStatus">
                     <mat-option value="Inprogress" (click)="setServiceStatus(val)">Inprogress</mat-option>
-                    <mat-option value="Stuck" (click)="setServiceStatus(val)">Stuck</mat-option>
+                    <mat-option value="Stuck" (click)="setServiceStatus(this)">Stuck</mat-option>
                     <mat-option value="Completed" (click)="openDialog()">Complete</mat-option>
                 </mat-select>
             </mat-form-field>
@@ -196,7 +196,7 @@
             <div class="chat-div" *ngIf="listOfMessage$ | async as listOfMessage">
 
                 <div class="message" *ngFor="let message of listOfMessage['result']"
-                    [ngStyle]="{'background-color':message.sender === userDetail['userId'] ? '#677AF3' : '#ffff' ,'color':message.sender === userDetail['userId'] ? '#ffff' : '#3E3E3E' ,'justify-self':message.sender === userDetail['userId'] ? 'end' : 'start' ,'border-radius':message.sender === userDetail['userId'] ? '12px 12px 0px 12px' : '12px 12px 12px 0px' }">
+                    [ngStyle]="{'background-color':message.sender === userDetail['userId'] ? '#677AF3' : '#ffff' ,'color':message.sender === userDetail['userId'] ? '#ffff' : '#3E3E3E' ,'justify-self':message.sender === userDetail['userId'] ? 'end' : 'start' ,'border-radius':message.sender === userDetail['userId'] ? '12px 12px 0px 12px' : '12px 12px 12px 0px','width':message.content['type'] === 'Text' || message.content['type'] === 'Audio'  ? '29rem' : '19rem', 'height':message.content['type'] === 'Text' || message.content['type'] === 'Audio'  ? '8rem' : '21rem' }">
                     <!-- 'width':message.content['type'] === 'Text' || message.content['type'] === 'audio'  ? '29rem' : '19rem' , 'height':message.content['type'] === 'text' || message.content['type'] === 'audio'  ? '7rem' : '19rem' -->
 
                     <p *ngIf="message.content['type'] == 'Text'" class="message-content">{{message.content['text']}}</p>
@@ -209,27 +209,36 @@
                     <img *ngIf="message.content['type'] == 'Audio' && message.sender ==  userDetail['userId']"
                         class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="">
 
-                    <button style="cursor: pointer;" class="option" mat-icon-button [matMenuTriggerFor]="menu"
-                        *ngIf="message.sentBy != 'Customer'" aria-label="Example icon-button with a menu">
-                        <mat-icon>more_vert</mat-icon>
-                    </button>
-                    <mat-menu #menu="matMenu">
-                        <button mat-menu-item *ngIf="message.sentBy == 'Employee'">
-                            <span>Approve</span>
-                        </button>
-                        <button mat-menu-item>
-                            <span>Edit</span>
-                        </button>
-                        <button mat-menu-item>
-                            <span>Delete</span>
-                        </button>
 
-                    </mat-menu>
-                    <div *ngIf="message.content['type'] == 'image'" class="message-content">
-                        <img class="image-content" [src]="message.content" alt="" srcset="">
+                    <div *ngIf="message.content['type'] == 'Image'" class="message-content">
+                        <img class="image-content" [src]="message.content.url" alt="" srcset="">
                     </div>
-                    <p class="time">{{message.createdAt | date:'shortTime'}} <img class="tick"
+                    <p class="time"
+                        [ngStyle]="{'grid-column':message.content['type'] === 'Image'? '2/-1' : '1/-1', 'grid-row': message.content['type'] === 'Image'? '3': ''}">
+                        {{message.createdAt | date:'shortTime'}} <img class="tick"
                             src="../../../../assets/svgIcons/twotick.svg" alt="" srcset="">
+                    </p>
+                    <div class="message__approvebtn" *ngIf="message.sentBy == 'Employee' && message.isApproved"
+                        (click)="openApprovalDialog(message._id)">
+
+                        <img src="../../../../assets/svgIcons/approve.svg" alt="" srcset="">
+
+                    </div>
+                    <div class="message__editbtn"
+                        [ngStyle]="{'justify-self': message.sentBy !== 'Employee'? 'start': 'end'}">
+
+                        <img src="../../../../assets/svgIcons/edit.svg" alt="" srcset="">
+
+                    </div>
+
+                    <div class="message__trashbtn"
+                        [ngStyle]="{'grid-column':message.sentBy !== 'Employee'? '1/2': '2/3'  , 'justify-self':message.sentBy !== 'Employee'? 'end': 'center'}">
+
+                        <img src="../../../../assets/svgIcons/trash.svg" alt="" srcset="">
+
+                    </div>
+                    <p style="grid-column:3/-1; justify-self: end;">
+                        sent by {{message.sentBy}}
                     </p>
                 </div>
             </div>
@@ -243,9 +252,11 @@
         <div class="container__chatBoxRight__chat-controller">
 
             <input placeholder="Type here..." [(ngModel)]="textMessage">
-            <img class="img-1" src="../../../../assets/svgIcons/addDocument.svg" alt="" srcset="">
-            <img class="img-2" src="../../../../assets/svgIcons/gallery.svg" alt="" srcset="">
-            <img class="img-3" src="../../../../assets/svgIcons/mic.svg" alt="" srcset="">
+            <label for="upload" class="img-2"><img src="../../../../assets/svgIcons/addDocument.svg" alt=""
+                    srcset=""></label>
+            <input type="file" for="upload" id="upload" style="display: none;"
+                (change)="openInsetDocumentDialog($event)">
+            <label for="upload" class="img-3"><img src="../../../../assets/svgIcons/mic.svg" alt="" srcset=""></label>
 
             <button class="btn" (click)="textMessage==''?null:sendMessage()">
 

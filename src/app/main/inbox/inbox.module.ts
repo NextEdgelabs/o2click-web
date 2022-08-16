@@ -8,11 +8,13 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { InboxMainComponent } from './inbox-main/inbox-main.component';
 import { DropdownComponent } from '../1component/dropdown/dropdown.component';
+import { MediaDialogComponent } from './media-dialog/media-dialog.component';
 
 @NgModule({
     declarations: [
 
-    InboxMainComponent
+    InboxMainComponent,
+      MediaDialogComponent
   ],
     imports: [
         CommonModule,

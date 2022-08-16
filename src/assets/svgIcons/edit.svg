@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="14.9" height="14.9" viewBox="0 0 14.9 14.9">
-  <path id="Path_2413" data-name="Path 2413" d="M13.845,2.81,12.269,4.386H4.577V15.423H15.614V7.731L17.19,6.155V16.212A.788.788,0,0,1,16.4,17H3.788A.788.788,0,0,1,3,16.212V3.6a.788.788,0,0,1,.788-.788Zm2.939-.71L17.9,3.216l-7.247,7.247-1.113,0,0-1.117Z" transform="translate(-3 -2.1)" fill="#4e3d53"/>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.2599 3.60022L5.04985 12.2902C4.73985 12.6202 4.43985 13.2702 4.37985 13.7202L4.00985 16.9602C3.87985 18.1302 4.71985 18.9302 5.87985 18.7302L9.09985 18.1802C9.54985 18.1002 10.1799 17.7702 10.4899 17.4302L18.6999 8.74022C20.1199 7.24022 20.7599 5.53022 18.5499 3.44022C16.3499 1.37022 14.6799 2.10022 13.2599 3.60022Z" stroke="#3E3E3E" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.8901 5.0498C12.3201 7.8098 14.5601 9.9198 17.3401 10.1998" stroke="#3E3E3E" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 22H21" stroke="#3E3E3E" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

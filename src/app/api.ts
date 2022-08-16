@@ -73,7 +73,13 @@ export const API = {
     fetchDetailsWithId : '/api/adminService/fetchworkOrderWithId',
 
     //set completed respose
-    setCompletedResponse : '/api/adminService/setCompletedResponse' 
-  },
+    setCompletedResponse : '/api/adminService/setCompletedResponse' ,
+
+    //approve the employee messagee
+    setIsApprovedTrue : '/api/chat/approveMessageStatus',
+
+    //upload doucment in message model
+    uploadDocToMessageModel : '/api/chat/uploadDocToMessageModel',
+  }
 
 };
