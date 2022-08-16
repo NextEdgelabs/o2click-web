@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { AppService } from 'src/app/app.service';
@@ -17,6 +17,15 @@ import { MediaDialogComponent } from '../../inbox/media-dialog/media-dialog.comp
   styleUrls: ['./order-details.component.scss']
 })
 export class OrderDetailsComponent implements OnInit {
+
+  @ViewChild('audioOption') audioPlayerRef! : ElementRef ;
+
+  onAudioPlay() {
+    // this.audioPlayerRef.nativeElement.play();
+    // console.log("hell")
+    this.istrue =true
+  }
+  istrue :  Boolean = false;
   isLoading: boolean = true;
   isChatBoxOpen: Boolean = false;
   defaultView: Boolean = true;
@@ -179,9 +188,9 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   setServiceStatus(event: any) {
-   
+
     try {
-      let data  = event.value;
+      let data = event.value;
       let URL = '';
       let param = {
         service_Id: this.workDetails._id,
@@ -334,7 +343,11 @@ export class OrderDetailsComponent implements OnInit {
     });
   }
 
-  openApprovalDialog(param:any){
+  openApprovalDialog(data: any) {
+   let param = {
+    messagId : data
+    }
+    console.log(param)
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: param };
     console.log(dialogConfig.data);
@@ -361,14 +374,14 @@ export class OrderDetailsComponent implements OnInit {
     });
   }
 
-  openInsetDocumentDialog(event:any){
+  openInsetDocumentDialog(event: any) {
     let param = {
-      doc:event.target.files[0],
-      workOrderId : this.workOrderId
+      doc: event.target.files[0],
+      workOrderId: this.workOrderId
     }
     console.log(param);
     const dialogConfig = new MatDialogConfig();
-    dialogConfig.data = { source: param};
+    dialogConfig.data = { source: param };
     console.log(dialogConfig.data);
     // dialogConfig.panelClass = 'custom-dialog-container';
     // dialogConfig.width = '75vw';
