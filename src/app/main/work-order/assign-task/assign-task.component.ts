@@ -40,7 +40,7 @@ export class AssignTaskComponent implements OnInit {
       this.Employees = [];
       URL = `${API.domain + API.endPoint.fetchAllEmployees}`;
 
-      this.service.getMethod(URL).then((data1: any) => {
+      this.service.postMethod({}, URL).then((data1: any) => {
         if (data1['success']) {
           console.log(data1);
           if (this.data['employeeId'] != null && this.data['employeeId'] != undefined) {
