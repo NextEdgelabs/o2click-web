@@ -9,7 +9,7 @@ import { AppService } from 'src/app/app.service';
 })
 export class EmployeesListComponent implements OnInit {
 
-  Employees:any=[]
+  Employees: any = []
   constructor(private service: AppService) { }
 
   ngOnInit(): void {
@@ -18,9 +18,9 @@ export class EmployeesListComponent implements OnInit {
 
       URL = `${API.domain + API.endPoint.fetchAllEmployees}`;
 
-      this.service.getMethod(URL).then((data: any) => {
+      this.service.postMethod({ managers: true }, URL).then((data: any) => {
         console.log(data)
-        this.Employees=data.result
+        this.Employees = data.result
       });
 
     } catch (err) {
