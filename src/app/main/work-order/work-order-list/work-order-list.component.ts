@@ -3,6 +3,7 @@ import { ChartDataset, ChartType } from 'chart.js';
 import { AppService } from '../../../app.service';
 import { API } from '../../../api'
 import { Router } from '@angular/router';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-work-order-list',
@@ -12,13 +13,16 @@ import { Router } from '@angular/router';
 export class WorkOrderListComponent implements OnInit {
 
   isLoading: boolean = true;
-  newWorkOrder:any = [];
-  assignedWorkOrder:any = [];
-  inprogressWorkOrder:any = [];
-  overdueWorkOrder:any = [];
-  completedWorkOrder:any =[];
+  newWorkOrder: any = [];
+  assignedWorkOrder: any = [];
+  inprogressWorkOrder: any = [];
+  overdueWorkOrder: any = [];
+  completedWorkOrder: any = [];
+  userDetail: any;
+  constructor(private service: AppService, private route: Router) {
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
 
-  constructor(private service: AppService , private route:Router) {}
+  }
   ngOnInit(): void {
     this.getNewWorkOrder();
     this.getAssignedWorkOrder();
@@ -27,18 +31,20 @@ export class WorkOrderListComponent implements OnInit {
     this.getDueWorkOrder();
   }
 
-  getNewWorkOrder(){
+  getNewWorkOrder() {
     this.isLoading = true;
     try {
       let URL = '';
-      let param ={
-        status : 'Pending'
+      let param = {
+        status: 'Pending'
       }
       URL = `${API.domain + API.endPoint.fetchNewRequest}`;
-
-      this.service.postMethod(param,URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.service.userDetail['accessToken']}`,
+      });
+      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
         console.log(data);
-        this.newWorkOrder=data.result;
+        this.newWorkOrder = data.result;
         this.isLoading = false;
       });
 
@@ -47,18 +53,20 @@ export class WorkOrderListComponent implements OnInit {
       console.log(err);
     }
   }
-  getAssignedWorkOrder(){
+  getAssignedWorkOrder() {
     this.isLoading = true;
     try {
       let URL = '';
-      let param ={
-        status : 'Assigned'
+      let param = {
+        status: 'Assigned'
       }
       URL = `${API.domain + API.endPoint.fetchAssignedRequest}`;
-
-      this.service.postMethod(param,URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.service.userDetail['accessToken']}`,
+      });
+      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
         console.log(data)
-        this.assignedWorkOrder=data.result;
+        this.assignedWorkOrder = data.result;
         this.isLoading = false;
       });
 
@@ -67,18 +75,20 @@ export class WorkOrderListComponent implements OnInit {
       console.log(err)
     }
   }
-  getInprogressWorkOrder(){
+  getInprogressWorkOrder() {
     this.isLoading = true;
     try {
       let URL = '';
-      let param ={
-        status : 'Inprogress'
+      let param = {
+        status: 'Inprogress'
       }
       URL = `${API.domain + API.endPoint.fetchInprogressRequest}`;
-
-      this.service.postMethod(param,URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.service.userDetail['accessToken']}`,
+      });
+      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
         console.log(data);
-        this.inprogressWorkOrder=data.result;
+        this.inprogressWorkOrder = data.result;
         this.isLoading = false;
       });
 
@@ -88,16 +98,18 @@ export class WorkOrderListComponent implements OnInit {
     }
 
   }
-  getDueWorkOrder(){
+  getDueWorkOrder() {
     this.isLoading = true;
     try {
       let URL = '';
-      
+
       URL = `${API.domain + API.endPoint.fetchOverdueRequest}`;
-
-      this.service.getMethod(URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.service.userDetail['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL,httpHeaders).then((data: any) => {
         console.log(data);
-        this.overdueWorkOrder=data.result;
+        this.overdueWorkOrder = data.result;
         this.isLoading = false;
       });
 
@@ -106,18 +118,20 @@ export class WorkOrderListComponent implements OnInit {
       console.log(err);
     }
   }
-  getCompletedWorkOrder(){
+  getCompletedWorkOrder() {
     this.isLoading = true;
     try {
       let URL = '';
-      let param ={
-        status : 'Completed'
+      let param = {
+        status: 'Completed'
       }
       URL = `${API.domain + API.endPoint.fetchCompletedRequest}`;
-
-      this.service.postMethod(param,URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.service.userDetail['accessToken']}`,
+      });
+      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
         console.log(data);
-        this.completedWorkOrder=data.result;
+        this.completedWorkOrder = data.result;
         this.isLoading = false;
       });
 
@@ -126,8 +140,8 @@ export class WorkOrderListComponent implements OnInit {
       console.log(err);
     }
   }
-  goToDetails(data:any){
-     this.route.navigate(['/main/workorders/order-details',{id: data._id}])
+  goToDetails(data: any) {
+    this.route.navigate(['/main/workorders/order-details', { id: data._id }])
   }
 
 
