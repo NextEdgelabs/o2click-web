@@ -26,14 +26,19 @@ export class ServicesEditDetailsComponent implements OnInit {
     let param = {
       _id: this.services._id,
       name: data.name,
-      price:data.price,
+      price : {
+       normal : data.normal,
+       express : data.express
+      }, 
       createdAt: data.createdAt,
       description: data.description,
     }
     console.log(param)
     const URL = `${API.domain + API.endPoint.updateService}`;
     this.service.postMethod(param, URL).then((data: any) => {
-       console.log(data)
+       if(data['success']){
+        this.route.navigate(['/main/services'])
+       }
     });
     form.reset();
 

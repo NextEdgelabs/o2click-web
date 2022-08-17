@@ -105,7 +105,7 @@ export class ResponseUploadFileComponent implements OnInit {
                   let data = result.json();
                   data.then((res) => {
                     if (res['success']) {
-                      this.closeActivityAtDialog.emit({ result: true });
+                      this.closeActivityAtDialog.emit({ result: true , data: res.customerServiceStatus });
 
                      dialogRef.close();
                     }

@@ -7,11 +7,11 @@
         </div>
         <div class="mb-3 container__AddServiceform-2">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Charges (Ex. GST)</label>
-            <input type="number" class="form-control" ngModel name="price" required [(ngModel)]="services.price['normal']">
+            <input type="number" class="form-control" ngModel name="normal" required [(ngModel)]="services.price['normal']">
         </div>
         <div class="mb-3 container__AddServiceform-3">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Express Service Charges</label>
-            <input  class="form-control" type="text" name="createdAt" ngModel required [(ngModel)]="services.price['express']">
+            <input  class="form-control" type="text" name="express" ngModel required [(ngModel)]="services.price['express']">
         </div>
         <div class="mb-3 container__AddServiceform-4">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Created At</label>

@@ -1,0 +1,16 @@
+<div class="display-flex align-items-center justify-content-end">
+    <div class="close-img-div" (click)="close()">
+        <img src="../../../../assets/svgIcons/close.svg" style="height: 1em;" alt="close-image" srcset="">
+    </div>
+</div>
+<div class="caption-div">
+    <div style="width: 90%;">
+        <textarea name="message" id="message" placeholder="Type a message" cols="30" rows="5" class="input-style"
+            [(ngModel)]="editMessage"></textarea>
+    </div>
+    <button *ngIf="isLoading" class="send-btn">
+        <mat-progress-spinner mode="indeterminate" diameter="20" style="margin:0 auto;">
+        </mat-progress-spinner>
+    </button>
+    <button *ngIf="!isLoading" class="send-btn" (click)="editMessageContent()">Edit</button>
+</div>

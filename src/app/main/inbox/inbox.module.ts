@@ -9,12 +9,14 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { InboxMainComponent } from './inbox-main/inbox-main.component';
 import { DropdownComponent } from '../1component/dropdown/dropdown.component';
 import { MediaDialogComponent } from './media-dialog/media-dialog.component';
+import { EditMessageDialogComponent } from './edit-message-dialog/edit-message-dialog.component';
 
 @NgModule({
     declarations: [
 
     InboxMainComponent,
-      MediaDialogComponent
+      MediaDialogComponent,
+      EditMessageDialogComponent
   ],
     imports: [
         CommonModule,

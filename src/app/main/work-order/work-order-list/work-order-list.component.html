@@ -127,6 +127,27 @@
                 </div>
             </mat-tab>
 
+            <!-- stuck workorder list -->
+            <mat-tab label="Stuck">
+                <div class="list">
+                    <div class="list__heading">
+                        <div class="list__heading-1 align">Sr No.</div>
+                        <div class="list__heading-2 align">Name</div>
+                        <div class="list__heading-3 align">Number</div>
+                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
+                        <div class="list__heading-5"></div>
+                    </div>
+                    <div class="listItem">
+                        <div class="list__item" *ngFor="let customer of workOrders">
+                            <div class="align">1</div>
+                            <div class="align"> {{customer.customer.fullName}} </div>
+                            <div class="align"> {{customer.customer.phone}} </div>
+                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
+                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
 
             <!-- Overdue workorders list -->
             <mat-tab label="Overdue">

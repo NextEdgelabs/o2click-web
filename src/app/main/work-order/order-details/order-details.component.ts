@@ -20,17 +20,13 @@ export class OrderDetailsComponent implements OnInit {
 
   @ViewChild('audioOption') audioPlayerRef!: ElementRef;
 
-  onAudioPlay() {
-    // this.audioPlayerRef.nativeElement.play();
-    // console.log("hell")
-    this.istrue = true
-  }
+  
   istrue: Boolean = false;
   isLoading: boolean = true;
   isChatBoxOpen: Boolean = false;
   defaultView: Boolean = true;
   isDocumentViewOpen: Boolean = false;
-
+  customerStatus:any;
   isMessageSendLoading: Boolean = false;
   workDetails: any = [];
   workOrderId: any;
@@ -219,6 +215,7 @@ export class OrderDetailsComponent implements OnInit {
       this.service.getMethod(URL).then((data: any) => {
         if (data['success']) {
           this.workDetails = data.result;
+          this.customerStatus = data.result.customerServiceStatus
           console.log(this.workDetails);
         }
         // this.fetchMessageOfOrderChat();
@@ -330,6 +327,7 @@ export class OrderDetailsComponent implements OnInit {
         console.log(data);
         if (data['success']) {
           this.workDetails.employeeServiceStatus = data['result']['employeeServiceStatus'];
+          this.workDetails.finalResponse =  data['result']['finalResponse'];
           console.log(this.workDetails.employeeServiceStatus);
         }
       })
@@ -353,12 +351,17 @@ export class OrderDetailsComponent implements OnInit {
     let dialogRef = this.matDialog.open(ResponseUploadFileComponent, dialogConfig);
     dialogRef.updatePosition(dialogConfig.position);
     dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result == undefined) {
+        this.customerStatus=this.workDetails.customerServiceStatus;
+
+      }
       if (result != undefined) {
+
       }
     });
     dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
       if (res == null) {
-        return;
+       console.log(res);
       } else {
         console.log(res)
         if (res['result']) {
@@ -434,5 +437,27 @@ export class OrderDetailsComponent implements OnInit {
         }
       }
     });
+  }
+
+  deletedMessage(message: any){
+    try {
+      let URL = '';
+      let param = {
+        messageId: message['_id'],
+      }
+      console.log(param);
+      URL = `${API.domain + API.endPoint.deleteMessage}`;
+      const httpHeaders = new HttpHeaders({
+          Authorization: `Bearer ${this.userDetail['accessToken']}`,
+        });
+      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
+        console.log(data);
+        if (data['success']) {
+          console.log(data)
+        }
+      })
+    } catch (err) {
+      console.log(err);
+    }
   }
 }
