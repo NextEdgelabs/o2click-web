@@ -118,7 +118,8 @@ export class LoginPageComponent implements OnInit {
                 accessControlList: this.service.validUsersDetail['accessControlList']
               })
             );
-            this.route.navigate(['/main/dashboard']);
+            this.service.sidebarOptions[0]['route'];
+            // this.route.navigate(['/main/dashboard']);
             this.showSuccessToaster('Logged in successfully.', 'Success');
           }
           else {

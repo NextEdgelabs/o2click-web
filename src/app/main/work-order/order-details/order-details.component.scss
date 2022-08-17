@@ -770,3 +770,19 @@
     }
 
 }
+
+.img-download {
+    position: absolute;
+    cursor: pointer;
+    top: 5px;
+    right: -25px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    background-color: #dedede;
+    color: #343434;
+    height: 2em;
+    width: 2em;
+    border-radius: 1.5em;
+    padding: 5px;
+}
