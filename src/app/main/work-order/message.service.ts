@@ -26,7 +26,7 @@ export class MessageService implements OnDestroy {
   private stopPolling = new Subject();
   constructor(private http: HttpClient) {
     if (this.workOrderId != null && this.workOrderId != undefined) {
-      this.allMessages$ = timer(1, 2000000000).pipe(
+      this.allMessages$ = timer(1, 2000).pipe(
         switchMap(() =>
           http.get<any>(
             `${API.domain + API.endPoint.fetchMessageOfOrderChat}/${this.workOrderId
@@ -40,7 +40,7 @@ export class MessageService implements OnDestroy {
     }
   }
   getMessageInitially() {
-    this.allMessages$ = timer(1, 2000000000).pipe(
+    this.allMessages$ = timer(1, 2000).pipe(
       switchMap(() =>
         this.http.get<any>(
           `${API.domain + API.endPoint.fetchMessageOfOrderChat}/${this.workOrderId

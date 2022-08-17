@@ -260,7 +260,7 @@
                     </p>
                     <div class="message__approvebtn"
                         *ngIf="message.isApproved === false && message.sentBy !== 'Customer'"
-                        (click)="openApprovalDialog(message._id)">
+                        (click)="openApprovalDialog(message)">
 
                         <img src="../../../../assets/svgIcons/approve.svg" alt="" srcset="">
 

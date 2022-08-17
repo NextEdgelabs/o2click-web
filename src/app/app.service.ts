@@ -236,18 +236,41 @@ export class AppService {
     });
   }
 
-  postMethod(param: any, url: string) {
+  putMethodWithToken(param: any, url: string, httpHeaders: any) {
     return new Promise((resolve) => {
-      this._httpClient.post(url, param).subscribe(
+      this._httpClient.put(url, param, { headers: httpHeaders }).subscribe(
         (data) => resolve(data),
         (err) => resolve(err)
       );
     });
-
   }
   postMethodWithToken(param: any, url: string, httpHeaders: any) {
     return new Promise((resolve) => {
       this._httpClient.post(url, param, { headers: httpHeaders }).subscribe(
+        (data) => resolve(data),
+        (err) => resolve(err)
+      );
+    });
+  }
+  getMethodWithToken(url: string, httpHeaders: any) {
+    return new Promise((resolve) => {
+      this._httpClient.get(url, { headers: httpHeaders }).subscribe(
+        (data) => resolve(data),
+        (err) => resolve(err)
+      );
+    });
+  }
+  putMethod(param: any, url: string) {
+    return new Promise((resolve) => {
+      this._httpClient.put(url, param).subscribe(
+        (data) => resolve(data),
+        (err) => resolve(err)
+      );
+    });
+  }
+  postMethod(param: any, url: string) {
+    return new Promise((resolve) => {
+      this._httpClient.post(url, param).subscribe(
         (data) => resolve(data),
         (err) => resolve(err)
       );
@@ -260,8 +283,8 @@ export class AppService {
         (err) => resolve(err)
       );
     });
-
   }
+
 
   setData(data: any) {
     return this.information = data

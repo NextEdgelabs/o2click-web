@@ -13,8 +13,8 @@ import { HttpHeaders } from '@angular/common/http';
 export class ApprovalConfirmationComponent implements OnInit {
   @Output() closeActivityAtDialog: EventEmitter<any> = new EventEmitter();
   constructor(public dialogRef: MatDialogRef<ApprovalConfirmationComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any, private matDialog: MatDialog,private service: AppService, ) { }
- 
+    @Inject(MAT_DIALOG_DATA) public data: any, private matDialog: MatDialog, private service: AppService,) { }
+
 
   ngOnInit(): void {
     console.log(this.data.source);
@@ -29,12 +29,13 @@ export class ApprovalConfirmationComponent implements OnInit {
       let URL = '';
       URL = `${API.domain + API.endPoint.setIsApprovedTrue}`;
       const httpHeaders = new HttpHeaders({
-          Authorization: `Bearer ${this.service.userDetail['accessToken']}`,
-        });
-        console.log(httpHeaders);
-        this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
+        Authorization: `Bearer ${this.service.userDetail['accessToken']}`,
+      });
+      console.log(httpHeaders);
+      this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
         if (data['success']) {
           console.log(data);
+          this.closeActivityAtDialog.emit({ isApproved: true });
         }
         this.dialogRef.close();
       })
