@@ -4,7 +4,7 @@ import { AppService } from '../../../app.service';
 import { API } from '../../../api'
 import { Router } from '@angular/router';
 import { HttpHeaders } from '@angular/common/http';
-import { HttpHeaders } from '@angular/common/http';
+
 
 @Component({
   selector: 'app-work-order-list',
@@ -147,14 +147,11 @@ export class WorkOrderListComponent implements OnInit {
       let param = {
         status: Currentstatus
       }
-      const httpHeaders = new HttpHeaders({
-        Authorization: `Bearer ${this.service.userDetail['accessToken']}`,
-      });
       URL = `${API.domain + API.endPoint.fetchWorkOrders}`;333 
       const httpHeaders = new HttpHeaders({
           Authorization: `Bearer ${this.userDetail['accessToken']}`,
         });
-      this.service.postMethodWithTokenWithToken(param,  URL,httpHeaders,  httpHeaders).then((data: any) => {
+      this.service.postMethodWithToken(param,  URL,httpHeaders).then((data: any) => {
         console.log(data);
         this.workOrders = data.result;
         this.isLoading = false;
