@@ -56,11 +56,11 @@
         </div>
     </div>
     <div class="container__bottom">
-        <mat-tab-group mat-align-tabs="start" animationDuration="0ms">
+        <mat-tab-group mat-align-tabs="start" animationDuration="0ms" (selectedTabChange)="Onchange($event)">
 
             <!-- new workorders list -->
 
-            <mat-tab class="tab" label="New">
+            <mat-tab class="tab" label="New" >
                 <div class="list">
                     <div class="list__heading">
                         <div class="list__heading-1 align">Sr No.</div>
@@ -70,7 +70,7 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div class="listItem">
-                        <div class="list__item" *ngFor="let customer of newWorkOrder">
+                        <div class="list__item" *ngFor="let customer of workOrders">
                             <div class="align">1</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
@@ -93,7 +93,7 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div class="listItem">
-                        <div class="list__item" *ngFor="let customer of assignedWorkOrder">
+                        <div class="list__item" *ngFor="let customer of workOrders">
                             <div class="align">1</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
@@ -116,7 +116,7 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div class="listItem">
-                        <div class="list__item" *ngFor="let customer of inprogressWorkOrder">
+                        <div class="list__item" *ngFor="let customer of workOrders">
                             <div class="align">1</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
@@ -139,7 +139,7 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div class="listItem">
-                        <div class="list__item" *ngFor="let customer of overdueWorkOrder">
+                        <div class="list__item" *ngFor="let customer of workOrders">
                             <div class="align">1</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
@@ -163,7 +163,7 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div class="listItem">
-                        <div class="list__item" *ngFor="let customer of completedWorkOrder">
+                        <div class="list__item" *ngFor="let customer of workOrders">
                             <div class="align">1</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>

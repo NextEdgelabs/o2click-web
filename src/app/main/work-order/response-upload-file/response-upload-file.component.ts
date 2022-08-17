@@ -41,7 +41,7 @@ export class ResponseUploadFileComponent implements OnInit {
   }
 
   displayAttachedFile(event: any) {
-    //this.selectedFileContent = event.target.files;
+    this.selectedFileContent = event.target.files;
     this.selectedFileContent1st = event.target.files[0];
     console.log(this.selectedFileContent1st);
     this.selectedFileContentName = this.selectedFileContent1st['name'];
@@ -78,16 +78,16 @@ export class ResponseUploadFileComponent implements OnInit {
         if (res['yes']) {
           //API call
           var formdata = new FormData();
-          // formdata.set('fileContent', this.selectedFileContent);
+          
 
           if (this.selectedFileContent.length > 0) {
             for (let index = 0; index < this.selectedFileContent.length; index++) {
               const element = this.selectedFileContent[index];
               formdata.set(`fileContent-${index + 1}`, element);
+              console.log(element)
             }
-
-          }
-
+         }
+          
           formdata.set('text', this.text);
           formdata.set('workOrderId', this.data.source)
 

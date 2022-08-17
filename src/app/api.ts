@@ -1,26 +1,29 @@
 
 
 export const API = {
-  // domain: 'http://localhost:7200', //DEV
-  domain: 'http://3.109.198.135:7200', //Prod
+   domain: 'http://localhost:7200', //DEV
+  //domain: 'http://3.109.198.135:7200', //Prod
 
   endPoint: {
     //TEMPLATES
     // fetchAllRequest: '/api/adminService/fetchAllRequest',
-    // fetch new request
-    fetchNewRequest: '/api/adminService/fetchNewRequest',
+    // // fetch new request
+    // fetchNewRequest: '/api/adminService/fetchNewRequest',
 
-    // fetch Assigned request
-    fetchAssignedRequest: '/api/adminService/fetchAssignedRequest',
+    // // fetch Assigned request
+    // fetchAssignedRequest: '/api/adminService/fetchAssignedRequest',
 
-    // fetch Inprogress request
-    fetchInprogressRequest: '/api/adminService/fetchInprogressRequest',
+    // // fetch Inprogress request
+    // fetchInprogressRequest: '/api/adminService/fetchInprogressRequest',
 
-    // fetch Overdue request
-    fetchOverdueRequest: '/api/adminService/fetchOverdueRequest',
+    // // fetch Overdue request
+    // fetchOverdueRequest: '/api/adminService/fetchOverdueRequest',
 
-    // fetch Completed request
-    fetchCompletedRequest: '/api/adminService/fetchCompletedRequest',
+    // // fetch Completed request
+    // fetchCompletedRequest: '/api/adminService/fetchCompletedRequest',
+
+    //fetch work order
+    fetchWorkOrders: '/api/adminService/fetchWorkOrders',
 
     // fetch Chat APIs
     createNewMessage: '/api/chat/createNewMessage',
