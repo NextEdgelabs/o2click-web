@@ -187,10 +187,10 @@ export class OrderDetailsComponent implements OnInit {
     });
   }
 
-  setServiceStatus(event: any) {
+  setServiceStatus(status: any) {
 
     try {
-      let data = event.value;
+      let data = status.value;
       let URL = '';
       let param = {
         service_Id: this.workDetails._id,
@@ -316,7 +316,33 @@ export class OrderDetailsComponent implements OnInit {
     return;
   }
 
+  setServiceStatusCompleted(status: any) {
+
+    try {
+      let URL = '';
+      let param = {
+        service_Id: this.workDetails._id,
+        status: status
+      }
+      console.log(param);
+      URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
+      this.service.postMethod(param, URL).then((data: any) => {
+        console.log(data);
+        if (data['success']) {
+          this.workDetails.employeeServiceStatus = data['result']['employeeServiceStatus'];
+          console.log(this.workDetails.employeeServiceStatus);
+        }
+      })
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
   openDialog() {
+    let param = {
+      workOrderId: this.workOrderId,
+      Status : 'Completed'
+    }
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: this.workOrderId };
     console.log(dialogConfig.data);
@@ -336,8 +362,9 @@ export class OrderDetailsComponent implements OnInit {
       } else {
         console.log(res)
         if (res['result']) {
-          var status = "Completed"
-          this.setServiceStatus(status);
+          console.log("hello",res['result'])
+          var status = 'Completed';
+          this.setServiceStatusCompleted(status)
         }
       }
     });
@@ -399,8 +426,6 @@ export class OrderDetailsComponent implements OnInit {
       } else {
         console.log(res)
         if (res['result']) {
-          var status = "Completed"
-          this.setServiceStatus(status);
         }
       }
     });

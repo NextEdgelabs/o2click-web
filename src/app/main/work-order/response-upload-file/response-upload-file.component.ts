@@ -58,7 +58,7 @@ export class ResponseUploadFileComponent implements OnInit {
     this.dialogRef.close();
     this.closeActivityAtDialog.emit({ yes: true });
     const dialogConfig = new MatDialogConfig();
-    dialogConfig.data = {};
+    dialogConfig.data = {source: this.data.source};
     console.log(dialogConfig.data);
     dialogConfig.panelClass = 'custom-dialog-container';
     dialogConfig.width = '66.8rem';

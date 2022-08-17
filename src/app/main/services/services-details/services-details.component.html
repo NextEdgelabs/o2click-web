@@ -9,13 +9,17 @@
         
         <div class="mb-3 container__AddServiceform-2">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Charges (Ex. GST)</label>
-            <div  class="form-control"><p style="padding: 1rem;">{{services.price}}</p></div>
+            <div  class="form-control"><p style="padding: 1rem;">{{services.price['normal']}}</p></div>
         </div>
         <div class="mb-3 container__AddServiceform-3">
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Express Service Charges</label>
+            <div  class="form-control"><p style="padding: 1rem;">{{services.price['express']}}</p></div>
+        </div>
+        <div class="mb-3 container__AddServiceform-4">
             <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Created At</label>
             <div  class="form-control"><p style="padding: 1rem;">{{services.createdAt | date}}</p></div>
         </div>
-        <div class="mb-3 container__AddServiceform-4">
+        <div class="mb-3 container__AddServiceform-5">
             <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Add Desciption</label>
             <div style="height: 8rem;"  class="form-control"><p style="padding: 1rem;">{{services.description}}</p></div>
         </div>

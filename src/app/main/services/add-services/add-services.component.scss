@@ -33,7 +33,11 @@
   
       &-3 {
         grid-row: 3;
-        grid-column: 1/-1;
+        grid-column: 1/6;
+      }
+      &-4 {
+        grid-row: 3;
+        grid-column: 6/-1;
       }
   
   

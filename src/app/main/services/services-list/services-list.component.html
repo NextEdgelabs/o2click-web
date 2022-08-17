@@ -25,7 +25,7 @@
                 <div class="list__items" *ngFor="let service of services">
                     <div class="align">1</div>
                     <div class="align list__items-2">{{service.name}}</div>
-                    <div class="align list__items-3">{{service.price}}</div>
+                    <div class="align list__items-3">{{service.price['normal']}}</div>
                     <div class="align list__items-4">{{service.createdAt | date}}</div>
                     <button class="align btn list__items-5" (click)="goToDetails(service)">Details</button>
                 </div>

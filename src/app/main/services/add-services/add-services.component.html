@@ -11,7 +11,11 @@
         </div>
         <div class="mb-3 container__AddServiceform-3">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Charges (Ex. GST)</label>
-            <input type="number" class="form-control" ngModel name="price" required>
+            <input type="number" class="form-control" ngModel name="normal" required>
+        </div>
+        <div class="mb-3 container__AddServiceform-4">
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Express Service Charges Charges</label>
+            <input type="number" class="form-control" ngModel name="express" required>
         </div>
         <div class="align">
             <button type="submit" class="container__AddServiceform--btn-1" [disabled]="f.invalid">Save</button>

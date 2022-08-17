@@ -7,14 +7,18 @@
         </div>
         <div class="mb-3 container__AddServiceform-2">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Charges (Ex. GST)</label>
-            <input type="number" class="form-control" ngModel name="price" required [(ngModel)]="services.price">
+            <input type="number" class="form-control" ngModel name="price" required [(ngModel)]="services.price['normal']">
         </div>
         <div class="mb-3 container__AddServiceform-3">
-            <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Created At</label>
-            <input  class="form-control" type="text" name="createdAt" ngModel required [ngModel]="services.createdAt | date">
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Express Service Charges</label>
+            <input  class="form-control" type="text" name="createdAt" ngModel required [(ngModel)]="services.price['express']">
         </div>
         <div class="mb-3 container__AddServiceform-4">
-            <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Add Description</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Created At</label>
+            <input  class="form-control" type="text" name="createdAt" ngModel required [ngModel]="services.createdAt | date">
+        </div>
+        <div class="mb-3 container__AddServiceform-5">
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Description</label>
             <input style="height: 8rem; align-self: start;" type="text" class="form-control" ngModel name="description" required [(ngModel)]="services.description">
         </div>
        
