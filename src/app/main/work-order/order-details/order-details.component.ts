@@ -343,9 +343,9 @@ export class OrderDetailsComponent implements OnInit {
     });
   }
 
-  openApprovalDialog(data: any) {
+  openApprovalDialog(message: any) {
     let param = {
-      messagId: data
+      messageId: message._id
     }
     console.log(param)
     const dialogConfig = new MatDialogConfig();
@@ -366,9 +366,8 @@ export class OrderDetailsComponent implements OnInit {
         return;
       } else {
         console.log(res)
-        if (res['result']) {
-          var status = "Completed"
-          this.setServiceStatus(status);
+        if (res['isApproved']) {
+          message.isApproved=true;
         }
       }
     });
@@ -405,8 +404,8 @@ export class OrderDetailsComponent implements OnInit {
       } else {
         console.log(res)
         if (res['result']) {
-          var status = "Completed"
-          this.setServiceStatus(status);
+          // var status = "Completed"
+          // this.setServiceStatus(status);
         }
       }
     });
