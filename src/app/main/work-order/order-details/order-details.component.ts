@@ -18,14 +18,14 @@ import { MediaDialogComponent } from '../../inbox/media-dialog/media-dialog.comp
 })
 export class OrderDetailsComponent implements OnInit {
 
-  @ViewChild('audioOption') audioPlayerRef! : ElementRef ;
+  @ViewChild('audioOption') audioPlayerRef!: ElementRef;
 
   onAudioPlay() {
     // this.audioPlayerRef.nativeElement.play();
     // console.log("hell")
-    this.istrue =true
+    this.istrue = true
   }
-  istrue :  Boolean = false;
+  istrue: Boolean = false;
   isLoading: boolean = true;
   isChatBoxOpen: Boolean = false;
   defaultView: Boolean = true;
@@ -344,8 +344,8 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   openApprovalDialog(data: any) {
-   let param = {
-    messagId : data
+    let param = {
+      messagId: data
     }
     console.log(param)
     const dialogConfig = new MatDialogConfig();
@@ -373,7 +373,13 @@ export class OrderDetailsComponent implements OnInit {
       }
     });
   }
-
+  downloadImage(url: any) {
+    window.open(url);
+  }
+  getFileExtension(url: string) {
+    let urlChunk = url.split('.');
+    return urlChunk[urlChunk.length - 1];
+  }
   openInsetDocumentDialog(event: any) {
     let param = {
       doc: event.target.files[0],
