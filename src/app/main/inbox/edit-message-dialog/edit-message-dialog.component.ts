@@ -1,4 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { HttpHeaders } from '@angular/common/http';
+import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { AppService } from 'src/app/app.service';
+import { API } from '../../../api'
 
 @Component({
   selector: 'app-edit-message-dialog',
@@ -7,15 +11,46 @@ import { Component, OnInit } from '@angular/core';
 })
 export class EditMessageDialogComponent implements OnInit {
   editMessage:any;
-  isLoading:Boolean = false
-  constructor() { }
+  userDetail:any;
+  isLoading:Boolean = false;
+  @Output() closeActivityAtDialog: EventEmitter<any> = new EventEmitter();
+  constructor( public dialogRef: MatDialogRef<EditMessageDialogComponent>,
+    public service: AppService,
+    public appService: AppService,
+
+    @Inject(MAT_DIALOG_DATA) public data: any,) { 
+      this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+    }
 
   ngOnInit(): void {
+    console.log(this.data['source'])
+    this.editMessage = this.data['source']['content']['text']
+  }
+
+  close(){
+    this.dialogRef.close();
+    this.closeActivityAtDialog.emit(null);
   }
   editMessageContent(){
-
-  }
-  close(){
-
+    try {
+      let URL = '';
+      let param = {
+        messageId: this.data['source']['_id'],
+        text : this.editMessage
+      }
+      console.log(param);
+      URL = `${API.domain + API.endPoint.editMessage}`;
+      const httpHeaders = new HttpHeaders({
+          Authorization: `Bearer ${this.userDetail['accessToken']}`,
+        });
+      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
+        console.log(data);
+        if (data['success']) {
+          console.log(data)
+        }
+      })
+    } catch (err) {
+      console.log(err);
+    }
   }
 }

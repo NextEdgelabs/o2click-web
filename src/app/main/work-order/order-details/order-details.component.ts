@@ -10,6 +10,7 @@ import { Observable } from 'rxjs';
 import { MessageInfo, MessageService } from '../message.service';
 import { ApprovalConfirmationComponent } from '../approval-confirmation/approval-confirmation.component';
 import { MediaDialogComponent } from '../../inbox/media-dialog/media-dialog.component';
+import { EditMessageDialogComponent } from '../../inbox/edit-message-dialog/edit-message-dialog.component';
 
 @Component({
   selector: 'app-order-details',
@@ -402,6 +403,28 @@ export class OrderDetailsComponent implements OnInit {
       }
     });
   }
+  openEditDialog(message: any ){
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = { source: message };
+    console.log(dialogConfig.data);
+    let dialogRef = this.matDialog.open(EditMessageDialogComponent, dialogConfig);
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
+      if (res == null) {
+        return;
+      } else {
+        console.log(res)
+        if (res['isApproved']) {
+          message.isApproved=true;
+        }
+      }
+    });
+  }
+
   downloadImage(url: any) {
     window.open(url);
   }

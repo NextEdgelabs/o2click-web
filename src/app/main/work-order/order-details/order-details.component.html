@@ -267,7 +267,8 @@
                     </div>
                     <div class="message__editbtn"
                         [ngStyle]="{'justify-self':message.isApproved === true?  'start': 'end'}"
-                        *ngIf="message.sentBy !== 'Customer' && message.sentBy == 'Employee'  && message['isDeleted'] != true">
+                        *ngIf="message.sentBy !== 'Customer' && message.sentBy == 'Employee'  && message['isDeleted'] != true"
+                        (click)="openEditDialog(message)">
 
                         <img src="../../../../assets/svgIcons/edit.svg" alt="" srcset="">
 

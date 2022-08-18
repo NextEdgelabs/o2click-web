@@ -29,6 +29,7 @@ export const API = {
     createNewMessage: '/api/chat/createNewMessage',
     fetchMessageOfOrderChat: '/api/chat/fetchMessageOfOrderChat',
     approveMessageStatus: '/api/chat/approveMessageStatus',
+    editMessage: '/api/chat/editMessage',
     deleteMessage: '/api/chat/deleteMessage',
 
 
