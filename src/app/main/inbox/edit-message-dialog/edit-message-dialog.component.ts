@@ -36,9 +36,10 @@ export class EditMessageDialogComponent implements OnInit {
       let URL = '';
       let param = {
         messageId: this.data['source']['_id'],
-        text : this.editMessage
+        text : this.editMessage,
+        type : this.data['source']['content']['type']
       }
-      console.log(param);
+
       URL = `${API.domain + API.endPoint.editMessage}`;
       const httpHeaders = new HttpHeaders({
           Authorization: `Bearer ${this.userDetail['accessToken']}`,
@@ -46,7 +47,10 @@ export class EditMessageDialogComponent implements OnInit {
       this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
         console.log(data);
         if (data['success']) {
-          console.log(data)
+          this.editMessage = data['result']['content']['text'] 
+          console.log(this.editMessage)
+          this.dialogRef.close();
+          this.closeActivityAtDialog.emit(null);
         }
       })
     } catch (err) {
