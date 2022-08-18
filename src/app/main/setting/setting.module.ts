@@ -9,6 +9,7 @@ import { SettingMainComponent } from './setting-main/setting-main.component';
 
 import { RouterModule } from '@angular/router';
 import { SettingRoutingModule } from './setting-routing.module';
+import { ConfigurationComponent } from './configuration/configuration.component';
 
 
 
@@ -17,6 +18,7 @@ import { SettingRoutingModule } from './setting-routing.module';
 
 
         SettingMainComponent,
+            ConfigurationComponent,
         
     ],
     imports: [

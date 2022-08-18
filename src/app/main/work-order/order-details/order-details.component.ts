@@ -32,6 +32,11 @@ export class OrderDetailsComponent implements OnInit {
   workDetails: any = [];
   workOrderId: any;
   textMessage: string = '';
+  selectedFileContent: any = [];
+  selectedFileContent1st: any = null;
+  selectedFileContentName: any = null;
+  selectedFileContentExtension: any = null;
+  defaultFileContent: any;
   // listOfMessages: any = [
   //   {
   //     type: 'text',
@@ -208,6 +213,8 @@ export class OrderDetailsComponent implements OnInit {
     }
   }
 
+  
+
   getDetails() {
     this.isLoading = true;
     try {
@@ -218,6 +225,10 @@ export class OrderDetailsComponent implements OnInit {
           this.workDetails = data.result;
           this.customerStatus = data.result.customerServiceStatus
           console.log(this.workDetails);
+          this.selectedFileContent =data.result['documents'][0]
+          console.log(this.selectedFileContent)
+          this.selectedFileContentExtension = String(this.selectedFileContent['name']).split('.')[String(this.selectedFileContent['name']).split('.').length - 1];
+          console.log(this.selectedFileContentExtension)
         }
         // this.fetchMessageOfOrderChat();
         this.isLoading = false;

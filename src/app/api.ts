@@ -84,6 +84,12 @@ export const API = {
 
     //upload doucment in message model
     uploadDocToMessageModel: '/api/chat/uploadDocToMessageModel',
+    
+    //fetch adminconfig info
+    fetchConfig : '/api/adminConfig/fetchConfigInfo',
+
+    //update admin config info
+    updateConfig : '/api/adminConfig/updateConfigInfo'
   }
 
 };

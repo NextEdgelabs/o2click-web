@@ -1,0 +1,25 @@
+<div class="box">
+    <form class="box__form" #f="ngForm" (ngSubmit)="onSubmit(f)">
+
+        <h2 style="margin-bottom: 3rem;">Configuration</h2>
+        <div class="mb-3 box__form-1">
+            <label style="font-size: 1.3rem; color: #3E3E3E;" for="exampleInputEMail">Razorpay Key ID</label>
+            <div *ngIf="updateNotClicked" class="form-control" style="padding:.8rem">{{razorpay[0]['value']}}</div>
+            <input *ngIf="isUpdateClicked" type="email" class="form-control" ngModel name="id" required
+                [(ngModel)]="razorpay[0]['value']">
+        </div>
+        <div class="mb-3 box__form-2">
+            <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">GST Charges (%)</label>
+            <div *ngIf="updateNotClicked" class="form-control" style="padding:.8rem">{{tax[0]['value']}}</div>
+            <input *ngIf="isUpdateClicked" type="email" class="form-control" ngModel name="gst" required
+                [(ngModel)]="tax[0]['value']">
+        </div>
+
+        <div class="align">
+            <button *ngIf="updateNotClicked" type="button" (click)="update()" class="box__form--btn-1">Update
+                Profile</button>
+            <button *ngIf="!updateNotClicked" type="submit"  class="box__form--btn-1">save</button>
+            <button *ngIf="!updateNotClicked" type="button" (click)="cancel()" class="box__form--btn-1">cancel</button>
+        </div>
+    </form>
+</div>

@@ -39,18 +39,18 @@
                     <path d="M7.99609 8V11.3333" stroke="#ACACB4" stroke-width="1.5" stroke-linecap="round"
                         stroke-linejoin="round" />
                 </svg>
-                <p>{{workDetails.employeeServiceStatus}}</p>
+                <p [ngStyle]="{'color':customerStatus === 'Completed'? '#10B981':''}">{{workDetails.employeeServiceStatus}}</p>
             </div>
             <div class="row1-item2">
                 <img src="../../../../assets/svgIcons/messageIcon.svg" (click)="OpenChatBox()" alt="" srcset="">
             </div>
             <button *ngIf="workDetails.employeeServiceStatus == 'Pending'" class="row1-item3">New</button>
-            <mat-form-field class="row1-item3" *ngIf="workDetails.employeeServiceStatus != 'Pending'">
+            <mat-form-field class="row1-item3" *ngIf="workDetails.employeeServiceStatus != 'Pending'" [ngStyle]="{'border':customerStatus === 'Completed'? '1px solid #10B981':''}">
                 <!-- <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Update Status</label> -->
                 <mat-select ngModel name="status" #val [(ngModel)]="customerStatus" >
                     <mat-option value="Inprogress" (click)="setServiceStatus(val)">Inprogress</mat-option>
                     <mat-option value="Stuck" (click)="setServiceStatus(val)">Stuck</mat-option>
-                    <mat-option value="Completed" (click)="openDialog()">Complete</mat-option>
+                    <mat-option value="Completed" (click)="openDialog()">Completed</mat-option>
                 </mat-select>
             </mat-form-field>
 
@@ -169,9 +169,14 @@
             <img src="../../../../assets/svgIcons/backArrow.svg" alt="" srcset="" (click)="closeDocumentView()">
             <p>Document</p>
         </div>
-        <div class="img_box">
-            <img [src]="workDetails.finalResponse.documents[0].fileUrl" alt="" srcset="">
+        <div class="img_box"  *ngIf="selectedFileContentExtension=='png' || selectedFileContentExtension=='jpg' 
+        || selectedFileContentExtension=='jpeg' ||selectedFileContentExtension=='svg'">
+            <img [src]="workDetails.finalResponse.documents['fileUrl']" alt="" srcset="">
         </div>
+        <div class="img_box" *ngIf="selectedFileContentExtension == 'pdf'">
+            <img src="../../../../assets/svgIcons/pdf.svg" alt="" srcset="">
+        </div>
+        
     </div>
 
     <div *ngIf="isChatBoxOpen" class="container__chatBoxRight">
