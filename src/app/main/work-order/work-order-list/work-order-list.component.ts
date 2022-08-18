@@ -21,7 +21,7 @@ export class WorkOrderListComponent implements OnInit {
   overdueWorkOrder: any = [];
   completedWorkOrder: any = [];
   userDetail: any;
-  constructor(private service: AppService, private route: Router) { 
+  constructor(private service: AppService, private route: Router) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
   ngOnInit(): void {
@@ -133,25 +133,29 @@ export class WorkOrderListComponent implements OnInit {
     this.getNewWorkOrder(event)
   }
 
-  getNewWorkOrder(event:any)  {
+  getNewWorkOrder(event: any) {
     this.isLoading = true;
     try {
       let URL = '';
-    
+
       if (this.tabStatus == '') {
-        var Currentstatus:any = 'Pending'
+        var Currentstatus: any = 'Pending'
+
+      } else if (this.tabStatus == 'New') {
+        var Currentstatus: any = 'Pending'
+
       } else {
-        var Currentstatus:any = event.tab['textLabel'];
+        var Currentstatus: any = event.tab['textLabel'];
       }
       console.log(this.tabStatus)
       let param = {
         status: Currentstatus
       }
-      URL = `${API.domain + API.endPoint.fetchWorkOrders}`;333 
+      URL = `${API.domain + API.endPoint.fetchWorkOrders}`; 333
       const httpHeaders = new HttpHeaders({
-          Authorization: `Bearer ${this.userDetail['accessToken']}`,
-        });
-      this.service.postMethodWithToken(param,  URL,httpHeaders).then((data: any) => {
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
         console.log(data);
         this.workOrders = data.result;
         this.isLoading = false;
