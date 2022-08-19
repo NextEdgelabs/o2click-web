@@ -1,8 +1,8 @@
 
 
 export const API = {
-  // domain: 'http://localhost:7200', //DEV
-  domain: 'http://3.109.198.135:7200', //Prod
+  domain: 'http://localhost:7200', //DEV
+  // domain: 'http://3.109.198.135:7200', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -46,6 +46,12 @@ export const API = {
     //adding employee
     addEmployee: '/api/adminEmployee/addEmployee',
 
+    //fetch employee details with respect to their id
+    fetchEmployeeDetailsWithId: '/api/adminEmployee/fetchEmployeeDetailsWithId',
+
+    //employee details updation
+    updateEmployeeDetails: '/api/adminEmployee/updateEmployeeDetails',
+
     //fetch All Services
     fetchAllServices: '/api/adminOurService/fetchAllServices',
 
@@ -73,7 +79,7 @@ export const API = {
     //Set Final status of service
     setFinalServiceStatus: '/api/adminService/setFinalServiceStatus',
 
-    //fetch details with respect to their id
+    //fetch workorder details with respect to their id
     fetchDetailsWithId: '/api/adminService/fetchworkOrderWithId',
 
     //set completed respose
@@ -84,12 +90,12 @@ export const API = {
 
     //upload doucment in message model
     uploadDocToMessageModel: '/api/chat/uploadDocToMessageModel',
-    
+
     //fetch adminconfig info
-    fetchConfig : '/api/adminConfig/fetchConfigInfo',
+    fetchConfig: '/api/adminConfig/fetchConfigInfo',
 
     //update admin config info
-    updateConfig : '/api/adminConfig/updateConfigInfo'
+    updateConfig: '/api/adminConfig/updateConfigInfo'
   }
 
 };

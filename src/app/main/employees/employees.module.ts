@@ -8,11 +8,15 @@ import { EmployeesListComponent } from './employees-list/employees-list.componen
 import { AddEmployeesComponent } from './add-employees/add-employees.component';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { EmployeesDetailsComponent } from './employees-details/employees-details.component';
+import { EditEmployeeDetailsComponent } from './edit-employee-details/edit-employee-details.component';
 
 @NgModule({
     declarations: [
         EmployeesListComponent,
         AddEmployeesComponent,
+        EmployeesDetailsComponent,
+        EditEmployeeDetailsComponent,
     ],
     imports: [
         CommonModule,

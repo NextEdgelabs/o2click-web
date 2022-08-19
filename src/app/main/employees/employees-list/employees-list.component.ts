@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { API } from '../../../api';
 import { AppService } from 'src/app/app.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-employees-list',
@@ -10,7 +11,7 @@ import { AppService } from 'src/app/app.service';
 export class EmployeesListComponent implements OnInit {
 
   Employees: any = []
-  constructor(private service: AppService) { }
+  constructor(private service: AppService, private route :Router) { }
 
   ngOnInit(): void {
     try {
@@ -26,6 +27,10 @@ export class EmployeesListComponent implements OnInit {
     } catch (err) {
       console.log(err)
     }
+  }
+
+  goToDetails(data: any){
+    this.route.navigate(['main/employees/employees-details', { id: data._id }])
   }
 
 }

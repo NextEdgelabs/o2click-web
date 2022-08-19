@@ -60,7 +60,7 @@ export class ConfigurationComponent implements OnInit {
       let param = {
         razorpay_id: this.razorpay[0]['_id'],
         tax_id: this.tax[0]['_id'],
-        tax: form.value.gst,
+        tax: parseInt(form.value.gst),
         id: form.value.id
       }
       URL = `${API.domain + API.endPoint.updateConfig}`;
