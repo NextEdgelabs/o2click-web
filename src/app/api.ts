@@ -52,6 +52,9 @@ export const API = {
     //employee details updation
     updateEmployeeDetails: '/api/adminEmployee/updateEmployeeDetails',
 
+    // fetch work order details with respect to employeee id
+    fetchOrderWithEmployeeId: '/api/adminEmployee/fetchOrderWithEmployeeId',
+
     //fetch All Services
     fetchAllServices: '/api/adminOurService/fetchAllServices',
 
@@ -95,7 +98,13 @@ export const API = {
     fetchConfig: '/api/adminConfig/fetchConfigInfo',
 
     //update admin config info
-    updateConfig: '/api/adminConfig/updateConfigInfo'
+    updateConfig: '/api/adminConfig/updateConfigInfo',
+
+    //fetch all Transaction
+    fetchAllTransaction: '/api/adminTransaction/fetchAllTransaction',
+
+    //fetch transaction details with respect to id
+    fetchTransactionDetailsWithId : '/api/adminTransaction/fetchTransactionDetailsWithId'
   }
 
 };

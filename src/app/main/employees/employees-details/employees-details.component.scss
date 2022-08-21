@@ -101,7 +101,7 @@
             justify-self: start;
             align-self: center;
             color: #5E5E5E;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 500;
         }
 
@@ -110,10 +110,9 @@
             align-self: center;
             line-height: 2rem;
             color: #3E3E3E;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 500;
         }
-
 
     }
 
@@ -130,24 +129,120 @@
             background-color: white;
             box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
             border-radius: .5rem;
-            padding: 1rem;
-            
+            //padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: 6rem 4rem max-content;
+
+            h2 {
+                grid-column: 1/-1;
+                align-self: center;
+                padding: 1rem;
+            }
+
+            &-header {
+                grid-column: 1/-1;
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                padding: 1rem;
+                background-color: #F8F9FD;
+                ;
+
+                .typo {
+                    justify-self: center;
+                    align-self: center;
+                    line-height: 2rem;
+                    color: #3E3E3E;
+                    font-size: 1.5rem;
+                    font-weight: 600;
+                }
+
+            }
+
+            .list {
+                grid-column: 1/-1;
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                padding: 1rem;
+                overflow: scroll;
+                height: 24vh;
+
+                .listItem {
+                    grid-column: 1/-1;
+                    Display: grid;
+                    grid-template-columns: repeat(6, 1fr);
+                    row-gap: .5rem;
+                    padding:1.2rem;
+                    grid-template-rows: max-content min-content;
+
+                    .typo2 {
+                        justify-self: center;
+                        align-self: center;
+                        line-height: 2rem;
+                        color: #3E3E3E;
+                        font-size: 1.3rem;
+                        font-weight: 500;
+                    }
+
+                    .line {
+                        border: 1px solid #D9D9D9;
+                        border-radius: 5px;
+                        margin: 0 2rem;
+                        grid-row: 2;
+                        grid-column: 1/-1;
+                    }
+                }
+            }
+
         }
+
         &-2 {
             grid-row: 5/-1;
             background-color: white;
             box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
             border-radius: .5rem;
-            padding: 1rem;
+            padding: 2rem;
+            overflow: scroll;
             display: grid;
             grid-template-rows: 3rem max-content;
 
-            
-        .Number {
-            display: grid;
-            grid-template-columns: 12rem 1fr;
-            padding: 1rem;
-        }
+        
+            .Number {
+                display: grid;
+                grid-template-columns: 15rem 1fr;
+                padding: 1rem;
+                column-gap: 1rem;
+            }
+
+            .para1 {
+                justify-self: start;
+                align-self: center;
+                color: #5E5E5E;
+                font-size: 1.3rem;
+                font-weight: 500;
+            }
+
+            .para2 {
+                justify-self: start;
+                align-self: center;
+                border-radius: 5px;
+                padding: .5rem;
+                line-height: 2rem;
+                color: #3E3E3E;
+                font-size: 1.3rem;
+                width: 100%;
+                font-weight: 500;
+                background-color: #F8F9FD;
+            }
+             .btn {
+                grid-column: 7/-1;
+                background-color: #3F4567;
+                border-radius: .8rem;
+                color: white;
+                border: none;
+                width: 10.3rem;
+                height: 3.8rem;
+            }
 
         }
 

@@ -85,7 +85,13 @@ const routes: Routes = [
 
   {
     path:'transaction',
-    component:TransactionComponent
+    component:TransactionComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./transaction/transaction.module').then(m => m.TransactionModule)
+      },
+    ],
   },
   {
     path:'banner',

@@ -1,0 +1,45 @@
+<div class="container">
+    <div class="container__Transaction">
+        <div class="list">
+            <div class="header">
+                <h1>Transaction</h1>
+
+                <svg style="align-self: center;     justify-self: end; grid-column: 8/9;  height: 4rem; width: 4rem;"
+                    width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="50" height="50" rx="8" fill="#FA7C59" />
+                    <path
+                        d="M16.75 12.625H33.25C34.625 12.625 35.75 13.75 35.75 15.125V17.875C35.75 18.875 35.125 20.125 34.5 20.75L29.125 25.5C28.375 26.125 27.875 27.375 27.875 28.375V33.75C27.875 34.5 27.375 35.5 26.75 35.875L25 37C23.375 38 21.125 36.875 21.125 34.875V28.25C21.125 27.375 20.625 26.25 20.125 25.625L15.375 20.625C14.75 20 14.25 18.875 14.25 18.125V15.25C14.25 13.75 15.375 12.625 16.75 12.625Z"
+                        stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="list__heading">
+                <div class="list__heading-1 align">Transaction ID</div>
+                <div class="list__heading-2 align">Service</div>
+                <div class="list__heading-3 align">from/To</div>
+                <div class="list__heading-4 align">Amount</div>
+                <div class="list__heading-5 align">Date</div>
+                <div class="list__heading-6 align">Status</div>
+                <div class="list__heading-7 align"></div>
+            </div>
+            <div class="listItem">
+                <div class="list__items" *ngFor="let info of transactionDetails">
+                    <div class="align">{{info.transactionID}}</div>
+                    <div class="align">{{info.service.name}}</div>
+                    <div class="align">{{info.customer.fullName}}</div>
+                    <div class="align list__item-4" style=" display: flex;">
+                        <img style="align-self:center; margin-right: 1rem;" *ngIf="info.transactionType == 'Debit'"
+                            src="../../../../assets/svgIcons/debit.svg" alt="" srcset="">
+                        <img style="align-self:center; margin-right: 1rem;" *ngIf="info.transactionType == 'Credit'"
+                            src="../../../../assets/svgIcons/credit.svg" alt="" srcset="">
+                        <p style="align-self:center">{{info.amount}}</p>
+                    </div>
+                    <div class="align">{{info.updatedAt | date}}</div>
+                    <div class="align">{{info.transactionStatus}}</div>
+                    <button class="align btn" (click)="goToDetails(info._id)">Details</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

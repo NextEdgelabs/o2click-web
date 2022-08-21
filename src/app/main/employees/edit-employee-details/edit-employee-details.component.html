@@ -29,19 +29,19 @@
                 </mat-select>
             </mat-form-field>
         </div>
-        <div class="mb-3 container__form-12" *ngIf="isManager">
+        <div class="mb-3 container__form-12" *ngIf="isManager && !isLoading">
             <label for="accessList" style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;margin-bottom: 1em;" class="required" >Select Access List</label>
-            <ng-multiselect-dropdown style="width: 100%;" class="form-control" [placeholder]="employeeDetails.accessControlList"
+            <ng-multiselect-dropdown style="width: 100%;" class="form-control" placeholder="Select Access List"
                 [ngModelOptions]="{standalone: true}" [settings]="lngDropdownSettings" [data]="listOfRights"
                 [(ngModel)]="selectedRights">
             </ng-multiselect-dropdown>
         </div>
 
-        <div class="mb-3 container__form-6">
+        <div class="mb-3 container__form-6" *ngIf="!isLoading">
             <label *ngIf="isManager" style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Add Service
                 type</label>
             <mat-form-field *ngIf="isManager" class="form-control">
-                <mat-select [ngModel]="employeeDetails['service']['name']" ngModel name="service" required >
+                <mat-select [ngModel]="employeeDetails['service']['_id']" ngModel name="service" required >
                     <mat-option value="{{service._id}}" *ngFor="let service of services">{{service.name}}</mat-option>
                 </mat-select>
             </mat-form-field>

@@ -1,0 +1,30 @@
+import { NgModule } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+
+import { MainModule } from '../main.module';
+import { TransactionRoutingModule } from './transaction-routing.module';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { TransactionListComponent } from './transaction-list/transaction-list.component';
+import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
+
+
+@NgModule({
+    declarations: [
+    TransactionListComponent,
+    TransactionDetailsComponent
+  ],
+    imports: [
+        CommonModule,
+        FormsModule,
+        MainModule,
+        TransactionRoutingModule,
+        MatFormFieldModule,
+        NgMultiSelectDropDownModule
+    ],
+
+    providers: [],
+})
+export class TransactionModule { }

@@ -12,11 +12,11 @@ import { AppService } from 'src/app/app.service';
 })
 export class EditEmployeeDetailsComponent implements OnInit {
   isManager: Boolean = false;
-  services: any = []; 
-  employeeId:any;
-  employeeDetails:any =[]
-  isLoading:Boolean = true;
-  
+  services: any = [];
+  employeeId: any;
+  employeeDetails: any = []
+  isLoading: Boolean = true;
+
 
   lngDropdownSettings: IDropdownSettings = {
     singleSelection: false,
@@ -43,16 +43,16 @@ export class EditEmployeeDetailsComponent implements OnInit {
   selectedRights: any = [];
   userDetails: any;
 
-  constructor(private service: AppService, private _Activatedroute: ActivatedRoute , private route: Router) { 
+  constructor(private service: AppService, private _Activatedroute: ActivatedRoute, private route: Router) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
     this.employeeId = this._Activatedroute.snapshot.paramMap.get('id');
     this.getDetails();
-    this.getSerivcesData();
+
   }
-  
+
   getDetails() {
     this.isLoading = true;
     try {
@@ -60,16 +60,23 @@ export class EditEmployeeDetailsComponent implements OnInit {
       URL = `${API.domain + API.endPoint.fetchEmployeeDetailsWithId + `/${this.employeeId}`}`;
       this.service.getMethod(URL).then((data: any) => {
         if (data['success']) {
-         this.employeeDetails = data.result;
-         if(this.employeeDetails.employeeType == 'Manager'){
+          this.employeeDetails = data.result;
+          if (this.employeeDetails.employeeType == 'Manager') {
             this.isManager = true;
-         }
+          }
+          this.listOfRights.forEach((right: any) => {
+            this.employeeDetails.accessControlList.forEach((acl: any) => {
+              if (right['name'] == acl) {
+                this.selectedRights.push(right);
+              }
+            });
+          });
         }
-        this.isLoading = false;
+        this.getSerivcesData();
       })
 
     } catch (err) {
-      this.isLoading = false;
+      this.getSerivcesData();
       console.log(err);
     }
   }
@@ -94,10 +101,12 @@ export class EditEmployeeDetailsComponent implements OnInit {
         if (data['success']) {
           this.services = data.result
         }
+        this.isLoading = false;
       });
 
     } catch (err) {
       this.services = [];
+      this.isLoading = false;
       console.log(err)
     }
   }

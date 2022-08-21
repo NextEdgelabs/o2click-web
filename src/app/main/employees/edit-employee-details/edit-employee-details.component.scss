@@ -150,3 +150,6 @@
   ::ng-deep .mat-form-field-infix{
     padding: unset!important;
   }
+  ::ng-deep .multiselect-dropdown .dropdown-btn .selected-item{
+    max-width: 12rem !important;    
+  }
