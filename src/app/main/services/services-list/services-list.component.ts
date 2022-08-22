@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { API } from '../../../api';
 import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ResponseConfirmationComponent } from '../../work-order/response-confirmation/response-confirmation.component';
 
 @Component({
   selector: 'app-services-list',
@@ -9,27 +11,132 @@ import { Router } from '@angular/router';
   styleUrls: ['./services-list.component.scss']
 })
 export class ServicesListComponent implements OnInit {
-  services:any
-  constructor(private service: AppService,private route: Router) { }
+  services: any = [];
+  activeServices: any = [];
+  isLoading: Boolean = false;
+  isDeletedByButton: any = []
+  isDeleted: any;
+  constructor(private service: AppService, private route: Router, private matDialog: MatDialog,) { }
 
   ngOnInit(): void {
+    this.fetchService();
+  }
+
+  fetchService() {
     try {
       let URL = '';
 
       URL = `${API.domain + API.endPoint.fetchAllServices}`;
 
       this.service.getMethod(URL).then((data: any) => {
-        console.log(data)
-        this.services= data.result
+        if (data['success']) {
+          
+          data['result'].forEach((element: { isDeletedCompletely: boolean; }) => {
+            if( element.isDeletedCompletely == false){
+              this.services.push(element)
+              
+            }
+            console.log(this.services)
+          });
+         
+          console.log(this.services)
+        }
       });
 
     } catch (err) {
       console.log(err)
     }
   }
-  goToDetails(service:any){
+  goToDetails(service: any) {
     this.service.setServiceDetailsData(service);
     this.route.navigate(['/main/services/services-details'])
+  }
+  onchange(value: any, service: any) {
+    let status, isDeletedCompletely: any
+    if (value._checked == false) {
+      status = true;
+      
+    }
+    else {
+      status = false;
+      
+    }
+    console.log(value);
+    let param = {
+      status: status,
+      isDeletedCompletely:  false,
+      id: service._id
+    }
+    try {
+      let URL = '';
+
+      URL = `${API.domain + API.endPoint.setServiceStatus}`;
+
+      this.service.postMethod(param, URL).then((data: any) => {
+        if (data['success']) {
+
+        }
+      });
+
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  changeStatus(service: any) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = {};
+    console.log(dialogConfig.data);
+    dialogConfig.panelClass = 'custom-dialog-container';
+    dialogConfig.width = '66.8rem';
+    dialogConfig.maxWidth = '60vw';
+    dialogConfig.maxHeight = '22rem';
+    let dialogRef = this.matDialog.open(ResponseConfirmationComponent, dialogConfig);
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
+      if (res == null) {
+        return;
+      } else {
+        if (res['yes']) {
+
+          let param = {
+            id: service._id,
+            status: true,
+            isDeletedCompletely: true
+          }
+          this.isLoading = true;
+          try {
+
+            let URL = '';
+
+            URL = `${API.domain + API.endPoint.setServiceStatus}`;
+
+            this.service.postMethod(param, URL).then((data: any) => {
+              if (data['success']) {
+                this.activeServices = []
+                this.services.forEach((element: { _id: any; }) => {
+                  if (element['_id'] != data.result._id) {
+                    this.activeServices.push(element);
+                    this.services = this.activeServices
+                  }
+                });
+              }
+            });
+
+          } catch (err) {
+            this.isLoading = false;
+            console.log(err)
+
+          }
+
+        }
+      }
+    });
+
   }
 
 }

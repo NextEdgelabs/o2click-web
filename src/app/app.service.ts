@@ -53,12 +53,12 @@ export class AppService {
       route: '/main/workOrders',
       isSelected: false,
     },
-    {
-      title: 'Inbox',
-      svgUrl: '../assets/svgIcons/inbox.svg',
-      route: '/main/inbox',
-      isSelected: false,
-    },
+    // {
+    //   title: 'Inbox',
+    //   svgUrl: '../assets/svgIcons/inbox.svg',
+    //   route: '/main/inbox',
+    //   isSelected: false,
+    // },
     {
       title: 'Transaction',
       svgUrl: '../assets/svgIcons/wallet.svg',

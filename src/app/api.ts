@@ -104,7 +104,10 @@ export const API = {
     fetchAllTransaction: '/api/adminTransaction/fetchAllTransaction',
 
     //fetch transaction details with respect to id
-    fetchTransactionDetailsWithId : '/api/adminTransaction/fetchTransactionDetailsWithId'
+    fetchTransactionDetailsWithId : '/api/adminTransaction/fetchTransactionDetailsWithId',
+
+    //setting status of service is active or not
+    setServiceStatus: '/api/adminOurService/setServiceStatus'
   }
 
 };

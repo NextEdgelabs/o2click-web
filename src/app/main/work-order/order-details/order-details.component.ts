@@ -225,10 +225,12 @@ export class OrderDetailsComponent implements OnInit {
           this.workDetails = data.result;
           this.customerStatus = data.result.customerServiceStatus
           console.log(this.workDetails);
-          this.selectedFileContent =data.result['documents'][0]
+         if(data['result'].finalResponse['documents']['length'] != 0){
+          this.selectedFileContent =data['result'].finalResponse['documents'][0]
           console.log(this.selectedFileContent)
           this.selectedFileContentExtension = String(this.selectedFileContent['name']).split('.')[String(this.selectedFileContent['name']).split('.').length - 1];
           console.log(this.selectedFileContentExtension)
+         }
         }
         // this.fetchMessageOfOrderChat();
         this.isLoading = false;
@@ -437,6 +439,10 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   downloadImage(url: any) {
+    window.open(url);
+  }
+
+  downloadDoc(url: any){
     window.open(url);
   }
   getFileExtension(url: string) {

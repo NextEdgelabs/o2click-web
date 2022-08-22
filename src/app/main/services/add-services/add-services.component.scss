@@ -24,19 +24,20 @@
   
       &-1 {
         grid-column: 1/-1;
+        grid-row: 2;
       }
   
       &-2 {
-        grid-row: 2;
+        grid-row: 3;
         grid-column: 1/-1;
       }
   
       &-3 {
-        grid-row: 3;
+        grid-row: 4;
         grid-column: 1/6;
       }
       &-4 {
-        grid-row: 3;
+        grid-row: 4;
         grid-column: 6/-1;
       }
   
@@ -84,6 +85,9 @@
           outline-style: none;
         }
       }
+    }
+    .img{
+      width: 20rem; height: 20rem; border-radius: 10rem;border: 1px solid #ffe7e7;
     }
   
   }

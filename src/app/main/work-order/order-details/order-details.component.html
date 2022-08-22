@@ -122,14 +122,10 @@
         <div *ngIf="workDetails.employeeServiceStatus != 'Completed'" class="container__right-4">
             <h3>Due Date</h3>
             <div class="date-detail">
-                <p class="para1">Due Date For <b> User</b>: </p>
-                <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.customerDueDate |
-                    date}}</p>
-                <button class="btn btn-1">Update</button>
-                <p class="para2">Due Date For <b>Employee</b>: </p>
+                <p class="para1">Due Date For <b>Employee</b>: </p>
                 <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employeeDueDate |
                     date}}</p>
-                <button class="btn btn-2">Update</button>
+                <button class="btn btn-1">Update</button>
             </div>
         </div>
 
@@ -171,12 +167,24 @@
         </div>
         <div class="img_box"  *ngIf="selectedFileContentExtension=='png' || selectedFileContentExtension=='jpg' 
         || selectedFileContentExtension=='jpeg' ||selectedFileContentExtension=='svg'">
-            <img [src]="workDetails.finalResponse.documents['fileUrl']" alt="" srcset="">
+            <img [src]="selectedFileContent['fileUrl']" alt="" srcset="">
         </div>
-        <div class="img_box" *ngIf="selectedFileContentExtension == 'pdf'">
-            <img src="../../../../assets/svgIcons/pdf.svg" alt="" srcset="">
+        <div class="doc_box" *ngIf="selectedFileContentExtension == 'pdf'">
+            <img src="../../../../assets/wa-img/pdf.png" alt="" srcset="">
         </div>
-        
+        <div class="doc_box" *ngIf="selectedFileContentExtension == 'xls' || selectedFileContentExtension == 'ods' || selectedFileContentExtension == 'xlsx' || selectedFileContentExtension == 'csv'">
+            <img src="../../../../assets/wa-img/sheets.png" alt="" srcset="">
+        </div>
+        <div class="doc_box" *ngIf="selectedFileContentExtension == 'mp3'">
+            <img src="../../../../assets/wa-img/audio.png" alt="" srcset="">
+        </div>
+        <div class="doc_box" *ngIf="selectedFileContentExtension == 'mp4'">
+            <img src="../../../../assets/wa-img/video.png" alt="" srcset="">
+        </div>
+        <div class="doc_box" *ngIf="selectedFileContentExtension == 'txt'">
+            <img src="../../../../assets/wa-img/txt.png" alt="" srcset="">
+        </div>
+        <button class="docDownload_btn" (click)="downloadDoc(selectedFileContent['fileUrl'])">Download</button>
     </div>
 
     <div *ngIf="isChatBoxOpen" class="container__chatBoxRight">
