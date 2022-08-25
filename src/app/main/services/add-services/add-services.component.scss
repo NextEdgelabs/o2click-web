@@ -21,7 +21,12 @@
       border-radius: .5rem;
       padding: 4rem 4rem 0rem 4rem;
   
-  
+      .uploadImg{
+        object-fit: cover;
+        width: 100%;
+        align-self: end;
+      }
+
       &-1 {
         grid-column: 1/-1;
         grid-row: 2;

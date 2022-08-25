@@ -102,5 +102,14 @@
         }
       }
     }
+
+    .img{
+      width: 20rem; height: 20rem; border-radius: 10rem;border: 1px solid #ffe7e7;
+    }
+    .uploadImg{
+      object-fit: cover;
+      width: 100%;
+      align-self: end;
+    }
   
   }

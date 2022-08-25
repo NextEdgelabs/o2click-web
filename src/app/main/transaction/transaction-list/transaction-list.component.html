@@ -28,10 +28,10 @@
                     <div class="align">{{info.service.name}}</div>
                     <div class="align">{{info.customer.fullName}}</div>
                     <div class="align list__item-4" style=" display: flex;">
-                        <img style="align-self:center; margin-right: 1rem;" *ngIf="info.transactionType == 'Debit'"
-                            src="../../../../assets/svgIcons/debit.svg" alt="" srcset="">
-                        <img style="align-self:center; margin-right: 1rem;" *ngIf="info.transactionType == 'Credit'"
+                        <img style="align-self:center; padding: 1rem;" *ngIf="info.transactionType == 'Debit'"
                             src="../../../../assets/svgIcons/credit.svg" alt="" srcset="">
+                        <img style="align-self:center; padding: 1rem;" *ngIf="info.transactionType == 'Credit'"
+                            src="../../../../assets/svgIcons/debit.svg" alt="" srcset="">
                         <p style="align-self:center">{{info.amount}}</p>
                     </div>
                     <div class="align">{{info.updatedAt | date}}</div>

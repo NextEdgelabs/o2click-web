@@ -1,6 +1,21 @@
 <div class="container">
     <h1 style="grid-column: 1/-1;color: #3E3E3E; font-size: 1.8rem;">Edit Service</h1>
     <form class="container__AddServiceform" (ngSubmit)="onSubmit(f)" #f="ngForm" >
+
+        <div class="mb-3 container__AddServiceform-0" style="display: flex;    grid-column: 1/-1;">
+            <img class="img" *ngIf="!defaultFileContent && services['imageUrl']" [src]="services['imageUrl']" alt="" srcset="">
+            <img class="img" *ngIf="!defaultFileContent && !services['imageUrl']" src="../../../../assets/img/noImage.png" alt="" srcset="">
+            <img class="img" *ngIf="defaultFileContent" [src]="defaultFileContent" alt="" srcset="">
+
+            <label
+                style="font-size: 1.3rem; display: flex; align-items: center; width: 14rem; justify-content: center; color: hsl(0, 0%, 37%);"
+                for="upload">
+                <img class="uploadImg" src="../../../../assets/svgIcons/uploadButton.svg" alt="" srcset="">
+            </label>
+
+            <input for="upload" id="upload" type="file" style="display: none;" class="form-control"
+                (change)="selectFile($event)" ngModel name="image" required>
+        </div>
         <div class="mb-3 container__AddServiceform-1">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Service Name</label>
             <input autofocus="false" type="text" class="form-control" ngModel name="name" required [(ngModel)]="services.name">
