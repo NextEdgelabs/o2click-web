@@ -1,0 +1,140 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { API } from 'src/app/api';
+import { AppService } from 'src/app/app.service';
+
+
+@Component({
+  selector: 'app-add-banner',
+  templateUrl: './add-banner.component.html',
+  styleUrls: ['./add-banner.component.scss']
+})
+export class AddBannerComponent implements OnInit {
+
+  
+  isLoading: Boolean = false;
+  bannerId: any;
+  banner: any = [];
+  paths: any = [];
+  path:any;
+  link:any;
+
+  selectedFileContent: any = [];
+
+  selectedFileContent1st: any = null;
+  selectedFileContentName: any = null;
+  selectedFileContentExtension: any = null;
+  defaultFileContent: any;
+  constructor(private _Activatedroute: ActivatedRoute, private service: AppService, private toastrService: ToastrService, private route: Router) { }
+
+  ngOnInit(): void {
+    this.fetchBannerPath();
+  }
+
+
+  cancel() {
+    this.route.navigate(['main/banner'])
+  }
+
+  selected(data:any){
+    this.path = data;
+  }
+
+  selectFile(event: any) {
+    // this.selectedFileContent = event.target.files;
+    this.selectedFileContent1st = event.target.files[0];
+    console.log(this.selectedFileContent1st);
+    this.selectedFileContentName = this.selectedFileContent1st['name'];
+    this.selectedFileContentExtension = String(this.selectedFileContent1st['name']).split('.')[String(this.selectedFileContent1st['name']).split('.').length - 1];
+    var reader = new FileReader();
+    reader.onload = (event1: any) => {
+      this.defaultFileContent = event1.target.result;
+    };
+    reader.readAsDataURL(this.selectedFileContent1st);
+  }
+
+
+  createBannner() {
+    var formdata = new FormData();
+
+    formdata.set('fileContent', this.selectedFileContent1st);
+    formdata.set('link', this.link);
+    formdata.set('path', this.path)
+
+    var requestOptions: RequestInit = {
+      method: 'POST',
+      body: formdata,
+      redirect: 'follow',
+    };
+    const URL = `${API.domain + API.endPoint.addBannner}`;
+    console.log(formdata);
+    try {
+      fetch(URL, requestOptions)
+        .then((result) => {
+          if (result) {
+            let data = result.json();
+            data.then((res) => {
+              if (res['success']) {
+                this.showSuccessToaster(res['message'], 'Success');
+                this.route.navigate(['main/banner'])
+               
+              }
+              else {
+                this.isLoading = false
+                this.showErrorToaster(res['message'], 'Error');
+               
+              }
+            });
+          }
+        })
+        .catch((error) => {
+          // this.isLoading = false;
+          // this.cancel('Error');
+          console.log('error', error);
+        });
+      return;
+    } catch (error) {
+      // this.isLoading = false;
+      // this.cancel('Error');
+    }
+  }
+
+
+  fetchBannerPath() {
+    this.isLoading = true;
+    try {
+      let URL = '';
+
+      URL = `${API.domain + API.endPoint.fetchBannersPath}`;
+
+      this.service.getMethod(URL).then((data: any) => {
+
+        if (data['success']) {
+          this.isLoading = false;
+
+
+          data.result.forEach((element: any) => {
+            this.paths = element.value
+            element['paths'] = this.paths
+          })
+        }
+        console.log(this.paths)
+      });
+
+    } catch (err) {
+      this.isLoading = false;
+      console.log(err)
+    }
+  }
+
+
+
+  showErrorToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.error(message, title);
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title);
+  }
+
+}

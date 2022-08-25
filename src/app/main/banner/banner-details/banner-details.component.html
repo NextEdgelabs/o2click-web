@@ -1,0 +1,57 @@
+<div class="container">
+    <h1 style="grid-column: 1/-1; grid-row:1;color: #3E3E3E; font-size: 1.8rem;">Banner </h1>
+    <div class="container__box">
+
+        <img  *ngIf="!isButtonClicked" [src]="banner.imageUrl" alt="" srcset="" style=" grid-column: 1/-1; width: 100% ">
+
+         <!-- upload Banner field  -->
+        <input type="file" name="" id="upload" style="display: none;" (change)="selectFile($event)">
+        <label for="upload" class="label" *ngIf="isButtonClicked">
+            <img *ngIf="selectedFileContent1st == null" src="../../../../assets/svgIcons/addBanner.svg"
+                alt="" srcset="" style=" grid-column: 1/-1; width: 100% ">
+            <img *ngIf="selectedFileContent1st" [src]="defaultFileContent"
+                alt="" srcset="" style=" grid-column: 1/-1; width: 100% ">
+        </label>
+        
+
+        <!-- added Link Field -->
+        <div class="link">
+            <label style="font-size: 1.3rem; color: #0d0c0c;font-weight: 500;" class="required"
+                for="exampleInputEMail">Added Link</label>
+            <div *ngIf="!isButtonClicked" class="form-control">
+                <p>{{banner.link}}</p>
+            </div>
+            <input autofocus="false" *ngIf="isButtonClicked" type="text" class="form-control" ngModel  name="link" required [(ngModel)]="link">
+        </div>
+
+        <!-- added path Field -->
+        <div class="link">
+            <label style="font-size: 1.3rem; color: #0d0c0c;font-weight: 500;" class="required"for="exampleInputEMail">Added Path</label>
+            <div *ngIf="!isButtonClicked" class="form-control">
+                <p>{{banner.path}}</p>
+            </div>
+            <mat-form-field class="form-control" style="display:inline-block;" *ngIf="isButtonClicked">
+                <mat-select #data ngModel name="employeeType" required [ngModel]="banner['path']" (valueChange)="selected(data.value)">
+                    <mat-option value="{{info}}" *ngFor="let info of paths">{{info}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+
+        <!-- button showing on banner home screen  -->
+
+        <button type="submit" style="grid-column: 1/-1; justify-self:end" class="btn-1" *ngIf="isupdatevisible" (click)="updateClicked()">Update Banner</button>
+
+
+
+        <!-- buttons shows after on clicking on update Banner or Add Banner  -->
+
+        <button type="submit" class="btn-1" *ngIf="isUpdateClicked && !isLoading" (click)="updateBanner()">update</button>
+        <button type="submit" class="btn-1" *ngIf="isUpdateClicked && isLoading" (click)="updateBanner()">
+            <mat-progress-spinner mode="indeterminate" diameter="20" style="margin:0 auto;">
+            </mat-progress-spinner>
+        </button>
+        <button type="submit" class="btn-2" *ngIf="isButtonClicked" (click)="cancel()">Cancel</button>
+    </div>
+
+</div>

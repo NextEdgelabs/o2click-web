@@ -225,7 +225,7 @@ export class OrderDetailsComponent implements OnInit {
           this.workDetails = data.result;
           this.customerStatus = data.result.customerServiceStatus
           console.log(this.workDetails);
-         if(data['result'].finalResponse['documents']['length'] != 0){
+         if(data.result.customerServiceStatus == 'Completed' && data['result'].finalResponse['documents'].length != 0){
           this.selectedFileContent =data['result'].finalResponse['documents'][0]
           console.log(this.selectedFileContent)
           this.selectedFileContentExtension = String(this.selectedFileContent['name']).split('.')[String(this.selectedFileContent['name']).split('.').length - 1];
@@ -444,6 +444,30 @@ export class OrderDetailsComponent implements OnInit {
 
   downloadDoc(url: any){
     window.open(url);
+  }
+  changeDueDate(event:any, id:any){
+    console.log(event.value)
+    try {
+      let URL = '';
+      let param = {
+        dueDate: event.value,
+        id: id
+      }
+      console.log(param);
+      URL = `${API.domain + API.endPoint.updateEmployeeDueDate}`;
+      const httpHeaders = new HttpHeaders({
+          Authorization: `Bearer ${this.userDetail['accessToken']}`,
+        });
+      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
+        console.log(data);
+        if (data['success']) {
+          this.workDetails.employeeDueDate = data['result']['employeeDueDate']
+          console.log(data)
+        }
+      })
+    } catch (err) {
+      console.log(err);
+    }
   }
   getFileExtension(url: string) {
     let urlChunk = url.split('.');

@@ -816,3 +816,10 @@
     border-radius: 1.5em;
     padding: 5px;
 }
+
+::ng-deep .cdk-overlay-pane {
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%);
+    
+}

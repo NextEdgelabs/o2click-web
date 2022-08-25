@@ -95,7 +95,13 @@ const routes: Routes = [
   },
   {
     path:'banner',
-    component:BannerComponent
+    component:BannerComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./banner/banner.module').then(m => m.BannerModule)
+      },
+    ],
   }
  
 ];

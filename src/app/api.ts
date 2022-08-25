@@ -55,6 +55,9 @@ export const API = {
     // fetch work order details with respect to employeee id
     fetchOrderWithEmployeeId: '/api/adminEmployee/fetchOrderWithEmployeeId',
 
+    //change employee due date in work order details section
+    updateEmployeeDueDate: '/api/adminService/updateEmployeeDueDate',
+
     //fetch All Services
     fetchAllServices: '/api/adminOurService/fetchAllServices',
 
@@ -107,7 +110,25 @@ export const API = {
     fetchTransactionDetailsWithId : '/api/adminTransaction/fetchTransactionDetailsWithId',
 
     //setting status of service is active or not
-    setServiceStatus: '/api/adminOurService/setServiceStatus'
+    setServiceStatus: '/api/adminOurService/setServiceStatus',
+
+    //fetching all banners
+    fetchBanners : '/api/adminBanner/fetchBanners',
+
+    //creating banners
+    addBannner: '/api/adminBanner/createBanner',
+
+    // fetch Banner path
+    fetchBannersPath : '/api/adminBanner/fetchBannersPath',
+
+    //update Banner
+    updateBanner: '/api/adminBanner/updateBanners',
+
+    //fetch banners with id
+    fetchBannerWithId: '/api/adminBanner/fetchBannerWithId',
+
+    // update status of banner 
+    updateBannerStatus: '/api/adminBanner/setBannerStatus'
   }
 
 };
