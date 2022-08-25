@@ -21,8 +21,6 @@ export class BannerDetailsComponent implements OnInit {
   paths: any = [];
 
   isUpdateClicked: Boolean = false;
-  isAddClicked: Boolean = false;
-  isAddvisible: Boolean = true;
   selectedFileContent: any = [];
 
   selectedFileContent1st: any = null;
@@ -40,7 +38,6 @@ export class BannerDetailsComponent implements OnInit {
   updateClicked() {
     this.isButtonClicked = true;
     this.isupdatevisible = false;
-    this.isAddvisible = false;
     this.isUpdateClicked = true;
    
   }
@@ -48,11 +45,7 @@ export class BannerDetailsComponent implements OnInit {
   cancel() {
     this.isUpdateClicked = false;
     this.isButtonClicked = false;
-    this.isAddClicked = false;
     this.isupdatevisible = true;
-    this.isAddvisible = true;
-    this.defaultFileContent = ''
-    this.selectedFileContent1st = null
   }
 
   selectFile(event: any) {
@@ -152,7 +145,6 @@ export class BannerDetailsComponent implements OnInit {
                 this.route.navigate(['main/banner']);
                 this.isButtonClicked = false;
                 this.isupdatevisible = true;
-                this.isAddvisible = true;
                 this.isUpdateClicked = false;
               }
               else {
