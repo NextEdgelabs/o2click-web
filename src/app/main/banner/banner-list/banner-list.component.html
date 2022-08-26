@@ -23,7 +23,7 @@
                 <div class="list__items" *ngFor="let info of banners">
                     <div class="item" >
                         <div class="align">1</div>
-                        <div class="align list__items-2">{{info.link}}</div>
+                        <div class="align list__items-2">{{info.link? info.link : '-'}}</div>
                         <div class="align list__items-3">{{info.path}}</div>
                         <div class="align list__items-4">
                             <mat-slide-toggle #toggle [checked]="info.isDeleted == false"

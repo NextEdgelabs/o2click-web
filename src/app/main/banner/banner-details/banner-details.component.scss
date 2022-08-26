@@ -4,7 +4,7 @@
     grid-template-columns: repeat(8, 1fr);
     grid-template-rows: min-content repeat(7, 1fr);
     // height: 90vh;
-    // height: calc(100vh - 76px);
+    height: calc(100vh - 76px);
     padding: 2.5rem 3rem;
     grid-gap: 1.5rem;
 
@@ -96,6 +96,11 @@
             cursor: pointer;
             outline-style: none;
         }
+    }
+    .matSpinner{
+        grid-column: 1/-1;
+        justify-self: center;
+        align-self: center;
     }
 }
 

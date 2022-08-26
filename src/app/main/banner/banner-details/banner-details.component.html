@@ -2,7 +2,8 @@
     <h1 style="grid-column: 1/-1; grid-row:1;color: #3E3E3E; font-size: 1.8rem;">Banner </h1>
     <div class="container__box">
 
-        <img  *ngIf="!isButtonClicked" [src]="banner.imageUrl" alt="" srcset="" style=" grid-column: 1/-1; width: 100% ">
+        <img  *ngIf="!isLoading" [src]="banner.imageUrl" alt="" srcset="" style=" grid-column: 1/-1; width: 100% ">
+        <mat-spinner *ngIf="isLoading" class="matSpinner"></mat-spinner>
 
          <!-- upload Banner field  -->
         <input type="file" name="" id="upload" style="display: none;" (change)="selectFile($event)">
@@ -19,7 +20,7 @@
             <label style="font-size: 1.3rem; color: #0d0c0c;font-weight: 500;" class="required"
                 for="exampleInputEMail">Added Link</label>
             <div *ngIf="!isButtonClicked" class="form-control">
-                <p>{{banner.link}}</p>
+                <p>{{banner.link? banner.link : '-' }}</p>
             </div>
             <input autofocus="false" *ngIf="isButtonClicked" type="text" class="form-control" ngModel  name="link" required [(ngModel)]="link">
         </div>

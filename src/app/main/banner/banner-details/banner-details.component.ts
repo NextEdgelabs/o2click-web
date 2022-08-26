@@ -75,6 +75,7 @@ export class BannerDetailsComponent implements OnInit {
         console.log(data)
         if (data['success']) {
           this.banner = data.result;
+          this.isLoading = false;
           this.link = data.result['link'];
         }
       });
@@ -123,7 +124,7 @@ export class BannerDetailsComponent implements OnInit {
 
     formdata.set('fileContent', this.selectedFileContent1st);
     formdata.set('link', this.link);
-    formdata.set('path', this.path)
+    formdata.set('path', this.path? this.path : this.banner['path'])
     formdata.set('id', this.bannerId);
 
     var requestOptions: RequestInit = {
