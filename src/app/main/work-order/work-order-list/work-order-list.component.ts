@@ -16,7 +16,6 @@ export class WorkOrderListComponent implements OnInit {
   isLoading: boolean = false;
   tabStatus = '';
   message:any;
-  noData:Boolean = false;
   workOrders: any = [];
   assignedWorkOrder: any = [];
   inprogressWorkOrder: any = [];
@@ -164,13 +163,11 @@ export class WorkOrderListComponent implements OnInit {
         this.isLoading = false;
        }
        else{
-        this.noData =false
         this.isLoading = false;
        }
       });
 
     } catch (err) {
-      
       this.isLoading = false;
       console.log(err);
     }
