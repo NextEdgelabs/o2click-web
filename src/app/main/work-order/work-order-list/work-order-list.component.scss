@@ -2,9 +2,10 @@
     background-color: #F5F5F5;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: repeat(9, minmax(3.5rem, max-content));;
-    // height: 100%;
-    height: calc(100vh - 76px);
+    grid-template-rows: repeat(9, minmax(3.5rem, max-content));
+    ;
+    height: 90%;
+    // height: calc(100vh - 76px);
     padding: 2.5rem 3rem;
     grid-gap: 1.2rem;
 
@@ -152,7 +153,7 @@
             .listItem {
                 grid-column: 1/-1;
                 overflow: scroll;
-                // height: 30vh;
+                height: 43vh;
                 display: grid;
                 grid-template-columns: repeat(8, 1fr);
                 position: relative;
@@ -162,7 +163,7 @@
 
 
             &__item {
-                
+
                 // column-gap: 4rem;
                 grid-column: 1/-1;
                 border-bottom: 1px solid #D9D9D9;
@@ -197,22 +198,32 @@
         }
     }
 
-    
-    
-::ng-deep .mat-ink-bar {
-    top: 0!important;
-    background-color: #FA7C59;
-    // width: 7rem !important;
-    // margin-left: 5rem !important;
-    height: 0.5rem;
-    border-radius: 5px;
-}
-::ng-deep .mat-tab-label-content{
-    color:#5E5E5E;
-    font-weight:400;
-    font-size: 2rem;
-}
 
 
+    ::ng-deep .mat-ink-bar {
+        top: 0 !important;
+        background-color: #FA7C59;
+        // width: 7rem !important;
+        // margin-left: 5rem !important;
+        height: 0.5rem;
+        border-radius: 5px;
+    }
 
+    ::ng-deep .mat-tab-label-content {
+        color: #5E5E5E;
+        font-weight: 400;
+        font-size: 2rem;
+    }
+
+    .spinner {
+        grid-column: 1/-1;
+        justify-self: center;
+        align-self: center;
+
+    }
+    h3{
+        grid-column: 1/-1;
+        justify-self: center;
+        align-self: center;
+    }
 }

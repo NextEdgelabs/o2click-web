@@ -13,8 +13,10 @@ import { HttpHeaders } from '@angular/common/http';
 })
 export class WorkOrderListComponent implements OnInit {
 
-  isLoading: boolean = true;
+  isLoading: boolean = false;
   tabStatus = '';
+  message:any;
+  noData:Boolean = false;
   workOrders: any = [];
   assignedWorkOrder: any = [];
   inprogressWorkOrder: any = [];
@@ -25,7 +27,7 @@ export class WorkOrderListComponent implements OnInit {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
   ngOnInit(): void {
-    this.getNewWorkOrder(event)
+    this.getNewWorkOrder(event);
   }
 
   // getNewWorkOrder(){
@@ -156,13 +158,20 @@ export class WorkOrderListComponent implements OnInit {
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
       this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
-        console.log(data);
+       if(data['success']){
+        // console.log(data)
         this.workOrders = data.result;
         this.isLoading = false;
+       }
+       else{
+        this.noData =false
+        this.isLoading = false;
+       }
       });
 
     } catch (err) {
-      this.isLoading = true;
+      
+      this.isLoading = false;
       console.log(err);
     }
   }
