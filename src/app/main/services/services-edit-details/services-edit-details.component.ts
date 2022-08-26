@@ -65,6 +65,7 @@ export class ServicesEditDetailsComponent implements OnInit {
   onSubmit(form:NgForm) {
     this.isLoading = true;
     let data = form.value
+    console.log(data)
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
