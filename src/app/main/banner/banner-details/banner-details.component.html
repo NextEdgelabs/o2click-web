@@ -2,7 +2,7 @@
     <h1 style="grid-column: 1/-1; grid-row:1;color: #3E3E3E; font-size: 1.8rem;">Banner </h1>
     <div class="container__box">
 
-        <img  *ngIf="!isLoading" [src]="banner.imageUrl" alt="" srcset="" style=" grid-column: 1/-1; width: 100% ">
+        <img  *ngIf="!isButtonClicked && !isLoading" [src]="banner.imageUrl" alt="" srcset="" style=" grid-column: 1/-1; width: 100% ">
         <mat-spinner *ngIf="isLoading" class="matSpinner"></mat-spinner>
 
          <!-- upload Banner field  -->
