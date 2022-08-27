@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 })
 export class AssignTaskComponent implements OnInit {
   Employees: any = [];
+  size: any = [];
   @Output() closeActivityAtDialog: EventEmitter<any> = new EventEmitter();
 
   constructor(public dialogRef: MatDialogRef<AssignTaskComponent>,
@@ -51,7 +52,11 @@ export class AssignTaskComponent implements OnInit {
             });
           } else {
             this.Employees = data1.result;
+         
           }
+          // console.log("hello ", this.Employees)
+          // for controlling the style
+          this.size = this.Employees
         }
       });
 

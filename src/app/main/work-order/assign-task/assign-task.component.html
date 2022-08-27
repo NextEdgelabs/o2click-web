@@ -25,7 +25,7 @@
                 <div class="list__heading-5 align">Location</div>
                 <div class="list__heading-6 align">Action</div>
             </div>
-            <div class="listItem">
+            <div class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
             <div class="list__item" *ngFor="let employee of Employees">
                 <div class="align">1</div>
                 <div class="align">{{employee.fullName}}</div>

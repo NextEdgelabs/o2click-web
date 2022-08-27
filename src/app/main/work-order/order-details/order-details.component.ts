@@ -149,7 +149,7 @@ export class OrderDetailsComponent implements OnInit {
     dialogConfigAssgin.panelClass = 'custom-dialog-container';
     dialogConfigAssgin.width = '75vw';
     dialogConfigAssgin.maxWidth = '60vw';
-    dialogConfigAssgin.height = '35rem';
+    // dialogConfigAssgin.height = '35rem';
     dialogConfigAssgin.maxHeight = '40rem';
     let dialogRef = this.matDialog.open(AssignTaskComponent, dialogConfigAssgin);
     dialogRef.updatePosition(dialogConfigAssgin.position);

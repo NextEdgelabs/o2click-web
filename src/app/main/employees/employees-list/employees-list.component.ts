@@ -10,18 +10,32 @@ import { Router } from '@angular/router';
 })
 export class EmployeesListComponent implements OnInit {
 
-  Employees: any = []
-  constructor(private service: AppService, private route :Router) { }
+  Employees: any = [];
+  userDetail:any;
+  constructor(private service: AppService, private route :Router) { 
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
     try {
       let URL = '';
-
+      var param ;
+      if(this.userDetail['role'] == 'Admin'){
+        param = {
+          managers : true
+        }
+      }
+      else{
+        param = {
+          managers : false
+        }
+      }
       URL = `${API.domain + API.endPoint.fetchAllEmployees}`;
 
-      this.service.postMethod({ managers: true }, URL).then((data: any) => {
+      this.service.postMethod(param, URL).then((data: any) => {
         console.log(data)
         this.Employees = data.result
+        
       });
 
     } catch (err) {
