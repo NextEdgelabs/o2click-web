@@ -5,13 +5,13 @@
         <label for="upload" class="img"> <img src="../../../../assets/svgIcons/upload.svg" alt=""></label>
         <input type="file" for="upload" id="upload" style="display: none;" multiple (change)="displayAttachedFile($event)">
     <!-- </div> -->
-    <div *ngIf="selectedFileContent1st!=null">
-        <div *ngIf="selectedFileContentExtension=='png' || selectedFileContentExtension=='jpg' 
+    <div  *ngIf="selectedFileContent1st!=null" style="grid-row: 3/span 2; align-self: center; justify-self: center;">
+        <div style="display: flex;" *ngIf="selectedFileContentExtension=='png' || selectedFileContentExtension=='jpg' 
         || selectedFileContentExtension=='jpeg' ||selectedFileContentExtension=='svg'">
-            <img [src]="defaultFileContent" alt="" srcset="" style="height: 5em;">
+            <img src="../../../../assets/wa-img/doc.png" alt="" srcset="" style="height: 5em;"> <p style="font-size: 1.3rem; font-weight:500; align-self: center;">x {{selectedFileContent.length}}</p>
         </div>
-        <div *ngIf="selectedFileContentExtension=='pdf' ">
-            <img src="../../../../assets/img/bar.png" alt="" srcset="" style="height: 2em;">
+        <div style="display: flex;" *ngIf="selectedFileContentExtension=='pdf' ">
+            <img src="../../../../assets/wa-img/pdf.png" alt="" srcset="" style="height: 5em;"><p style="font-size: 1.3rem; font-weight:500; align-self: center;">x {{selectedFileContent.length}}</p>
         </div>
     </div>
     <button type="button" class="btn" (click)="confirmationDialog()">Send</button>
