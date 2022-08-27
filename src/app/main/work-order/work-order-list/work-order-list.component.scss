@@ -230,3 +230,8 @@
         align-self: center;
     }
 }
+
+::ng-deep .mat-progress-spinner svg {
+    width: 4rem!important;
+    height: 4rem!important;
+}
