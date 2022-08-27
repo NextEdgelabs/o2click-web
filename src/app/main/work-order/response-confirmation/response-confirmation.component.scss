@@ -62,3 +62,8 @@
         outline-style: none;
     }
 }
+
+::ng-deep .mat-dialog-container{
+    padding: unset !important;
+    height: unset !important;
+}

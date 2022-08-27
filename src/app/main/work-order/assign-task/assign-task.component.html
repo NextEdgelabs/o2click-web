@@ -25,6 +25,7 @@
                 <div class="list__heading-5 align">Location</div>
                 <div class="list__heading-6 align">Action</div>
             </div>
+            <div class="listItem">
             <div class="list__item" *ngFor="let employee of Employees">
                 <div class="align">1</div>
                 <div class="align">{{employee.fullName}}</div>
@@ -32,6 +33,7 @@
                 <div class="align list__item-4">1</div>
                 <div>{{employee.addresses}}</div>
                 <button class="align btn"  (click)="AssignEmployee(employee._id)" >Assign</button>
+            </div>
             </div>
         </div>
 

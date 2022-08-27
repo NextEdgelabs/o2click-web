@@ -28,6 +28,7 @@ export class BannerListComponent implements OnInit {
         if (data['success']) {
           this.isLoading = false;
           this.banners = data.result;
+          this.banners.reverse();
         }
       });
 

@@ -149,7 +149,8 @@ export class OrderDetailsComponent implements OnInit {
     dialogConfigAssgin.panelClass = 'custom-dialog-container';
     dialogConfigAssgin.width = '75vw';
     dialogConfigAssgin.maxWidth = '60vw';
-    dialogConfigAssgin.maxHeight = '20rem';
+    dialogConfigAssgin.height = '35rem';
+    dialogConfigAssgin.maxHeight = '40rem';
     let dialogRef = this.matDialog.open(AssignTaskComponent, dialogConfigAssgin);
     dialogRef.updatePosition(dialogConfigAssgin.position);
     dialogRef.afterClosed().subscribe((result: undefined) => {
@@ -230,6 +231,9 @@ export class OrderDetailsComponent implements OnInit {
           console.log(this.selectedFileContent)
           this.selectedFileContentExtension = String(this.selectedFileContent['name']).split('.')[String(this.selectedFileContent['name']).split('.').length - 1];
           console.log(this.selectedFileContentExtension)
+         }
+         else{
+         
          }
         }
         // this.fetchMessageOfOrderChat();
@@ -367,7 +371,6 @@ export class OrderDetailsComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result: undefined) => {
       if (result == undefined) {
         this.customerStatus=this.workDetails.customerServiceStatus;
-
       }
       if (result != undefined) {
 
@@ -379,9 +382,10 @@ export class OrderDetailsComponent implements OnInit {
       } else {
         console.log(res)
         if (res['result']) {
-          console.log("hello",res['result'])
-          var status = 'Completed';
-          this.setServiceStatusCompleted(status)
+          // console.log("hello",res['result'])
+          // var status = 'Completed';
+          // this.setServiceStatusCompleted(status)
+          this.getDetails()
         }
       }
     });

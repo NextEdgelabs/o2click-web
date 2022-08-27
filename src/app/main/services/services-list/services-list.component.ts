@@ -33,12 +33,10 @@ export class ServicesListComponent implements OnInit {
           
           data['result'].forEach((element: { isDeletedCompletely: boolean; }) => {
             if( element.isDeletedCompletely == false){
-              this.services.push(element)
-              
+              this.services.push(element);              
             }
-            console.log(this.services)
           });
-         
+          this.services.reverse()
           console.log(this.services)
         }
       });

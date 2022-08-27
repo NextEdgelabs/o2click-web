@@ -14,13 +14,13 @@
             <p class="para2">+{{workDetails.customer.phone}}</p>
         </div>
         <div class="payment">
-            <p class="para1">Payment</p>
-            <p class="para2">{{workDetails.amount}}</p>
+            <p class="para1">Payment:</p>
+            <p class="para2">{{  workDetails.amount  |currency:"INR":"symbol"}}</p>
         </div>
-        <div class="duedate">
+        <!-- <div class="duedate">
             <p class="para1">Due Date:</p>
             <p class="para2">{{workDetails.dueDate |date}}</p>
-        </div>
+        </div> -->
         <div class="address">
             <p style="justify-self: start; align-self: flex-start;" class="para1">Address:</p>
             <p style="justify-self: start; align-self: flex-start;" class="para2">
@@ -50,6 +50,7 @@
                 [ngStyle]="{'border':customerStatus === 'Completed'? '1px solid #10B981':''}">
                 <!-- <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Update Status</label> -->
                 <mat-select ngModel name="status" #val [(ngModel)]="customerStatus">
+                    <mat-option value="Pending" [disabled]="true">Assigned</mat-option>
                     <mat-option value="Inprogress" (click)="setServiceStatus(val)">Inprogress</mat-option>
                     <mat-option value="Stuck" (click)="setServiceStatus(val)">Stuck</mat-option>
                     <mat-option value="Completed" (click)="openDialog()">Completed</mat-option>
@@ -59,9 +60,9 @@
         </div>
 
 
-        <div class="container__right-2">
+        <div class="container__right-2" *ngIf="workDetails.employeeServiceStatus != 'Pending'">
 
-            <p>Assigned to : {{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employee.fullName}}</p>
+            <p style="margin-bottom: unset;">Assigned to : {{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employee.fullName}}</p>
             <div class="buttons">
                 <button
                     *ngIf="workDetails.employeeServiceStatus != 'Pending' && workDetails.employeeServiceStatus != 'Completed'"
@@ -120,19 +121,27 @@
 
         </div>
 
+        <div *ngIf="workDetails.employeeServiceStatus != 'Completed'" class="container__right-5">
+            <h3>Instruction</h3>
+            <div class="search">{{workDetails.instructions}}</div>
+        </div>
 
         <div *ngIf="workDetails.employeeServiceStatus != 'Completed'" class="container__right-4">
             <h3>Due Date</h3>
             <div class="date-detail">
-                <p class="para1">Due Date For <b>Employee</b>: </p>
-                <p class="para">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employeeDueDate |
+                <p class="para1" style="margin-bottom:unset">Due Date For <b>Employee</b>: </p>
+                <p class="para" style="margin-bottom:unset">{{workDetails.employeeServiceStatus == 'Pending'? '' : workDetails.employeeDueDate |
                     date}}</p>
                 <mat-form-field  style="display:none">
                     <input matInput [matDatepicker]="picker" style="display:none" (dateChange)="changeDueDate($event, workDetails._id)">
                     <mat-datepicker #picker ></mat-datepicker>
                 </mat-form-field>
                 <button class="btn btn-1" (click)="picker.open()">Update</button>
+                <p class="para1" style="margin-bottom:unset">Due Date For <b>User</b>: </p>
+                <p class="para" style="margin-bottom:unset">{{workDetails.customerServiceStatus == 'Pending'? '' : workDetails.customerDueDate |
+                    date}}</p>
             </div>
+            
         </div>
 
 
@@ -166,6 +175,8 @@
 
 
     </div>
+
+
     <div *ngIf="isDocumentViewOpen" class="container__right right2">
         <div class="back">
             <img src="../../../../assets/svgIcons/backArrow.svg" alt="" srcset="" (click)="closeDocumentView()">
@@ -194,6 +205,8 @@
         <button class="docDownload_btn" (click)="downloadDoc(selectedFileContent['fileUrl'])">Download</button>
     </div>
 
+
+
     <div *ngIf="isChatBoxOpen" class="container__chatBoxRight">
 
         <!-- Header -->
@@ -216,7 +229,7 @@
             <div class="chat-div" *ngIf="listOfMessage$ | async as listOfMessage">
 
                 <div class="message" *ngFor="let message of listOfMessage['result']"
-                    [ngStyle]="{'background-color':message.sender === userDetail['userId'] ? '#677AF3' : '#ffff' ,'color':message.sender === userDetail['userId'] ? '#ffff' : '#3E3E3E' ,'justify-self':message.sender === userDetail['userId'] ? 'end' : 'start' ,'border-radius':message.sender === userDetail['userId'] ? '12px 12px 0px 12px' : '12px 12px 12px 0px','width':message.content['type'] === 'Text' || message.content['type'] === 'Audio'  ? '29rem' : '19rem', 'height':message.content['type'] === 'Text' || message.content['type'] === 'Audio'  ? '8rem' : '21rem', border: message['isDeleted'] == true? '1px solid red': '' }">
+                    [ngStyle]="{'background-color':message.sender === userDetail['userId'] ? '#677AF3' : '#ffff' ,'color':message.sender === userDetail['userId'] ? '#ffff' : '#3E3E3E' ,'justify-self':message.sender === userDetail['userId'] ? 'end' : 'start' ,'border-radius':message.sender === userDetail['userId'] ? '12px 12px 0px 12px' : '12px 12px 12px 0px','width':message.content['type'] === 'Text'   ? '29rem' : '19rem', 'height':message.content['type'] === 'Text'  ? '8rem' : '21rem', border: message['isDeleted'] == true? '1px solid red': '' }">
                     <!-- 'width':message.content['type'] === 'Text' || message.content['type'] === 'audio'  ? '29rem' : '19rem' , 'height':message.content['type'] === 'text' || message.content['type'] === 'audio'  ? '7rem' : '19rem' -->
 
                     <p *ngIf="message.content['type'] == 'Text'" class="message-content">{{message.content['text']}}</p>
@@ -241,30 +254,34 @@
                         </label>
 
                     </div>
-                    <div *ngIf="message.content['type'] == 'Document'" class="message-content"
-                        style="position: relative;">
+                    
+
+                    <div *ngIf="message.content['type'] == 'Document' || message.content['type'] == 'Audio'" class="message-content" style="position: relative;">
                         <!-- <img class="image-content" [src]="message.content.url" alt="" srcset=""> -->
                         <div class="media-div" *ngIf="getFileExtension(message.content.url)=='pdf' ">
-                            <img src="../../../../assets/wa-img/pdf.png" alt="" srcset="" style="height: 5em;">
+                            <img class="image-content" src="../../../../assets/wa-img/pdf.png" alt="" srcset="" style="height: 15rem;">
                         </div>
                         <div class="media-div"
                             *ngIf="getFileExtension(message.content.url)=='doc' || getFileExtension(message.content.url)=='docx' ">
-                            <img src="../../../../assets/wa-img/doc.png" alt="" srcset="" style="height: 5em;">
+                            <img class="image-content" src="../../../../assets/wa-img/doc.png" alt="" srcset="" style="height: 5em;">
                         </div>
                         <div class="media-div" *ngIf="getFileExtension(message.content.url) == 'csv' ||
                         getFileExtension(message.content.url) == 'xls' ||
                         getFileExtension(message.content.url) == 'ods' ||
                         getFileExtension(message.content.url) == 'xlsx' ">
-                            <img src="../../../../assets/wa-img/sheets.png" alt="" srcset="" style="height: 5em;">
+                            <img class="image-content" src="../../../../assets/wa-img/sheets.png" alt="" srcset="" style="height: 15rem;">
+                        </div>
+                        <div class="media-div" *ngIf="getFileExtension(message.content.url)=='jpeg' || getFileExtension(message.content.url)=='png' ||  getFileExtension(message.content.url)=='jpg'">
+                            <img class="image-content" [src]="message.content.url" alt="" srcset="" style="height: 15rem;">
                         </div>
                         <div class="media-div" *ngIf="getFileExtension(message.content.url)=='mp3'">
-                            <img src="../../../../assets/wa-img/audio.png" alt="" srcset="" style="height: 5em;">
+                            <img class="image-content" src="../../../../assets/wa-img/audio.png" alt="" srcset="" style="height: 15rem;">
                         </div>
                         <div class="media-div" *ngIf="getFileExtension(message.content.url)=='mp4'">
-                            <img src="../../../../assets/wa-img/video.png" alt="" srcset="" style="height: 5em;">
+                            <img class="image-content" src="../../../../assets/wa-img/video.png" alt="" srcset="" style="height: 15rem;">
                         </div>
                         <div class="media-div" *ngIf="getFileExtension(message.content.url)=='txt'">
-                            <img src="./../../../assets/wa-img/txt.png" alt="" srcset="" style="height: 5em;">
+                            <img class="image-content" src="./../../../assets/wa-img/txt.png" alt="" srcset="" style="height: 15rem;">
                         </div>
                         <p *ngIf="message.content['text']!=null && message.content['text']!=undefined&& message.content['text']!=''"
                             style="grid-column: 1/5; align-self:center; font-size: 1.2rem; font-weight: 400;">
@@ -274,6 +291,7 @@
                             <mat-icon class="matIcon" style="font-size: 14px;">download</mat-icon>
                         </label>
                     </div>
+                   
                     <p class="time"
                         [ngStyle]="{'grid-column':message.content['type'] === 'Image'? '2/-1' : '1/-1', 'grid-row': message.content['type'] === 'Image'? '3': ''}">
                         {{message.createdAt | date:'shortTime'}} <img class="tick"
