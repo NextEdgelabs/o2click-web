@@ -10,11 +10,11 @@
     </div>
     <div class="Container__right">
         <form class="Container__form"   #f="ngForm">
-            <div class="Container__form-1">
+            <div class="Container__form-1" >
                 <label  class="label" for="exampleInputEMail">Mobile Number:</label>
                 <input autofocus="false" type="number" maxlength="10" class="form-control" placeholder="Enter your Phone number" ngModel name="mobileNo" required>
             </div>
-            <div class="Container__form-2" *ngIf="toggleOtp">
+            <div class="Container__form-2" *ngIf="toggleOtp" [ngStyle]="{'grid-row': toggleOtp? '3' : ''}">
                 <label class="label" for="exampleInputEMail">Enter your Otp:</label>
                 <input type="number" class="form-control" maxlength="6" placeholder="Enter your otp " ngModel name="otp" required>
             </div>
