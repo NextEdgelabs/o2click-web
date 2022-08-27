@@ -1,4 +1,4 @@
-.container {
+.Container {
 
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -55,13 +55,13 @@
   }
 
 
-  .container__right {
+  .Container__right {
     background-color: #ffffff;
     grid-column: 6/-1;
     grid-row: 1/-1;
     border-radius: 0px 1.5rem 1.5rem 0px;
 
-    .container__form {
+    .Container__form {
 
 
       display: grid;
@@ -77,14 +77,14 @@
       }
 
       &-2 {
-        grid-row: 3;
+         grid-row: 3;
         display: flex;
         flex-direction: column;
         margin: 0 auto;
       }
 
       &-btn {
-        grid-row: 4;
+        grid-row: 3;
         margin-top: 2rem !important;
         margin: 0 auto;
         height: 4rem;

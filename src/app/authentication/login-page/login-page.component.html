@@ -1,5 +1,5 @@
-<div class="container">
-    <div class="container__left">
+<div class="Container">
+    <div class="Container__left">
         <h3 class="primary_heading">O2 Click</h3>
         <div class="img">
             
@@ -8,17 +8,17 @@
         <h2 class="secondary_heading">Lorem ipsum dolor sit, amet</h2>
         <p class="para">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mattis eu, suscipit</p>
     </div>
-    <div class="container__right">
-        <form class="container__form"   #f="ngForm">
-            <div class="container__form-1">
+    <div class="Container__right">
+        <form class="Container__form"   #f="ngForm">
+            <div class="Container__form-1">
                 <label  class="label" for="exampleInputEMail">Mobile Number:</label>
                 <input autofocus="false" type="number" maxlength="10" class="form-control" placeholder="Enter your Phone number" ngModel name="mobileNo" required>
             </div>
-            <div class="container__form-2" *ngIf="toggleOtp">
+            <div class="Container__form-2" *ngIf="toggleOtp">
                 <label class="label" for="exampleInputEMail">Enter your Otp:</label>
                 <input type="number" class="form-control" maxlength="6" placeholder="Enter your otp " ngModel name="otp" required>
             </div>
-            <button *ngIf="!isSendOTPClicked" class="container__form-btn"  (click)="onSubmit(f)">
+            <button *ngIf="!isSendOTPClicked" class="Container__form-btn"  (click)="onSubmit(f)">
                 <div *ngIf="!isSendOTPLoading">
                     Get Otp
                 </div>
@@ -27,7 +27,7 @@
                     </mat-progress-spinner>
                 </div>
             </button>
-            <button *ngIf="isSendOTPClicked" class="container__form-btn"  (click)="verifyOtp(f)">Verify otp</button>
+            <button *ngIf="isSendOTPClicked" [ngStyle]="{'grid-row': isSendOTPClicked? '4' : ''}" class="Container__form-btn"  (click)="verifyOtp(f)">Verify otp</button>
         </form>
     </div>
 </div>
