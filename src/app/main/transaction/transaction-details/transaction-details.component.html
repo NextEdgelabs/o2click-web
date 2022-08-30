@@ -3,7 +3,7 @@
 
     <form class="container__AddServiceform">
         <div class="mb-3 container__AddServiceform-1">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail"> Service Name</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail"> Service ID</label>
             <div class="form-control">
                 <p style="padding: 1rem;">{{transaction._id}}</p>
             </div>
@@ -32,11 +32,11 @@
             <div style="height: 8rem;display:flex;" class="form-control">
                 <div style="padding: 1rem; display:flex;">
                     <img style="align-self:center; margin-right: 1rem;" *ngIf="transaction.transactionType == 'Debit'"
-                        src="../../../../assets/svgIcons/debit.svg" alt="" srcset="">
-                    <img style="align-self:center; margin-right: 1rem;" *ngIf="transaction.transactionType == 'Credit'"
                         src="../../../../assets/svgIcons/credit.svg" alt="" srcset="">
-                <p style="align-self:center; margin-right: 1rem;">{{transaction.amount}}</p>
-                <p style="align-self:center">{{transaction.transactionStatus}}</p>
+                    <img style="align-self:center; margin-right: 1rem;" *ngIf="transaction.transactionType == 'Credit'"
+                        src="../../../../assets/svgIcons/debit.svg" alt="" srcset="">
+                <p style="align-self:center; margin-right: 1rem;margin-bottom: unset;">{{transaction.amount |currency:"INR":"symbol"}}</p>
+                <p style="align-self:center;margin-bottom: unset;">{{transaction.transactionStatus}}</p>
                 </div>
             </div>
         </div>

@@ -23,7 +23,7 @@ const routes: Routes = [
     ],
   },
   
-  
+  { path: 'setting-profile', pathMatch: 'full', redirectTo: 'main/settings/setting-profile' },
      
 ];
 

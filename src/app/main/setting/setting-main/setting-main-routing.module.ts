@@ -16,7 +16,7 @@ const routes: Routes = [
 
 
   {
-    path:'setting-profile',
+    path:'',
     component: SettingProfileComponent,
   },
   // {
@@ -35,7 +35,7 @@ const routes: Routes = [
     path:'setting-Configuration',
     component: ConfigurationComponent,
   },
-  { path: '', pathMatch: 'full', redirectTo: 'main/settings/setting-profile' },
+  { path: '', pathMatch: 'full', redirectTo: 'main/settings' },
   
   
 ];

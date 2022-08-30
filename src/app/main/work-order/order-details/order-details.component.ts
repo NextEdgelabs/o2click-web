@@ -2,7 +2,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { AppService } from 'src/app/app.service';
-import { API } from '../../../api'
+import { API } from '../../../api';
 import { AssignTaskComponent } from '../assign-task/assign-task.component';
 import { ResponseUploadFileComponent } from '../response-upload-file/response-upload-file.component';
 import { HttpHeaders } from '@angular/common/http';
@@ -15,21 +15,26 @@ import { EditMessageDialogComponent } from '../../inbox/edit-message-dialog/edit
 @Component({
   selector: 'app-order-details',
   templateUrl: './order-details.component.html',
-  styleUrls: ['./order-details.component.scss']
+  styleUrls: ['./order-details.component.scss'],
 })
 export class OrderDetailsComponent implements OnInit {
-
   @ViewChild('audioOption') audioPlayerRef!: ElementRef;
 
-  
   istrue: Boolean = false;
+  isDocViewClicked: Boolean = false;
+  FileContent:any;
+  FileContentExtension:any;
   isLoading: boolean = true;
+  docView: Boolean = false;
+  audioView: Boolean = false;
   isChatBoxOpen: Boolean = false;
   defaultView: Boolean = true;
   isDocumentViewOpen: Boolean = false;
-  customerStatus:any;
+  customerStatus: any;
   isMessageSendLoading: Boolean = false;
   workDetails: any = [];
+  documents: any = [];
+  audio: any = [];
   workOrderId: any;
   textMessage: string = '';
   selectedFileContent: any = [];
@@ -78,21 +83,24 @@ export class OrderDetailsComponent implements OnInit {
 
   listOfMessage$: Observable<any> | undefined;
 
-
   address: any;
-  assignedEmployeeName: any
+  assignedEmployeeName: any;
   myHeaders = new Headers();
   formdata = new FormData();
 
-  userDetail: any
-  constructor(private service: AppService, private route: Router, private matDialog: MatDialog, public ms: MessageService, private _Activatedroute: ActivatedRoute) {
-
+  userDetail: any;
+  constructor(
+    private service: AppService,
+    private route: Router,
+    private matDialog: MatDialog,
+    public ms: MessageService,
+    private _Activatedroute: ActivatedRoute
+  ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
-
-    this.workOrderId = this._Activatedroute.snapshot.paramMap.get("id");
+    this.workOrderId = this._Activatedroute.snapshot.paramMap.get('id');
     this.ms.workOrderId = this.workOrderId;
     // this.ms.getMessageInitially();
     this.getDetails();
@@ -151,23 +159,27 @@ export class OrderDetailsComponent implements OnInit {
     dialogConfigAssgin.maxWidth = '60vw';
     // dialogConfigAssgin.height = '35rem';
     dialogConfigAssgin.maxHeight = '40rem';
-    let dialogRef = this.matDialog.open(AssignTaskComponent, dialogConfigAssgin);
+    let dialogRef = this.matDialog.open(
+      AssignTaskComponent,
+      dialogConfigAssgin
+    );
     dialogRef.updatePosition(dialogConfigAssgin.position);
     dialogRef.afterClosed().subscribe((result: undefined) => {
       if (result != undefined) {
       }
     });
-    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
-      if (res == null) {
-        return;
-      } else {
-        console.log(res);
-        this.workDetails = res['result'];
-        // this.workDetails.employee = res['result']['employee'];
-        // this.workDetails.employeeServiceStatus = res['result']['employee'];
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          console.log(res);
+          this.workDetails = res['result'];
+          // this.workDetails.employee = res['result']['employee'];
+          // this.workDetails.employeeServiceStatus = res['result']['employee'];
+        }
       }
-    });
-
+    );
   }
 
   reassignEmployee() {
@@ -176,70 +188,83 @@ export class OrderDetailsComponent implements OnInit {
     dialogConfigAssgin.width = '75vw';
     dialogConfigAssgin.maxWidth = '60vw';
     dialogConfigAssgin.maxHeight = '20rem';
-    dialogConfigAssgin.panelClass = "custom-dialog-container";
-    let dialogRefedit = this.matDialog.open(AssignTaskComponent, dialogConfigAssgin);
+    dialogConfigAssgin.panelClass = 'custom-dialog-container';
+    let dialogRefedit = this.matDialog.open(
+      AssignTaskComponent,
+      dialogConfigAssgin
+    );
     dialogRefedit.updatePosition(dialogConfigAssgin.position);
     dialogRefedit.afterClosed().subscribe((result: undefined) => {
       if (result != undefined) {
       }
     });
-    dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
-      if (res == null) {
-        return;
+    dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        }
       }
-    });
+    );
   }
 
   setServiceStatus(status: any) {
-
     try {
       let data = status.value;
       let URL = '';
       let param = {
         service_Id: this.workDetails._id,
-        status: data
-      }
-      console.log(data)
-      console.log(param)
+        status: data,
+      };
+      console.log(data);
+      console.log(param);
       URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
       this.service.postMethod(param, URL).then((data: any) => {
         console.log(data);
         if (data['success']) {
-          this.workDetails.employeeServiceStatus = data['result']['employeeServiceStatus'];
+          this.workDetails.employeeServiceStatus =
+            data['result']['employeeServiceStatus'];
           console.log(this.workDetails.employeeServiceStatus);
         }
-      })
+      });
     } catch (err) {
       console.log(err);
     }
   }
 
-  
-
   getDetails() {
     this.isLoading = true;
     try {
       let URL = '';
-      URL = `${API.domain + API.endPoint.fetchDetailsWithId + `/${this.workOrderId}`}`;
+      URL = `${
+        API.domain + API.endPoint.fetchDetailsWithId + `/${this.workOrderId}`
+      }`;
       this.service.getMethod(URL).then((data: any) => {
         if (data['success']) {
           this.workDetails = data.result;
-          this.customerStatus = data.result.customerServiceStatus
+          this.documents = this.workDetails.documents;
+          this.audio = this.workDetails.audioNotes;
+          console.log(this.audio);
+          this.customerStatus = data.result.customerServiceStatus;
           console.log(this.workDetails);
-         if(data.result.customerServiceStatus == 'Completed' && data['result'].finalResponse['documents'].length != 0){
-          this.selectedFileContent =data['result'].finalResponse['documents'][0]
-          console.log(this.selectedFileContent)
-          this.selectedFileContentExtension = String(this.selectedFileContent['name']).split('.')[String(this.selectedFileContent['name']).split('.').length - 1];
-          console.log(this.selectedFileContentExtension)
-         }
-         else{
-         
-         }
+          if (
+            data.result.customerServiceStatus == 'Completed' &&
+            data['result'].finalResponse['documents'].length != 0
+          ) {
+            this.selectedFileContent =
+              data['result'].finalResponse['documents'][0];
+            console.log(this.selectedFileContent);
+            this.selectedFileContentExtension = String(
+              this.selectedFileContent['name']
+            ).split('.')[
+              String(this.selectedFileContent['name']).split('.').length - 1
+            ];
+            console.log(this.selectedFileContentExtension);
+          } else {
+          }
         }
         // this.fetchMessageOfOrderChat();
         this.isLoading = false;
-      })
-
+      });
     } catch (err) {
       this.workDetails = [];
       // this.fetchMessageOfOrderChat();
@@ -265,7 +290,6 @@ export class OrderDetailsComponent implements OnInit {
       // });
       this.listOfMessage$ = this.ms.getAllMessages();
       this.isLoading = false;
-
     } catch (err) {
       this.isLoading = false;
       console.log(err);
@@ -283,7 +307,7 @@ export class OrderDetailsComponent implements OnInit {
     // }
     let content: any = {
       type: 'Text',
-      text: this.textMessage
+      text: this.textMessage,
     };
 
     this.formdata.set('sender', this.userDetail['userId']);
@@ -332,23 +356,23 @@ export class OrderDetailsComponent implements OnInit {
   }
 
   setServiceStatusCompleted(status: any) {
-
     try {
       let URL = '';
       let param = {
         service_Id: this.workDetails._id,
-        status: status
-      }
+        status: status,
+      };
       console.log(param);
       URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
       this.service.postMethod(param, URL).then((data: any) => {
         console.log(data);
         if (data['success']) {
-          this.workDetails.employeeServiceStatus = data['result']['employeeServiceStatus'];
-          this.workDetails.finalResponse =  data['result']['finalResponse'];
+          this.workDetails.employeeServiceStatus =
+            data['result']['employeeServiceStatus'];
+          this.workDetails.finalResponse = data['result']['finalResponse'];
           console.log(this.workDetails.employeeServiceStatus);
         }
-      })
+      });
     } catch (err) {
       console.log(err);
     }
@@ -357,8 +381,8 @@ export class OrderDetailsComponent implements OnInit {
   openDialog() {
     let param = {
       workOrderId: this.workOrderId,
-      Status : 'Completed'
-    }
+      Status: 'Completed',
+    };
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: this.workOrderId };
     console.log(dialogConfig.data);
@@ -366,36 +390,40 @@ export class OrderDetailsComponent implements OnInit {
     dialogConfig.width = '75vw';
     dialogConfig.maxWidth = '60vw';
     dialogConfig.maxHeight = '20rem';
-    let dialogRef = this.matDialog.open(ResponseUploadFileComponent, dialogConfig);
+    let dialogRef = this.matDialog.open(
+      ResponseUploadFileComponent,
+      dialogConfig
+    );
     dialogRef.updatePosition(dialogConfig.position);
     dialogRef.afterClosed().subscribe((result: undefined) => {
       if (result == undefined) {
-        this.customerStatus=this.workDetails.customerServiceStatus;
+        this.customerStatus = this.workDetails.customerServiceStatus;
       }
       if (result != undefined) {
-
       }
     });
-    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
-      if (res == null) {
-       console.log(res);
-      } else {
-        console.log(res)
-        if (res['result']) {
-          // console.log("hello",res['result'])
-          // var status = 'Completed';
-          // this.setServiceStatusCompleted(status)
-          this.getDetails()
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          console.log(res);
+        } else {
+          console.log(res);
+          if (res['result']) {
+            // console.log("hello",res['result'])
+            // var status = 'Completed';
+            // this.setServiceStatusCompleted(status)
+            this.getDetails();
+          }
         }
       }
-    });
+    );
   }
 
   openApprovalDialog(message: any) {
     let param = {
-      messageId: message._id
-    }
-    console.log(param)
+      messageId: message._id,
+    };
+    console.log(param);
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: param };
     console.log(dialogConfig.data);
@@ -403,72 +431,85 @@ export class OrderDetailsComponent implements OnInit {
     dialogConfig.width = '75vw';
     dialogConfig.maxWidth = '60vw';
     dialogConfig.maxHeight = '20rem';
-    let dialogRef = this.matDialog.open(ApprovalConfirmationComponent, dialogConfig);
+    let dialogRef = this.matDialog.open(
+      ApprovalConfirmationComponent,
+      dialogConfig
+    );
     dialogRef.updatePosition(dialogConfig.position);
     dialogRef.afterClosed().subscribe((result: undefined) => {
       if (result != undefined) {
       }
     });
-    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
-      if (res == null) {
-        return;
-      } else {
-        console.log(res)
-        if (res['isApproved']) {
-          message.isApproved=true;
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          console.log(res);
+          if (res['isApproved']) {
+            message.isApproved = true;
+          }
         }
       }
-    });
+    );
   }
-  openEditDialog(message: any ){
+  openEditDialog(message: any) {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: message };
     console.log(dialogConfig.data);
-    let dialogRef = this.matDialog.open(EditMessageDialogComponent, dialogConfig);
+    let dialogRef = this.matDialog.open(
+      EditMessageDialogComponent,
+      dialogConfig
+    );
     dialogRef.updatePosition(dialogConfig.position);
     dialogRef.afterClosed().subscribe((result: undefined) => {
       if (result != undefined) {
       }
     });
-    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
-      if (res == null) {
-        return;
-      } else {
-        console.log(res)
-        if (res['isApproved']) {
-          message.isApproved=true;
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          console.log(res);
+          if (res['isApproved']) {
+            message.isApproved = true;
+          }
         }
       }
-    });
+    );
   }
 
   downloadImage(url: any) {
     window.open(url);
   }
 
-  downloadDoc(url: any){
+  downloadDoc(url: any) {
     window.open(url);
   }
-  changeDueDate(event:any, id:any){
-    console.log(event.value)
+  changeDueDate(event: any, id: any) {
+    console.log(event.value);
     try {
       let URL = '';
       let param = {
         dueDate: event.value,
-        id: id
-      }
+        id: id,
+      };
       console.log(param);
       URL = `${API.domain + API.endPoint.updateEmployeeDueDate}`;
       const httpHeaders = new HttpHeaders({
-          Authorization: `Bearer ${this.userDetail['accessToken']}`,
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          console.log(data);
+          if (data['success']) {
+            this.workDetails.employeeDueDate =
+              data['result']['employeeDueDate'];
+            console.log(data);
+          }
         });
-      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
-        console.log(data);
-        if (data['success']) {
-          this.workDetails.employeeDueDate = data['result']['employeeDueDate']
-          console.log(data)
-        }
-      })
     } catch (err) {
       console.log(err);
     }
@@ -480,8 +521,8 @@ export class OrderDetailsComponent implements OnInit {
   openInsetDocumentDialog(event: any) {
     let param = {
       doc: event.target.files[0],
-      workOrderId: this.workOrderId
-    }
+      workOrderId: this.workOrderId,
+    };
     console.log(param);
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = { source: param };
@@ -496,36 +537,75 @@ export class OrderDetailsComponent implements OnInit {
       if (result != undefined) {
       }
     });
-    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
-      if (res == null) {
-        return;
-      } else {
-        console.log(res)
-        if (res['result']) {
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          console.log(res);
+          if (res['result']) {
+          }
         }
       }
-    });
+    );
   }
 
-  deletedMessage(message: any){
+  deletedMessage(message: any) {
     try {
       let URL = '';
       let param = {
         messageId: message['_id'],
-      }
+      };
       console.log(param);
       URL = `${API.domain + API.endPoint.deleteMessage}`;
       const httpHeaders = new HttpHeaders({
-          Authorization: `Bearer ${this.userDetail['accessToken']}`,
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          console.log(data);
+          if (data['success']) {
+            console.log(data);
+          }
         });
-      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
-        console.log(data);
-        if (data['success']) {
-          console.log(data)
-        }
-      })
     } catch (err) {
       console.log(err);
     }
+  }
+
+  openDocView() {
+    this.docView = true;
+    this.defaultView = false;
+  }
+  openAudioView() {
+    this.audioView = true;
+    this.defaultView = false;
+  }
+  closeAudioView() {
+    this.audioView = false;
+    this.defaultView = true;
+  }
+  closeDocView() {
+    this.docView = false;
+    this.defaultView = true;
+  }
+  view(value: any) {
+    this.docView = false;
+    this.defaultView = false;
+    this.isDocViewClicked = true;
+    console.log(value);
+    this.FileContent = value.fileUrl;
+    console.log(this.FileContent);
+    this.FileContentExtension = String(value.name ).split('.')[
+      String(value.name).split('.').length - 1
+    ];
+    console.log(this.FileContentExtension);
+  }
+  close(){
+    this.defaultView = true;
+    this.docView = false;
+    this.audioView=false;
+    this.isDocViewClicked = false;
   }
 }
