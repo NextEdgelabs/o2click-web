@@ -28,8 +28,8 @@
             </div>
             <div class="listItem">
                 <div class="list__items"
-                    *ngFor="let user of users | paginate:{ id:'pagination',itemsPerPage:10,currentPage:Page}">
-                    <div class="align">1</div>
+                    *ngFor="let user of users | paginate:{ id:'pagination',itemsPerPage:10,currentPage:Page} ; let i=index">
+                    <div class="align">{{i+1}}</div>
                     <div class="align list__items-2">{{user.fullName}}</div>
                     <div class="align list__items-3">{{user.phone}}</div>
                     <div class="align list__items-4">02</div>

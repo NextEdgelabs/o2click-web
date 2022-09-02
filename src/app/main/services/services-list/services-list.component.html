@@ -23,9 +23,9 @@
                 <div class="list__heading-7 align"></div>
             </div>
             <div class="listItem">
-                <div class="list__items" *ngFor="let service of services">
+                <div class="list__items" *ngFor="let service of services; let i=index">
                     <div class="item" >
-                        <div class="align">1</div>
+                        <div class="align">{{i+1}}</div>
                         <div class="align list__items-2">{{service.name}}</div>
                         <div class="align list__items-3">{{service.price['normal']}}</div>
                         <div class="align list__items-4">{{service.createdAt | date}}</div>

@@ -358,10 +358,14 @@
           selectedFileContentExtension == 'jpg' ||
           selectedFileContentExtension == 'jpeg' ||
           selectedFileContentExtension == 'svg'
-        "
-      >
-        <img [src]="file['fileUrl']" alt="" srcset="" />
+        ">
+        <img [src]="file['fileUrl']" alt="" srcset=""/>
       </div>
+      <button
+      class="docDownload_btn"
+      (click)="downloadDoc(file['fileUrl'])">
+      Download
+    </button>
     </div>
     <div class="doc_box" *ngIf="selectedFileContentExtension == 'pdf'">
       <img src="../../../../assets/wa-img/pdf.png" alt="" srcset="" />
@@ -386,12 +390,7 @@
     <div class="doc_box" *ngIf="selectedFileContentExtension == 'txt'">
       <img src="../../../../assets/wa-img/txt.png" alt="" srcset="" />
     </div>
-    <button
-      class="docDownload_btn"
-      (click)="downloadDoc(selectedFileContent['fileUrl'])"
-    >
-      Download
-    </button>
+    
   </div>
 
   <!-- after clicking on right side view document button -->

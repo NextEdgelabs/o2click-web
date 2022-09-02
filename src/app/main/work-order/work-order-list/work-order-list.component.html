@@ -70,8 +70,8 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div class="list__item" *ngFor="let customer of workOrders">
-                            <div class="align">1</div>
+                        <div class="list__item" *ngFor="let customer of workOrders; let i=index">
+                            <div class="align">{{i+1}}</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
                             <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
@@ -97,8 +97,8 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div class="list__item" *ngFor="let customer of workOrders">
-                            <div class="align">1</div>
+                        <div class="list__item" *ngFor="let customer of workOrders ; let i=index">
+                            <div class="align">{{i+1}}</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
                             <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
@@ -123,8 +123,8 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div class="list__item" *ngFor="let customer of workOrders" >
-                            <div class="align">1</div>
+                        <div class="list__item" *ngFor="let customer of workOrders; let i=index" >
+                            <div class="align">{{i+1}}</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
                             <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
@@ -149,8 +149,8 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div class="list__item" *ngFor="let customer of workOrders">
-                            <div class="align">1</div>
+                        <div class="list__item" *ngFor="let customer of workOrders; let i=index">
+                            <div class="align">{{i+1}}</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
                             <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
@@ -175,8 +175,8 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div class="list__item" *ngFor="let customer of workOrders">
-                            <div class="align">1</div>
+                        <div class="list__item" *ngFor="let customer of workOrders; let i=index">
+                            <div class="align">{{i+1}}</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
                             <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
@@ -201,8 +201,8 @@
                         <div class="list__heading-5"></div>
                     </div>
                     <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div class="list__item" *ngFor="let customer of workOrders">
-                            <div class="align">1</div>
+                        <div class="list__item" *ngFor="let customer of workOrders; let i=index">
+                            <div class="align">{{i+1}}</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
                             <div class="align"> {{customer.customer.phone}} </div>
                             <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>

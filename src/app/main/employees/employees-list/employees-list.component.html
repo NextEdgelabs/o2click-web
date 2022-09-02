@@ -22,8 +22,8 @@
                 <div class="list__heading-6 align">Overdue</div>
             </div>
             <div class="listItem">
-                <div class="list__items" *ngFor="let employee of Employees">
-                    <div class="align">1</div>
+                <div class="list__items" *ngFor="let employee of Employees; let i=index">
+                    <div class="align">{{i+1}}</div>
                     <div class="align">{{employee.fullName}}</div>
                     <div class="align">{{employee.phone}}</div>
                     <div class="align list__item-4">{{employee.completedCount}}</div>

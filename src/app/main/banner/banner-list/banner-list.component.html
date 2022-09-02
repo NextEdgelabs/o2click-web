@@ -20,9 +20,9 @@
                 <div class="list__heading-5 align">Details</div>
             </div>
             <div class="listItem">
-                <div class="list__items" *ngFor="let info of banners">
+                <div class="list__items" *ngFor="let info of banners; let i=index">
                     <div class="item" >
-                        <div class="align">1</div>
+                        <div class="align">{{i+1}}</div>
                         <div class="align list__items-2">{{info.link? info.link : '-'}}</div>
                         <div class="align list__items-3">{{info.path? info.path : '-'}}</div>
                         <div class="align list__items-4">
