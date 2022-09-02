@@ -28,11 +28,11 @@ const routes: Routes = [
   //   component: SettingTeamComponent,
   // },
   {
-    path:'setting-notification',
+    path:'notification',
     component: SettingNotificationComponent,
   },
   {
-    path:'setting-Configuration',
+    path:'Configuration',
     component: ConfigurationComponent,
   },
   { path: '', pathMatch: 'full', redirectTo: 'main/settings' },

@@ -1,5 +1,6 @@
 <div *ngIf="isLoading" class="container"></div>
 <div *ngIf="!isLoading" class="container">
+  <!-- workOrder Details left part of Ui -->
   <div class="container__left">
     <div class="user">
       <!-- [src]="workDetails.customer.avatar" -->
@@ -33,6 +34,7 @@
     </div>
   </div>
 
+  <!-- workOrder Details right part of Ui -->
   <div *ngIf="defaultView" class="container__right">
     <div class="container__right-1">
       <div class="row1-item1">
@@ -207,6 +209,7 @@
             Doucment x {{ workDetails.finalResponse.documents["length"] }}
           </p>
           <button
+            *ngIf="workDetails.finalResponse.documents['length'] != 0"
             style="
               width: 7rem;
               border: none;
@@ -333,6 +336,7 @@
     </div>
   </div>
 
+  <!-- after click on view button in final response -->
   <div *ngIf="isDocumentViewOpen" class="container__right right2">
     <div class="back">
       <img
@@ -344,15 +348,20 @@
       <p>Document</p>
     </div>
     <div
-      class="img_box"
-      *ngIf="
-        FileContentExtension == 'png' ||
-        selectedFileContentExtension == 'jpg' ||
-        selectedFileContentExtension == 'jpeg' ||
-        selectedFileContentExtension == 'svg'
-      "
+      style="grid-column: 1/-1"
+      *ngFor="let file of selectedFileContent; let i = index"
     >
-      <img [src]="selectedFileContent['fileUrl']" alt="" srcset="" />
+      <div
+        class="img_box"
+        *ngIf="
+          selectedFileContentExtension[0] == 'png' ||
+          selectedFileContentExtension == 'jpg' ||
+          selectedFileContentExtension == 'jpeg' ||
+          selectedFileContentExtension == 'svg'
+        "
+      >
+        <img [src]="file['fileUrl']" alt="" srcset="" />
+      </div>
     </div>
     <div class="doc_box" *ngIf="selectedFileContentExtension == 'pdf'">
       <img src="../../../../assets/wa-img/pdf.png" alt="" srcset="" />
@@ -385,6 +394,7 @@
     </button>
   </div>
 
+  <!-- after clicking on right side view document button -->
   <div *ngIf="docView" class="container__right right3">
     <div class="back">
       <img
@@ -417,6 +427,7 @@
     </div>
   </div>
 
+  <!-- after clicking on right side view audio document button -->
   <div *ngIf="audioView" class="container__right right3">
     <div class="back">
       <img
@@ -441,18 +452,27 @@
           alt=""
           srcset=""
         />
-        <h4 style=" align-self: center; grid-column: 2/4">Audio Note {{ i + 1 }}</h4>
-        <mat-slider style="grid-column:6/8" aria-label="unit(s)"></mat-slider>
-        <img
-        style="justify-self: center; align-self: center;grid-column:8/-1"
-        src="../../../../assets/svgIcons/audioIcon.svg"
-        alt=""
-        srcset=""
-      />
+        <h4 style="align-self: center; grid-column: 2/4">
+          Audio Note {{ i + 1 }}
+        </h4>
+        <mat-slider style="grid-column: 6/8" aria-label="unit(s)"></mat-slider>
+        <audio
+          #ref
+          [src]="doc.fileUrl"
+        ></audio>
+        <button (click)="ref.play()" style="background:transparent;border:none;grid-column: 8/-1"> 
+          <img
+            style="justify-self: center; align-self: center; "
+            src="../../../../assets/svgIcons/audioIcon.svg"
+            alt=""
+            srcset=""
+          />
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- after clicking on right side document button view  -->
   <div *ngIf="isDocViewClicked" class="container__right right2">
     <div class="back">
       <img
@@ -497,14 +517,12 @@
     <div class="doc_box" *ngIf="FileContentExtension == 'txt'">
       <img src="../../../../assets/wa-img/txt.png" alt="" srcset="" />
     </div>
-    <button
-      class="docDownload_btn"
-      (click)="downloadDoc(FileContent)"
-    >
+    <button class="docDownload_btn" (click)="downloadDoc(FileContent)">
       Download
     </button>
   </div>
 
+  <!-- chat box view on clicking on message icon on top in right side of ui -->
   <div *ngIf="isChatBoxOpen" class="container__chatBoxRight">
     <!-- Header -->
     <div class="container__chatBoxRight__header">

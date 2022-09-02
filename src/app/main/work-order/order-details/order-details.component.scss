@@ -415,8 +415,8 @@
 
   .right2 {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: min-content repeat(7, 5vw);
+    grid-template-columns: repeat(4, 1fr);
+    /* grid-template-rows: min-content repeat(7, 5vw); */
     row-gap: unset;
     padding: 0rem;
 
@@ -446,8 +446,9 @@
     }
 
     .img_box {
-      grid-column: 1 / span 8;
-      grid-row: 2 / span 7;
+      /* grid-column: 1/span 8; */
+      grid-column: 1/-1;
+      /* grid-row: 2/span 7; */
       padding: 1rem;
 
       img {
@@ -871,6 +872,6 @@ p {
   background-color: #fa7c59;
 }
 
-::ng-deep  .mat-slider.mat-accent .mat-slider-thumb{
+::ng-deep .mat-slider.mat-accent .mat-slider-thumb {
   background-color: #fa7c59;
 }

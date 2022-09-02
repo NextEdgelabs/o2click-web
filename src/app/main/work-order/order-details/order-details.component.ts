@@ -40,7 +40,7 @@ export class OrderDetailsComponent implements OnInit {
   selectedFileContent: any = [];
   selectedFileContent1st: any = null;
   selectedFileContentName: any = null;
-  selectedFileContentExtension: any = null;
+  selectedFileContentExtension: any = [];
   defaultFileContent: any;
   // listOfMessages: any = [
   //   {
@@ -250,17 +250,16 @@ export class OrderDetailsComponent implements OnInit {
             data.result.customerServiceStatus == 'Completed' &&
             data['result'].finalResponse['documents'].length != 0
           ) {
-            this.selectedFileContent =
-              data['result'].finalResponse['documents'][0];
+            this.selectedFileContent = data['result'].finalResponse['documents'];
             console.log(this.selectedFileContent);
-            this.selectedFileContentExtension = String(
-              this.selectedFileContent['name']
-            ).split('.')[
-              String(this.selectedFileContent['name']).split('.').length - 1
-            ];
-            console.log(this.selectedFileContentExtension);
-          } else {
-          }
+            this.selectedFileContent.forEach((element:any) => {
+              let Extension = String(element['name']).split('.')[
+                String(element['name']).split('.').length - 1
+              ];
+              this.selectedFileContentExtension.push(Extension)
+            });
+            console.log(this.selectedFileContentExtension)
+          } 
         }
         // this.fetchMessageOfOrderChat();
         this.isLoading = false;
