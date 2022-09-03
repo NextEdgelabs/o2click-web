@@ -21,6 +21,7 @@ export class OrderDetailsComponent implements OnInit {
   @ViewChild('audioOption') audioPlayerRef!: ElementRef;
 
   istrue: Boolean = false;
+  finalResponsedocView:Boolean = false;
   isDocViewClicked: Boolean = false;
   FileContent:any;
   FileContentExtension:any;
@@ -113,7 +114,7 @@ export class OrderDetailsComponent implements OnInit {
     this.isDocumentViewOpen = false;
   }
   openDocumentView() {
-    this.isDocumentViewOpen = true;
+    this.finalResponsedocView = true;
     this.isChatBoxOpen = false;
     this.defaultView = false;
   }
@@ -608,5 +609,9 @@ export class OrderDetailsComponent implements OnInit {
     this.docView = false;
     this.audioView=false;
     this.isDocViewClicked = false;
+  }
+  closeFinalResponseView(){
+    this.finalResponsedocView =false;
+    this.defaultView=true
   }
 }

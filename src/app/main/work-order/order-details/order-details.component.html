@@ -330,7 +330,7 @@
     </div>
   </div>
 
-  <!-- after click on view button in final response -->
+  <!-- after click on view button in final response
   <div *ngIf="isDocumentViewOpen" class="container__right right2">
     <div class="back">
       <img
@@ -383,7 +383,40 @@
     <div class="doc_box" *ngIf="selectedFileContentExtension == 'txt'">
       <img src="../../../../assets/wa-img/txt.png" alt="" srcset="" />
     </div>
+  </div> -->
+
+
+  <!-- view for documents on clicking on final response view button -->
+
+  <div *ngIf="finalResponsedocView" class="container__right right3">
+    <div class="back">
+      <img
+        src="../../../../assets/svgIcons/backArrow.svg"
+        alt=""
+        srcset=""
+        (click)="closeFinalResponseView()"
+      />
+      <p>Document</p>
+    </div>
+    <div  style="grid-column: 1/-1">
+      <div class="document" *ngFor="let doc of workDetails['finalResponse']['documents']; let i = index">
+        <img
+          style="justify-self: center; align-self: center"
+          src="../../../../assets/svgIcons/orderDetailsDoc.svg"
+          alt=""
+          srcset=""
+        />
+        <h4 style="align-self: center; grid-column: 2/4">
+          Document x {{ i + 1 }}
+        </h4>
+        <button class="documentBtn" (click)="view(doc['fileUrl'])">View</button>
+      </div>
+    </div>
   </div>
+
+
+  
+  <!-- view for document after clicking on buttons on order details left side ui -->
 
   <!-- after clicking on right side view document button -->
   <div *ngIf="docView" class="container__right right3">
@@ -463,6 +496,9 @@
     </div>
   </div>
 
+
+
+
   <!-- after clicking on right side document button view  -->
   <!-- <div *ngIf="isDocViewClicked" class="container__right right2">
     <div class="back">
@@ -512,6 +548,8 @@
       Download
     </button>
   </div> -->
+
+
 
   <!-- chat box view on clicking on message icon on top in right side of ui -->
   <div *ngIf="isChatBoxOpen" class="container__chatBoxRight">
