@@ -169,10 +169,10 @@
 
                 .listItem {
                     grid-column: 1/-1;
-                    Display: grid;
+                    display: grid;
                     grid-template-columns: repeat(6, 1fr);
                     row-gap: .5rem;
-                    padding:1.2rem;
+                    padding: 1.2rem;
                     grid-template-rows: max-content min-content;
 
                     .typo2 {
@@ -206,7 +206,7 @@
             display: grid;
             grid-template-rows: 3rem max-content;
 
-        
+
             .Number {
                 display: grid;
                 grid-template-columns: 15rem 1fr;
@@ -234,7 +234,8 @@
                 font-weight: 500;
                 background-color: #F8F9FD;
             }
-             .btn {
+
+            .btn {
                 grid-column: 7/-1;
                 background-color: #3F4567;
                 border-radius: .8rem;
