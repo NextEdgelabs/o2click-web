@@ -117,7 +117,7 @@
 
 
                 grid-column: 1/-1;
-                
+                border-bottom: 1px solid #D9D9D9;
                 display: grid;
                 grid-template-columns: repeat(7, 1fr);
                 position: relative;
@@ -125,16 +125,16 @@
 
                 
 
-                &::after {
-                    content: "";
-                    position: absolute;
-                    border-bottom: 1px solid #D9D9D9;
-                    height: 6px;
-                    top: 4.5rem;
-                    width: 97%;
-                    left: 1.5rem;
-                    margin: auto;
-                }
+                // &::after {
+                //     content: "";
+                //     position: absolute;
+                //     border-bottom: 1px solid #D9D9D9;
+                //     height: 6px;
+                //     top: 4.5rem;
+                //     width: 97%;
+                //     left: 1.5rem;
+                //     margin: auto;
+                // }
                 // &-2{
                 //     grid-column: 2/4;
                 // }

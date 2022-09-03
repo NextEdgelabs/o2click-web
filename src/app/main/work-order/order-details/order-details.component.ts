@@ -104,6 +104,7 @@ export class OrderDetailsComponent implements OnInit {
     this.ms.workOrderId = this.workOrderId;
     // this.ms.getMessageInitially();
     this.getDetails();
+
     // this.fetchAssignedEmployee()
   }
   closeDocumentView() {
@@ -243,7 +244,7 @@ export class OrderDetailsComponent implements OnInit {
           this.workDetails = data.result;
           this.documents = this.workDetails.documents;
           this.audio = this.workDetails.audioNotes;
-          console.log(this.audio);
+          console.log(this.documents);
           this.customerStatus = data.result.customerServiceStatus;
           console.log(this.workDetails);
           if (
@@ -589,17 +590,18 @@ export class OrderDetailsComponent implements OnInit {
     this.docView = false;
     this.defaultView = true;
   }
-  view(value: any) {
-    this.docView = false;
-    this.defaultView = false;
-    this.isDocViewClicked = true;
-    console.log(value);
-    this.FileContent = value.fileUrl;
-    console.log(this.FileContent);
-    this.FileContentExtension = String(value.name ).split('.')[
-      String(value.name).split('.').length - 1
-    ];
-    console.log(this.FileContentExtension);
+  view(url: any) {
+    window.open(url);
+    // this.docView = false;
+    // this.defaultView = false;
+    // this.isDocViewClicked = true;
+    // console.log(value);
+    // this.FileContent = value.fileUrl;
+    // console.log(this.FileContent);
+    // this.FileContentExtension = String(value.name ).split('.')[
+    //   String(value.name).split('.').length - 1
+    // ];
+    // console.log(this.FileContentExtension);
   }
   close(){
     this.defaultView = true;

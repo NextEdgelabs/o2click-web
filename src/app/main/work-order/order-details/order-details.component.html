@@ -167,7 +167,7 @@
     </div>
 
     <div
-      *ngIf="workDetails.employeeServiceStatus == 'Completed'"
+      *ngIf="workDetails.customerServiceStatus == 'Completed'"
       class="container__right-3"
     >
       <h3 style="color: #3e3e3e">Final Response</h3>
@@ -243,7 +243,7 @@
     </div>
 
     <div
-      *ngIf="workDetails.employeeServiceStatus != 'Completed'"
+      *ngIf="workDetails.customerServiceStatus == 'Completed'"
       class="container__right-5"
     >
       <h3>Instruction</h3>
@@ -421,7 +421,7 @@
         <h4 style="align-self: center; grid-column: 2/4">
           Document x {{ i + 1 }}
         </h4>
-        <button class="documentBtn" (click)="view(doc)">View</button>
+        <button class="documentBtn" (click)="view(doc['fileUrl'])">View</button>
       </div>
     </div>
   </div>
@@ -472,7 +472,7 @@
   </div>
 
   <!-- after clicking on right side document button view  -->
-  <div *ngIf="isDocViewClicked" class="container__right right2">
+  <!-- <div *ngIf="isDocViewClicked" class="container__right right2">
     <div class="back">
       <img
         src="../../../../assets/svgIcons/backArrow.svg"
@@ -519,7 +519,7 @@
     <button class="docDownload_btn" (click)="downloadDoc(FileContent)">
       Download
     </button>
-  </div>
+  </div> -->
 
   <!-- chat box view on clicking on message icon on top in right side of ui -->
   <div *ngIf="isChatBoxOpen" class="container__chatBoxRight">

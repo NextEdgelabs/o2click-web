@@ -9,12 +9,16 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { TransactionListComponent } from './transaction-list/transaction-list.component';
 import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
+import { WithdrawalListComponent } from './withdrawal-list/withdrawal-list.component';
+import { WithdrawalDetailsComponent } from './withdrawal-details/withdrawal-details.component';
 
 
 @NgModule({
     declarations: [
     TransactionListComponent,
-    TransactionDetailsComponent
+    TransactionDetailsComponent,
+    WithdrawalListComponent,
+    WithdrawalDetailsComponent
   ],
     imports: [
         CommonModule,
