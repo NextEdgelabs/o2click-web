@@ -243,14 +243,6 @@
     </div>
 
     <div
-      *ngIf="workDetails.customerServiceStatus == 'Completed'"
-      class="container__right-5"
-    >
-      <h3>Instruction</h3>
-      <div class="search">{{ workDetails.instructions }}</div>
-    </div>
-
-    <div
       *ngIf="workDetails.employeeServiceStatus != 'Completed'"
       class="container__right-4"
     >
@@ -289,10 +281,12 @@
       </div>
     </div>
 
-    <div
-      *ngIf="workDetails.employeeServiceStatus != 'Completed'"
-      class="container__right-5"
-    >
+    <div class="container__right-5">
+      <h3>Query</h3>
+      <div class="search">{{ workDetails.query }}</div>
+    </div>
+
+    <div class="container__right-5">
       <h3>Instruction</h3>
       <div class="search">{{ workDetails.instructions }}</div>
     </div>
@@ -358,14 +352,13 @@
           selectedFileContentExtension == 'jpg' ||
           selectedFileContentExtension == 'jpeg' ||
           selectedFileContentExtension == 'svg'
-        ">
-        <img [src]="file['fileUrl']" alt="" srcset=""/>
+        "
+      >
+        <img [src]="file['fileUrl']" alt="" srcset="" />
       </div>
-      <button
-      class="docDownload_btn"
-      (click)="downloadDoc(file['fileUrl'])">
-      Download
-    </button>
+      <button class="docDownload_btn" (click)="downloadDoc(file['fileUrl'])">
+        Download
+      </button>
     </div>
     <div class="doc_box" *ngIf="selectedFileContentExtension == 'pdf'">
       <img src="../../../../assets/wa-img/pdf.png" alt="" srcset="" />
@@ -390,7 +383,6 @@
     <div class="doc_box" *ngIf="selectedFileContentExtension == 'txt'">
       <img src="../../../../assets/wa-img/txt.png" alt="" srcset="" />
     </div>
-    
   </div>
 
   <!-- after clicking on right side view document button -->
@@ -455,13 +447,13 @@
           Audio Note {{ i + 1 }}
         </h4>
         <mat-slider style="grid-column: 6/8" aria-label="unit(s)"></mat-slider>
-        <audio
-          #ref
-          [src]="doc.fileUrl"
-        ></audio>
-        <button (click)="ref.play()" style="background:transparent;border:none;grid-column: 8/-1"> 
+        <audio #ref [src]="doc.fileUrl"></audio>
+        <button
+          (click)="ref.play()"
+          style="background: transparent; border: none; grid-column: 8/-1"
+        >
           <img
-            style="justify-self: center; align-self: center; "
+            style="justify-self: center; align-self: center"
             src="../../../../assets/svgIcons/audioIcon.svg"
             alt=""
             srcset=""
