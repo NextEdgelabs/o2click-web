@@ -35,7 +35,7 @@ export class WithdrawalListComponent implements OnInit {
   
   }
 
-  goSend(){
-    this.route.navigate(['main/transaction/withdrawal-details'])
+  goSend(id:any){
+    this.route.navigate(['main/transaction/withdrawal-details',{ id: id } ])
   }
 }

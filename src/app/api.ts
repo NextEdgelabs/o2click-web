@@ -1,8 +1,8 @@
 
 
 export const API = {
-  // domain: 'http://localhost:7200', //DEV
-  domain: 'http://3.109.198.135:7200', //Prod
+  domain: 'http://localhost:7200', //DEV
+  // domain: 'http://3.109.198.135:7200', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -134,7 +134,10 @@ export const API = {
     fetchDashboardData : '/api/adminDashboard/fetchDashboardData',
 
     //fetch withdrawal request
-    fetchWithdrawalRequest: '/api/adminWithdrawal/fetchWithdrawalRequest'
+    fetchWithdrawalRequest: '/api/adminWithdrawal/fetchWithdrawalRequest',
+
+    //fetch withdrawal request with Id
+    fetchWithdrawalWithId : '/api/adminWithdrawal/fetchWithdrawalWithId'
   }
 
 };

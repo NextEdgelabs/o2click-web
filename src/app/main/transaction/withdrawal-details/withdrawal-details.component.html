@@ -5,27 +5,27 @@
     <form class="container__AddServiceform">
         <div class="mb-3 container__AddServiceform-1">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Account Holder Name</label>
-            <div class="form-control"><p></p></div>
+            <div class="form-control"><p>{{details['employee']['fullName']}}</p></div>
         </div>
         
         <div class="mb-3 container__AddServiceform-2">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Bank Name</label>
-            <div  class="form-control"><p></p></div>
+            <div  class="form-control"><p>{{details['employee']['bankName']}}</p></div>
         </div>
         <div class="mb-3 container__AddServiceform-3">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Account No.</label>
-            <div  class="form-control"><p></p></div>
+            <div  class="form-control"><p>{{details['employee']['accountNumber']}}</p></div>
         </div>
         <div class="mb-3 container__AddServiceform-4">
             <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Bank IFSC Code</label>
-            <div  class="form-control"><p></p></div>
+            <div  class="form-control"><p>{{details['employee']['IFSCCode']}}</p></div>
         </div>
         <div class="mb-3 container__AddServiceform-5">
             <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Requested Amount</label>
-            <div   class="form-control"><p></p></div>
+            <div   class="form-control"><p>{{details.amount}}</p></div>
         </div>
         <div class="mb-3 container__AddServiceform-6">
-            <div style="background-color:#FFF1E8; " class="form-control"><p>Balance</p></div>
+            <div style="background-color:#FFF1E8; " class="form-control"><p>Balance : {{details['employee']['walletBalance']}}</p></div>
         </div>
         <div class="align">
             <button type="submit" class="container__AddServiceform--btn-1" >Send Money</button>

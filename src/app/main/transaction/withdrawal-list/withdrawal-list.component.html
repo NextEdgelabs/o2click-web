@@ -15,13 +15,13 @@
       <div class="listItem">
         <div class="list__items" *ngFor="let info of transactionDetails;let i=index">
           <div class="align">{{ i+1 }}</div>
-          <div class="align" style="grid-column: 2/5; justify-self: start!important;">
+          <div class="align" style="grid-column: 2/5; justify-content: start!important;">
             {{ info['employee']['fullName'] }}
           </div>
 
           <div class="align">{{ info.createdAt | date }}</div>
           <div class="align">{{ info.amount }}</div>
-          <button class="align btn" (click)="goSend()">Send</button>
+          <button class="align btn" (click)="goSend(info._id)">Send</button>
         </div>
       </div>
     </div>
