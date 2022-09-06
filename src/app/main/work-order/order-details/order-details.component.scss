@@ -816,9 +816,8 @@
   }
 
   .image-content {
-   
     display: block;
-    
+
     background: rgba(172, 172, 180, 0.4);
     border-radius: 0px 0px 16px 16px;
     width: 17rem;
@@ -873,4 +872,32 @@ p {
 
 ::ng-deep .mat-slider.mat-accent .mat-slider-thumb {
   background-color: #fa7c59;
+}
+audio::-webkit-media-controls-panel {
+  background-color: white !important;
+}
+audio::-webkit-media-controls-play-button {
+  order: 1;
+  background-color: #fa7c59;
+  border-radius: 20px;
+}
+// audio::-webkit-media-controls-timeline{
+//   pointer-events: none;
+// }
+audio::-webkit-media-controls
+  input[pseudo="-webkit-media-controls-timeline" i]::-webkit-slider-thumb {
+  opacity: 1 !important;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  transition: opacity 0.3s ease 0s;
+}
+input[pseudo="-webkit-media-controls-timeline" i]::-webkit-slider-thumb {
+  background-color: #fa7c59;
+}
+input[pseudo="-webkit-media-controls-timeline" i]::-internal-track-segment-highlight-after {
+  background: #d6d6d6 !important;
+}
+input[type="range" i]::-webkit-slider-container {
+  -webkit-user-modify:  read-write !important;
 }

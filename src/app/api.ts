@@ -128,7 +128,13 @@ export const API = {
     fetchBannerWithId: '/api/adminBanner/fetchBannerWithId',
 
     // update status of banner 
-    updateBannerStatus: '/api/adminBanner/setBannerStatus'
+    updateBannerStatus: '/api/adminBanner/setBannerStatus',
+
+    // fetch dashboard data
+    fetchDashboardData : '/api/adminDashboard/fetchDashboardData',
+
+    //fetch withdrawal request
+    fetchWithdrawalRequest: '/api/adminWithdrawal/fetchWithdrawalRequest'
   }
 
 };

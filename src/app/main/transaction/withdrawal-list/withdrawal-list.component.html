@@ -7,18 +7,20 @@
       <div class="list__heading">
         <div class="list__heading-1 align">S.No.</div>
         <div class="list__heading-2 align">Name</div>
-        <div class="list__heading-3 align">Service</div>
+
         <div class="list__heading-4 align">Date</div>
         <div class="list__heading-5 align">Amount</div>
         <div class="list__heading-6 align"></div>
       </div>
       <div class="listItem">
-        <div class="list__items" *ngFor="let info of transactionDetails">
-          <div class="align">{{info.Sno}}</div>
-          <div class="align">{{info.Name}}</div>
-          <div class="align" style="grid-column: 3/5">{{info.Service}}</div>
-          <div class="align">{{ info.Date | date }}</div>
-          <div class="align">{{info.amount}}</div>
+        <div class="list__items" *ngFor="let info of transactionDetails;let i=index">
+          <div class="align">{{ i+1 }}</div>
+          <div class="align" style="grid-column: 2/5; justify-self: start!important;">
+            {{ info['employee']['fullName'] }}
+          </div>
+
+          <div class="align">{{ info.createdAt | date }}</div>
+          <div class="align">{{ info.amount }}</div>
           <button class="align btn" (click)="goSend()">Send</button>
         </div>
       </div>

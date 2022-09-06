@@ -21,10 +21,11 @@ export class OrderDetailsComponent implements OnInit {
   @ViewChild('audioOption') audioPlayerRef!: ElementRef;
 
   istrue: Boolean = false;
-  finalResponsedocView:Boolean = false;
+  address: any;
+  finalResponsedocView: Boolean = false;
   isDocViewClicked: Boolean = false;
-  FileContent:any;
-  FileContentExtension:any;
+  FileContent: any;
+  FileContentExtension: any;
   isLoading: boolean = true;
   docView: Boolean = false;
   audioView: Boolean = false;
@@ -83,8 +84,6 @@ export class OrderDetailsComponent implements OnInit {
   // ];
 
   listOfMessage$: Observable<any> | undefined;
-
-  address: any;
   assignedEmployeeName: any;
   myHeaders = new Headers();
   formdata = new FormData();
@@ -245,23 +244,38 @@ export class OrderDetailsComponent implements OnInit {
           this.workDetails = data.result;
           this.documents = this.workDetails.documents;
           this.audio = this.workDetails.audioNotes;
-          console.log(this.documents);
+          for (const key in this.workDetails.customer['addresses']['0']) {
+            this.address =
+              this.workDetails.customer['addresses']['0']['residence'] +
+              ' ' +
+              this.workDetails.customer['addresses']['0']['landmark'] +
+              ' ' +
+              this.workDetails.customer['addresses']['0']['area'] +
+              ' ' +
+              this.workDetails.customer['addresses']['0']['city'] +
+              ' ' +
+              this.workDetails.customer['addresses']['0']['state'] +
+              ' ' +
+              this.workDetails.customer['addresses']['0']['pincode'];
+            console.log('hello', this.address);
+          }
           this.customerStatus = data.result.customerServiceStatus;
-          console.log(this.workDetails);
+
           if (
             data.result.customerServiceStatus == 'Completed' &&
             data['result'].finalResponse['documents'].length != 0
           ) {
-            this.selectedFileContent = data['result'].finalResponse['documents'];
+            this.selectedFileContent =
+              data['result'].finalResponse['documents'];
             console.log(this.selectedFileContent);
-            this.selectedFileContent.forEach((element:any) => {
+            this.selectedFileContent.forEach((element: any) => {
               let Extension = String(element['name']).split('.')[
                 String(element['name']).split('.').length - 1
               ];
-              this.selectedFileContentExtension.push(Extension)
+              this.selectedFileContentExtension.push(Extension);
             });
-            console.log(this.selectedFileContentExtension)
-          } 
+            console.log(this.selectedFileContentExtension);
+          }
         }
         // this.fetchMessageOfOrderChat();
         this.isLoading = false;
@@ -604,14 +618,21 @@ export class OrderDetailsComponent implements OnInit {
     // ];
     // console.log(this.FileContentExtension);
   }
-  close(){
+  close() {
     this.defaultView = true;
     this.docView = false;
-    this.audioView=false;
+    this.audioView = false;
     this.isDocViewClicked = false;
   }
-  closeFinalResponseView(){
-    this.finalResponsedocView =false;
-    this.defaultView=true
+  closeFinalResponseView() {
+    this.finalResponsedocView = false;
+    this.defaultView = true;
+  }
+  playAudio(file:any){
+    let audio = new Audio();
+    audio.src = `${file}`
+    audio.load();
+    audio.play();
+    
   }
 }

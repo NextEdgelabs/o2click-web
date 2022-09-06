@@ -30,7 +30,9 @@
       <p style="justify-self: start; align-self: flex-start" class="para1">
         Address:
       </p>
-      <p style="justify-self: start; align-self: flex-start" class="para2"></p>
+      <p style="justify-self: start; align-self: flex-start" class="para2">
+        {{ address }}
+      </p>
     </div>
   </div>
 
@@ -232,9 +234,9 @@
     </div>
 
     <div class="container__right-3">
-      <h3>{{workDetails['service']['name']}}</h3>
+      <h3>{{ workDetails["service"]["name"] }}</h3>
       <p>
-        {{workDetails['service']['description']}}
+        {{ workDetails["service"]["description"] }}
       </p>
     </div>
 
@@ -381,7 +383,6 @@
     </div>
   </div> -->
 
-
   <!-- view for documents on clicking on final response view button -->
 
   <div *ngIf="finalResponsedocView" class="container__right right3">
@@ -394,8 +395,14 @@
       />
       <p>Document</p>
     </div>
-    <div  style="grid-column: 1/-1">
-      <div class="document" *ngFor="let doc of workDetails['finalResponse']['documents']; let i = index">
+    <div style="grid-column: 1/-1">
+      <div
+        class="document"
+        *ngFor="
+          let doc of workDetails['finalResponse']['documents'];
+          let i = index
+        "
+      >
         <img
           style="justify-self: center; align-self: center"
           src="../../../../assets/svgIcons/orderDetailsDoc.svg"
@@ -410,8 +417,6 @@
     </div>
   </div>
 
-
-  
   <!-- view for document after clicking on buttons on order details left side ui -->
 
   <!-- after clicking on right side view document button -->
@@ -475,10 +480,12 @@
         <h4 style="align-self: center; grid-column: 2/4">
           Audio Note {{ i + 1 }}
         </h4>
-        <mat-slider style="grid-column: 6/8" aria-label="unit(s)"></mat-slider>
-        <audio #ref [src]="doc.fileUrl"></audio>
-        <button
-          (click)="ref.play()"
+        <!-- <mat-slider style="grid-column: 6/8" aria-label="unit(s)"></mat-slider> -->
+        <audio style="grid-column:7/-1; justify-self: end;" controls>
+          <source [src]="doc.fileUrl" type="">
+        </audio>
+        <!-- <button
+          (click)="playAudio(doc.fileUrl)"
           style="background: transparent; border: none; grid-column: 8/-1"
         >
           <img
@@ -487,13 +494,10 @@
             alt=""
             srcset=""
           />
-        </button>
+        </button> -->
       </div>
     </div>
   </div>
-
-
-
 
   <!-- after clicking on right side document button view  -->
   <!-- <div *ngIf="isDocViewClicked" class="container__right right2">
@@ -544,8 +548,6 @@
       Download
     </button>
   </div> -->
-
-
 
   <!-- chat box view on clicking on message icon on top in right side of ui -->
   <div *ngIf="isChatBoxOpen" class="container__chatBoxRight">
