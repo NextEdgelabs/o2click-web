@@ -1,8 +1,8 @@
 
 
 export const API = {
-  domain: 'http://localhost:7200', //DEV
-  // domain: 'http://3.109.198.135:7200', //Prod
+  // domain: 'http://localhost:7200', //DEV
+  domain: 'http://3.109.198.135:7200', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -107,19 +107,19 @@ export const API = {
     fetchAllTransaction: '/api/adminTransaction/fetchAllTransaction',
 
     //fetch transaction details with respect to id
-    fetchTransactionDetailsWithId : '/api/adminTransaction/fetchTransactionDetailsWithId',
+    fetchTransactionDetailsWithId: '/api/adminTransaction/fetchTransactionDetailsWithId',
 
     //setting status of service is active or not
     setServiceStatus: '/api/adminOurService/setServiceStatus',
 
     //fetching all banners
-    fetchBanners : '/api/adminBanner/fetchBanners',
+    fetchBanners: '/api/adminBanner/fetchBanners',
 
     //creating banners
     addBannner: '/api/adminBanner/createBanner',
 
     // fetch Banner path
-    fetchBannersPath : '/api/adminBanner/fetchBannersPath',
+    fetchBannersPath: '/api/adminBanner/fetchBannersPath',
 
     //update Banner
     updateBanner: '/api/adminBanner/updateBanners',
