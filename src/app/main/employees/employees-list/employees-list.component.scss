@@ -155,4 +155,9 @@
     font-weight: 400;
     font-size: 2rem;
   }
+  .spinner {
+    grid-column: 1/-1;
+    justify-self: center;
+    align-self: center;
+  }
 }

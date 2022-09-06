@@ -22,7 +22,7 @@
                 <div class="list__heading-6 align">Action</div>
                 <div class="list__heading-7 align"></div>
             </div>
-            <div class="listItem">
+            <div *ngIf="!isLoading" class="listItem">
                 <div class="list__items" *ngFor="let service of services; let i=index">
                     <div class="item" >
                         <div class="align">{{i+1}}</div>
@@ -41,6 +41,15 @@
                     </div>
                 </div>
             </div>
+            <div *ngIf="isLoading" class="listItem" style="grid-template-rows: 1fr; height: 65vh;">
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="40"
+                  style="margin: 0 auto"
+                  class="spinner"
+                >
+                </mat-progress-spinner>
+              </div>
         </div>
 
     </div>

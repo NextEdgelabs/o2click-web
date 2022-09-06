@@ -23,6 +23,7 @@ export class ServicesListComponent implements OnInit {
   }
 
   fetchService() {
+    this.isLoading=true;
     try {
       let URL = '';
 
@@ -37,11 +38,12 @@ export class ServicesListComponent implements OnInit {
             }
           });
           this.services.reverse()
-          console.log(this.services)
+          this.isLoading= false;
         }
       });
 
     } catch (err) {
+      this.isLoading= false;
       console.log(err)
     }
   }
