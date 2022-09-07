@@ -63,7 +63,11 @@
           </div>
         </div>
       </div>
-      <div *ngIf="isLoading" class="listItem" style="grid-template-rows: 1fr">
+      <div
+        *ngIf="isLoading"
+        class="listItem"
+        style="justify-content: center; height: 65vh"
+      >
         <mat-progress-spinner
           mode="indeterminate"
           diameter="40"
