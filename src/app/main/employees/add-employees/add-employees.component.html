@@ -1,6 +1,19 @@
 <div class="container">
     <h1 style="grid-column: 1/-1;color: #3E3E3E; font-size: 1.8rem;">Add Employee </h1>
     <form class="container__form" (ngSubmit)="onSubmit(f)" #f="ngForm">
+        <div class="mb-3 container__AddServiceform-0" style="display: flex;    grid-column: 1/-1;">
+            <img class="img" *ngIf="defaultFileContent" [src]="defaultFileContent" alt="" srcset="">
+            <img class="img" *ngIf="!defaultFileContent" src="../../../../assets/img/upload.png" alt="" srcset="">
+
+            <label
+                style="font-size: 1.3rem; display: flex; align-items: center; width: 14rem; justify-content: center; color: hsl(0, 0%, 37%);"
+                for="upload">
+                <img class="uploadImg" src="../../../../assets/svgIcons/uploadButton.svg" alt="" srcset="">
+            </label>
+
+            <input for="upload" id="upload" type="file" style="display: none;" class="form-control"
+                (change)="selectFile($event)" ngModel name="image" required>
+        </div>
         <div class="mb-3 container__form-1">
             <label style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;" class="required" for="exampleInputEMail">Add Employee Name</label>
             <input autofocus="false" placeholder="Enter employee name" type="text" class="form-control" ngModel name="fullName" required>
@@ -30,7 +43,7 @@
             </mat-form-field>
         </div>
         <div class="mb-3 container__form-12" *ngIf="isManager">
-            <label for="accessList" style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500;margin-bottom: 1em;" class="required" >Select Access List</label>
+            <label for="accessList" style="font-size: 1.3rem; color: #5E5E5E;font-weight: 500" class="required" >Select Access List</label>
             <ng-multiselect-dropdown style="width: 100%;" class="form-control" [placeholder]="'Select Access List'"
                 [ngModelOptions]="{standalone: true}" [settings]="lngDropdownSettings" [data]="listOfRights"
                 [(ngModel)]="selectedRights">

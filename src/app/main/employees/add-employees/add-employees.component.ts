@@ -4,16 +4,16 @@ import { API } from '../../../api';
 import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-employees',
   templateUrl: './add-employees.component.html',
-  styleUrls: ['./add-employees.component.scss']
+  styleUrls: ['./add-employees.component.scss'],
 })
 export class AddEmployeesComponent implements OnInit {
   isManager: Boolean = false;
-  services: any = []
+  services: any = [];
 
   lngDropdownSettings: IDropdownSettings = {
     singleSelection: false,
@@ -39,15 +39,39 @@ export class AddEmployeesComponent implements OnInit {
   ];
   selectedRights: any = [];
   userDetails: any;
-  constructor(private service: AppService, private route: Router) {
-    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  selectedFileContent: any = [];
+  selectedFileContent1st: any = null;
+  selectedFileContentName: any = null;
+  selectedFileContentExtension: any = null;
+  defaultFileContent: any;
 
+  constructor(
+    private service: AppService,
+    private route: Router,
+    private toastrService: ToastrService
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
-    this.getSerivcesData();
+      this.getSerivcesData()
   }
-
+  selectFile(event: any) {
+    this.selectedFileContent = event.target.files;
+    this.selectedFileContent1st = event.target.files[0];
+    console.log(this.selectedFileContent1st);
+    this.selectedFileContentName = this.selectedFileContent1st['name'];
+    this.selectedFileContentExtension = String(
+      this.selectedFileContent1st['name']
+    ).split('.')[
+      String(this.selectedFileContent1st['name']).split('.').length - 1
+    ];
+    var reader = new FileReader();
+    reader.onload = (event1: any) => {
+      this.defaultFileContent = event1.target.result;
+    };
+    reader.readAsDataURL(this.selectedFileContent1st);
+  }
 
   getSerivcesData() {
     try {
@@ -57,47 +81,99 @@ export class AddEmployeesComponent implements OnInit {
 
       this.service.getMethod(URL).then((data: any) => {
         if (data['success']) {
-          this.services = data.result
+          this.services = data.result;
         }
       });
-
     } catch (err) {
       this.services = [];
-      console.log(err)
+      console.log(err);
     }
   }
 
   onSubmit(form: NgForm) {
+    // try {
+    //   let URL = '';
+    //   var rights: any = [];
+
+    //   this.selectedRights.forEach((acl: any) => {
+    //     rights.push(acl.name);
+    //   });
+    //   let param = { ...form.value, accessControlList: JSON.stringify(rights) };
+    //   console.log(param);
+    //   URL = `${API.domain + API.endPoint.addEmployee}`;
+
+    //   this.service.postMethod(param, URL).then((data: any) => {
+    //     // console.log(data)
+    //     form.reset();
+    //     this.route.navigate(['/main/employees']);
+    //   });
+    // } catch (err) {
+    //   console.log(err);
+    // }
+
+    var rights: any = [];
+
+    this.selectedRights.forEach((acl: any) => {
+      rights.push(acl.name);
+    });
+    var formdata = new FormData();
+
+    formdata.set('fileContent', this.selectedFileContent1st);
+    formdata.set('fullName', form.value.fullName);
+    formdata.set('email', form.value.email);
+    formdata.set('phone', form.value.phone);
+    formdata.set('empAddress', form.value.empAddress);
+    formdata.set('employeeType', form.value.employeeType);
+    formdata.set('accessControlList', JSON.stringify(rights));
+    formdata.set('service', form.value.service);
+    formdata.set('fullName', form.value.fullName);
+    formdata.set('bankName', form.value.bankName);
+    formdata.set('IFSCCode', form.value.IFSCCode);
+    formdata.set('upiId', form.value.upiId);
+
+    var requestOptions: RequestInit = {
+      method: 'POST',
+      body: formdata,
+      redirect: 'follow',
+    };
+    const URL = `${API.domain + API.endPoint.addEmployee}`;
+    console.log(formdata);
     try {
-      let URL = '';
-      var rights: any = [];
-
-      this.selectedRights.forEach((acl: any) => {
-        rights.push(acl.name);
-      });
-      let param = { ...form.value, accessControlList: JSON.stringify(rights) };
-      console.log(param);
-      URL = `${API.domain + API.endPoint.addEmployee}`;
-
-      this.service.postMethod(param, URL).then((data: any) => {
-        // console.log(data)
-        form.reset();
-        this.route.navigate(['/main/employees']);
-      });
-
-    } catch (err) {
-      console.log(err)
+      fetch(URL, requestOptions)
+        .then((result) => {
+          if (result) {
+            let data = result.json();
+            data.then((res) => {
+              if (res['success']) {
+                form.reset();
+                this.route.navigate(['/main/employees']);
+              }
+            });
+          }
+        })
+        .catch((error) => {
+          // this.isLoading = false;
+          // this.cancel('Error');
+          console.log('error', error);
+        });
+      return;
+    } catch (error) {
+      // this.isLoading = false;
+      // this.cancel('Error');
     }
-
   }
 
   selected(data: any) {
     if (data == 'Manager') {
       this.isManager = true;
-    }
-    else {
+    } else {
       this.isManager = false;
     }
   }
-
+  showErrorToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.error(message, title);
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title);
+  }
 }

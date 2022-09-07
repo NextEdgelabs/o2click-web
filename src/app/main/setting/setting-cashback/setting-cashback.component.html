@@ -1,0 +1,26 @@
+<div class="box">
+  <h2 class="box__heading">Cashback</h2>
+  <p>You can manage Discounts and cashbacks from here</p>
+  <form class="box__form"  #f="ngForm" >
+    <div class="mb-3 box__form-1">
+        <label style="font-size: 1.3rem; color: #3E3E3E;" for="exampleInputEMail">Minimum orders No.</label>
+        <div *ngIf="!isEditClicked" autofocus="false" type="text" class="form-control" ngModel name="order" required>{{info[0].value.orderCount}}</div>
+        <input *ngIf="isEditClicked" autofocus="false" type="text" class="form-control" ngModel name="order" required>
+    </div>
+    <div class="mb-3 box__form-2">
+        <label style="font-size: 1.3rem; color:#3e3e3e" for="exampleInputEMail">Cashback Amount (Per Order)</label>
+        <div *ngIf="!isEditClicked" autofocus="false" type="text" class="form-control" ngModel name="amount" required></div>
+        <input *ngIf="isEditClicked" type="email" class="form-control" ngModel name="amount" required>
+    </div>
+    <div class="mb-3 box__form-3">
+        <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">Within Months</label>
+        <div *ngIf="!isEditClicked" autofocus="false" type="text" class="form-control" ngModel name="month" required></div>
+        <input *ngIf="isEditClicked" type="email" class="form-control" ngModel name="month" required>
+    </div>
+    <div class="align">
+        <button *ngIf="!isEditClicked" type="submit" class="box__form--btn-1" (click)="editClick()">Edit</button>
+        <button *ngIf="isEditClicked" type="submit" class="box__form--btn-1" >apply</button>
+        <button *ngIf="isEditClicked" type="submit" class="box__form--btn-2" (click)="cancel()">Cancel</button>
+    </div>
+</form>
+</div>

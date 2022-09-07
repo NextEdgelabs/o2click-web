@@ -4,21 +4,18 @@ import { ToastrService } from 'ngx-toastr';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 
-
 @Component({
   selector: 'app-add-banner',
   templateUrl: './add-banner.component.html',
-  styleUrls: ['./add-banner.component.scss']
+  styleUrls: ['./add-banner.component.scss'],
 })
 export class AddBannerComponent implements OnInit {
-
-  
   isLoading: Boolean = false;
   bannerId: any;
   banner: any = [];
   paths: any = [];
-  path:any;
-  link:any;
+  path: any;
+  link: any;
 
   selectedFileContent: any = [];
 
@@ -26,18 +23,22 @@ export class AddBannerComponent implements OnInit {
   selectedFileContentName: any = null;
   selectedFileContentExtension: any = null;
   defaultFileContent: any;
-  constructor(private _Activatedroute: ActivatedRoute, private service: AppService, private toastrService: ToastrService, private route: Router) { }
+  constructor(
+    private _Activatedroute: ActivatedRoute,
+    private service: AppService,
+    private toastrService: ToastrService,
+    private route: Router
+  ) {}
 
   ngOnInit(): void {
     this.fetchBannerPath();
   }
 
-
   cancel() {
-    this.route.navigate(['main/banner'])
+    this.route.navigate(['main/banner']);
   }
 
-  selected(data:any){
+  selected(data: any) {
     this.path = data;
   }
 
@@ -46,7 +47,11 @@ export class AddBannerComponent implements OnInit {
     this.selectedFileContent1st = event.target.files[0];
     console.log(this.selectedFileContent1st);
     this.selectedFileContentName = this.selectedFileContent1st['name'];
-    this.selectedFileContentExtension = String(this.selectedFileContent1st['name']).split('.')[String(this.selectedFileContent1st['name']).split('.').length - 1];
+    this.selectedFileContentExtension = String(
+      this.selectedFileContent1st['name']
+    ).split('.')[
+      String(this.selectedFileContent1st['name']).split('.').length - 1
+    ];
     var reader = new FileReader();
     reader.onload = (event1: any) => {
       this.defaultFileContent = event1.target.result;
@@ -54,13 +59,12 @@ export class AddBannerComponent implements OnInit {
     reader.readAsDataURL(this.selectedFileContent1st);
   }
 
-
   createBannner() {
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
     formdata.set('link', this.link);
-    formdata.set('path', this.path)
+    formdata.set('path', this.path);
 
     var requestOptions: RequestInit = {
       method: 'POST',
@@ -77,13 +81,10 @@ export class AddBannerComponent implements OnInit {
             data.then((res) => {
               if (res['success']) {
                 this.showSuccessToaster(res['message'], 'Success');
-                this.route.navigate(['main/banner'])
-               
-              }
-              else {
-                this.isLoading = false
+                this.route.navigate(['main/banner']);
+              } else {
+                this.isLoading = false;
                 this.showErrorToaster(res['message'], 'Error');
-               
               }
             });
           }
@@ -100,7 +101,6 @@ export class AddBannerComponent implements OnInit {
     }
   }
 
-
   fetchBannerPath() {
     this.isLoading = true;
     try {
@@ -109,26 +109,21 @@ export class AddBannerComponent implements OnInit {
       URL = `${API.domain + API.endPoint.fetchBannersPath}`;
 
       this.service.getMethod(URL).then((data: any) => {
-
         if (data['success']) {
           this.isLoading = false;
 
-
           data.result.forEach((element: any) => {
-            this.paths = element.value
-            element['paths'] = this.paths
-          })
+            this.paths = element.value;
+            element['paths'] = this.paths;
+          });
         }
-        console.log(this.paths)
+        console.log(this.paths);
       });
-
     } catch (err) {
       this.isLoading = false;
-      console.log(err)
+      console.log(err);
     }
   }
-
-
 
   showErrorToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.error(message, title);
@@ -136,5 +131,4 @@ export class AddBannerComponent implements OnInit {
   showSuccessToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.success(message, title);
   }
-
 }

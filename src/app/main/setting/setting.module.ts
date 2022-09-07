@@ -10,6 +10,7 @@ import { SettingMainComponent } from './setting-main/setting-main.component';
 import { RouterModule } from '@angular/router';
 import { SettingRoutingModule } from './setting-routing.module';
 import { ConfigurationComponent } from './configuration/configuration.component';
+import { SettingCashbackComponent } from './setting-cashback/setting-cashback.component';
 
 
 
@@ -19,6 +20,7 @@ import { ConfigurationComponent } from './configuration/configuration.component'
 
         SettingMainComponent,
             ConfigurationComponent,
+            SettingCashbackComponent,
         
     ],
     imports: [

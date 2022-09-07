@@ -8,15 +8,18 @@ import { AppService } from 'src/app/app.service';
 @Component({
   selector: 'app-edit-employee-details',
   templateUrl: './edit-employee-details.component.html',
-  styleUrls: ['./edit-employee-details.component.scss']
+  styleUrls: ['./edit-employee-details.component.scss'],
 })
 export class EditEmployeeDetailsComponent implements OnInit {
   isManager: Boolean = false;
   services: any = [];
   employeeId: any;
-  employeeDetails: any = []
+  employeeDetails: any = [];
   isLoading: Boolean = true;
-
+  selectedFileContent1st: any = null;
+  selectedFileContentName: any = null;
+  selectedFileContentExtension: any = null;
+  defaultFileContent: any;
 
   lngDropdownSettings: IDropdownSettings = {
     singleSelection: false,
@@ -43,21 +46,44 @@ export class EditEmployeeDetailsComponent implements OnInit {
   selectedRights: any = [];
   userDetails: any;
 
-  constructor(private service: AppService, private _Activatedroute: ActivatedRoute, private route: Router) {
+  constructor(
+    private service: AppService,
+    private _Activatedroute: ActivatedRoute,
+    private route: Router
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
     this.employeeId = this._Activatedroute.snapshot.paramMap.get('id');
     this.getDetails();
-
+  }
+  selectFile(event: any) {
+    // this.selectedFileContent = event.target.files;
+    this.selectedFileContent1st = event.target.files[0];
+    console.log(this.selectedFileContent1st);
+    this.selectedFileContentName = this.selectedFileContent1st['name'];
+    this.selectedFileContentExtension = String(
+      this.selectedFileContent1st['name']
+    ).split('.')[
+      String(this.selectedFileContent1st['name']).split('.').length - 1
+    ];
+    var reader = new FileReader();
+    reader.onload = (event1: any) => {
+      this.defaultFileContent = event1.target.result;
+    };
+    reader.readAsDataURL(this.selectedFileContent1st);
   }
 
   getDetails() {
     this.isLoading = true;
     try {
       let URL = '';
-      URL = `${API.domain + API.endPoint.fetchEmployeeDetailsWithId + `/${this.employeeId}`}`;
+      URL = `${
+        API.domain +
+        API.endPoint.fetchEmployeeDetailsWithId +
+        `/${this.employeeId}`
+      }`;
       this.service.getMethod(URL).then((data: any) => {
         if (data['success']) {
           this.employeeDetails = data.result;
@@ -73,8 +99,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
           });
         }
         this.getSerivcesData();
-      })
-
+      });
     } catch (err) {
       this.getSerivcesData();
       console.log(err);
@@ -84,12 +109,10 @@ export class EditEmployeeDetailsComponent implements OnInit {
   selected(data: any) {
     if (data == 'Manager') {
       this.isManager = true;
-    }
-    else {
+    } else {
       this.isManager = false;
     }
   }
-
 
   getSerivcesData() {
     try {
@@ -99,40 +122,111 @@ export class EditEmployeeDetailsComponent implements OnInit {
 
       this.service.getMethod(URL).then((data: any) => {
         if (data['success']) {
-          this.services = data.result
+          this.services = data.result;
         }
         this.isLoading = false;
       });
-
     } catch (err) {
       this.services = [];
       this.isLoading = false;
-      console.log(err)
+      console.log(err);
     }
   }
 
+  // onSubmit(form: NgForm) {
+  //   try {
+  //     let URL = '';
+  //     var rights: any = [];
+
+  //     this.selectedRights.forEach((acl: any) => {
+  //       rights.push(acl.name);
+  //     });
+  //     let param = { ...form.value, _id: this.employeeId, accessControlList: JSON.stringify(rights) };
+  //     console.log(param);
+  //     URL = `${API.domain + API.endPoint.updateEmployeeDetails}`;
+
+  //     this.service.postMethod(param, URL).then((data: any) => {
+  //       // console.log(data)
+  //       form.reset();
+  //       this.route.navigate(['/main/employees']);
+  //     });
+
+  //   } catch (err) {
+  //     console.log(err)
+  //   }
+
+  // }
   onSubmit(form: NgForm) {
+    // try {
+    //   let URL = '';
+    //   var rights: any = [];
+
+    //   this.selectedRights.forEach((acl: any) => {
+    //     rights.push(acl.name);
+    //   });
+    //   let param = { ...form.value, accessControlList: JSON.stringify(rights) };
+    //   console.log(param);
+    //   URL = `${API.domain + API.endPoint.addEmployee}`;
+
+    //   this.service.postMethod(param, URL).then((data: any) => {
+    //     // console.log(data)
+    //     form.reset();
+    //     this.route.navigate(['/main/employees']);
+    //   });
+    // } catch (err) {
+    //   console.log(err);
+    // }
+
+    var rights: any = [];
+
+    this.selectedRights.forEach((acl: any) => {
+      rights.push(acl.name);
+    });
+    var formdata = new FormData();
+    formdata.set('id',  this.employeeId )
+    formdata.set('fileContent', this.selectedFileContent1st);
+    formdata.set('fullName', form.value.fullName);
+    formdata.set('email', form.value.email);
+    formdata.set('phone', form.value.phone);
+    formdata.set('empAddress', form.value.empAddress);
+    formdata.set('employeeType', form.value.employeeType);
+    formdata.set('accessControlList', JSON.stringify(rights));
+    formdata.set('service', form.value.service);
+    formdata.set('fullName', form.value.fullName);
+    formdata.set('bankName', form.value.bankName);
+    formdata.set('accountNumber', form.value.accountNumber);
+    formdata.set('IFSCCode', form.value.IFSCCode);
+    formdata.set('upiId', form.value.upiId);
+
+    var requestOptions: RequestInit = {
+      method: 'POST',
+      body: formdata,
+      redirect: 'follow',
+    };
+    const URL = `${API.domain + API.endPoint.updateEmployeeDetails}`;
+    console.log(formdata);
     try {
-      let URL = '';
-      var rights: any = [];
-
-      this.selectedRights.forEach((acl: any) => {
-        rights.push(acl.name);
-      });
-      let param = { ...form.value, _id: this.employeeId, accessControlList: JSON.stringify(rights) };
-      console.log(param);
-      URL = `${API.domain + API.endPoint.updateEmployeeDetails}`;
-
-      this.service.postMethod(param, URL).then((data: any) => {
-        // console.log(data)
-        form.reset();
-        this.route.navigate(['/main/employees']);
-      });
-
-    } catch (err) {
-      console.log(err)
+      fetch(URL, requestOptions)
+        .then((result) => {
+          if (result) {
+            let data = result.json();
+            data.then((res) => {
+              if (res['success']) {
+                form.reset();
+                this.route.navigate(['/main/employees']);
+              }
+            });
+          }
+        })
+        .catch((error) => {
+          // this.isLoading = false;
+          // this.cancel('Error');
+          console.log('error', error);
+        });
+      return;
+    } catch (error) {
+      // this.isLoading = false;
+      // this.cancel('Error');
     }
-
   }
-
 }
