@@ -140,7 +140,10 @@ export const API = {
     fetchWithdrawalWithId : '/api/adminWithdrawal/fetchWithdrawalWithId',
 
     //fetch cashback config info
-    fetchCashbackInfo : '/api/adminConfig/fetchCashbackInfo'
+    fetchCashbackInfo : '/api/adminConfig/fetchCashbackInfo',
+
+    //update cashback config info
+    updateCashbackInfo: '/api/adminConfig/updateCashbackInfo'
   }
 
 };

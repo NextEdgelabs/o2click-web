@@ -1,26 +1,165 @@
 <div class="box">
   <h2 class="box__heading">Cashback</h2>
   <p>You can manage Discounts and cashbacks from here</p>
-  <form class="box__form"  #f="ngForm" >
+  <form class="box__form" #f="ngForm">
     <div class="mb-3 box__form-1">
-        <label style="font-size: 1.3rem; color: #3E3E3E;" for="exampleInputEMail">Minimum orders No.</label>
-        <div *ngIf="!isEditClicked" autofocus="false" type="text" class="form-control" ngModel name="order" required>{{info[0].value.orderCount}}</div>
-        <input *ngIf="isEditClicked" autofocus="false" type="text" class="form-control" ngModel name="order" required>
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >Minimum orders No.</label
+      >
+      <div
+        *ngIf="!isEditClicked"
+        autofocus="false"
+        type="text"
+        class="form-control"
+        required
+        style="padding: 0.8rem"
+      >
+        {{ info.orderCount }}
+      </div>
+      <input
+        *ngIf="isEditClicked"
+        [(ngModel)]="info.orderCount"
+        ngModel
+        name="orderCount"
+        autofocus="false"
+        type="text"
+        class="form-control"
+        required
+      />
     </div>
     <div class="mb-3 box__form-2">
-        <label style="font-size: 1.3rem; color:#3e3e3e" for="exampleInputEMail">Cashback Amount (Per Order)</label>
-        <div *ngIf="!isEditClicked" autofocus="false" type="text" class="form-control" ngModel name="amount" required></div>
-        <input *ngIf="isEditClicked" type="email" class="form-control" ngModel name="amount" required>
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >Within Months</label
+      >
+      <div
+        *ngIf="!isEditClicked"
+        autofocus="false"
+        type="text"
+        class="form-control"
+        required
+      ></div>
+      <input *ngIf="isEditClicked" type="email" class="form-control" required />
     </div>
     <div class="mb-3 box__form-3">
-        <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">Within Months</label>
-        <div *ngIf="!isEditClicked" autofocus="false" type="text" class="form-control" ngModel name="month" required></div>
-        <input *ngIf="isEditClicked" type="email" class="form-control" ngModel name="month" required>
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >Cashback Amount (Per Order)</label
+      >
+      <br />
+      <div
+        *ngIf="!isEditClicked"
+        autofocus="false"
+        type="text"
+        class="form-control"
+        required
+        style="padding: 0.8rem"
+      >
+        <span *ngIf="checked && !isEditClicked">(%)</span>
+        <span *ngIf="!checked && !isEditClicked">(₹)</span>
+        {{ CashbackPerOrder }}
+      </div>
+
+      <!-- radio type input field one  -->
+      <div
+        style="display: flex"
+        *ngIf="isEditClicked"
+        class="form-control"
+        [ngStyle]="{
+          height: radio.checked ? '6.5rem' : '3.6rem',
+          'align-items': radio.checked ? 'start' : 'center',
+          'justify-content': radio.checked ? 'space-between' : '',
+          'flex-direction': radio.checked ? 'column' : '',
+          'font-weight': radio.checked ? '600' : ''
+        }"
+      >
+        <div style="display: flex; width: 100%">
+          <label style="font-size: 1.3rem; color: #3e3e3e" for="amount"
+            >In Amount (₹)</label
+          ><br />
+
+          <input
+            style="margin-left: auto"
+            type="radio"
+            #radio
+            [checked]="!checked"
+            id="amount"
+            name="fav_language"
+            (click)="onChange($event)"
+          />
+        </div>
+        <input
+          [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
+          type="text"
+          class="cashbackField"
+          ngModel
+          name="cashbackAmount"
+          [ngModel]="CashbackPerOrder"
+        />
+      </div>
+
+      <!-- radio type input field two  -->
+      <div
+        style="display: flex"
+        *ngIf="isEditClicked"
+        class="form-control"
+        [ngStyle]="{
+          height: radio.checked ? '6.5rem' : '3.6rem',
+          'align-items': radio.checked ? 'start' : 'center',
+          'justify-content': radio.checked ? 'space-between' : '',
+          'flex-direction': radio.checked ? 'column' : '',
+          'font-weight': radio.checked ? '600' : ''
+        }"
+      >
+        <div style="display: flex; width: 100%">
+          <label style="font-size: 1.3rem; color: #3e3e3e" for="percent"
+            >In Percentage (%)</label
+          ><br />
+          <input
+            #radio
+            style="margin-left: auto"
+            type="radio"
+            [checked]="checked"
+            id="percent"
+            name="fav_language"
+            (click)="onChange($event)"
+          />
+        </div>
+        <input
+          [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
+          type="text"
+          class="cashbackField"
+          ngModel
+          name="cashbackPercent"
+          [ngModel]="CashbackPerOrder"
+        />
+      </div>
     </div>
+
+    <!-- button -->
     <div class="align">
-        <button *ngIf="!isEditClicked" type="submit" class="box__form--btn-1" (click)="editClick()">Edit</button>
-        <button *ngIf="isEditClicked" type="submit" class="box__form--btn-1" >apply</button>
-        <button *ngIf="isEditClicked" type="submit" class="box__form--btn-2" (click)="cancel()">Cancel</button>
+      <button
+        *ngIf="!isEditClicked"
+        type="submit"
+        class="box__form--btn-1"
+        (click)="editClick()"
+      >
+        Edit
+      </button>
+      <button
+        *ngIf="isEditClicked"
+        type="submit"
+        class="box__form--btn-1"
+        (click)="onApply(f)"
+      >
+        apply
+      </button>
+      <button
+        *ngIf="isEditClicked"
+        type="submit"
+        class="box__form--btn-2"
+        (click)="cancel()"
+      >
+        Cancel
+      </button>
     </div>
-</form>
+  </form>
 </div>

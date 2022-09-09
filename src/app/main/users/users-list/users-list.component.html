@@ -2,81 +2,79 @@
 
 <div *ngIf="!isLoading" class="container">
   <div class="container__User">
-    <div class="list">
-      <div class="header">
-        <h1>Users ({{ users.length }})</h1>
-        <svg
-          class="icon"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle
-            cx="11.129"
-            cy="11.129"
-            r="8.12903"
-            stroke="#84858E"
-            stroke-width="1.5"
-          />
-          <path
-            d="M16.9355 16.9354L20.5 20.4999"
-            stroke="#84858E"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <input type="text" class="search" placeholder="Search" />
-      </div>
-      <div class="list__heading">
-        <div class="list__heading-1 align">Sr No.</div>
-        <div class="list__heading-2 align">Name</div>
-        <div class="list__heading-3 align">Number</div>
-        <div class="list__heading-4 align">Ongoing</div>
-        <div class="list__heading-5 align">Payment</div>
-        <div style="justify-self: start" class="list__heading-6 align">
-          Address
-        </div>
-        <div class="list__heading-7 align">Action</div>
-      </div>
-      <div class="listItem" *ngIf="!isLoading">
-        <div
-          class="list__items"
-          *ngFor="
-            let user of users
-              | paginate
-                : { id: 'pagination', itemsPerPage: 10, currentPage: Page };
-            let i = index
-          "
-        >
-          <div class="align">{{ i + 1 }}</div>
-          <div class="align list__items-2">{{ user.fullName }}</div>
-          <div class="align list__items-3">{{ user.phone }}</div>
-          <div class="align list__items-4">02</div>
-          <div class="align list__items-5">200</div>
-          <div style="justify-self: start" class="align list__items-6">
-            59 shastri nagar sector 14 udaipur
-          </div>
-          <button class="align btn list__items-7" (click)="goTODetails(user)">
-            Details
-          </button>
-        </div>
-      </div>
-      <div
-        *ngIf="isLoading"
-        class="listItem"
-        style="justify-content: center; height: 65vh"
+    <div class="header">
+      <h1>Users ({{ users.length }})</h1>
+      <svg
+        class="icon"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
       >
-        <mat-progress-spinner
-          mode="indeterminate"
-          diameter="40"
-          style="margin: 0 auto"
-          class="spinner"
-        >
-        </mat-progress-spinner>
+        <circle
+          cx="11.129"
+          cy="11.129"
+          r="8.12903"
+          stroke="#84858E"
+          stroke-width="1.5"
+        />
+        <path
+          d="M16.9355 16.9354L20.5 20.4999"
+          stroke="#84858E"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <input type="text" class="search" placeholder="Search" />
+    </div>
+    <div class="field-name">
+      <div class="field-name-1 align">Sr No.</div>
+      <div class="field-name-2 align">Name</div>
+      <div class="field-name-3 align">Number</div>
+      <div class="field-name-4 align">Ongoing</div>
+      <div class="field-name-5 align">Payment</div>
+      <div style="justify-self: start" class="field-name-6 align">
+        Address
       </div>
+      <div class="field-name-7 align">Action</div>
+    </div>
+    <div class="listItem" *ngIf="!isLoading">
+      <div
+        class="field-items"
+        *ngFor="
+          let user of users
+            | paginate
+              : { id: 'pagination', itemsPerPage: 10, currentPage: Page };
+          let i = index
+        "
+      >
+        <div class="align">{{ i + 1 }}</div>
+        <div class="align field-items-2">{{ user.fullName }}</div>
+        <div class="align field-items-3">{{ user.phone }}</div>
+        <div class="align field-items-4">02</div>
+        <div class="align field-items-5">200</div>
+        <div style="justify-self: start" class="align field-items-6">
+          59 shastri nagar sector 14 udaipur
+        </div>
+        <button class="align btn field-items-7" (click)="goTODetails(user)">
+          Details
+        </button>
+      </div>
+    </div>
+    <div
+      *ngIf="isLoading"
+      class="listItem"
+      style="justify-content: center; height: 65vh"
+    >
+      <mat-progress-spinner
+        mode="indeterminate"
+        diameter="40"
+        style="margin: 0 auto"
+        class="spinner"
+      >
+      </mat-progress-spinner>
     </div>
   </div>
   <pagination-controls

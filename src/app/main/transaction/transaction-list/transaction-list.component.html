@@ -1,64 +1,62 @@
 <div class="container">
   <div class="container__Transaction">
-    <div class="list">
-      <div class="header">
-        <h1>Transaction</h1>
-        <button class="btn" routerLink="/main/transaction/withdrawal-request">
-          Withdrawal Request
-        </button>
-        <img
-          style="justify-self: center; align-self: center; width: 4rem"
-          src="../../../../assets/svgIcons/filterIcon.svg"
-        />
-      </div>
-      <div class="list__heading">
-        <div class="list__heading-1 align">Transaction ID</div>
-        <div class="list__heading-2 align">Service</div>
-        <div class="list__heading-3 align">from/To</div>
-        <div class="list__heading-4 align">Amount</div>
-        <div class="list__heading-5 align">Date</div>
-        <div class="list__heading-6 align">Status</div>
-        <div class="list__heading-7 align"></div>
-      </div>
-      <div *ngIf="!isLoading" class="listItem">
-        <div class="list__items" *ngFor="let info of transactionDetails">
-          <div class="align">{{ info.transactionID }}</div>
-          <div class="align">{{ info.service.name }}</div>
-          <div class="align">{{ info.customer.fullName }}</div>
-          <div class="align list__item-4" style="display: flex">
-            <img
-              style="align-self: center; padding: 0.5rem"
-              *ngIf="info.transactionType == 'Debit'"
-              src="../../../../assets/svgIcons/credit.svg"
-              alt=""
-              srcset=""
-            />
-            <img
-              style="align-self: center; padding: 0.5rem"
-              *ngIf="info.transactionType == 'Credit'"
-              src="../../../../assets/svgIcons/debit.svg"
-              alt=""
-              srcset=""
-            />
-            <p style="align-self: center; margin: unset">
-              {{ info.amount | currency: "INR":"symbol" }}
-            </p>
-          </div>
-          <div class="align">{{ info.updatedAt | date }}</div>
-          <div class="align">{{ info.transactionStatus }}</div>
-          <button class="align btn" (click)="goToDetails(info._id)">
-            Details
-          </button>
+    <div class="header">
+      <h1>Transaction</h1>
+      <button class="btn" routerLink="/main/transaction/withdrawal-request">
+        Withdrawal Request
+      </button>
+      <img
+        style="justify-self: center; align-self: center; width: 4rem"
+        src="../../../../assets/svgIcons/filterIcon.svg"
+      />
+    </div>
+    <div class="field-name">
+      <div class="field-name-1 align">Transaction ID</div>
+      <div class="field-name-2 align">Service</div>
+      <div class="field-name-3 align">from/To</div>
+      <div class="field-name-4 align">Amount</div>
+      <div class="field-name-5 align">Date</div>
+      <div class="field-name-6 align">Status</div>
+      <div class="field-name-7 align"></div>
+    </div>
+    <div *ngIf="!isLoading" class="listItem">
+      <div class="field__items" *ngFor="let info of transactionDetails">
+        <div class="align">{{ info.transactionID }}</div>
+        <div class="align">{{ info.service.name }}</div>
+        <div class="align">{{ info.customer.fullName }}</div>
+        <div class="align list__item-4" style="display: flex">
+          <img
+            style="align-self: center; padding: 0.5rem"
+            *ngIf="info.transactionType == 'Debit'"
+            src="../../../../assets/svgIcons/credit.svg"
+            alt=""
+            srcset=""
+          />
+          <img
+            style="align-self: center; padding: 0.5rem"
+            *ngIf="info.transactionType == 'Credit'"
+            src="../../../../assets/svgIcons/debit.svg"
+            alt=""
+            srcset=""
+          />
+          <p style="align-self: center; margin: unset">
+            {{ info.amount | currency: "INR":"symbol" }}
+          </p>
         </div>
+        <div class="align">{{ info.updatedAt | date }}</div>
+        <div class="align">{{ info.transactionStatus }}</div>
+        <button class="align btn" (click)="goToDetails(info._id)">
+          Details
+        </button>
       </div>
-      <div *ngIf="isLoading" class="listItem" style="justify-content: center;">
-        <mat-progress-spinner
-          mode="indeterminate"
-          diameter="40"
-          style="margin: 0 auto"
-        >
-        </mat-progress-spinner>
-      </div>
+    </div>
+    <div *ngIf="isLoading" class="listItem" style="justify-content: center">
+      <mat-progress-spinner
+        mode="indeterminate"
+        diameter="40"
+        style="margin: 0 auto"
+      >
+      </mat-progress-spinner>
     </div>
   </div>
 </div>

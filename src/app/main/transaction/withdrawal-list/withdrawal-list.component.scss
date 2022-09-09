@@ -18,6 +18,7 @@
     .list {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
+      
 
       .header {
         grid-column: 1/-1;

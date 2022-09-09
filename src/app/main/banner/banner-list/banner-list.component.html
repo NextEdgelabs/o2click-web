@@ -1,81 +1,77 @@
 <div class="container">
   <div class="container__Service">
-    <div class="list">
-      <div class="header">
-        <h1>Banner</h1>
-        <svg
-          class="icon"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle
-            cx="11.129"
-            cy="11.129"
-            r="8.12903"
-            stroke="#84858E"
-            stroke-width="1.5"
-          />
-          <path
-            d="M16.9355 16.9354L20.5 20.4999"
-            stroke="#84858E"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <input type="text" class="search" placeholder="Search" />
-        <button class="btn" routerLink="/main/banner/add-banner">
-          Add Banner
+    <div class="header">
+      <h1>Banner</h1>
+      <svg
+        class="icon"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="11.129"
+          cy="11.129"
+          r="8.12903"
+          stroke="#84858E"
+          stroke-width="1.5"
+        />
+        <path
+          d="M16.9355 16.9354L20.5 20.4999"
+          stroke="#84858E"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <input type="text" class="search" placeholder="Search" />
+      <button class="btn" routerLink="/main/banner/add-banner">
+        Add Banner
+      </button>
+    </div>
+    <div class="field-name">
+      <div class="field-name-1 align">Sr No.</div>
+      <div class="field-name-2 align">Link</div>
+      <div class="field-name-3 align">Path</div>
+      <div class="field-name-4 align">Status</div>
+      <div class="field-name-5 align">Details</div>
+    </div>
+    <div *ngIf="!isLoading" class="listItem">
+      <div class="field__items" *ngFor="let info of banners; let i = index">
+        <div class="align">{{ i + 1 }}</div>
+        <div class="align field__items-2">
+          {{ info.link ? info.link : "-" }}
+        </div>
+        <div class="align field__items-3">
+          {{ info.path ? info.path : "-" }}
+        </div>
+        <div class="align field__items-4">
+          <mat-slide-toggle
+            #toggle
+            [checked]="info.isDeleted == false"
+            style="justify-self: center; align-self: center; color: green"
+            #value
+            (change)="onchange(value, info)"
+          ></mat-slide-toggle>
+        </div>
+        <button class="align btn field__items-5" (click)="goToDetails(info)">
+          Details
         </button>
       </div>
-      <div class="list__heading">
-        <div class="list__heading-1 align">Sr No.</div>
-        <div class="list__heading-2 align">Link</div>
-        <div class="list__heading-3 align">Path</div>
-        <div class="list__heading-4 align">Status</div>
-        <div class="list__heading-5 align">Details</div>
-      </div>
-      <div *ngIf="!isLoading" class="listItem">
-        <div class="list__items" *ngFor="let info of banners; let i = index">
-          <div class="item">
-            <div class="align">{{ i + 1 }}</div>
-            <div class="align list__items-2">
-              {{ info.link ? info.link : "-" }}
-            </div>
-            <div class="align list__items-3">
-              {{ info.path ? info.path : "-" }}
-            </div>
-            <div class="align list__items-4">
-              <mat-slide-toggle
-                #toggle
-                [checked]="info.isDeleted == false"
-                style="justify-self: center; align-self: center; color: green"
-                #value
-                (change)="onchange(value, info)"
-              ></mat-slide-toggle>
-            </div>
-            <button class="align btn list__items-5" (click)="goToDetails(info)">
-              Details
-            </button>
-          </div>
-        </div>
-      </div>
-      <div
-        *ngIf="isLoading"
-        class="listItem"
-        style="justify-content: center; height: 65vh"
+    </div>
+    <div
+      *ngIf="isLoading"
+      class="listItem"
+      style="justify-content: center; height: 65vh"
+    >
+      <mat-progress-spinner
+        mode="indeterminate"
+        diameter="40"
+        style="margin: 0 auto"
+        class="spinner"
       >
-        <mat-progress-spinner
-          mode="indeterminate"
-          diameter="40"
-          style="margin: 0 auto"
-          class="spinner"
-        >
-        </mat-progress-spinner>
-      </div>
+      </mat-progress-spinner>
     </div>
   </div>
 </div>

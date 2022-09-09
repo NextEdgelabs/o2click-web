@@ -1,68 +1,61 @@
 <div class="container">
   <div class="container__Employee">
-    <div class="list">
-      <div class="header">
-        <h1>Employee ({{ Employees.length }})</h1>
-        <button class="btn" routerLink="/main/employees/add-employees">
-          Add Employee
+    <div class="header">
+      <h1>Employee ({{ Employees.length }})</h1>
+      <button class="btn" routerLink="/main/employees/add-employees">
+        Add Employee
+      </button>
+      <svg
+        style="align-self: center; grid-column: 8/9; height: 4rem; width: 4rem"
+        width="50"
+        height="50"
+        viewBox="0 0 50 50"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect width="50" height="50" rx="8" fill="#FA7C59" />
+        <path
+          d="M16.75 12.625H33.25C34.625 12.625 35.75 13.75 35.75 15.125V17.875C35.75 18.875 35.125 20.125 34.5 20.75L29.125 25.5C28.375 26.125 27.875 27.375 27.875 28.375V33.75C27.875 34.5 27.375 35.5 26.75 35.875L25 37C23.375 38 21.125 36.875 21.125 34.875V28.25C21.125 27.375 20.625 26.25 20.125 25.625L15.375 20.625C14.75 20 14.25 18.875 14.25 18.125V15.25C14.25 13.75 15.375 12.625 16.75 12.625Z"
+          stroke="white"
+          stroke-width="1.5"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <div class="field-name">
+      <div class="field-name-1 align">Sr No.</div>
+      <div class="field-name-2 align">Name</div>
+      <div class="field-name-3 align">Number</div>
+      <div class="field-name-4 align">Completed</div>
+      <div class="field-name-5 align">Assigned</div>
+      <div class="field-name-6 align">Overdue</div>
+    </div>
+    <div *ngIf="!isLoading" class="listItem">
+      <div
+        class="field__items"
+        *ngFor="let employee of Employees; let i = index"
+      >
+        <div class="align">{{ i + 1 }}</div>
+        <div class="align">{{ employee.fullName }}</div>
+        <div class="align">{{ employee.phone }}</div>
+        <div class="align field__items-4">{{ employee.completedCount }}</div>
+        <div class="align">{{ employee.assignedCount }}</div>
+        <div class="align">{{ employee.overdueCount }}</div>
+        <button class="align btn" (click)="goToDetails(employee)">
+          Details
         </button>
-        <svg
-          style="
-            align-self: center;
-            grid-column: 8/9;
-            height: 4rem;
-            width: 4rem;
-          "
-          width="50"
-          height="50"
-          viewBox="0 0 50 50"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect width="50" height="50" rx="8" fill="#FA7C59" />
-          <path
-            d="M16.75 12.625H33.25C34.625 12.625 35.75 13.75 35.75 15.125V17.875C35.75 18.875 35.125 20.125 34.5 20.75L29.125 25.5C28.375 26.125 27.875 27.375 27.875 28.375V33.75C27.875 34.5 27.375 35.5 26.75 35.875L25 37C23.375 38 21.125 36.875 21.125 34.875V28.25C21.125 27.375 20.625 26.25 20.125 25.625L15.375 20.625C14.75 20 14.25 18.875 14.25 18.125V15.25C14.25 13.75 15.375 12.625 16.75 12.625Z"
-            stroke="white"
-            stroke-width="1.5"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
       </div>
-      <div class="list__heading">
-        <div class="list__heading-1 align">Sr No.</div>
-        <div class="list__heading-2 align">Name</div>
-        <div class="list__heading-3 align">Number</div>
-        <div class="list__heading-4 align">Completed</div>
-        <div class="list__heading-5 align">Assigned</div>
-        <div class="list__heading-6 align">Overdue</div>
-      </div>
-      <div *ngIf="!isLoading" class="listItem">
-        <div
-          class="list__items"
-          *ngFor="let employee of Employees; let i = index"
-        >
-          <div class="align">{{ i + 1 }}</div>
-          <div class="align">{{ employee.fullName }}</div>
-          <div class="align">{{ employee.phone }}</div>
-          <div class="align list__item-4">{{ employee.completedCount }}</div>
-          <div class="align">{{ employee.assignedCount }}</div>
-          <div class="align">{{ employee.overdueCount }}</div>
-          <button class="align btn" (click)="goToDetails(employee)">
-            Details
-          </button>
-        </div>
-      </div>
-      <div *ngIf="isLoading" class="listItem" style="justify-content: center;">
-        <mat-progress-spinner
-          mode="indeterminate"
-          diameter="40"
-          style="margin: 0 auto"
-          class="spinner"
-        >
-        </mat-progress-spinner>
-      </div>
+    </div>
+    <div *ngIf="isLoading" class="listItem" style="justify-content: center">
+      <mat-progress-spinner
+        mode="indeterminate"
+        diameter="40"
+        style="margin: 0 auto"
+        class="spinner"
+      >
+      </mat-progress-spinner>
     </div>
   </div>
 </div>
