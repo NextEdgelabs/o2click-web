@@ -11,6 +11,8 @@ import { Router } from '@angular/router';
 export class BannerListComponent implements OnInit {
   isLoading: Boolean = false;
   banners: any = [];
+  timer:any;
+  searchString:String = '';
   constructor(private service: AppService,private route: Router) { }
 
   ngOnInit(): void {
@@ -20,10 +22,12 @@ export class BannerListComponent implements OnInit {
     this.isLoading = true;
     try {
       let URL = '';
-
+      let param = {
+        searchString : this.searchString,
+      }
       URL = `${API.domain + API.endPoint.fetchBanners}`;
 
-      this.service.getMethod(URL).then((data: any) => {
+      this.service.postMethod(param,URL).then((data: any) => {
         console.log(data)
         if (data['success']) {
           this.isLoading = false;
@@ -36,6 +40,44 @@ export class BannerListComponent implements OnInit {
       this.isLoading = false;
       console.log(err)
     }
+  }
+
+  async searchUser() {
+    if (this.searchString != '') {
+      try {
+        clearTimeout(this.timer);
+        this.isLoading = true;
+        this.banners = [];
+        this.fetchBanners();
+      } catch (error) {
+        this.isLoading = false;
+        this.banners = [];
+      }
+    } else {
+      this.banners = [];
+      this.fetchBanners();
+    }
+    // this.dateResult = null;
+  }
+
+  // this.dateResult = null;
+  async searchUserWhileTyping() {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(async () => {
+      if (this.searchString != '') {
+        try {
+          this.isLoading = true;
+          this.banners = [];
+          this.fetchBanners();
+        } catch (error) {
+          this.isLoading = false;
+          this.banners = [];
+        }
+      } else {
+        this.banners = [];
+        this.fetchBanners();
+      }
+    }, 2000);
   }
   
   onchange(value: any, info: any) {

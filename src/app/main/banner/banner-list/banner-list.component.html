@@ -25,7 +25,15 @@
           stroke-linejoin="round"
         />
       </svg>
-      <input type="text" class="search" placeholder="Search" />
+
+      <input
+        type="text"
+        class="search"
+        placeholder="Search"
+        [(ngModel)]="searchString"
+        (keyup.enter)="searchUser()"
+        (keydown)="searchUserWhileTyping()"
+      />
       <button class="btn" routerLink="/main/banner/add-banner">
         Add Banner
       </button>
