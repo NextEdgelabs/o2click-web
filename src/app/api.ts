@@ -1,8 +1,8 @@
 
 
 export const API = {
-  domain: 'http://localhost:7200', //DEV
-  // domain: 'http://3.109.198.135:7200', //Prod
+  // domain: 'http://localhost:7200', //DEV
+  domain: 'http://3.109.198.135:7200', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -131,16 +131,16 @@ export const API = {
     updateBannerStatus: '/api/adminBanner/setBannerStatus',
 
     // fetch dashboard data
-    fetchDashboardData : '/api/adminDashboard/fetchDashboardData',
+    fetchDashboardData: '/api/adminDashboard/fetchDashboardData',
 
     //fetch withdrawal request
     fetchWithdrawalRequest: '/api/adminWithdrawal/fetchWithdrawalRequest',
 
     //fetch withdrawal request with Id
-    fetchWithdrawalWithId : '/api/adminWithdrawal/fetchWithdrawalWithId',
+    fetchWithdrawalWithId: '/api/adminWithdrawal/fetchWithdrawalWithId',
 
     //fetch cashback config info
-    fetchCashbackInfo : '/api/adminConfig/fetchCashbackInfo',
+    fetchCashbackInfo: '/api/adminConfig/fetchCashbackInfo',
 
     //update cashback config info
     updateCashbackInfo: '/api/adminConfig/updateCashbackInfo'
