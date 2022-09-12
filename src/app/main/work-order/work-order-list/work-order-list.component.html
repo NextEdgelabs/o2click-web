@@ -69,7 +69,7 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
+                    <div *ngIf="!isLoading && !data" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
                         <div class="list__item" *ngFor="let customer of workOrders; let i=index">
                             <div class="align">{{i+1}}</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
@@ -81,7 +81,9 @@
                     <div *ngIf="isLoading" style="grid-template-rows: unset;" class="listItem">
                        <mat-spinner class="spinner"></mat-spinner>
                     </div>
-
+                    <div *ngIf="!isLoading && data" style="grid-template-rows: unset;" class="listItem">
+                        <p>No order is found</p>
+                     </div>
                 </div>
             </mat-tab>
 
@@ -148,7 +150,7 @@
                         <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
                         <div class="list__heading-5"></div>
                     </div>
-                    <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
+                    <div *ngIf="!isLoading  || !data" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
                         <div class="list__item" *ngFor="let customer of workOrders; let i=index">
                             <div class="align">{{i+1}}</div>
                             <div class="align"> {{customer.customer.fullName}} </div>
@@ -157,9 +159,12 @@
                             <button class="align btn" (click)="goToDetails(customer)">Details</button>
                         </div>
                     </div>
-                    <div *ngIf="isLoading" style="grid-template-rows: unset;" class="listItem">
+                    <div *ngIf="isLoading || data" style="grid-template-rows: unset;" class="listItem">
                        <mat-spinner class="spinner"></mat-spinner>
                     </div>
+                    <div *ngIf="!isLoading || data" style="grid-template-rows: unset;" class="listItem">
+                        <p>No order is found</p>
+                     </div>
                 </div>
             </mat-tab>
 

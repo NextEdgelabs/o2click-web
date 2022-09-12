@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 })
 export class UsersListComponent implements OnInit {
   users: any = [];
-  isLoading: boolean = true;
+  isLoading: boolean = false;
   Page = 1;
   address: any;
   timer: any;

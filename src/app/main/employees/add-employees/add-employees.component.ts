@@ -76,8 +76,7 @@ export class AddEmployeesComponent implements OnInit {
   getSerivcesData() {
     try {
       let URL = '';
-
-      URL = `${API.domain + API.endPoint.fetchAllServices}`;
+      URL = `${API.domain + API.endPoint.fetchServiceforAddEmployee}`;
 
       this.service.getMethod(URL).then((data: any) => {
         if (data['success']) {
