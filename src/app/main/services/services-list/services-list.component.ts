@@ -100,7 +100,6 @@ export class ServicesListComponent implements OnInit {
 
   // this.dateResult = null;
 async searchUserWhileTyping() {
- if(this.searchString.length > 1){
   clearTimeout(this.timer);
   this.timer = setTimeout(async () => {
     if (this.searchString != '') {
@@ -118,8 +117,6 @@ async searchUserWhileTyping() {
       this.fetchService();
     }
   }, 2000);
- }
-
   // this.dateResult = null;
 }
 

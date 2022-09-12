@@ -60,7 +60,6 @@ export class UsersListComponent implements OnInit {
 
   // this.dateResult = null;
   async searchUserWhileTyping() {
-   if(this.searchString.length>1){
     clearTimeout(this.timer);
     this.timer = setTimeout(async () => {
       if (this.searchString != '') {
@@ -77,7 +76,6 @@ export class UsersListComponent implements OnInit {
         this.getdata();
       }
     }, 2000);
-   }
   }
 
   goTODetails(user: any) {
