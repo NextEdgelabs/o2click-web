@@ -27,7 +27,15 @@
           stroke-linejoin="round"
         />
       </svg>
-      <input type="text" class="search" placeholder="Search" />
+
+      <input
+        type="text"
+        class="search"
+        placeholder="Search"
+        [(ngModel)]="searchString"
+        (keyup.enter)="searchUser()"
+        (keydown)="searchUserWhileTyping()"
+      />
     </div>
     <div class="field-name">
       <div class="field-name-1 align">Sr No.</div>
@@ -35,9 +43,7 @@
       <div class="field-name-3 align">Number</div>
       <div class="field-name-4 align">Ongoing</div>
       <div class="field-name-5 align">Payment</div>
-      <div style="justify-self: start" class="field-name-6 align">
-        Address
-      </div>
+      <div style="justify-self: start" class="field-name-6 align">Address</div>
       <div class="field-name-7 align">Action</div>
     </div>
     <div class="listItem" *ngIf="!isLoading">
@@ -56,7 +62,7 @@
         <div class="align field-items-4">02</div>
         <div class="align field-items-5">200</div>
         <div style="justify-self: start" class="align field-items-6">
-          59 shastri nagar sector 14 udaipur
+          {{user.addresses[0].residence}}{{user.addresses[0].landmark}}{{user.addresses[0].city}}{{user.addresses[0].state}}{{user.addresses[0].pincode}}
         </div>
         <button class="align btn field-items-7" (click)="goTODetails(user)">
           Details

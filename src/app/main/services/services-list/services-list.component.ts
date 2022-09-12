@@ -4,69 +4,141 @@ import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ResponseConfirmationComponent } from '../../work-order/response-confirmation/response-confirmation.component';
+import { SettingMainModule } from '../../setting/setting-main/setting-main.module';
 
 @Component({
   selector: 'app-services-list',
   templateUrl: './services-list.component.html',
-  styleUrls: ['./services-list.component.scss']
+  styleUrls: ['./services-list.component.scss'],
 })
 export class ServicesListComponent implements OnInit {
   services: any = [];
+  searchString:any = '';
   activeServices: any = [];
   isLoading: Boolean = false;
-  isDeletedByButton: any = []
+  isDeletedByButton: any = [];
   isDeleted: any;
-  constructor(private service: AppService, private route: Router, private matDialog: MatDialog,) { }
+  timer:any;
+  searched:any
+  constructor(
+    private service: AppService,
+    private route: Router,
+    private matDialog: MatDialog
+  ) {}
 
   ngOnInit(): void {
     this.fetchService();
   }
 
   fetchService() {
-    this.isLoading=true;
+    this.isLoading = true;
     try {
       let URL = '';
-
+      let param = {
+        searchString : this.searchString
+      }
       URL = `${API.domain + API.endPoint.fetchAllServices}`;
 
-      this.service.getMethod(URL).then((data: any) => {
+      this.service.postMethod(param,URL).then((data: any) => {
         if (data['success']) {
-          
-          data['result'].forEach((element: { isDeletedCompletely: boolean; }) => {
-            if( element.isDeletedCompletely == false){
-              this.services.push(element);              
+          data['result'].forEach(
+            (element: { isDeletedCompletely: boolean }) => {
+              if (element.isDeletedCompletely == false) {
+                this.services.push(element);
+              }
             }
-          });
-          this.services.reverse()
-          this.isLoading= false;
+          );
+          this.services.reverse();
+          this.isLoading = false;
         }
       });
-
     } catch (err) {
-      this.isLoading= false;
-      console.log(err)
+      this.isLoading = false;
+      console.log(err);
     }
   }
   goToDetails(service: any) {
     this.service.setServiceDetailsData(service);
-    this.route.navigate(['/main/services/services-details'])
+    this.route.navigate(['/main/services/services-details']);
   }
+
+  // onSearch(event: any) {
+  //   this.searchTxt = event;
+  //   console.log(event.length)
+  //   if(event.length>1){
+  //    this.services=[];
+  //       this.fetchService();
+  //   }
+  // // }
+  // emptySearchString(event: any) {
+  //   if (event.value == '') {
+  //     this.services = [];
+  //     this.fetchService();
+  //     // this.searched = false;
+  //   }
+  // }
+
+    async searchUser() {
+    if (this.searchString != '') {
+      try {
+        clearTimeout(this.timer);
+        this.isLoading = true;
+        this.searched = true;
+        this.services = [];
+        this.fetchService();
+      } catch (error) {
+        this.isLoading = false;
+        this.services = [];
+      }
+    } else {
+      this.services = [];
+      this.fetchService();
+    }
+    // this.dateResult = null;
+  }
+
+
+  // this.dateResult = null;
+async searchUserWhileTyping() {
+ if(this.searchString.length > 1){
+  clearTimeout(this.timer);
+  this.timer = setTimeout(async () => {
+    if (this.searchString != '') {
+      try {
+        this.isLoading = true;
+        this.searched = true;
+        this.services = [];
+        this.fetchService();
+      } catch (error) {
+        this.isLoading = false;
+        this.services = [];
+      }
+    } else {
+      this.services = [];
+      this.fetchService();
+    }
+  }, 2000);
+ }
+
+  // this.dateResult = null;
+}
+
+
+
+
   onchange(value: any, service: any) {
-    let status, isDeletedCompletely: any
+    let status, isDeletedCompletely: any;
     if (value._checked == false) {
       status = true;
-      
-    }
-    else {
+    } else {
       status = false;
-      
     }
     console.log(value);
     let param = {
       status: status,
-      isDeletedCompletely:  false,
-      id: service._id
-    }
+      isDeletedCompletely: false,
+      id: service._id,
+    };
     try {
       let URL = '';
 
@@ -74,12 +146,10 @@ export class ServicesListComponent implements OnInit {
 
       this.service.postMethod(param, URL).then((data: any) => {
         if (data['success']) {
-
         }
       });
-
     } catch (err) {
-      console.log(err)
+      console.log(err);
     }
   }
 
@@ -91,52 +161,50 @@ export class ServicesListComponent implements OnInit {
     dialogConfig.width = '66.8rem';
     dialogConfig.maxWidth = '60vw';
     dialogConfig.maxHeight = '22rem';
-    let dialogRef = this.matDialog.open(ResponseConfirmationComponent, dialogConfig);
+    let dialogRef = this.matDialog.open(
+      ResponseConfirmationComponent,
+      dialogConfig
+    );
     dialogRef.updatePosition(dialogConfig.position);
     dialogRef.afterClosed().subscribe((result: undefined) => {
       if (result != undefined) {
       }
     });
-    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
-      if (res == null) {
-        return;
-      } else {
-        if (res['yes']) {
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          if (res['yes']) {
+            let param = {
+              id: service._id,
+              status: true,
+              isDeletedCompletely: true,
+            };
+            this.isLoading = true;
+            try {
+              let URL = '';
 
-          let param = {
-            id: service._id,
-            status: true,
-            isDeletedCompletely: true
+              URL = `${API.domain + API.endPoint.setServiceStatus}`;
+
+              this.service.postMethod(param, URL).then((data: any) => {
+                if (data['success']) {
+                  this.activeServices = [];
+                  this.services.forEach((element: { _id: any }) => {
+                    if (element['_id'] != data.result._id) {
+                      this.activeServices.push(element);
+                      this.services = this.activeServices;
+                    }
+                  });
+                }
+              });
+            } catch (err) {
+              this.isLoading = false;
+              console.log(err);
+            }
           }
-          this.isLoading = true;
-          try {
-
-            let URL = '';
-
-            URL = `${API.domain + API.endPoint.setServiceStatus}`;
-
-            this.service.postMethod(param, URL).then((data: any) => {
-              if (data['success']) {
-                this.activeServices = []
-                this.services.forEach((element: { _id: any; }) => {
-                  if (element['_id'] != data.result._id) {
-                    this.activeServices.push(element);
-                    this.services = this.activeServices
-                  }
-                });
-              }
-            });
-
-          } catch (err) {
-            this.isLoading = false;
-            console.log(err)
-
-          }
-
         }
       }
-    });
-
+    );
   }
-
 }

@@ -6,38 +6,82 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-users-list',
   templateUrl: './users-list.component.html',
-  styleUrls: ['./users-list.component.scss']
+  styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
-  users:any=[];
+  users: any = [];
   isLoading: boolean = true;
   Page = 1;
-  constructor(private service: AppService,private route: Router) { }
+  address: any;
+  timer: any;
+  searchString: String = '';
+  constructor(private service: AppService, private route: Router) {}
 
   ngOnInit(): void {
     this.getdata();
   }
 
-  getdata(){
+  getdata() {
     this.isLoading = true;
     try {
       let URL = '';
-
+      let param = {
+        searchString: this.searchString,
+      };
       URL = `${API.domain + API.endPoint.fetchAllUsers}`;
 
-      this.service.getMethod(URL).then((data: any) => {
-        this.users= data.result
+      this.service.postMethod(param, URL).then((data: any) => {
+        this.users = data.result;
         this.isLoading = false;
-      });
-
+      }); 
     } catch (err) {
-      console.log(err)
+      console.log(err);
       this.isLoading = false;
     }
   }
-  goTODetails(user:any){
-    this.service.setUserData(user);
-    this.route.navigate(['/main/users/users-details'])
+
+  async searchUser() {
+    if (this.searchString != '') {
+      try {
+        clearTimeout(this.timer);
+        this.isLoading = true;
+        this.users = [];
+        this.getdata();
+      } catch (error) {
+        this.isLoading = false;
+        this.users = [];
+      }
+    } else {
+      this.users = [];
+      this.getdata();
+    }
+    // this.dateResult = null;
   }
 
+  // this.dateResult = null;
+  async searchUserWhileTyping() {
+   if(this.searchString.length>1){
+    clearTimeout(this.timer);
+    this.timer = setTimeout(async () => {
+      if (this.searchString != '') {
+        try {
+          this.isLoading = true;
+          this.users = [];
+          this.getdata();
+        } catch (error) {
+          this.isLoading = false;
+          this.users = [];
+        }
+      } else {
+        this.users = [];
+        this.getdata();
+      }
+    }, 2000);
+   }
+  }
+
+  goTODetails(user: any) {
+    this.service.setUserData(user);
+    this.route.navigate(['/main/users/users-details']);
+  }
 }
