@@ -15,7 +15,7 @@ export class WorkOrderListComponent implements OnInit {
 
   isLoading: boolean = false;
   tabStatus = '';
-  data:Boolean= false;
+  data:any;
   message:any;
   workOrders: any = [];
   size:any = [];
@@ -138,7 +138,6 @@ export class WorkOrderListComponent implements OnInit {
 
   getNewWorkOrder(event: any) {
     this.isLoading = true;
-    this.data= false;
     try {
       let URL = '';
 
@@ -163,15 +162,18 @@ export class WorkOrderListComponent implements OnInit {
        if(data['success']){
         // console.log(data)
         this.workOrders = data.result;
+        if(data['result'].length == 0){
+          this.data = false;
+        }else{
+          this.data =true;
+        }
         this.size = this.workOrders
-        // console.log(this.size, "size")
         this.workOrders.reverse();
-        this.data= false;
         this.isLoading = false;
        }
        else{
         this.isLoading = true;
-        this.data=true;
+        this.data=false;
        }
       });
 
