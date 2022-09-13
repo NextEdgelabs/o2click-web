@@ -116,7 +116,7 @@ export class AddEmployeesComponent implements OnInit {
       rights.push(acl.name);
     });
     var formdata = new FormData();
-
+    
     formdata.set('fileContent', this.selectedFileContent1st);
     formdata.set('fullName', form.value.fullName);
     formdata.set('email', form.value.email);
@@ -124,11 +124,15 @@ export class AddEmployeesComponent implements OnInit {
     formdata.set('empAddress', form.value.empAddress);
     formdata.set('employeeType', form.value.employeeType);
     formdata.set('accessControlList', JSON.stringify(rights));
-    formdata.set('service', form.value.service);
     formdata.set('fullName', form.value.fullName);
+    formdata.set('accountNumber', form.value.accountNumber);
     formdata.set('bankName', form.value.bankName);
     formdata.set('IFSCCode', form.value.IFSCCode);
     formdata.set('upiId', form.value.upiId);
+
+    if(form.value.employeeType == "Manager"){
+      formdata.set('service', form.value.service);
+    }
 
     var requestOptions: RequestInit = {
       method: 'POST',

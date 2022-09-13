@@ -1,8 +1,8 @@
 
 
 export const API = {
-  // domain: 'http://localhost:7200', //DEV
-  domain: 'http://3.109.198.135:7200', //Prod
+ domain: 'http://localhost:7200', //DEV
+//  domain: 'http://3.109.198.135:7200', //Prod
 
   endPoint: {
     //TEMPLATES

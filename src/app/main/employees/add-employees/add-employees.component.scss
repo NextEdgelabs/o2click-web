@@ -155,3 +155,7 @@
 ::ng-deep .mat-form-field-infix {
   padding: unset !important;
 }
+
+::ng-deep .mat-form-field-appearance-legacy .mat-form-field-infix{
+  margin: -0.4rem 0rem;
+}

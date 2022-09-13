@@ -191,12 +191,15 @@ export class EditEmployeeDetailsComponent implements OnInit {
     formdata.set('empAddress', form.value.empAddress);
     formdata.set('employeeType', form.value.employeeType);
     formdata.set('accessControlList', JSON.stringify(rights));
-    formdata.set('service', form.value.service);
     formdata.set('fullName', form.value.fullName);
     formdata.set('bankName', form.value.bankName);
     formdata.set('accountNumber', form.value.accountNumber);
     formdata.set('IFSCCode', form.value.IFSCCode);
     formdata.set('upiId', form.value.upiId);
+    
+    if(form.value.employeeType == "Manager"){
+      formdata.set('service', form.value.service);
+    }
 
     var requestOptions: RequestInit = {
       method: 'POST',
