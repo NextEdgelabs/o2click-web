@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { API } from '../../../api';
 import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-users-list',
@@ -15,7 +16,10 @@ export class UsersListComponent implements OnInit {
   address: any;
   timer: any;
   searchString: String = '';
-  constructor(private service: AppService, private route: Router) {}
+  userDetails: any;
+  constructor(private service: AppService, private route: Router) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
     this.getdata();
@@ -29,8 +33,10 @@ export class UsersListComponent implements OnInit {
         searchString: this.searchString,
       };
       URL = `${API.domain + API.endPoint.fetchAllUsers}`;
-
-      this.service.postMethod(param, URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
         this.users = data.result;
         this.isLoading = false;
       }); 

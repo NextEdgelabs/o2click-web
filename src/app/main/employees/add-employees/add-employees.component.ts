@@ -5,6 +5,7 @@ import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import { ToastrService } from 'ngx-toastr';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-add-employees',
@@ -54,7 +55,7 @@ export class AddEmployeesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-      this.getSerivcesData()
+    this.getSerivcesData();
   }
   selectFile(event: any) {
     this.selectedFileContent = event.target.files;
@@ -77,8 +78,10 @@ export class AddEmployeesComponent implements OnInit {
     try {
       let URL = '';
       URL = `${API.domain + API.endPoint.fetchServiceforAddEmployee}`;
-
-      this.service.getMethod(URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
           this.services = data.result;
         }
@@ -116,7 +119,7 @@ export class AddEmployeesComponent implements OnInit {
       rights.push(acl.name);
     });
     var formdata = new FormData();
-    
+
     formdata.set('fileContent', this.selectedFileContent1st);
     formdata.set('fullName', form.value.fullName);
     formdata.set('email', form.value.email);
@@ -130,7 +133,7 @@ export class AddEmployeesComponent implements OnInit {
     formdata.set('IFSCCode', form.value.IFSCCode);
     formdata.set('upiId', form.value.upiId);
 
-    if(form.value.employeeType == "Manager"){
+    if (form.value.employeeType == 'Manager') {
       formdata.set('service', form.value.service);
     }
 
@@ -138,9 +141,11 @@ export class AddEmployeesComponent implements OnInit {
       method: 'POST',
       body: formdata,
       redirect: 'follow',
+      headers: new Headers({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      }),
     };
     const URL = `${API.domain + API.endPoint.addEmployee}`;
-    console.log(formdata);
     try {
       fetch(URL, requestOptions)
         .then((result) => {

@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { API } from 'src/app/api';
@@ -11,11 +12,14 @@ import { AppService } from 'src/app/app.service';
 export class WithdrawalDetailsComponent implements OnInit {
   id: any;
   details: any = [];
+  userDetails: any;
   constructor(
     private _Activatedroute: ActivatedRoute,
     private service: AppService,
     private route: Router
-  ) {}
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
     this.id = this._Activatedroute.snapshot.paramMap.get('id');
@@ -29,12 +33,16 @@ export class WithdrawalDetailsComponent implements OnInit {
       };
 
       URL = `${API.domain + API.endPoint.fetchWithdrawalWithId}`;
-
-      this.service.postMethod(param, URL).then((res: any) => {
-        if (res['success']) {
-          this.details = res['result'];
-        }
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((res: any) => {
+          if (res['success']) {
+            this.details = res['result'];
+          }
+        });
     } catch (err) {
       console.log(err);
     }

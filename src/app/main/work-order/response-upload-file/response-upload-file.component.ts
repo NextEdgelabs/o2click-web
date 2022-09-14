@@ -8,13 +8,11 @@ import { ResponseConfirmationComponent } from '../response-confirmation/response
 @Component({
   selector: 'app-response-upload-file',
   templateUrl: './response-upload-file.component.html',
-  styleUrls: ['./response-upload-file.component.scss']
+  styleUrls: ['./response-upload-file.component.scss'],
 })
 export class ResponseUploadFileComponent implements OnInit {
   isLoading: Boolean = false;
-  text: string = ''
-
-
+  text: string = '';
 
   selectedFileContent: any = [];
   selectedFileContent1st: any = null;
@@ -22,13 +20,18 @@ export class ResponseUploadFileComponent implements OnInit {
   selectedFileContentExtension: any = null;
   defaultFileContent: any;
 
-
   @Output() closeActivityAtDialog: EventEmitter<any> = new EventEmitter();
-  constructor(public dialogRef: MatDialogRef<ResponseUploadFileComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any, private matDialog: MatDialog, private service: AppService,) { }
-
-  ngOnInit(): void {
+  userDetail: any;
+  constructor(
+    public dialogRef: MatDialogRef<ResponseUploadFileComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private matDialog: MatDialog,
+    private service: AppService
+  ) {
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
+
+  ngOnInit(): void {}
 
   close() {
     this.dialogRef.close();
@@ -37,7 +40,7 @@ export class ResponseUploadFileComponent implements OnInit {
   selectImage(event: any) {
     let input = document.createElement('input');
     input.type = 'file';
-    input.accept = "image/*";
+    input.accept = 'image/*';
   }
 
   displayAttachedFile(event: any) {
@@ -45,7 +48,11 @@ export class ResponseUploadFileComponent implements OnInit {
     this.selectedFileContent1st = event.target.files[0];
     console.log(this.selectedFileContent1st);
     this.selectedFileContentName = this.selectedFileContent1st['name'];
-    this.selectedFileContentExtension = String(this.selectedFileContent1st['name']).split('.')[String(this.selectedFileContent1st['name']).split('.').length - 1];
+    this.selectedFileContentExtension = String(
+      this.selectedFileContent1st['name']
+    ).split('.')[
+      String(this.selectedFileContent1st['name']).split('.').length - 1
+    ];
     var reader = new FileReader();
     reader.onload = (event1: any) => {
       this.defaultFileContent = event1.target.result;
@@ -53,79 +60,90 @@ export class ResponseUploadFileComponent implements OnInit {
     reader.readAsDataURL(this.selectedFileContent1st);
   }
 
-
   confirmationDialog() {
     this.dialogRef.close();
     this.closeActivityAtDialog.emit({ yes: true });
     const dialogConfig = new MatDialogConfig();
-    dialogConfig.data = {source: this.data.source};
+    dialogConfig.data = { source: this.data.source };
     console.log(dialogConfig.data);
     dialogConfig.panelClass = 'custom-dialog-container';
     dialogConfig.width = '66.8rem';
     dialogConfig.maxWidth = '60vw';
     dialogConfig.maxHeight = '22rem';
-    let dialogRef = this.matDialog.open(ResponseConfirmationComponent, dialogConfig);
+    let dialogRef = this.matDialog.open(
+      ResponseConfirmationComponent,
+      dialogConfig
+    );
     dialogRef.updatePosition(dialogConfig.position);
     dialogRef.afterClosed().subscribe((result: undefined) => {
       if (result != undefined) {
       }
     });
-    dialogRef.componentInstance.closeActivityAtDialog.subscribe(async (res: null) => {
-      if (res == null) {
-        return;
-      } else {
-        console.log(res);
-        if (res['yes']) {
-          //API call
-          var formdata = new FormData();
-          
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          console.log(res);
+          if (res['yes']) {
+            //API call
+            var formdata = new FormData();
 
-          if (this.selectedFileContent.length > 0) {
-            for (let index = 0; index < this.selectedFileContent.length; index++) {
-              const element = this.selectedFileContent[index];
-              formdata.set(`fileContent-${index + 1}`, element);
-              console.log(element)
+            if (this.selectedFileContent.length > 0) {
+              for (
+                let index = 0;
+                index < this.selectedFileContent.length;
+                index++
+              ) {
+                const element = this.selectedFileContent[index];
+                formdata.set(`fileContent-${index + 1}`, element);
+                console.log(element);
+              }
             }
-         }
-          
-          formdata.set('text', this.text);
-          formdata.set('workOrderId', this.data.source)
 
-          var requestOptions: RequestInit = {
-            method: 'POST',
-            body: formdata,
-            redirect: 'follow',
-          };
-          const URL = `${API.domain + API.endPoint.setCompletedResponse}`;
-          console.log(formdata);
-          try {
-            fetch(URL, requestOptions)
-              .then((result) => {
-                if (result) {
-                  let data = result.json();
-                  data.then((res) => {
-                    if (res['success']) {
-                      this.closeActivityAtDialog.emit({ result: true , data: res.customerServiceStatus });
+            formdata.set('text', this.text);
+            formdata.set('workOrderId', this.data.source);
 
-                     dialogRef.close();
-                    }
-                  });
-                }
-              })
-              .catch((error) => {
-                this.isLoading = false;
-                // this.cancel('Error');
-                console.log('error', error);
-              });
-            return;
-          } catch (error) {
-            this.isLoading = false;
-            // this.cancel('Error');
+            var requestOptions: RequestInit = {
+              method: 'POST',
+              body: formdata,
+              redirect: 'follow',
+              headers: new Headers({
+                Authorization: `Bearer ${this.userDetail['accessToken']}`,
+              }),
+            };
+            const URL = `${API.domain + API.endPoint.setCompletedResponse}`;
+            console.log(formdata);
+            try {
+              fetch(URL, requestOptions)
+                .then((result) => {
+                  if (result) {
+                    let data = result.json();
+                    data.then((res) => {
+                      if (res['success']) {
+                        this.closeActivityAtDialog.emit({
+                          result: true,
+                          data: res.customerServiceStatus,
+                        });
+
+                        dialogRef.close();
+                      }
+                    });
+                  }
+                })
+                .catch((error) => {
+                  this.isLoading = false;
+                  // this.cancel('Error');
+                  console.log('error', error);
+                });
+              return;
+            } catch (error) {
+              this.isLoading = false;
+              // this.cancel('Error');
+            }
           }
-
         }
       }
-    });
+    );
   }
-
 }

@@ -7,25 +7,30 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-add-services',
   templateUrl: './add-services.component.html',
-  styleUrls: ['./add-services.component.scss']
+  styleUrls: ['./add-services.component.scss'],
 })
 export class AddServicesComponent implements OnInit {
-
   selectedFileContent: any = [];
   selectedFileContent1st: any = null;
   selectedFileContentName: any = null;
   selectedFileContentExtension: any = null;
+  userDetails:any;
   defaultFileContent: any;
-  constructor(private service: AppService, private route: Router) { }
-
-  ngOnInit(): void {
+  constructor(private service: AppService, private route: Router) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
-  selectFile(event: any){
+
+  ngOnInit(): void {}
+  selectFile(event: any) {
     this.selectedFileContent = event.target.files;
     this.selectedFileContent1st = event.target.files[0];
     console.log(this.selectedFileContent1st);
     this.selectedFileContentName = this.selectedFileContent1st['name'];
-    this.selectedFileContentExtension = String(this.selectedFileContent1st['name']).split('.')[String(this.selectedFileContent1st['name']).split('.').length - 1];
+    this.selectedFileContentExtension = String(
+      this.selectedFileContent1st['name']
+    ).split('.')[
+      String(this.selectedFileContent1st['name']).split('.').length - 1
+    ];
     var reader = new FileReader();
     reader.onload = (event1: any) => {
       this.defaultFileContent = event1.target.result;
@@ -46,12 +51,10 @@ export class AddServicesComponent implements OnInit {
     // }
 
     var formdata = new FormData();
-          
 
-    
     formdata.set('fileContent', this.selectedFileContent1st);
     formdata.set('name', form.value.name);
-    formdata.set('normal', form.value.normal)
+    formdata.set('normal', form.value.normal);
     formdata.set('express', form.value.express);
     formdata.set('description', form.value.description);
 
@@ -59,6 +62,9 @@ export class AddServicesComponent implements OnInit {
       method: 'POST',
       body: formdata,
       redirect: 'follow',
+      headers: new Headers({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      }),
     };
     const URL = `${API.domain + API.endPoint.addService}`;
     console.log(formdata);
@@ -69,7 +75,7 @@ export class AddServicesComponent implements OnInit {
             let data = result.json();
             data.then((res) => {
               if (res['success']) {
-               this.route.navigate(['main/services'])
+                this.route.navigate(['main/services']);
               }
             });
           }
@@ -84,9 +90,5 @@ export class AddServicesComponent implements OnInit {
       // this.isLoading = false;
       // this.cancel('Error');
     }
-
-
   }
-
-
 }

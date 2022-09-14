@@ -2,43 +2,50 @@ import { Component, OnInit } from '@angular/core';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-banner-list',
   templateUrl: './banner-list.component.html',
-  styleUrls: ['./banner-list.component.scss']
+  styleUrls: ['./banner-list.component.scss'],
 })
 export class BannerListComponent implements OnInit {
   isLoading: Boolean = false;
   banners: any = [];
-  timer:any;
-  searchString:String = '';
-  constructor(private service: AppService,private route: Router) { }
+  timer: any;
+  searchString: String = '';
+  userDetails: any;
+  constructor(private service: AppService, private route: Router) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
-    this.fetchBanners() 
+    this.fetchBanners();
   }
   fetchBanners() {
     this.isLoading = true;
     try {
       let URL = '';
       let param = {
-        searchString : this.searchString,
-      }
+        searchString: this.searchString,
+      };
       URL = `${API.domain + API.endPoint.fetchBanners}`;
-
-      this.service.postMethod(param,URL).then((data: any) => {
-        console.log(data)
-        if (data['success']) {
-          this.isLoading = false;
-          this.banners = data.result;
-          this.banners.reverse();
-        }
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
-
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          console.log(data);
+          if (data['success']) {
+            this.isLoading = false;
+            this.banners = data.result;
+            this.banners.reverse();
+          }
+        });
     } catch (err) {
       this.isLoading = false;
-      console.log(err)
+      console.log(err);
     }
   }
 
@@ -79,37 +86,37 @@ export class BannerListComponent implements OnInit {
       }
     }, 2000);
   }
-  
+
   onchange(value: any, info: any) {
-    let status: any
+    let status: any;
     if (value._checked == false) {
       status = true;
-    }
-    else {
-      status = false;   
+    } else {
+      status = false;
     }
     let param = {
       status: status,
-      id: info._id
-    }
+      id: info._id,
+    };
     try {
       let URL = '';
 
       URL = `${API.domain + API.endPoint.updateBannerStatus}`;
-
-      this.service.postMethod(param, URL).then((data: any) => {
-        if (data['success']) {
-        }
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
-
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success']) {
+          }
+        });
     } catch (err) {
-      console.log(err)
+      console.log(err);
     }
   }
 
-
-  goToDetails(info: any){
-    this.route.navigate(['main/banner/banner-update', { id: info._id }])
+  goToDetails(info: any) {
+    this.route.navigate(['main/banner/banner-update', { id: info._id }]);
   }
-
 }

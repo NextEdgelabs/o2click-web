@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -23,12 +24,15 @@ export class AddBannerComponent implements OnInit {
   selectedFileContentName: any = null;
   selectedFileContentExtension: any = null;
   defaultFileContent: any;
+  userDetails: any;
   constructor(
     private _Activatedroute: ActivatedRoute,
     private service: AppService,
     private toastrService: ToastrService,
     private route: Router
-  ) {}
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
     this.fetchBannerPath();
@@ -70,6 +74,9 @@ export class AddBannerComponent implements OnInit {
       method: 'POST',
       body: formdata,
       redirect: 'follow',
+      headers: new Headers({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      }),
     };
     const URL = `${API.domain + API.endPoint.addBannner}`;
     console.log(formdata);
@@ -107,8 +114,10 @@ export class AddBannerComponent implements OnInit {
       let URL = '';
 
       URL = `${API.domain + API.endPoint.fetchBannersPath}`;
-
-      this.service.getMethod(URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
           this.isLoading = false;
 

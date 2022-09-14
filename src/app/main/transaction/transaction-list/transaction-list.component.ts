@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
@@ -13,8 +14,11 @@ export class TransactionListComponent implements OnInit {
   transactionDetails: any = [];
   transactionID: any = [];
   isLoading: Boolean = false;
+  userDetails:any;
 
-  constructor(private service: AppService, private route: Router) {}
+  constructor(private service: AppService, private route: Router) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
     this.fetchTransaction();
@@ -26,8 +30,10 @@ export class TransactionListComponent implements OnInit {
       let URL = '';
 
       URL = `${API.domain + API.endPoint.fetchAllTransaction}`;
-
-      this.service.getMethod(URL).then((res: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL,httpHeaders).then((res: any) => {
         if (res['success']) {
           this.transactionDetails = res['result'];
           this.isLoading = false;

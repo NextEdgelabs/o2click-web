@@ -8,30 +8,41 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-services-edit-details',
   templateUrl: './services-edit-details.component.html',
-  styleUrls: ['./services-edit-details.component.scss']
+  styleUrls: ['./services-edit-details.component.scss'],
 })
 export class ServicesEditDetailsComponent implements OnInit {
-  services :any
+  services: any;
   selectedFileContent1st: any = null;
   selectedFileContentName: any = null;
   selectedFileContentExtension: any = null;
   defaultFileContent: any;
   isLoading: boolean = false;
-  constructor(private service: AppService,private route:Router,  private toastrService: ToastrService) { }
-
-  ngOnInit(): void {
-    this.services=this.service.getServiceDetailsData();
-    if (this.services == null) {
-     this.route.navigate(['main/services'])
-   }
+  userDetails:any;
+  constructor(
+    private service: AppService,
+    private route: Router,
+    private toastrService: ToastrService
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
-  selectFile(event: any){
+  ngOnInit(): void {
+    this.services = this.service.getServiceDetailsData();
+    if (this.services == null) {
+      this.route.navigate(['main/services']);
+    }
+  }
+
+  selectFile(event: any) {
     // this.selectedFileContent = event.target.files;
     this.selectedFileContent1st = event.target.files[0];
     console.log(this.selectedFileContent1st);
     this.selectedFileContentName = this.selectedFileContent1st['name'];
-    this.selectedFileContentExtension = String(this.selectedFileContent1st['name']).split('.')[String(this.selectedFileContent1st['name']).split('.').length - 1];
+    this.selectedFileContentExtension = String(
+      this.selectedFileContent1st['name']
+    ).split('.')[
+      String(this.selectedFileContent1st['name']).split('.').length - 1
+    ];
     var reader = new FileReader();
     reader.onload = (event1: any) => {
       this.defaultFileContent = event1.target.result;
@@ -47,7 +58,7 @@ export class ServicesEditDetailsComponent implements OnInit {
   //     price : {
   //      normal : data.normal,
   //      express : data.express
-  //     }, 
+  //     },
   //     createdAt: data.createdAt,
   //     description: data.description,
   //   }
@@ -61,11 +72,11 @@ export class ServicesEditDetailsComponent implements OnInit {
   //   form.reset();
 
   // }
-  
-  onSubmit(form:NgForm) {
+
+  onSubmit(form: NgForm) {
     this.isLoading = true;
-    let data = form.value
-    console.log(data)
+    let data = form.value;
+    console.log(data);
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
@@ -73,13 +84,16 @@ export class ServicesEditDetailsComponent implements OnInit {
     formdata.set('description', data.description);
     formdata.set('createdAt', data.createdAt);
     formdata.set('normal', data.normal);
-    formdata.set('express', data.express)
+    formdata.set('express', data.express);
     formdata.set('id', this.services._id);
 
     var requestOptions: RequestInit = {
       method: 'POST',
       body: formdata,
       redirect: 'follow',
+      headers: new Headers({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      }),
     };
     const URL = `${API.domain + API.endPoint.updateService}`;
     console.log(formdata);
@@ -90,12 +104,11 @@ export class ServicesEditDetailsComponent implements OnInit {
             let data = result.json();
             data.then((res) => {
               if (res['success']) {
-                this.isLoading = false
+                this.isLoading = false;
                 this.showSuccessToaster(res['message'], 'Success');
-                this.route.navigate(['main/services'])
-              }
-              else {
-                this.isLoading = false
+                this.route.navigate(['main/services']);
+              } else {
+                this.isLoading = false;
                 this.showErrorToaster(res['message'], 'Error');
               }
             });
@@ -111,7 +124,6 @@ export class ServicesEditDetailsComponent implements OnInit {
       this.isLoading = false;
       // this.cancel('Error');
     }
-
   }
 
   showErrorToaster(message: string | undefined, title: string | undefined) {

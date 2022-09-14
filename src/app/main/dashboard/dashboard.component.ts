@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { Chart, ChartType } from 'chart.js';
 import { API } from 'src/app/api';
@@ -11,7 +12,10 @@ import { AppService } from 'src/app/app.service';
 export class DashboardComponent implements OnInit {
   isLoading: Boolean = false;
   data: any;
-  constructor(private service: AppService) {}
+  userDetail:any
+  constructor(private service: AppService) {
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   public barChartOptions = {
     scaleShowVerticalLines: false,
@@ -43,8 +47,10 @@ export class DashboardComponent implements OnInit {
       let URL = '';
 
       URL = `${API.domain + API.endPoint.fetchDashboardData}`;
-
-      this.service.getMethod(URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL,httpHeaders).then((data: any) => {
         this.data = data.result;
         console.log(this.data)
         this.isLoading = false;

@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { API } from 'src/app/api';
@@ -12,11 +13,14 @@ export class SettingCashbackComponent implements OnInit {
   isEditClicked: Boolean = false;
   info: any = [];
   isLoading: Boolean = false;
-  id :any ;
+  id: any;
   value: any;
-  checked:any;
+  checked: any;
   CashbackPerOrder: any;
-  constructor(private service: AppService) {}
+  userDetails: any;
+  constructor(private service: AppService) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
     this.fetchCashBackDetails();
@@ -32,10 +36,14 @@ export class SettingCashbackComponent implements OnInit {
     try {
       let URL = '';
       URL = `${API.domain + API.endPoint.fetchCashbackInfo}`;
-      this.service.getMethod(URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
           this.info = data['result'][0].value;
-          this.checked = data['result'][0]['value']['amountPerOrder']['isPercent']
+          this.checked =
+            data['result'][0]['value']['amountPerOrder']['isPercent'];
           this.id = data['result'][0]['_id'];
           console.log(this.checked);
           this.CashbackPerOrder = data['result'][0].value.amountPerOrder.value;
@@ -75,14 +83,18 @@ export class SettingCashbackComponent implements OnInit {
         isPercent: isPercent,
       };
       URL = `${API.domain + API.endPoint.updateCashbackInfo}`;
-
-      this.service.postMethod(param, URL).then((data: any) => {
-        if (data['success']) {
-          this.fetchCashBackDetails()
-          this.isEditClicked = false;
-          console.log(data);
-        }
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success']) {
+            this.fetchCashBackDetails();
+            this.isEditClicked = false;
+            console.log(data);
+          }
+        });
     } catch (err) {
       this.isLoading = false;
       console.log(err);

@@ -219,14 +219,19 @@ export class OrderDetailsComponent implements OnInit {
       console.log(data);
       console.log(param);
       URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
-      this.service.postMethod(param, URL).then((data: any) => {
-        console.log(data);
-        if (data['success']) {
-          this.workDetails.employeeServiceStatus =
-            data['result']['employeeServiceStatus'];
-          console.log(this.workDetails.employeeServiceStatus);
-        }
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          console.log(data);
+          if (data['success']) {
+            this.workDetails.employeeServiceStatus =
+              data['result']['employeeServiceStatus'];
+            console.log(this.workDetails.employeeServiceStatus);
+          }
+        });
     } catch (err) {
       console.log(err);
     }
@@ -239,7 +244,10 @@ export class OrderDetailsComponent implements OnInit {
       URL = `${
         API.domain + API.endPoint.fetchDetailsWithId + `/${this.workOrderId}`
       }`;
-      this.service.getMethod(URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
           this.workDetails = data.result;
           this.documents = this.workDetails.documents;
@@ -379,15 +387,20 @@ export class OrderDetailsComponent implements OnInit {
       };
       console.log(param);
       URL = `${API.domain + API.endPoint.setFinalServiceStatus}`;
-      this.service.postMethod(param, URL).then((data: any) => {
-        console.log(data);
-        if (data['success']) {
-          this.workDetails.employeeServiceStatus =
-            data['result']['employeeServiceStatus'];
-          this.workDetails.finalResponse = data['result']['finalResponse'];
-          console.log(this.workDetails.employeeServiceStatus);
-        }
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          console.log(data);
+          if (data['success']) {
+            this.workDetails.employeeServiceStatus =
+              data['result']['employeeServiceStatus'];
+            this.workDetails.finalResponse = data['result']['finalResponse'];
+            console.log(this.workDetails.employeeServiceStatus);
+          }
+        });
     } catch (err) {
       console.log(err);
     }
@@ -628,11 +641,10 @@ export class OrderDetailsComponent implements OnInit {
     this.finalResponsedocView = false;
     this.defaultView = true;
   }
-  playAudio(file:any){
+  playAudio(file: any) {
     let audio = new Audio();
-    audio.src = `${file}`
+    audio.src = `${file}`;
     audio.load();
     audio.play();
-    
   }
 }

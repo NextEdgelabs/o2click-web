@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ResponseConfirmationComponent } from '../../work-order/response-confirmation/response-confirmation.component';
 import { SettingMainModule } from '../../setting/setting-main/setting-main.module';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-services-list',
@@ -13,18 +14,21 @@ import { SettingMainModule } from '../../setting/setting-main/setting-main.modul
 })
 export class ServicesListComponent implements OnInit {
   services: any = [];
-  searchString:any = '';
+  searchString: any = '';
   activeServices: any = [];
   isLoading: Boolean = false;
   isDeletedByButton: any = [];
   isDeleted: any;
-  timer:any;
-  searched:any
+  timer: any;
+  searched: any;
+  userDetails: any;
   constructor(
     private service: AppService,
     private route: Router,
     private matDialog: MatDialog
-  ) {}
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
 
   ngOnInit(): void {
     this.fetchService();
@@ -35,23 +39,27 @@ export class ServicesListComponent implements OnInit {
     try {
       let URL = '';
       let param = {
-        searchString : this.searchString
-      }
+        searchString: this.searchString,
+      };
       URL = `${API.domain + API.endPoint.fetchAllServices}`;
-
-      this.service.postMethod(param,URL).then((data: any) => {
-        if (data['success']) {
-          data['result'].forEach(
-            (element: { isDeletedCompletely: boolean }) => {
-              if (element.isDeletedCompletely == false) {
-                this.services.push(element);
-              }
-            }
-          );
-          this.services.reverse();
-          this.isLoading = false;
-        }
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success']) {
+            data['result'].forEach(
+              (element: { isDeletedCompletely: boolean }) => {
+                if (element.isDeletedCompletely == false) {
+                  this.services.push(element);
+                }
+              }
+            );
+            this.services.reverse();
+            this.isLoading = false;
+          }
+        });
     } catch (err) {
       this.isLoading = false;
       console.log(err);
@@ -78,7 +86,7 @@ export class ServicesListComponent implements OnInit {
   //   }
   // }
 
-    async searchUser() {
+  async searchUser() {
     if (this.searchString != '') {
       try {
         clearTimeout(this.timer);
@@ -97,31 +105,27 @@ export class ServicesListComponent implements OnInit {
     // this.dateResult = null;
   }
 
-
   // this.dateResult = null;
-async searchUserWhileTyping() {
-  clearTimeout(this.timer);
-  this.timer = setTimeout(async () => {
-    if (this.searchString != '') {
-      try {
-        this.isLoading = true;
-        this.searched = true;
+  async searchUserWhileTyping() {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(async () => {
+      if (this.searchString != '') {
+        try {
+          this.isLoading = true;
+          this.searched = true;
+          this.services = [];
+          this.fetchService();
+        } catch (error) {
+          this.isLoading = false;
+          this.services = [];
+        }
+      } else {
         this.services = [];
         this.fetchService();
-      } catch (error) {
-        this.isLoading = false;
-        this.services = [];
       }
-    } else {
-      this.services = [];
-      this.fetchService();
-    }
-  }, 2000);
-  // this.dateResult = null;
-}
-
-
-
+    }, 2000);
+    // this.dateResult = null;
+  }
 
   onchange(value: any, service: any) {
     let status, isDeletedCompletely: any;
@@ -140,11 +144,15 @@ async searchUserWhileTyping() {
       let URL = '';
 
       URL = `${API.domain + API.endPoint.setServiceStatus}`;
-
-      this.service.postMethod(param, URL).then((data: any) => {
-        if (data['success']) {
-        }
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success']) {
+          }
+        });
     } catch (err) {
       console.log(err);
     }
@@ -183,18 +191,22 @@ async searchUserWhileTyping() {
               let URL = '';
 
               URL = `${API.domain + API.endPoint.setServiceStatus}`;
-
-              this.service.postMethod(param, URL).then((data: any) => {
-                if (data['success']) {
-                  this.activeServices = [];
-                  this.services.forEach((element: { _id: any }) => {
-                    if (element['_id'] != data.result._id) {
-                      this.activeServices.push(element);
-                      this.services = this.activeServices;
-                    }
-                  });
-                }
+              const httpHeaders = new HttpHeaders({
+                Authorization: `Bearer ${this.userDetails['accessToken']}`,
               });
+              this.service
+                .postMethodWithToken(param, URL, httpHeaders)
+                .then((data: any) => {
+                  if (data['success']) {
+                    this.activeServices = [];
+                    this.services.forEach((element: { _id: any }) => {
+                      if (element['_id'] != data.result._id) {
+                        this.activeServices.push(element);
+                        this.services = this.activeServices;
+                      }
+                    });
+                  }
+                });
             } catch (err) {
               this.isLoading = false;
               console.log(err);

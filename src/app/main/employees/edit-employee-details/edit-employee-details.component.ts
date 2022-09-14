@@ -1,3 +1,4 @@
+import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -119,7 +120,9 @@ export class EditEmployeeDetailsComponent implements OnInit {
       let URL = '';
 
       URL = `${API.domain + API.endPoint.fetchAllServices}`;
-
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
       this.service.getMethod(URL).then((data: any) => {
         if (data['success']) {
           this.services = data.result;
@@ -205,6 +208,9 @@ export class EditEmployeeDetailsComponent implements OnInit {
       method: 'POST',
       body: formdata,
       redirect: 'follow',
+      headers: new Headers({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      }),
     };
     const URL = `${API.domain + API.endPoint.updateEmployeeDetails}`;
     console.log(formdata);
