@@ -1,8 +1,8 @@
 
 
 export const API = {
- domain: 'http://localhost:7200', //DEV
-//  domain: 'http://3.109.198.135:7200', //Prod
+  //  domain: 'http://localhost:7200', //DEV
+  domain: 'http://3.109.198.135:7200', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -146,7 +146,7 @@ export const API = {
     updateCashbackInfo: '/api/adminConfig/updateCashbackInfo',
 
     // fetch services for add employee module
-    fetchServiceforAddEmployee:  '/api/adminEmployee/fetchAllServices'
+    fetchServiceforAddEmployee: '/api/adminEmployee/fetchAllServices'
   }
 
 };
