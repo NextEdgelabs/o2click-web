@@ -35,7 +35,7 @@
                         src="../../../../assets/svgIcons/credit.svg" alt="" srcset="">
                     <img style="align-self:center; margin-right: 1rem;" *ngIf="transaction.transactionType == 'Credit'"
                         src="../../../../assets/svgIcons/debit.svg" alt="" srcset="">
-                <p style="align-self:center; margin-right: 1rem;margin-bottom: unset;">{{transaction.amount |currency:"INR":"symbol"}}</p>
+                <p style="align-self:center; margin-right: 1rem;margin-bottom: unset;">{{transaction.totalAmount |currency:"INR":"symbol"}}</p>
                 <p style="align-self:center;margin-bottom: unset;">{{transaction.transactionStatus}}</p>
                 </div>
             </div>
