@@ -122,7 +122,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
     try {
       let URL = '';
 
-      URL = `${API.domain + API.endPoint.fetchAllServices}`;
+      URL = `${API.domain + API.endPoint.fetchServiceforEmployee}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });

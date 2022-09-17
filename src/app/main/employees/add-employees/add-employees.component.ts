@@ -77,7 +77,7 @@ export class AddEmployeesComponent implements OnInit {
   getSerivcesData() {
     try {
       let URL = '';
-      URL = `${API.domain + API.endPoint.fetchServiceforAddEmployee}`;
+      URL = `${API.domain + API.endPoint.fetchServiceforEmployee}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
