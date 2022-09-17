@@ -126,7 +126,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
-      this.service.getMethod(URL).then((data: any) => {
+      this.service.getMethodWithToken(URL,httpHeaders).then((data: any) => {
         if (data['success']) {
           this.services = data.result;
         }
