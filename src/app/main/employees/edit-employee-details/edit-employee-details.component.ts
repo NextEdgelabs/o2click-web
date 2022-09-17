@@ -85,7 +85,10 @@ export class EditEmployeeDetailsComponent implements OnInit {
         API.endPoint.fetchEmployeeDetailsWithId +
         `/${this.employeeId}`
       }`;
-      this.service.getMethod(URL).then((data: any) => {
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL,httpHeaders).then((data: any) => {
         if (data['success']) {
           this.employeeDetails = data.result;
           if (this.employeeDetails.employeeType == 'Manager') {
