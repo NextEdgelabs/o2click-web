@@ -3,7 +3,7 @@
 
     <form class="container__AddServiceform">
         <div class="mb-3 container__AddServiceform-1">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail"> Service ID</label>
+            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail"> Transaction ID</label>
             <div class="form-control">
                 <p style="padding: 1rem;">{{transaction._id}}</p>
             </div>
@@ -12,7 +12,7 @@
         <div class="mb-3 container__AddServiceform-2">
             <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Service</label>
             <div class="form-control">
-                <p style="padding: 1rem;">{{transaction.service.name}}</p>
+                <p style="padding: 1rem;">{{ transaction.service? transaction.service.name : 'CashBack'}}</p>
             </div>
         </div>
         <div class="mb-3 container__AddServiceform-3">

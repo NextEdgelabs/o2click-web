@@ -99,8 +99,10 @@ export class EditEmployeeDetailsComponent implements OnInit {
               if (right['name'] == acl) {
                 this.selectedRights.push(right);
               }
+        
             });
           });
+          console.log(this.selectedRights)
         }
         this.getSerivcesData();
       });
