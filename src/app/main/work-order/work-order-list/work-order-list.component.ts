@@ -16,6 +16,7 @@ export class WorkOrderListComponent implements OnInit {
   isLoading: boolean = false;
   tabStatus = '';
   data:any;
+  stats:any = [];
   message:any;
   workOrders: any = [];
   size:any = [];
@@ -29,6 +30,7 @@ export class WorkOrderListComponent implements OnInit {
   }
   ngOnInit(): void {
     this.getNewWorkOrder(event);
+    this.fetchSiteStats()
   }
 
   
@@ -55,7 +57,7 @@ export class WorkOrderListComponent implements OnInit {
       let param = {
         status: Currentstatus
       }
-      URL = `${API.domain + API.endPoint.fetchWorkOrders}`; 333
+      URL = `${API.domain + API.endPoint.fetchWorkOrders}`; 
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
@@ -80,6 +82,24 @@ export class WorkOrderListComponent implements OnInit {
 
     } catch (err) {
       this.isLoading = false;
+      console.log(err);
+    }
+  }
+
+  fetchSiteStats(){
+    this.isLoading = true;
+    try {
+      let URL = '';
+
+      URL = `${API.domain + API.endPoint.fetchSiteStats}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL,httpHeaders).then((data: any) => {
+        this.stats = data.result;
+        this.isLoading = false;
+      });
+    } catch (err) {
       console.log(err);
     }
   }

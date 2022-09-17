@@ -109,7 +109,7 @@ import { MessageService } from './work-order/message.service';
     ],
     providers: [MessageService],
     exports: [
-        MatTabsModule,
+        MatTabsModule,DropdownComponent,
         A11yModule,
         CdkStepperModule,
         CdkTableModule,

@@ -5,24 +5,12 @@
       <button class="btn" routerLink="/main/employees/add-employees">
         Add Employee
       </button>
-      <svg
-        style="align-self: center; grid-column: 8/9; height: 4rem; width: 4rem"
-        width="50"
-        height="50"
-        viewBox="0 0 50 50"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <rect width="50" height="50" rx="8" fill="#FA7C59" />
-        <path
-          d="M16.75 12.625H33.25C34.625 12.625 35.75 13.75 35.75 15.125V17.875C35.75 18.875 35.125 20.125 34.5 20.75L29.125 25.5C28.375 26.125 27.875 27.375 27.875 28.375V33.75C27.875 34.5 27.375 35.5 26.75 35.875L25 37C23.375 38 21.125 36.875 21.125 34.875V28.25C21.125 27.375 20.625 26.25 20.125 25.625L15.375 20.625C14.75 20 14.25 18.875 14.25 18.125V15.25C14.25 13.75 15.375 12.625 16.75 12.625Z"
-          stroke="white"
-          stroke-width="1.5"
-          stroke-miterlimit="10"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      
+      <app-dropdown (callBackFunction)="callBackHandler($event)" dropDownType="Menu"
+      [dropDownItem]="dropDownItem" dropDownLabel="Select Item" [dropDownStyle]="dropDownStyle"
+      [suffixStyle]="suffixStyle" style="display: grid; align-self:center;justify-self: center">
+      <img toggleContent src="../../../../assets/svgIcons/filterIcon.svg" alt="" srcset="" style="align-self: center; grid-column: 8/9; height: 4rem; width: 4rem">
+    </app-dropdown>
     </div>
     <div class="field-name">
       <div class="field-name-1 align">Sr No.</div>

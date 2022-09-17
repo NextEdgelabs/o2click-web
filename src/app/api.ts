@@ -32,6 +32,8 @@ export const API = {
     editMessage: '/api/chat/editMessage',
     deleteMessage: '/api/chat/deleteMessage',
 
+    // fetch site stats in workorder 
+    fetchSiteStats: '/api/adminService/fetchSiteStats',
 
     //fetch All Employees
     fetchAllEmployees: '/api/adminEmployee/fetchAllEmployee',

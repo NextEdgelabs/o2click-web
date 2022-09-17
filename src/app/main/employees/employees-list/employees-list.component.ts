@@ -3,6 +3,7 @@ import { API } from '../../../api';
 import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
 import { HttpHeaders } from '@angular/common/http';
+import { DropDownItem } from '../../1component/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-employees-list',
@@ -13,11 +14,45 @@ export class EmployeesListComponent implements OnInit {
   Employees: any = [];
   isLoading: Boolean = false;
   userDetail: any;
+  value :any;
+
+  dropDownItem: Array<DropDownItem> = [
+    {
+      label: 'Assign Task 0',
+      value: 'Assign Task 0',
+      suffixText: '',
+      defaultSelected: false,
+    },
+
+    {
+      label: 'Assign Task < 3',
+      value: 'Assign Task < 3',
+      suffixText: '',
+      defaultSelected: false,
+    },
+    {
+      label: 'Assign Task > 3',
+      value: 'Assign Task > 3',
+      suffixText: '',
+      defaultSelected: false,
+    },
+  ];
+  dropDownStyle: any = {
+    width: '200px',
+  };
+  suffixStyle: any = {
+    'background-color': '#1cbb8c',
+    color: '#00000',
+  };
+
   constructor(private service: AppService, private route: Router) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
+    this.fetchEmployee(this.value);
+  }
+  fetchEmployee(value:any){
     this.isLoading = true;
     try {
       let URL = '';
@@ -25,10 +60,12 @@ export class EmployeesListComponent implements OnInit {
       if (this.userDetail['role'] == 'Admin') {
         param = {
           managers: true,
+          value: this.value
         };
       } else {
         param = {
           managers: false,
+          value: this.value
         };
       }
       URL = `${API.domain + API.endPoint.fetchAllEmployees}`;
@@ -52,5 +89,26 @@ export class EmployeesListComponent implements OnInit {
 
   goToDetails(data: any) {
     this.route.navigate(['main/employees/employees-details', { id: data._id }]);
+  }
+  callBackHandler(event: any) {
+    //console.log(event);
+    switch (event) {
+      case 'Assign Task 0':
+        this.value = 'zero';
+        this.fetchEmployee(this.value);
+        break;
+      case 'Assign Task < 3':
+        this.value = 'lessThen3';
+        console.log(this.value)
+        this.fetchEmployee(this.value);
+        break;
+      case 'Assign Task > 3':
+        this.value = 'greaterThenThree';
+        this.fetchEmployee(this.value);
+        break;
+
+      default:
+        break;
+    }
   }
 }
