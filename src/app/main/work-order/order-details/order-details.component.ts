@@ -44,7 +44,7 @@ export class OrderDetailsComponent implements OnInit {
   selectedFileContentName: any = null;
   selectedFileContentExtension: any = [];
   defaultFileContent: any;
-  // listOfMessages: any = [
+ 
   //   {
   //     type: 'text',
   //     content: 'What do you want know more about consultation services ? ',

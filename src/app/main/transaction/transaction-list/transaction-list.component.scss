@@ -113,6 +113,13 @@
         height: 3.5rem;
       }
     }
+    .noData {
+      grid-column: 1/-1;
+      justify-self: center;
+      align-self: center;
+      font-size: 1.5rem;
+      margin: 13rem;
+    }
   }
 
   .mat-dialog-container {
@@ -138,4 +145,11 @@
     justify-self: center;
     align-self: center;
   }
+
+  .custom-filter-container {
+    .cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
+      opacity: 0 !important;
+    }
+  }
+  
 }
