@@ -16,6 +16,7 @@ export interface DropDownItem {
   suffixText?: string;
   defaultSelected: boolean;
   isSeperator?: boolean;
+  type?:Object
 }
 @Component({
   selector: 'app-dropdown',

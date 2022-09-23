@@ -11,6 +11,8 @@ import { TransactionListComponent } from './transaction-list/transaction-list.co
 import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
 import { WithdrawalListComponent } from './withdrawal-list/withdrawal-list.component';
 import { WithdrawalDetailsComponent } from './withdrawal-details/withdrawal-details.component';
+import { TransactionFilterComponent } from './transaction-filter/transaction-filter.component';
+import { SelectDropDownModule } from 'ngx-select-dropdown'
 
 
 @NgModule({
@@ -18,7 +20,8 @@ import { WithdrawalDetailsComponent } from './withdrawal-details/withdrawal-deta
     TransactionListComponent,
     TransactionDetailsComponent,
     WithdrawalListComponent,
-    WithdrawalDetailsComponent
+    WithdrawalDetailsComponent,
+    TransactionFilterComponent
   ],
     imports: [
         CommonModule,
@@ -26,7 +29,8 @@ import { WithdrawalDetailsComponent } from './withdrawal-details/withdrawal-deta
         MainModule,
         TransactionRoutingModule,
         MatFormFieldModule,
-        NgMultiSelectDropDownModule
+        NgMultiSelectDropDownModule,
+        SelectDropDownModule
     ],
 
     providers: [],

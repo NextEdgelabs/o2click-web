@@ -6,6 +6,7 @@
         Withdrawal Request
       </button>
       <img
+        (click)="opneFilterModel()"
         style="justify-self: center; align-self: center; width: 4rem"
         src="../../../../assets/svgIcons/filterIcon.svg"
       />
@@ -20,7 +21,7 @@
       <div class="field-name-7 align"></div>
     </div>
     <div *ngIf="!isLoading" class="listItem">
-      <div class="field__items" *ngFor="let info of transactionDetails">
+      <div [ngStyle]="{'display':data? '' : 'none'}" class="field__items" *ngFor="let info of transactionDetails">
         <div class="align">{{ info.transactionID }}</div>
         <div class="align">{{ info.service ? info.service.name : "CashBack"}}</div>
         <div class="align">{{ info.customer.fullName }}</div>
@@ -49,6 +50,9 @@
           Details
         </button>
       </div>
+      <div [ngStyle]="{'display':data? 'none' : ''}" class="noData" >
+        No data to display !
+    </div>
     </div>
     <div *ngIf="isLoading" class="listItem" style="justify-content: center">
       <mat-progress-spinner

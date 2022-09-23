@@ -1,9 +1,10 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
+import { TransactionFilterComponent } from '../transaction-filter/transaction-filter.component';
 
 @Component({
   selector: 'app-transaction-list',
@@ -14,14 +15,57 @@ export class TransactionListComponent implements OnInit {
   transactionDetails: any = [];
   transactionID: any = [];
   isLoading: Boolean = false;
-  userDetails:any;
+  userDetails: any;
+  filterObject: any;
+  data:any;
 
-  constructor(private service: AppService, private route: Router) {
+  constructor(
+    private service: AppService,
+    private route: Router,
+    private matDialog: MatDialog
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
     this.fetchTransaction();
+  }
+  opneFilterModel() {
+    const dialogConfigAssgin = new MatDialogConfig();
+    dialogConfigAssgin.data = { filterObject: this.filterObject };
+    dialogConfigAssgin.width = '50vw';
+    dialogConfigAssgin.height = '65vh';
+    dialogConfigAssgin.panelClass = 'custom-filter-container';
+    let dialogRefedit = this.matDialog.open(
+      TransactionFilterComponent,
+      dialogConfigAssgin
+    );
+    dialogRefedit.updatePosition(dialogConfigAssgin.position);
+    dialogRefedit.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          this.filterObject = res['param'];
+          if(res['transactionDetails']['length'] == 0){
+            this.data=false;
+          }else{
+            this.data=true;
+          }
+          this.transactionDetails = res['transactionDetails'];
+          this.transactionDetails.forEach(
+            (element: { [x: string]: string }) => {
+              this.transactionID = element['_id'].substring(17);
+              element['transactionID'] = this.transactionID;
+            }
+          );
+        }
+      }
+    );
   }
 
   fetchTransaction() {
@@ -33,17 +77,24 @@ export class TransactionListComponent implements OnInit {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
-      this.service.getMethodWithToken(URL,httpHeaders).then((res: any) => {
-        if (res['success']) {
-          this.transactionDetails = res['result'];
-          this.isLoading = false;
-          res['result'].forEach((element: { [x: string]: string }) => {
-            this.transactionID = element['_id'].substring(17);
-            element['transactionID'] = this.transactionID;
-            //console.log(element)
-          });
-        }
-      });
+      this.service
+        .postMethodWithToken({}, URL, httpHeaders)
+        .then((res: any) => {
+          if (res['success']) {
+            this.transactionDetails = res['result'];
+            this.isLoading = false;
+            if(res['result'].length == 0){
+              this.data = false;
+            }else{
+              this.data =true;
+            }
+            res['result'].forEach((element: { [x: string]: string }) => {
+              this.transactionID = element['_id'].substring(17);
+              element['transactionID'] = this.transactionID;
+              //console.log(element)
+            });
+          }
+        });
     } catch (err) {
       this.isLoading = false;
       console.log(err);
