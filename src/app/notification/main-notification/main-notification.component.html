@@ -1,0 +1,25 @@
+<div>
+  <div
+    mat-dialog-title
+    class="display-flex align-items-center justify-content-space-between"
+  >
+    <h2 class="m-0">Notification</h2>
+    <div class="display-flex align-items-center">
+      <img
+        src="../../../../assets/svgIcons/close.svg"
+        (click)="close()"
+        style="height: 1em; cursor: pointer"
+        alt=""
+        srcset=""
+      />
+    </div>
+  </div>
+  <div style="border-bottom: solid 1px gray; margin: 1rem 0px 1rem 0px"></div>
+</div>
+
+<div class="links">
+  <button class="btn" routerLink="notification/employees" routerLinkActive="active">Employees</button>
+  <button class="btn" routerLink="notification/users" routerLinkActive="active">Users</button>
+  <button class="btn" routerLink="notification/others" routerLinkActive="active">Others</button>
+</div>
+<router-outlet></router-outlet>

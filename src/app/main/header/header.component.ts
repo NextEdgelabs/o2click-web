@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
+import { MainNotificationComponent } from '../../notification/main-notification/main-notification.component';
 import { DropDownItem } from '../1component/dropdown/dropdown.component';
 
 @Component({
@@ -43,11 +45,12 @@ export class HeaderComponent implements OnInit {
     'background-color': '#1cbb8c',
     color: '#00000',
   };
-  userDetail:any;
+  userDetail: any;
   constructor(
     public routes: ActivatedRoute,
     private router: Router,
-    public appService: AppService
+    public appService: AppService,
+    private matDialog: MatDialog
   ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
 
@@ -58,7 +61,7 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   _toggleOpened(): void {
     this._opened = !this._opened;
@@ -82,4 +85,30 @@ export class HeaderComponent implements OnInit {
         break;
     }
   }
+  openNotification() {
+    this.router.navigate(['/notification/employees'])
+    
+    const dialogConfigAssgin = new MatDialogConfig();
+    dialogConfigAssgin.data = {  };
+    dialogConfigAssgin.width = '50vw';
+    dialogConfigAssgin.height = '65vh';
+    dialogConfigAssgin.panelClass = 'custom-Notification-container';
+    let dialogRefedit = this.matDialog.open(
+      MainNotificationComponent,
+      dialogConfigAssgin
+    );
+    dialogRefedit.updatePosition(dialogConfigAssgin.position);
+    dialogRefedit.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+        }
+      }
+    );
+   }
 }

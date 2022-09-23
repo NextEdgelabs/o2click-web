@@ -148,7 +148,10 @@ export const API = {
     updateCashbackInfo: '/api/adminConfig/updateCashbackInfo',
 
     // fetch services for add employee module
-    fetchServiceforEmployee: '/api/adminEmployee/fetchAllServices'
+    fetchServiceforEmployee: '/api/adminEmployee/fetchAllServices',
+
+    //fetch employee notification 
+    fetchNotification: '/api/adminNotification/fetchNotification'
   }
 
 };

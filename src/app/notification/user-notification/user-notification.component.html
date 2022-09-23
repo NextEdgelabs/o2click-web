@@ -1,0 +1,14 @@
+<div>
+  <div class="container" *ngFor="let info of notifications">
+    <div class="card">
+      <div class="cardItem">
+        <img src="../../../assets/img/avatar-1.jpg" alt="" srcset="" />
+        <div>
+          <h3>{{ info.senderName }}</h3>
+          <p>{{ info.body }}</p>
+        </div>
+      </div>
+      <div class="time">1 minute ago</div>
+    </div>
+  </div>
+</div>
