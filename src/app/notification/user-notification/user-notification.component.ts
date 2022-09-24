@@ -53,4 +53,31 @@ export class UserNotificationComponent implements OnInit {
       console.log(err);
     }
   }
+
+  redirect(info:any){
+    this.isLoading = true;
+    try {
+      let URL = '';
+      let param = {
+        id: info.featureId
+      };
+
+      URL = `${API.domain + API.endPoint.redirectToNotification}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          console.log(data);
+          if (data['result']) {
+            this.isLoading = false;
+            this.router.navigate(['/main/workorders/order-details', { id: data['result']._id }])
+          }
+        });
+    } catch (err) {
+      this.isLoading = false;
+      console.log(err);
+    }
+  }
 }

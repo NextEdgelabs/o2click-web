@@ -1,8 +1,8 @@
 
 
 export const API = {
-  // domain: 'http://localhost:7200', //DEV
-  domain: 'http://3.6.251.228:7200', //Prod
+   domain: 'http://localhost:7200', //DEV
+  //domain: 'http://3.6.251.228:7200', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -151,7 +151,10 @@ export const API = {
     fetchServiceforEmployee: '/api/adminEmployee/fetchAllServices',
 
     //fetch employee notification 
-    fetchNotification: '/api/adminNotification/fetchNotification'
+    fetchNotification: '/api/adminNotification/fetchNotification',
+
+    //redirect to notification
+    redirectToNotification : '/api/adminNotification/redirectToNotification'
   }
 
 };

@@ -36,7 +36,6 @@ const routes: Routes = [
     component: PageNotFoundComponent,
   },
   { path: '', pathMatch: 'full', redirectTo: '/auth/login' },
-  
 ];
 
 @NgModule({

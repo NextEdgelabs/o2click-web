@@ -74,6 +74,7 @@ import { InputGroupComponent } from './1component/input-group/input-group.compon
 import { PieChartComponent } from './1component/pie-chart/pie-chart.component';
 import { TagComponent } from './1component/tag/tag.component';
 import { MessageService } from './work-order/message.service';
+import { NotificationComponent } from './notification/notification.component';
 
 
 @NgModule({
@@ -98,6 +99,7 @@ import { MessageService } from './work-order/message.service';
         DataTableComponent,
         PieChartComponent,
         BarChartComponent,
+        NotificationComponent,
     ],
     imports: [
         CommonModule,

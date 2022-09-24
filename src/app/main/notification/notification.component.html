@@ -1,0 +1,72 @@
+<div style="margin-bottom: 2rem;">
+  <div
+    mat-dialog-title
+    class="display-flex align-items-center justify-content-space-between"
+  >
+    <h2 class="m-0">Notification</h2>
+    <div class="display-flex align-items-center">
+      <img
+        src="../../../../assets/svgIcons/close.svg"
+        (click)="close()"
+        style="height: 1em; cursor: pointer"
+        alt=""
+        srcset=""
+      />
+    </div>
+  </div>
+  
+</div>
+
+<mat-tab-group mat-align-tabs="start" animationDuration="0ms"  (selectedTabChange)="Onchange($event)">
+  <!-- new workorders list -->
+  <mat-tab class="tab" label="employee">
+    <div class="list">
+      <div class="container" *ngFor="let info of notifications" (click)="redirect(info)">
+        <div class="card">
+          <div class="cardItem">
+            <img src="../../../assets/img/avatar-1.jpg" alt="" srcset="" />
+            <div>
+              <h3>{{ info.senderName }}</h3>
+              <p>{{ info.body }}</p>
+            </div>
+          </div>
+          <div class="time">1 minute ago</div>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+
+  <mat-tab class="tab" label="user">
+    <div class="list">
+      <div class="container" *ngFor="let info of notifications" (click)="redirect(info)">
+        <div class="card">
+          <div class="cardItem">
+            <img src="../../../assets/img/avatar-1.jpg" alt="" srcset="" />
+            <div>
+              <h3>{{ info.senderName }}</h3>
+              <p>{{ info.body }}</p>
+            </div>
+          </div>
+          <div class="time">1 minute ago</div>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+  
+  <mat-tab class="tab" label="other">
+    <div class="list">
+      <div class="container" *ngFor="let info of notifications">
+        <div class="card">
+          <div class="cardItem">
+            <img src="../../../assets/img/avatar-1.jpg" alt="" srcset="" />
+            <div>
+              <h3>{{ info.senderName }}</h3>
+              <p>{{ info.body }}</p>
+            </div>
+          </div>
+          <div class="time">1 minute ago</div>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+</mat-tab-group>

@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
 import { MainNotificationComponent } from '../../notification/main-notification/main-notification.component';
 import { DropDownItem } from '../1component/dropdown/dropdown.component';
+import { NotificationComponent } from '../notification/notification.component';
 
 @Component({
   selector: 'app-header',
@@ -86,15 +87,15 @@ export class HeaderComponent implements OnInit {
     }
   }
   openNotification() {
-    this.router.navigate(['/notification/employees'])
+
     
     const dialogConfigAssgin = new MatDialogConfig();
     dialogConfigAssgin.data = {  };
-    dialogConfigAssgin.width = '50vw';
+    dialogConfigAssgin.width = '65vw';
     dialogConfigAssgin.height = '65vh';
     dialogConfigAssgin.panelClass = 'custom-Notification-container';
     let dialogRefedit = this.matDialog.open(
-      MainNotificationComponent,
+      NotificationComponent,
       dialogConfigAssgin
     );
     dialogRefedit.updatePosition(dialogConfigAssgin.position);

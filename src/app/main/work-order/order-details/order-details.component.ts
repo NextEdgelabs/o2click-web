@@ -11,6 +11,7 @@ import { MessageInfo, MessageService } from '../message.service';
 import { ApprovalConfirmationComponent } from '../approval-confirmation/approval-confirmation.component';
 import { MediaDialogComponent } from '../../inbox/media-dialog/media-dialog.component';
 import { EditMessageDialogComponent } from '../../inbox/edit-message-dialog/edit-message-dialog.component';
+import { AnyCatcher } from 'rxjs/internal/AnyCatcher';
 
 @Component({
   selector: 'app-order-details',
@@ -44,44 +45,7 @@ export class OrderDetailsComponent implements OnInit {
   selectedFileContentName: any = null;
   selectedFileContentExtension: any = [];
   defaultFileContent: any;
- 
-  //   {
-  //     type: 'text',
-  //     content: 'What do you want know more about consultation services ? ',
-  //     sender: '123',
-  //     dateTime: new Date(),
-  //   },
-  //   {
-  //     type: 'text',
-  //     content: 'Hi how are you?',
-  //     sender: '234',
-  //     dateTime: new Date(),
-  //   },
-  //   {
-  //     type: 'audio',
-  //     content: 'https://printent.s3.ap-south-1.amazonaws.com/audio_1.mp3',
-  //     sender: '123',
-  //     dateTime: new Date(),
-  //   },
-  //   {
-  //     type: 'text',
-  //     content: 'Hi how are you?',
-  //     sender: '234',
-  //     dateTime: new Date(),
-  //   },
-  //   {
-  //     type: 'image',
-  //     content: 'https://printent.s3.ap-south-1.amazonaws.com/Screenshot%20%281%29.png',
-  //     sender: '123',
-  //     dateTime: new Date(),
-  //   },
-  //   {
-  //     type: 'text',
-  //     content: 'Hi how are you?',
-  //     sender: '234',
-  //     dateTime: new Date(),
-  //   },
-  // ];
+  chatView: any;
 
   listOfMessage$: Observable<any> | undefined;
   assignedEmployeeName: any;
@@ -101,10 +65,16 @@ export class OrderDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.workOrderId = this._Activatedroute.snapshot.paramMap.get('id');
+    this.chatView = this._Activatedroute.snapshot.paramMap.get('chatView');
+    if (this.chatView) {
+      // this.isChatBoxOpen = true;
+      this.OpenChatBox();
+    } else {
+      this.isChatBoxOpen = false;
+    }
     this.ms.workOrderId = this.workOrderId;
     // this.ms.getMessageInitially();
     this.getDetails();
-
     // this.fetchAssignedEmployee()
   }
   closeDocumentView() {

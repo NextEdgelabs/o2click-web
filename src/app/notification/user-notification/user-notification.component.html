@@ -1,5 +1,5 @@
 <div>
-  <div class="container" *ngFor="let info of notifications">
+  <div class="container" *ngFor="let info of notifications" (click)="redirect(info)">
     <div class="card">
       <div class="cardItem">
         <img src="../../../assets/img/avatar-1.jpg" alt="" srcset="" />

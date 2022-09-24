@@ -11,7 +11,7 @@ import { AppService } from 'src/app/app.service';
 })
 export class DashboardComponent implements OnInit {
   isLoading: Boolean = false;
-  data: any;
+  data: any = [];
   userDetail:any
   constructor(private service: AppService) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
