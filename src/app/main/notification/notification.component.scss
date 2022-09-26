@@ -43,7 +43,27 @@
     flex-direction: row;
   }
   
-  .list{
-    overflow: auto;
-    height: 43vh;
+  // .list{
+  //   // overflow: auto;
+  //   // height: 43vh;
+  // }
+
+  .noData{
+    font-size: 2rem;
+    text-align: center;
+    align-items: center;
+    /* align-content: center; */
+    height: 100%;
+    /* align-self: center; */
+    /* display: flex; */
+    display: grid;
+  }
+  
+  ::ng-deep .mat-ink-bar {
+    
+    background-color: #fa7c59 !important;
+    // width: 7rem !important;
+    // margin-left: 5rem !important;
+    height: 0.5rem;
+    border-radius: 5px;
   }

@@ -14,6 +14,7 @@ export class NotificationComponent implements OnInit {
   isLoading: Boolean = false;
   userDetails: any;
   tabStatus = '';
+  employee:any;
   notifications: any = [];
   @Output() closeActivityAtDialog: EventEmitter<any> = new EventEmitter();
   constructor(
@@ -27,6 +28,7 @@ export class NotificationComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchNotification(event);
+
   }
   close() {
     this.dialogRef.close();
@@ -41,28 +43,34 @@ export class NotificationComponent implements OnInit {
     this.isLoading = true;
     try {
       let URL = '';
-      if (this.tabStatus == '') {
-        var type: any = 'employee'
+      // if (this.tabStatus == '') {
+      //   var type: any = 'employee'
 
-      } else {
-        var type: any = event.tab['textLabel'];
-      }
-      console.log(this.tabStatus)
-      let param = {
-        type: type
-      }
+      // } else {
+      //   var type: any = event.tab['textLabel'];
+      // }
+      // console.log(this.tabStatus)
+      
+      // let param = {
+      //   type: type
+      // }
 
       URL = `${API.domain + API.endPoint.fetchNotification}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
       this.service
-        .postMethodWithToken(param, URL, httpHeaders)
+        .postMethodWithToken({}, URL, httpHeaders)
         .then((data: any) => {
           console.log(data);
           if (data['success']) {
             this.isLoading = false;
             this.notifications = data['result'];
+            if(data['result'].length == 0){
+              this.data = false;
+            }else{
+              this.data =true;
+            }
           }
         });
     } catch (err) {
