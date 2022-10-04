@@ -1,69 +1,69 @@
 .container {
-    background: #ffffff;
-    /* card shadow e */
-    display: flex;
-    margin-bottom: 2rem;
-    box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.15);
-    border-radius: 6px;
-    border: none;
-    padding: 0 1rem;
-    height: 8.7rem;
-  }
-  .card {
-    border: none;
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-    flex-direction: row;
-    align-items: center;
-  }
-  img {
-    height: 4rem;
-    object-fit: contain;
-    margin-right: 2rem;
-  }
-  h3 {
-    font-size: 1.5rem;
-    /* dark gray */
-    font-weight: 500;
-    color: #3e3e3e;
-  }
-  .time{
-      color: #ACACB4;
-      font-size: 1.3rem;
-      font-weight: 400;
-  }
-  p {
-    color: #5e5e5e;
-    font-weight: 500;
-    font-size: 1.3rem;
-  }
-  .cardItem {
-    display: flex;
-    flex-direction: row;
-  }
-  
-  // .list{
-  //   // overflow: auto;
-  //   // height: 43vh;
-  // }
+  background: #ffffff;
+  /* card shadow e */
+  display: flex;
+  margin-bottom: 2rem;
+  box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  border: none;
+  padding: 0 1rem;
+  height: 8.7rem;
+}
+.card {
+  border: none;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+}
+img {
+  height: 4rem;
+  object-fit: contain;
+  margin-right: 2rem;
+}
+h3 {
+  font-size: 1.5rem;
+  /* dark gray */
+  font-weight: 500;
+  color: #3e3e3e;
+}
+.time {
+  color: #acacb4;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+p {
+  color: #5e5e5e;
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+.cardItem {
+  display: flex;
+  flex-direction: row;
+}
 
-  .noData{
-    font-size: 2rem;
-    text-align: center;
-    align-items: center;
-    /* align-content: center; */
-    height: 100%;
-    /* align-self: center; */
-    /* display: flex; */
-    display: grid;
-  }
-  
-  ::ng-deep .mat-ink-bar {
-    
-    background-color: #fa7c59 !important;
-    // width: 7rem !important;
-    // margin-left: 5rem !important;
-    height: 0.5rem;
-    border-radius: 5px;
-  }
+.list {
+  overflow: auto;
+  padding: 0 1rem;
+  height: 85%;
+}
+
+.noData {
+  font-size: 2rem;
+  text-align: center;
+  align-items: center;
+  /* align-content: center; */
+  height: 100%;
+  /* align-self: center; */
+  /* display: flex; */
+  display: grid;
+}
+
+::ng-deep .mat-ink-bar {
+  background-color: #fa7c59 !important;
+  // width: 7rem !important;
+  // margin-left: 5rem !important;
+  height: 0.5rem;
+  border-radius: 5px;
+}

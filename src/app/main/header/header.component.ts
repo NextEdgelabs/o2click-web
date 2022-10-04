@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
-import { MainNotificationComponent } from '../../notification/main-notification/main-notification.component';
 import { DropDownItem } from '../1component/dropdown/dropdown.component';
 import { NotificationComponent } from '../notification/notification.component';
 

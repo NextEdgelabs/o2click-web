@@ -4,7 +4,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { data } from 'jquery';
 import { API } from './api';
 
-
 export const firebaseConfig = {
   apiKey: 'AIzaSyBa08SXQh6cIpz6NLUq0iOLjaG76ESLXJA',
   authDomain: 'tg-app-a95b2.firebaseapp.com',
@@ -16,17 +15,19 @@ export const firebaseConfig = {
 };
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AppService {
   userDetail: any;
   userInfo: any;
+
 
   validUsersDetail: any;
   usersDetailForSignUp: any;
   information: any;
   serviceDetailsData: any;
   userDetailData: any;
+
 
   constructor(
     private _httpClient: HttpClient,
@@ -35,11 +36,12 @@ export class AppService {
   ) {
     // this.sideBar();
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+    
   }
   get windowRef() {
     return window;
   }
-
+  
   sidebarOptions: any = [
     {
       title: 'Dashboard',
@@ -226,7 +228,6 @@ export class AppService {
     }
   }
 
-
   fetchCourseFromService(param: any, url: string) {
     return new Promise((resolve) => {
       this._httpClient.post(url, param).subscribe(
@@ -285,41 +286,37 @@ export class AppService {
     });
   }
 
-
   setData(data: any) {
-    return this.information = data
+    return (this.information = data);
   }
   getData() {
-    return this.information
+    return this.information;
   }
 
   setServiceDetailsData(data: any) {
-    return this.serviceDetailsData = data;
+    return (this.serviceDetailsData = data);
   }
   getServiceDetailsData() {
-    return this.serviceDetailsData
+    return this.serviceDetailsData;
   }
 
   setUserData(data: any) {
-    return this.userDetailData = data
+    return (this.userDetailData = data);
   }
   getUserData() {
     return this.userDetailData;
   }
-
 }
 
-
-
-    // {
-    //   title: 'Help',
-    //   svgUrl: '../assets/svgIcons/helpicon.svg',
-    //   route: '/main/logout',
-    //   isSelected: false,
-    // },
-    // {
-    //   title: 'Logout',
-    //   svgUrl: '../assets/svgIcons/logouticon.svg',
-    //   route: '/main/logout',
-    //   isSelected: false,
-    // },
+// {
+//   title: 'Help',
+//   svgUrl: '../assets/svgIcons/helpicon.svg',
+//   route: '/main/logout',
+//   isSelected: false,
+// },
+// {
+//   title: 'Logout',
+//   svgUrl: '../assets/svgIcons/logouticon.svg',
+//   route: '/main/logout',
+//   isSelected: false,
+// },

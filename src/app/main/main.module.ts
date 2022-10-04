@@ -75,6 +75,7 @@ import { PieChartComponent } from './1component/pie-chart/pie-chart.component';
 import { TagComponent } from './1component/tag/tag.component';
 import { MessageService } from './work-order/message.service';
 import { NotificationComponent } from './notification/notification.component';
+import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/exprees-service-model.component';
 
 
 @NgModule({
@@ -100,6 +101,7 @@ import { NotificationComponent } from './notification/notification.component';
         PieChartComponent,
         BarChartComponent,
         NotificationComponent,
+        ExpreesServiceModelComponent,
     ],
     imports: [
         CommonModule,

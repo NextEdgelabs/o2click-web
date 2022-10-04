@@ -77,6 +77,7 @@ export const API = {
 
     //check if entered mobile number exist
     isMobileNoExist: '/api/auth/isMobileNoExist',
+    checkAndUpdateLastActiveTime: '/api/auth/checkAndUpdateLastActiveTime',
 
     //send otp to user
     sendOTPtoUser: '/api/auth/sendOTPtoUser',
@@ -154,7 +155,9 @@ export const API = {
     fetchNotification: '/api/adminNotification/fetchNotification',
 
     //redirect to notification
-    redirectToNotification : '/api/adminNotification/redirectToNotification'
+    redirectToNotification : '/api/adminNotification/redirectToNotification',
+
+    fetchExpressServiceCount:'/api/adminService/fetchExpressServiceCount'
   }
 
 };

@@ -3,6 +3,9 @@ import { Component, OnInit } from '@angular/core';
 import { Chart, ChartType } from 'chart.js';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ExpreesServiceModelComponent } from './exprees-service-model/exprees-service-model.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
@@ -12,8 +15,10 @@ import { AppService } from 'src/app/app.service';
 export class DashboardComponent implements OnInit {
   isLoading: Boolean = false;
   data: any = [];
-  userDetail:any
-  constructor(private service: AppService) {
+  userDetail: any;
+  modelView:any;
+  count:any;
+  constructor(private service: AppService, private matDialog: MatDialog,private _Activatedroute : ActivatedRoute) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -39,6 +44,12 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.getData();
+    // this.openModel();
+    // this.expressServiceCount();
+    this.modelView = this._Activatedroute.snapshot.paramMap.get('expressView');
+    if(this.modelView){
+      this.openModel();
+    }
   }
 
   getData() {
@@ -50,13 +61,57 @@ export class DashboardComponent implements OnInit {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
-      this.service.getMethodWithToken(URL,httpHeaders).then((data: any) => {
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         this.data = data.result;
-        console.log(this.data)
+        console.log(this.data);
         this.isLoading = false;
       });
     } catch (err) {
       console.log(err);
     }
+  }
+
+  // expressServiceCount() {
+  //   this.isLoading = true;
+  //   try {
+  //     let URL = '';
+
+  //     URL = `${API.domain + API.endPoint.fetchExpressServiceCount}`;
+  //     const httpHeaders = new HttpHeaders({
+  //       Authorization: `Bearer ${this.userDetail['accessToken']}`,
+  //     });
+  //     this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
+  //       this.count = data.result;
+  //       console.log(this.count)
+  //     });
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // }
+
+
+  openModel() {
+    const dialogConfigAssgin = new MatDialogConfig();
+    dialogConfigAssgin.data = { value : this.count};
+    dialogConfigAssgin.width = '40vw';
+    dialogConfigAssgin.height = '40vh';
+    dialogConfigAssgin.panelClass = 'custom-Notification-container';
+    let dialogRefedit = this.matDialog.open(
+      ExpreesServiceModelComponent,
+      dialogConfigAssgin
+    );
+    dialogRefedit.updatePosition(dialogConfigAssgin.position);
+    dialogRefedit.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+        }
+      }
+    );
   }
 }
