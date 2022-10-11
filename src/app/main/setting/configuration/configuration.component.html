@@ -1,25 +1,167 @@
 <div class="box">
-    <form class="box__form" #f="ngForm" (ngSubmit)="onSubmit(f)">
+  <form class="box__form" #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <h2 style="margin-bottom: 3rem">Configuration</h2>
+    <div class="mb-3 box__form-1">
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >Razorpay Key ID</label
+      >
+      <div
+        *ngIf="!isUpdateClicked"
+        class="form-control"
+        style="padding: 0.8rem"
+      >
+        {{ razorpay["value"] }}
+      </div>
+      <input
+        *ngIf="isUpdateClicked"
+        type="email"
+        class="form-control"
+        ngModel
+        name="id"
+        required
+        [(ngModel)]="razorpay['value']"
+      />
+    </div>
+    <div class="mb-3 box__form-2">
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >GST Charges (%)</label
+      >
+      <div
+        *ngIf="!isUpdateClicked"
+        class="form-control"
+        style="padding: 0.8rem"
+      >
+        {{ tax["value"] }}
+      </div>
+      <input
+        *ngIf="isUpdateClicked"
+        type="email"
+        class="form-control"
+        ngModel
+        name="gst"
+        required
+        [(ngModel)]="tax['value']"
+      />
+    </div>
+    <!-- <div class="mb-3 box__form-3">
+            <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">Employee Cut (%)</label>
+            <div *ngIf="isUpdateClicked" class="form-control" style="padding:.8rem">{{EmployeeCutInfo.value.cut}}</div>
+            <input *ngIf="isUpdateClicked" type="email" class="form-control" ngModel name="cut" required
+                [(ngModel)]="EmployeeCutInfo.value.cut">
+        </div>  -->
 
-        <h2 style="margin-bottom: 3rem;">Configuration</h2>
-        <div class="mb-3 box__form-1">
-            <label style="font-size: 1.3rem; color: #3E3E3E;" for="exampleInputEMail">Razorpay Key ID</label>
-            <div *ngIf="updateNotClicked" class="form-control" style="padding:.8rem">{{razorpay[0]['value']}}</div>
-            <input *ngIf="isUpdateClicked" type="email" class="form-control" ngModel name="id" required
-                [(ngModel)]="razorpay[0]['value']">
-        </div>
-        <div class="mb-3 box__form-2">
-            <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">GST Charges (%)</label>
-            <div *ngIf="updateNotClicked" class="form-control" style="padding:.8rem">{{tax[0]['value']}}</div>
-            <input *ngIf="isUpdateClicked" type="email" class="form-control" ngModel name="gst" required
-                [(ngModel)]="tax[0]['value']">
-        </div>
+    <div class="mb-3 box__form-3">
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >Employee Cut </label
+      >
+      <br />
+      <div
+        *ngIf="!isUpdateClicked"
+        autofocus="false"
+        type="text"
+        class="form-control"
+        required
+        style="padding: 0.8rem"
+      >
+        <span *ngIf="checked && !isUpdateClicked">(%)</span>
+        <span *ngIf="!checked && !isUpdateClicked">(₹)</span>
+        {{ employeeCutInfo.value.cut }}
+      </div>
 
-        <div class="align">
-            <button *ngIf="updateNotClicked" type="button" (click)="update()" class="box__form--btn-1">Update
-                Profile</button>
-            <button *ngIf="!updateNotClicked" type="submit"  class="box__form--btn-1">save</button>
-            <button *ngIf="!updateNotClicked" type="button" (click)="cancel()" class="box__form--btn-1">cancel</button>
+      <div
+        style="display: flex"
+        *ngIf="isUpdateClicked"
+        class="form-control"
+        [ngStyle]="{
+          height: radio.checked ? '6.5rem' : '3.6rem',
+          'align-items': radio.checked ? 'start' : 'center',
+          'justify-content': radio.checked ? 'space-between' : '',
+          'flex-direction': radio.checked ? 'column' : '',
+          'font-weight': radio.checked ? '600' : ''
+        }"
+      >
+        <div style="display: flex; width: 100%">
+          <label style="font-size: 1.3rem; color: #3e3e3e" for="amount"
+            >In Amount (₹)</label
+          ><br />
+
+          <input
+            style="margin-left: auto"
+            type="radio"
+            #radio
+            [checked]="!checked"
+            id="amount"
+            name="fav_language"
+            (click)="onChange($event)"
+          />
         </div>
-    </form>
+        <input
+          [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
+          type="text"
+          class="cashbackField"
+          ngModel
+          name="cashbackAmount"
+          [ngModel]="employeeCutInfo.value.cut"
+        />
+      </div>
+
+      <div
+        style="display: flex"
+        *ngIf="isUpdateClicked"
+        class="form-control"
+        [ngStyle]="{
+          height: radio.checked ? '6.5rem' : '3.6rem',
+          'align-items': radio.checked ? 'start' : 'center',
+          'justify-content': radio.checked ? 'space-between' : '',
+          'flex-direction': radio.checked ? 'column' : '',
+          'font-weight': radio.checked ? '600' : ''
+        }"
+      >
+        <div style="display: flex; width: 100%">
+          <label style="font-size: 1.3rem; color: #3e3e3e" for="percent"
+            >In Percentage (%)</label
+          ><br />
+          <input
+            #radio
+            style="margin-left: auto"
+            type="radio"
+            [checked]="checked"
+            id="percent"
+            name="fav_language"
+            (click)="onChange($event)"
+          />
+        </div>
+        <input
+          [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
+          type="text"
+          class="cashbackField"
+          ngModel
+          name="cashbackPercent"
+          [ngModel]="employeeCutInfo.value.cut"
+        />
+      </div>
+    </div>
+
+    <div class="align">
+      <button
+        *ngIf="!isUpdateClicked"
+        type="button"
+        (click)="update()"
+        class="box__form--btn-1"
+      >
+        Update Profile
+      </button>
+      <button *ngIf="isUpdateClicked" type="submit" class="box__form--btn-1">
+        save
+      </button>
+      <button
+        *ngIf="isUpdateClicked"
+        type="button"
+        (click)="cancel()"
+        class="box__form--btn-1"
+      >
+        cancel
+      </button>
+    </div>
+  </form>
 </div>

@@ -156,6 +156,9 @@ export class AddEmployeesComponent implements OnInit {
                 form.reset();
                 this.route.navigate(['/main/employees']);
               }
+              else{
+                this.showErrorToaster(res['message'], 'Error');
+              }
             });
           }
         })

@@ -3,6 +3,7 @@ import { NgForm } from '@angular/forms';
 import { API } from '../../../api';
 import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-add-services',
@@ -16,7 +17,7 @@ export class AddServicesComponent implements OnInit {
   selectedFileContentExtension: any = null;
   userDetails:any;
   defaultFileContent: any;
-  constructor(private service: AppService, private route: Router) {
+  constructor(private service: AppService, private route: Router,private toastrService: ToastrService) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -76,6 +77,8 @@ export class AddServicesComponent implements OnInit {
             data.then((res) => {
               if (res['success']) {
                 this.route.navigate(['main/services']);
+              }else{
+                this.showErrorToaster(res['message'], 'Error');
               }
             });
           }
@@ -90,5 +93,12 @@ export class AddServicesComponent implements OnInit {
       // this.isLoading = false;
       // this.cancel('Error');
     }
+  }
+
+  showErrorToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.error(message, title);
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title);
   }
 }

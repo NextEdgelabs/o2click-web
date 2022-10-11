@@ -64,7 +64,14 @@ export class SettingCashbackComponent implements OnInit {
     console.log(form.value);
     if (this.value == null) {
       isPercent = this.info.amountPerOrder.isPercent;
-      cashBack = this.CashbackPerOrder;
+
+      if (form.value.cashbackAmount) {
+        cashBack = form.value.cashbackAmount;
+      } else if (form.value.cashbackPercent) {
+        cashBack = form.value.cashbackPercent;
+      } else {
+        cashBack = this.CashbackPerOrder;
+      }
     } else if (this.value != null) {
       if (this.value == 'amount') {
         isPercent = false;

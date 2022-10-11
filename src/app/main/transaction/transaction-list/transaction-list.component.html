@@ -23,7 +23,7 @@
     <div *ngIf="!isLoading" class="listItem">
       <div [ngStyle]="{'display':data? '' : 'none'}" class="field__items" *ngFor="let info of transactionDetails">
         <div class="align">{{ info.transactionID }}</div>
-        <div class="align">{{ info.service ? info.service.name : "CashBack"}}</div>
+        <div class="align">{{ info.transactionFor=='Work Order' ? info.service.name : info.transactionFor=='Refund'?'Refund': info.transactionFor=='Cashback'?'Cashback':0 }}</div>
         <div class="align">{{ info.customer.fullName }}</div>
         <div class="align list__item-4" style="display: flex">
           <img

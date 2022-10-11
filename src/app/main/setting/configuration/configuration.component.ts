@@ -10,18 +10,25 @@ import { API } from '../../../api';
   styleUrls: ['./configuration.component.scss'],
 })
 export class ConfigurationComponent implements OnInit {
-  razorpay: any = [];
-  tax: any = [];
+  razorpay: any;
+  tax: any;
+  checked: any;
+  // isEditClicked: Boolean = false;
+  value: any;
+  employeeCutId: any;
+  // employeeCut: any = [];
   information: any = [];
   isUpdateClicked: Boolean = false;
-  updateNotClicked: Boolean = true;
+  // updateNotClicked: Boolean = true;
   userDetails: any;
+  employeeCutInfo: any;
   constructor(private service: AppService) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
     this.fetchConfig();
+    this.fetchEmployeeCut();
   }
   fetchConfig() {
     try {
@@ -35,13 +42,44 @@ export class ConfigurationComponent implements OnInit {
           this.information = data['result'];
           this.information.forEach((element: { [x: string]: string }) => {
             if (element['type'] == 'Razorpay') {
-              this.razorpay.push(element);
-            } else {
-              this.tax.push(element);
+              this.razorpay = element;
             }
-            console.log(this.razorpay);
-            console.log(this.tax);
+            // else if(element['type'] == 'EmployeeCut'){
+            //   this.employeeCut.push(element);
+            //   this.checked = this.employeeCut[0]['value']['isPercent'];
+            //   console.log(this.checked);
+            // }
+            else {
+              this.tax = element;
+            }
           });
+          console.log(this.tax);
+        }
+      });
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  onChange(event: any) {
+    this.value = event.target.id;
+    console.log(event.target.id);
+  }
+
+  fetchEmployeeCut() {
+    try {
+      let URL = '';
+      URL = `${API.domain + API.endPoint.fetchEmployeeCutInfo}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
+        if (data['success']) {
+          this.employeeCutInfo = data['result'][0];
+          this.employeeCutId = data['result'][0]['_id'];
+          console.log(this.employeeCutInfo);
+
+          this.checked = data['result'][0]['value']['isPercent'];
         }
       });
     } catch (err) {
@@ -50,20 +88,45 @@ export class ConfigurationComponent implements OnInit {
   }
   update() {
     this.isUpdateClicked = true;
-    this.updateNotClicked = false;
   }
   cancel() {
     this.isUpdateClicked = false;
-    this.updateNotClicked = true;
   }
+
   onSubmit(form: NgForm) {
+    var isPercent, cut;
+    console.log(form.value);
+    if (this.value == null) {
+      isPercent = this.employeeCutInfo.value.isPercent;
+
+      if (form.value.cashbackAmount != this.employeeCutInfo.value.cut) {
+        cut = form.value.cashbackAmount;
+      } else if (form.value.cashbackPercent != this.employeeCutInfo.value.cut) {
+        cut = form.value.cashbackPercent;
+      } else {
+        cut = this.employeeCutInfo.value.cut;
+      }
+    } else if (this.value != null) {
+      if (this.value == 'amount') {
+        isPercent = false;
+        cut = form.value.cashbackAmount;
+      } else {
+        isPercent = true;
+        cut = form.value.cashbackPercent;
+      }
+    }
+
     try {
       let URL = '';
       let param = {
-        razorpay_id: this.razorpay[0]['_id'],
-        tax_id: this.tax[0]['_id'],
+        razorpay_id: this.razorpay['_id'],
+        tax_id: this.tax['_id'],
         tax: parseInt(form.value.gst),
         id: form.value.id,
+        employeeCut_id: this.employeeCutId,
+        // employeeCut: parseInt(form.value.cut),
+        employeeCut: parseInt(cut),
+        isPercent: isPercent,
       };
       URL = `${API.domain + API.endPoint.updateConfig}`;
       const httpHeaders = new HttpHeaders({
@@ -73,7 +136,8 @@ export class ConfigurationComponent implements OnInit {
         .postMethodWithToken(param, URL, httpHeaders)
         .then((data: any) => {
           if (data['success']) {
-            console.log(data);
+            this.fetchConfig();
+            this.fetchEmployeeCut();
             this.cancel();
           }
         });

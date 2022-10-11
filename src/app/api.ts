@@ -157,7 +157,10 @@ export const API = {
     //redirect to notification
     redirectToNotification : '/api/adminNotification/redirectToNotification',
 
-    fetchExpressServiceCount:'/api/adminService/fetchExpressServiceCount'
+    fetchExpressServiceCount:'/api/adminService/fetchExpressServiceCount',
+
+    //fetch EmployeeCut information
+    fetchEmployeeCutInfo: '/api/adminConfig/fetchEmployeeCutInfo'
   }
 
 };

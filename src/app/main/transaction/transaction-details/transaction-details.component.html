@@ -1,44 +1,105 @@
 <div class="container">
-    <h1 style="grid-column: 1/10;color: #3E3E3E; font-size: 1.8rem; align-self: center;">Transaction Details</h1>
+  <h1
+    style="
+      grid-column: 1/10;
+      color: #3e3e3e;
+      font-size: 1.8rem;
+      align-self: center;
+    "
+  >
+    Transaction Details
+  </h1>
 
-    <form class="container__AddServiceform">
-        <div class="mb-3 container__AddServiceform-1">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail"> Transaction ID</label>
-            <div class="form-control">
-                <p style="padding: 1rem;">{{transaction._id}}</p>
-            </div>
-        </div>
+  <form class="container__AddServiceform">
+    <div class="mb-3 container__AddServiceform-1">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail">
+        Transaction ID</label
+      >
+      <div class="form-control">
+        <p style="padding: 1rem">{{ transaction._id }}</p>
+      </div>
+    </div>
 
-        <div class="mb-3 container__AddServiceform-2">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Service</label>
-            <div class="form-control">
-                <p style="padding: 1rem;">{{ transaction.service? transaction.service.name : 'CashBack'}}</p>
-            </div>
+    <div class="mb-3 container__AddServiceform-2">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Service</label
+      >
+      <div class="form-control">
+        <p style="padding: 1rem">
+          {{ transaction.transactionFor=='Work Order' ? transaction.service.name : transaction.transactionFor=='Refund'?'Refund': transaction.transactionFor=='Cashback'?'Cashback':0 }}
+        </p>
+      </div>
+    </div>
+    <div class="mb-3 container__AddServiceform-3">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Date</label
+      >
+      <div class="form-control">
+        <p style="padding: 1rem">{{ transaction.updatedAt | date }}</p>
+      </div>
+    </div>
+    <div class="mb-3 container__AddServiceform-4">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >User</label
+      >
+      <div class="form-control">
+        <p style="padding: 1rem">{{ transaction.customer.fullName }}</p>
+      </div>
+    </div>
+    <div class="mb-3 container__AddServiceform-5">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Amount</label
+      >
+      <div style="height: 8rem; display: flex" class="form-control">
+        <div style="padding: 1rem; display: flex">
+          <div class="amountPara" style="color: #10b981">Received money</div>
+          <img
+            style="align-self: center; margin-right: 1rem"
+            *ngIf="transaction.transactionType == 'Debit'"
+            src="../../../../assets/svgIcons/credit.svg"
+            alt=""
+            srcset=""
+          />
+          <img
+            style="align-self: center; margin-right: 1rem"
+            *ngIf="transaction.transactionType == 'Credit'"
+            src="../../../../assets/svgIcons/debit.svg"
+            alt=""
+            srcset=""
+          />
+          <p class="amountPara">
+            {{ transaction.totalAmount | currency: "INR":"symbol" }}
+          </p>
+          <img
+            style="align-self: center; margin-right: 1rem"
+            src="../../../../assets/svgIcons/walletIcon.svg"
+            alt=""
+            srcset=""
+          />
+          <p class="amountPara">{{ transaction.walletAmount }}</p>
+          <img
+            style="align-self: center; margin-right: 1rem"
+            src="../../../../assets/svgIcons/cashIcon.svg"
+            alt=""
+            srcset=""
+          />
+          <p class="amountPara">
+            {{ transaction.cashAmount | currency: "INR":"symbol" }}
+          </p>
+          <p
+            class="amountPara"
+            style="align-self: center; margin-left: 2rem"
+            [ngStyle]="{
+              color:
+                transaction.transactionStatus == 'failed'
+                  ? '#EF4444'
+                  : '#10B981'
+            }"
+          >
+            {{ transaction.transactionStatus }}
+          </p>
         </div>
-        <div class="mb-3 container__AddServiceform-3">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Date</label>
-            <div class="form-control">
-                <p style="padding: 1rem;">{{transaction.updatedAt| date}}</p>
-            </div>
-        </div>
-        <div class="mb-3 container__AddServiceform-4">
-            <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">User</label>
-            <div class="form-control">
-                <p style="padding: 1rem;">{{transaction.customer.fullName}}</p>
-            </div>
-        </div>
-        <div class="mb-3 container__AddServiceform-5">
-            <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Amount</label>
-            <div style="height: 8rem;display:flex;" class="form-control">
-                <div style="padding: 1rem; display:flex;">
-                    <img style="align-self:center; margin-right: 1rem;" *ngIf="transaction.transactionType == 'Debit'"
-                        src="../../../../assets/svgIcons/credit.svg" alt="" srcset="">
-                    <img style="align-self:center; margin-right: 1rem;" *ngIf="transaction.transactionType == 'Credit'"
-                        src="../../../../assets/svgIcons/debit.svg" alt="" srcset="">
-                <p style="align-self:center; margin-right: 1rem;margin-bottom: unset;">{{transaction.totalAmount |currency:"INR":"symbol"}}</p>
-                <p style="align-self:center;margin-bottom: unset;">{{transaction.transactionStatus}}</p>
-                </div>
-            </div>
-        </div>
-    </form>
+      </div>
+    </div>
+  </form>
 </div>
