@@ -160,7 +160,19 @@ export const API = {
     fetchExpressServiceCount:'/api/adminService/fetchExpressServiceCount',
 
     //fetch EmployeeCut information
-    fetchEmployeeCutInfo: '/api/adminConfig/fetchEmployeeCutInfo'
+    fetchEmployeeCutInfo: '/api/adminConfig/fetchEmployeeCutInfo',
+
+    //fetching login user details 
+    fetchLoginUser: '/api/adminEmployee/fetchLoginUser',
+
+    // change login in user profile image 
+    changeProfileImage: '/api/adminEmployee/changeProfileImage',
+
+    // remove profile image 
+    removeProfileImage : '/api/adminEmployee/removeProfileImage',
+
+    //update logged in user profile details
+    updateProfileDetails: '/api/adminEmployee/updateProfileDetails'
   }
 
 };

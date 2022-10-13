@@ -1,27 +1,120 @@
 <div class="box">
-    <h2 class="box__heading">My Profile</h2>
-    <div class="box__profile">
-        <img class="icon" src="../../../../assets/img/avatar-1.jpg" alt="" srcset="">
-        <button class="btn">Change</button>
-        <button class="btn  btn--2">Remove</button>
-    </div>
-    <div class="box__line"></div>
+  <h2 class="box__heading">My Profile</h2>
+  <div class="box__profile">
 
-     <form class="box__form"  #f="ngForm" >
-        <div class="mb-3 box__form-1">
-            <label style="font-size: 1.3rem; color: #3E3E3E;" for="exampleInputEMail">Your full name</label>
-            <input autofocus="false" type="text" class="form-control" ngModel name="fullName" required>
-        </div>
-        <div class="mb-3 box__form-2">
-            <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">Your email id</label>
-            <input type="email" class="form-control" ngModel name="email" required>
-        </div>
-        <div class="mb-3 box__form-3">
-            <label style="font-size: 1.3rem; color:#3E3E3E" for="exampleInputEMail">Your Address</label>
-            <textarea style="height: 7.5rem !important;" type="text" class="form-control" ngModel name="phone" required></textarea>
-        </div>
-        <div class="align">
-            <button type="submit" class="box__form--btn-1" >Update Profile</button>
-        </div>
-    </form>
+    <img
+      class="icon"
+      *ngIf="defaultFileContent"
+      [src]="defaultFileContent"
+      alt=""
+      srcset=""
+    />
+    <img
+      class="icon"
+      *ngIf="!defaultFileContent"
+      [src]="employee['imageUrl'] != ''? employee['imageUrl'] : '../../../../assets/img/avatar-1.jpg'"
+      alt=""
+      srcset=""
+    />
+    <label
+      style="
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        width: 10rem;
+        justify-content: center;
+        color: hsl(0, 0%, 37%);
+      "
+      for="upload"
+    >
+      <div class="btn" >Change</div>
+    </label>
+
+    <input
+      for="upload"
+      id="upload"
+      type="file"
+      accept="image/*"
+      style="display: none"
+      class="form-control"
+      (change)="selectFile($event)"
+      ngModel
+      name="image"
+      required
+    />
+    <button class="btn btn--2" (click)="removeProfileImage()">Remove</button>
+  </div>
+  <div class="box__line"></div>
+
+  <form class="box__form" (ngSubmit)="onSubmit(f)" #f="ngForm">
+    <div class="mb-3 box__form-1">
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >Your full name</label
+      >
+      <div *ngIf="!isEditClicked" class="form-control">
+        {{ employee["fullName"] }}
+      </div>
+      <input
+        *ngIf="isEditClicked"
+        autofocus="false"
+        type="text"
+        class="form-control"
+        ngModel
+        name="fullName"
+        required
+        [ngModel]="employee['fullName']"
+      />
+    </div>
+    <div class="mb-3 box__form-2">
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >Your email id</label
+      >
+      <div *ngIf="!isEditClicked" class="form-control">
+        {{ employee["email"] }}
+      </div>
+      <input
+        *ngIf="isEditClicked"
+        type="email"
+        class="form-control"
+        ngModel
+        name="email"
+        required
+        [ngModel]="employee['email']"
+      />
+    </div>
+    <div class="mb-3 box__form-3">
+      <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
+        >Your Address</label
+      >
+      <div *ngIf="!isEditClicked" class="form-control">
+        {{ employee["empAddress"] }}
+      </div>
+      <textarea
+        *ngIf="isEditClicked"
+        style="height: 7.5rem !important"
+        type="text"
+        class="form-control"
+        ngModel
+        name="address"
+        required
+        [ngModel]="employee['empAddress']"
+      ></textarea>
+    </div>
+    <div class="align">
+      <button
+        *ngIf="!isEditClicked"
+        type="submit"
+        class="box__form--btn-1"
+        (click)="handleClick()"
+      >
+      Update Profile
+      </button>
+      <button *ngIf="isEditClicked" type="submit" class="box__form--btn-1">
+        Save
+      </button>
+      <button *ngIf="isEditClicked" type="submit" class="box__form--btn-1" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
 </div>

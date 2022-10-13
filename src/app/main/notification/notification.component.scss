@@ -1,3 +1,7 @@
+.notificationContainer {
+  width: 35vw;
+  height: 60vh;
+}
 .container {
   background: #ffffff;
   /* card shadow e */
@@ -46,7 +50,7 @@ p {
 .list {
   overflow: auto;
   padding: 0 1rem;
-  height: 85%;
+  height: 82%;
 }
 
 .noData {

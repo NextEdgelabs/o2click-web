@@ -5,73 +5,128 @@
         <app-left-sidebar (closeSideForm)="_toggleOpened()"></app-left-sidebar>
     </ng-sidebar> -->
 <div ng-sidebar-content>
-    <div class="display-flex">
-        <div class="Header main-content">
-            <div class="header-wrap">
-                <div class="menu-field">
-                    <!-- <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+  <div class="display-flex">
+    <div class="Header main-content">
+      <div class="header-wrap">
+        <div class="menu-field">
+          <!-- <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <circle cx="11.129" cy="11.129" r="8.12903" stroke="#84858E" stroke-width="1.5" />
                         <path d="M16.9355 16.9354L20.5 20.4999" stroke="#84858E" stroke-width="1.5"
                             stroke-linecap="round" stroke-linejoin="round" />
                     </svg> -->
 
-                    <!-- <input type="text" class="search" placeholder="Search"> -->
+          <!-- <input type="text" class="search" placeholder="Search"> -->
 
+          <div class="user">
+            <app-dropdown
+              (callBackFunction)="callBackHandler($event)"
+              dropDownType="Customize"
+              [closeDropDown]="closeDropDown"
+              [dropDownItem]="dropDownItem"
+              dropDownLabel="Select Item"
+              [dropDownStyle]="dropDownStyle"
+              [suffixStyle]="suffixStyle"
+            >
+              <div
+                customizeToggleContent1
+                class="display-flex align-items-center"
+                style="cursor: pointer"
+              >
+                <img
+                  src="../../../assets/svgIcons/notification.svg"
+                  style="height: 4em"
+                  alt=""
+                  srcset=""
+                />
+              </div>
+            <app-notification mainContent (closeDropDwn)="closeDropDwnHandler($event)"></app-notification>
+            </app-dropdown>
 
-                    <div class="user">
-
-                        <img src="../../../assets/svgIcons/notification.svg" (click)="openNotification()" style="height: 4em;" alt="" srcset="">
-
-
-                        <app-dropdown (callBackFunction)="callBackHandler($event)" dropDownType="Menu"
-                            [dropDownItem]="dropDownItem" dropDownLabel="Select Item" [dropDownStyle]="dropDownStyle"
-                            [suffixStyle]="suffixStyle">
-                            <div toggleContent class="display-flex align-items-center" style="cursor: pointer;">
-                                <img class="user__img" src="../../../assets/img/avatar-1.jpg"
-                                    style="margin-right: 10px;" alt="" sizes="" srcset="">
-                                <div class="user__info">
-                                    <h2 class="user__info-name">{{userDetail['fullName']}}</h2>
-                                    <p class="user__info-role">{{userDetail['role']}}</p>
-                                </div>
-                                <img src="../../../assets/img/next.png" style="height: 15px;width: 15px;margin-left: 10px;" alt=""
-                                    srcset="">
-                            </div>
-                        </app-dropdown>
-                      
-                    </div>
+            <app-dropdown
+              (callBackFunction)="callBackHandler($event)"
+              dropDownType="Menu"
+              [dropDownItem]="dropDownItem"
+              dropDownLabel="Select Item"
+              [dropDownStyle]="dropDownStyle"
+              [suffixStyle]="suffixStyle"
+            >
+              <div
+                toggleContent
+                class="display-flex align-items-center"
+                style="cursor: pointer"
+              >
+                <img
+                  class="user__img"
+                  src="../../../assets/img/avatar-1.jpg"
+                  style="margin-right: 10px"
+                  alt=""
+                  sizes=""
+                  srcset=""
+                />
+                <div class="user__info">
+                  <h2 class="user__info-name">{{ userDetail["fullName"] }}</h2>
+                  <p class="user__info-role">{{ userDetail["role"] }}</p>
                 </div>
-            </div>
+                <img
+                  src="../../../assets/img/next.png"
+                  style="height: 15px; width: 15px; margin-left: 10px"
+                  alt=""
+                  srcset=""
+                />
+              </div>
+            </app-dropdown>
+          </div>
         </div>
-        <div class="sidebar">
-            <div class="display-flex align-items-center justify-content-start m-3"
-                style="height: 9vh; color:#FA7C59; font-size: 1.5rem; font-weight: 500;margin-left: 2rem !important;">
-                Logo
+      </div>
+    </div>
+    <div class="sidebar">
+      <div
+        class="display-flex align-items-center justify-content-start m-3"
+        style="
+          height: 9vh;
+          color: #fa7c59;
+          font-size: 1.5rem;
+          font-weight: 500;
+          margin-left: 2rem !important;
+        "
+      >
+        Logo
+      </div>
+      <div class="components">
+        <div class="child" *ngFor="let data of this.appService.sidebarOptions">
+          <div
+            *ngIf="data != null && data != undefined"
+            [ngClass]="{
+              selected: data['isSelected'],
+              unselected: !data['isSelected']
+            }"
+          >
+            <div
+              class="div-style"
+              [routerLink]="data['route']"
+              (click)="this.appService.gotoComponent(data['title'])"
+            >
+              <img
+                style="height: 1.5em"
+                [src]="data['svgUrl']"
+                class="img"
+                alt=""
+                srcset=""
+              /><span>{{ data["title"] }}</span>
             </div>
-            <div class="components">
-                <div class="child" *ngFor="let data of this.appService.sidebarOptions">
-
-                    <div *ngIf="data!=null && data!=undefined"
-                        [ngClass]="{'selected':data['isSelected'],'unselected':!data['isSelected']}">
-                        <div class="div-style" [routerLink]="data['route']"
-                            (click)="this.appService.gotoComponent(data['title'])">
-                            <img style="height: 1.5em;" [src]="data['svgUrl']" class="img" alt=""
-                                srcset=""><span>{{data['title']}}</span>
-                        </div>
-                    </div>
-
-                </div>
-                <!-- <div class="slidebar-btn">
+          </div>
+        </div>
+        <!-- <div class="slidebar-btn">
                     <img class="slidebar-btn-img1" src="../../../assets/img/logout.svg" alt="" sizes="" srcset="">
                     <button class="slidebar-btn-1"> Help</button>
                     <img class="slidebar-btn-img2" src="../../../assets/img/logout.svg" alt="" sizes="" srcset="">
                     <button class="slidebar-btn-2">Logout</button>
                 </div> -->
-            </div>
-
-        </div>
+      </div>
     </div>
-    <div class="main-content ">
-        <ng-content select="[mainContent]"></ng-content>
-    </div>
+  </div>
+  <div class="main-content">
+    <ng-content select="[mainContent]"></ng-content>
+  </div>
 </div>

@@ -16,12 +16,12 @@ export interface DropDownItem {
   suffixText?: string;
   defaultSelected: boolean;
   isSeperator?: boolean;
-  type?:Object
+  type?: Object;
 }
 @Component({
   selector: 'app-dropdown',
   templateUrl: './dropdown.component.html',
-  styleUrls :['./dropdown.component.scss'],
+  styleUrls: ['./dropdown.component.scss'],
 })
 export class DropdownComponent implements OnInit {
   @Input() dropDownType: string = 'Dropdown'; // DropDown, Menu , Customize
@@ -33,6 +33,20 @@ export class DropdownComponent implements OnInit {
   @Input() dropDownMenuStyle: any = {};
   @Input() dropDownCustomizeStyle: any = {};
   @Input() suffixStyle: any = {};
+
+  @Input()
+  set closeDropDown(value: boolean) {
+    if (value) {
+      this.dropDownMenu!.nativeElement.classList.remove('show');
+      if (this.dropDownType == 'Dropdown') {
+        this.dropDownSelect!.nativeElement.setAttribute(
+          'style',
+          `width:${this.dropDownStyle['width'] ?? '200px'};`
+        );
+      }
+      this.inside = false;
+    }
+  }
 
   @Output() callBackFunction: EventEmitter<any> = new EventEmitter();
 

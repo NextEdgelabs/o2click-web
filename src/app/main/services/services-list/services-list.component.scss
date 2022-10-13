@@ -30,10 +30,11 @@
       }
 
       .icon {
-        position: absolute;
-        left: 55rem;
-        top: 2.6rem;
-        width: 2rem;
+        grid-row: 1;
+        grid-column: 5;
+        align-self: center;
+        z-index: 1;
+        margin-left: 1rem;
       }
 
       .btn {
@@ -52,6 +53,7 @@
       .search {
         grid-column: 5/8;
         height: 4rem;
+        grid-row: 1;
         width: 35rem;
         border-radius: 5px;
         align-self: center;

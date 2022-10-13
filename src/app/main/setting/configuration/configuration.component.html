@@ -63,9 +63,10 @@
         required
         style="padding: 0.8rem"
       >
-        <span *ngIf="checked && !isUpdateClicked">(%)</span>
+        
         <span *ngIf="!checked && !isUpdateClicked">(₹)</span>
         {{ employeeCutInfo.value.cut }}
+        <span *ngIf="checked && !isUpdateClicked">(%)</span>
       </div>
 
       <div
@@ -149,7 +150,7 @@
         (click)="update()"
         class="box__form--btn-1"
       >
-        Update Profile
+        Edit
       </button>
       <button *ngIf="isUpdateClicked" type="submit" class="box__form--btn-1">
         save

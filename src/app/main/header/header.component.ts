@@ -12,6 +12,7 @@ import { NotificationComponent } from '../notification/notification.component';
 })
 export class HeaderComponent implements OnInit {
   _opened: boolean = false;
+  closeDropDown: boolean = false;
   dropDownItem: Array<DropDownItem> = [
     {
       label: 'Profile',
@@ -85,30 +86,33 @@ export class HeaderComponent implements OnInit {
         break;
     }
   }
-  openNotification() {
+  closeDropDwnHandler(event:any){
+    this.closeDropDown=event;
+  }
+  // openNotification() {
 
     
-    const dialogConfigAssgin = new MatDialogConfig();
-    dialogConfigAssgin.data = {  };
-    dialogConfigAssgin.width = '65vw';
-    dialogConfigAssgin.height = '65vh';
-    dialogConfigAssgin.panelClass = 'custom-Notification-container';
-    let dialogRefedit = this.matDialog.open(
-      NotificationComponent,
-      dialogConfigAssgin
-    );
-    dialogRefedit.updatePosition(dialogConfigAssgin.position);
-    dialogRefedit.afterClosed().subscribe((result: undefined) => {
-      if (result != undefined) {
-      }
-    });
-    dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(
-      async (res: null) => {
-        if (res == null) {
-          return;
-        } else {
-        }
-      }
-    );
-   }
+  //   const dialogConfigAssgin = new MatDialogConfig();
+  //   dialogConfigAssgin.data = {  };
+  //   dialogConfigAssgin.width = '65vw';
+  //   dialogConfigAssgin.height = '65vh';
+  //   dialogConfigAssgin.panelClass = 'custom-Notification-container';
+  //   let dialogRefedit = this.matDialog.open(
+  //     NotificationComponent,
+  //     dialogConfigAssgin
+  //   );
+  //   dialogRefedit.updatePosition(dialogConfigAssgin.position);
+  //   dialogRefedit.afterClosed().subscribe((result: undefined) => {
+  //     if (result != undefined) {
+  //     }
+  //   });
+  //   dialogRefedit.componentInstance.closeActivityAtDialog.subscribe(
+  //     async (res: null) => {
+  //       if (res == null) {
+  //         return;
+  //       } else {
+  //       }
+  //     }
+  //   );
+  //  }
 }

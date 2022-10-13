@@ -55,9 +55,10 @@
         required
         style="padding: 0.8rem"
       >
-        <span *ngIf="checked && !isEditClicked">(%)</span>
+        
         <span *ngIf="!checked && !isEditClicked">(₹)</span>
         {{ CashbackPerOrder }}
+        <span *ngIf="checked && !isEditClicked">(%)</span>
       </div>
 
       <!-- radio type input field one  -->

@@ -1,44 +1,45 @@
-<div style="margin-bottom: 2rem">
-  <div
-    mat-dialog-title
-    class="display-flex align-items-center justify-content-space-between"
-  >
-    <h2 class="m-0">Notification ( {{notifications.length}} )</h2>
-    <div class="display-flex align-items-center">
-      <img
-        src="../../../../assets/svgIcons/close.svg"
-        (click)="close()"
-        style="height: 1em; cursor: pointer"
-        alt=""
-        srcset=""
-      />
-    </div>
-  </div>
-  <div style="border-bottom: solid 1px gray; margin: 1rem 0px 1rem 0px"></div>
-</div>
-<div class="list">
-  <div
-    class="container"
-    *ngFor="let info of notifications"
-    (click)="redirect(info)"
-    [ngStyle]="{ display: data ? '' : 'none' }"
-  >
-    <div class="card">
-      <div class="cardItem">
-        <img src="../../../assets/img/avatar-1.jpg" alt="" srcset="" />
-        <div>
-          <h3>{{ info.senderName }}</h3>
-          <p>{{ info.body }}</p>
-        </div>
+<div class="notificationContainer">
+  <div style="margin-bottom: .5rem;padding:1rem">
+    <div
+      mat-dialog-title
+      class="display-flex align-items-center justify-content-space-between"
+    >
+      <h2 class="m-0">Notification ( {{ notifications.length }} )</h2>
+      <div class="display-flex align-items-center" >
+        <img
+          src="../../../../assets/svgIcons/close.svg"
+          style="height: 1em; cursor: pointer"
+          alt=""
+          srcset=""
+          (click)="close()"
+        />
       </div>
-      <div class="time">1 minute ago</div>
     </div>
+    <div style="border-bottom: solid 1px gray; margin: 1rem 0px 1rem 0px"></div>
   </div>
-  <div [ngStyle]="{ display: data ? 'none' : '' }" class="noData">
-    You don’t have any other notification.
+  <div class="list">
+    <div
+      class="container"
+      *ngFor="let info of notifications"
+      (click)="redirect(info)"
+    >
+      <div class="card">
+        <div class="cardItem">
+          <img src="../../../assets/img/avatar-1.jpg" alt="" srcset="" />
+          <div>
+            <h3>{{ info.senderName }}</h3>
+            <p>{{ info.body }}</p>
+          </div>
+        </div>
+        <div class="time">1 minute ago</div>
+      </div>
+    </div>
+    <!-- <div [ngStyle]="{ display: data ? 'none' : '' }" class="noData">
+      You don’t have any other notification.
+    </div> -->
   </div>
 </div>
-
+<!-- [ngStyle]="{ display: data ? '' : 'none' }" -->
 <!-- <mat-tab-group
   mat-align-tabs="start"
   animationDuration="0ms"

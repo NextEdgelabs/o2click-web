@@ -61,6 +61,9 @@ export class OrderDetailsComponent implements OnInit {
     private _Activatedroute: ActivatedRoute
   ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+    this.route.routeReuseStrategy.shouldReuseRoute = function() {
+      return false;
+  };
   }
 
   ngOnInit(): void {

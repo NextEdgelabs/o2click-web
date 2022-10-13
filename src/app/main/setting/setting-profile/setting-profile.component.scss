@@ -18,8 +18,9 @@
         grid-template-columns: repeat(12, 1fr);
 
         .icon {
-            width: 4rem;
+            width: 5.5rem;
             border-radius: 6rem;
+            height: 5.5rem;
             justify-self: center;
             align-self: center;
         }
@@ -96,6 +97,9 @@
             font-size: 1.3rem;
             margin: .8rem 0;
             padding-right: .7rem;
+            display: flex;
+            /* justify-content: center; */
+            align-items: center;
         }
 
 
@@ -104,6 +108,7 @@
             &-1 {
 
                 border: none;
+                margin-right: 1rem;
                 justify-self: center;
                 text-transform: uppercase;
                 align-self: center;
