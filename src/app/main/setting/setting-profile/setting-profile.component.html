@@ -2,16 +2,15 @@
   <h2 class="box__heading">My Profile</h2>
   <div class="box__profile">
     <div *ngIf="!isLoading" style="display: flex; justify-content:center;">
-      <img
+      <!-- <img
         class="icon"
         *ngIf="defaultFileContent"
         [src]="defaultFileContent"
         alt=""
         srcset=""
-      />
+      /> -->
       <img
         class="icon"
-        *ngIf="!defaultFileContent"
         [src]="
           employee['imageUrl'] != ''
             ? employee['imageUrl']
@@ -41,12 +40,12 @@
       "
       for="upload"
     >
-      <div class="btn">
-        <p *ngIf="!isChangeImageLoading">Change</p>
+      <div class="btn" >
+        <div *ngIf="!isChangeImageLoading">Change</div>
         <div *ngIf="isChangeImageLoading">
           <mat-progress-spinner
             mode="indeterminate"
-            diameter="20"
+            diameter="18"
             style="margin: 0 auto"
           >
           </mat-progress-spinner>

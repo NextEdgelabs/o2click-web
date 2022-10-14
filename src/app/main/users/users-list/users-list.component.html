@@ -44,13 +44,21 @@
         <div class="align field-items-3">{{ user.phone }}</div>
         <div class="align field-items-4">02</div>
         <div class="align field-items-5">200</div>
-        <div *ngIf="user.addresses != null" style="justify-self: start" class="align field-items-6">
-          {{  user.addresses[0].residence? user.addresses[0].residence : user.addresses[0].landmark? user.addresses[0].landmark : user.addresses[0].city? user.addresses[0].city : user.addresses[0].state? user.addresses[0].state : user.addresses[0].pincode? user.addresses[0].pincode : 0 }}
-          <!-- {{  user.addresses[0].residence? user.addresses[0].residence :  }}{{ user.addresses[0].landmark
+        <div
+          *ngIf="user.addresses != ''"
+          style="justify-self: start"
+          class="align field-items-6"
+        >
+          <!-- {{  user.addresses[0].residence? user.addresses[0].residence : user.addresses[0].landmark? user.addresses[0].landmark : user.addresses[0].city? user.addresses[0].city : user.addresses[0].state? user.addresses[0].state : user.addresses[0].pincode? user.addresses[0].pincode : 0 }} -->
+          {{ user.addresses[0].residence }}{{ user.addresses[0].landmark
           }}{{ user.addresses[0].city }}{{ user.addresses[0].state
-          }}{{ user.addresses[0].pincode }} -->
+          }}{{ user.addresses[0].pincode }}
         </div>
-        <div *ngIf="user.addresses == null" style="justify-self: start" class="align field-items-6">
+        <div
+          *ngIf="user.addresses == ''"
+          style="justify-self: start"
+          class="align field-items-6"
+        >
           -
         </div>
         <button class="align btn field-items-7" (click)="goTODetails(user)">

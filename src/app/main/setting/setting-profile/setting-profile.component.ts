@@ -72,6 +72,7 @@ export class SettingProfileComponent implements OnInit {
               if (res['success']) {
                 console.log(res['result']);
                 this.isChangeImageLoading = false;
+                this.fetchLoginEmployeeDetails();
               } else {
                 // this.showErrorToaster(res['message'], 'Error');
               }

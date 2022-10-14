@@ -14,9 +14,10 @@ export class UsersDetailsComponent implements OnInit {
   userDetails: any;
   userServiceDetails: any;
   PendingService: any = [];
+  userDetail:any
   newArr: any;
   constructor(private service: AppService, private route: Router) {
-    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+    this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
@@ -26,6 +27,7 @@ export class UsersDetailsComponent implements OnInit {
       this.route.navigate(['main/users']);
     }
     this.getData();
+    console.log(this.userDetail);
   }
   getData() {
     this.isLoading = true;
@@ -36,8 +38,9 @@ export class UsersDetailsComponent implements OnInit {
       };
       URL = `${API.domain + API.endPoint.fetchUserEnrollService}`;
       const httpHeaders = new HttpHeaders({
-        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
+      
       this.service
         .postMethodWithToken(param, URL, httpHeaders)
         .then((data: any) => {
