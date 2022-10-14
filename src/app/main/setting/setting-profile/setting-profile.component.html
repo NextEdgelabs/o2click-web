@@ -1,21 +1,35 @@
 <div class="box">
   <h2 class="box__heading">My Profile</h2>
   <div class="box__profile">
+    <div *ngIf="!isLoading" style="display: flex; justify-content:center;">
+      <img
+        class="icon"
+        *ngIf="defaultFileContent"
+        [src]="defaultFileContent"
+        alt=""
+        srcset=""
+      />
+      <img
+        class="icon"
+        *ngIf="!defaultFileContent"
+        [src]="
+          employee['imageUrl'] != ''
+            ? employee['imageUrl']
+            : '../../../../assets/img/avatar-1.jpg'
+        "
+        alt=""
+        srcset=""
+      />
+    </div>
+    <div *ngIf="isLoading" style="display: flex; align-items:center;">
+      <mat-progress-spinner
+        mode="indeterminate"
+        diameter="20"
+        style="margin: 0 auto"
+      >
+      </mat-progress-spinner>
+    </div>
 
-    <img
-      class="icon"
-      *ngIf="defaultFileContent"
-      [src]="defaultFileContent"
-      alt=""
-      srcset=""
-    />
-    <img
-      class="icon"
-      *ngIf="!defaultFileContent"
-      [src]="employee['imageUrl'] != ''? employee['imageUrl'] : '../../../../assets/img/avatar-1.jpg'"
-      alt=""
-      srcset=""
-    />
     <label
       style="
         font-size: 1.3rem;
@@ -27,7 +41,17 @@
       "
       for="upload"
     >
-      <div class="btn" >Change</div>
+      <div class="btn">
+        <p *ngIf="!isChangeImageLoading">Change</p>
+        <div *ngIf="isChangeImageLoading">
+          <mat-progress-spinner
+            mode="indeterminate"
+            diameter="20"
+            style="margin: 0 auto"
+          >
+          </mat-progress-spinner>
+        </div>
+      </div>
     </label>
 
     <input
@@ -107,12 +131,17 @@
         class="box__form--btn-1"
         (click)="handleClick()"
       >
-      Update Profile
+        Update Profile
       </button>
       <button *ngIf="isEditClicked" type="submit" class="box__form--btn-1">
         Save
       </button>
-      <button *ngIf="isEditClicked" type="submit" class="box__form--btn-1" (click)="cancel()">
+      <button
+        *ngIf="isEditClicked"
+        type="submit"
+        class="box__form--btn-1"
+        (click)="cancel()"
+      >
         Cancel
       </button>
     </div>

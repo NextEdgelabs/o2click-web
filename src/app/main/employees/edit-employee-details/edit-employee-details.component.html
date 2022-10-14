@@ -185,7 +185,7 @@
       >
       <mat-form-field *ngIf="isManager" class="form-control">
         <mat-select
-          [ngModel]="employeeDetails['service']['_id']"
+          [ngModel]="employeeDetails['service']? employeeDetails['service']['_id'] : ''"
           ngModel
           name="service"
           required

@@ -12,6 +12,7 @@ import { AppService } from 'src/app/app.service';
 })
 export class SettingProfileComponent implements OnInit {
   userDetails: any;
+  isChangeImageLoading:boolean = false;
   isEditClicked: boolean = false;
   isLoading: boolean = false;
   employee: any = [];
@@ -47,7 +48,7 @@ export class SettingProfileComponent implements OnInit {
   }
 
   changeImage() {
-    this.isLoading = true;
+    this.isChangeImageLoading = true;
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
@@ -70,6 +71,7 @@ export class SettingProfileComponent implements OnInit {
             data.then((res) => {
               if (res['success']) {
                 console.log(res['result']);
+                this.isChangeImageLoading = false;
               } else {
                 // this.showErrorToaster(res['message'], 'Error');
               }
@@ -77,7 +79,7 @@ export class SettingProfileComponent implements OnInit {
           }
         })
         .catch((error) => {
-          // this.isLoading = false;
+          this.isChangeImageLoading = false;
           // this.cancel('Error');
           console.log('error', error);
         });
@@ -135,6 +137,7 @@ export class SettingProfileComponent implements OnInit {
         .then((data: any) => {
           if (data['success']) {
             this.employee = data['result'];
+            this.isLoading = false;
           }
         });
     } catch (err) {

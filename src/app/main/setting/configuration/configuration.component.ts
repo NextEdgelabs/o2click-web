@@ -11,6 +11,7 @@ import { API } from '../../../api';
 })
 export class ConfigurationComponent implements OnInit {
   razorpay: any;
+  isLoading:boolean = false;
   tax: any;
   checked: any;
   // isEditClicked: Boolean = false;
@@ -31,6 +32,7 @@ export class ConfigurationComponent implements OnInit {
     this.fetchEmployeeCut();
   }
   fetchConfig() {
+    this.isLoading =true;
     try {
       let URL = '';
       URL = `${API.domain + API.endPoint.fetchConfig}`;
@@ -39,6 +41,7 @@ export class ConfigurationComponent implements OnInit {
       });
       this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
+          this.isLoading =false;
           this.information = data['result'];
           this.information.forEach((element: { [x: string]: string }) => {
             if (element['type'] == 'Razorpay') {
@@ -57,6 +60,7 @@ export class ConfigurationComponent implements OnInit {
         }
       });
     } catch (err) {
+      this.isLoading=false;
       console.log(err);
     }
   }
@@ -67,6 +71,7 @@ export class ConfigurationComponent implements OnInit {
   }
 
   fetchEmployeeCut() {
+    this.isLoading = true;
     try {
       let URL = '';
       URL = `${API.domain + API.endPoint.fetchEmployeeCutInfo}`;
@@ -78,14 +83,16 @@ export class ConfigurationComponent implements OnInit {
           this.employeeCutInfo = data['result'][0];
           this.employeeCutId = data['result'][0]['_id'];
           console.log(this.employeeCutInfo);
-
+          this.isLoading = false;
           this.checked = data['result'][0]['value']['isPercent'];
         }
       });
     } catch (err) {
+      this.isLoading = false;
       console.log(err);
     }
   }
+
   update() {
     this.isUpdateClicked = true;
   }

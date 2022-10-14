@@ -1,4 +1,12 @@
-<div class="box">
+<div *ngIf="isLoading" class="box">
+  <mat-progress-spinner
+        mode="indeterminate"
+        diameter="40"
+        style="margin: 0 auto"
+        class="spinner"
+      ></mat-progress-spinner>
+</div>
+<div *ngIf="!isLoading" class="box">
   <form class="box__form" #f="ngForm" (ngSubmit)="onSubmit(f)">
     <h2 style="margin-bottom: 3rem">Configuration</h2>
     <div class="mb-3 box__form-1">
@@ -10,7 +18,7 @@
         class="form-control"
         style="padding: 0.8rem"
       >
-        {{ razorpay["value"] }}
+        {{ razorpay['value'] }}
       </div>
       <input
         *ngIf="isUpdateClicked"
@@ -65,7 +73,7 @@
       >
         
         <span *ngIf="!checked && !isUpdateClicked">(₹)</span>
-        {{ employeeCutInfo.value.cut }}
+        {{ employeeCutInfo['value'].cut }}
         <span *ngIf="checked && !isUpdateClicked">(%)</span>
       </div>
 

@@ -12,6 +12,7 @@ import { RouterModule } from '@angular/router';
 import { SettingMainRoutingModule } from './setting-main-routing.module';
 import { SettingNotificationComponent } from '../setting-notification/setting-notification.component';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 
 
@@ -28,7 +29,8 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
         MatSlideToggleModule,
         NgxPaginationModule,
         RouterModule,
-        SettingMainRoutingModule
+        SettingMainRoutingModule,
+        MatProgressSpinnerModule
     ],
 
     providers: [],
