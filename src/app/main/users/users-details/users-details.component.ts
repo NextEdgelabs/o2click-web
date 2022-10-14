@@ -22,12 +22,13 @@ export class UsersDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.userDetails = this.service.getUserData();
+    console.log(this.userDetails)
     console.log(this.userDetails);
     if (this.userDetails == null) {
       this.route.navigate(['main/users']);
     }
     this.getData();
-    console.log(this.userDetail);
+    console.log(this.userDetails);
   }
   getData() {
     this.isLoading = true;

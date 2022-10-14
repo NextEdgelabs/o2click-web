@@ -22,14 +22,21 @@
     </div>
     <div class="line"></div>
     <div class="Number">
-      <p class="para1">Mobile Number:</p>
-      <p class="para2">{{ userDetails.phone }}</p>
+      <p class="para1">Mobile No. :</p>
+      <p class="para2">+ 91 {{ userDetails.phone }}</p>
     </div>
     <div class="address">
       <p style="justify-self: start; align-self: flex-start" class="para1">
-        Address:
+        Address :
       </p>
-      <p style="justify-self: start; align-self: flex-start" class="para2"></p>
+      <p *ngIf="userDetails.addresses != ''" style="justify-self: start; align-self: flex-start" class="para2">
+        {{ userDetails.addresses[0].residence }} {{ userDetails.addresses[0].landmark
+        }} <br> {{ userDetails.addresses[0].city }} {{ userDetails.addresses[0].state
+        }}{{ userDetails.addresses[0].pincode }}
+      </p>
+      <p *ngIf="userDetails.addresses == ''" style="justify-self: start; align-self: flex-start" class="para2">
+        -
+      </p>
     </div>
   </div>
 

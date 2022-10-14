@@ -50,9 +50,9 @@
           class="align field-items-6"
         >
           <!-- {{  user.addresses[0].residence? user.addresses[0].residence : user.addresses[0].landmark? user.addresses[0].landmark : user.addresses[0].city? user.addresses[0].city : user.addresses[0].state? user.addresses[0].state : user.addresses[0].pincode? user.addresses[0].pincode : 0 }} -->
-          {{ user.addresses[0].residence }}{{ user.addresses[0].landmark
-          }}{{ user.addresses[0].city }}{{ user.addresses[0].state
-          }}{{ user.addresses[0].pincode }}
+          {{ user.addresses[0].residence }} {{ user.addresses[0].landmark
+          }} {{ user.addresses[0].city }}  {{ user.addresses[0].state
+          }} {{ user.addresses[0].pincode }}
         </div>
         <div
           *ngIf="user.addresses == ''"
