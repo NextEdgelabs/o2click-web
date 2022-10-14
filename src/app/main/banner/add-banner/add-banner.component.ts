@@ -15,8 +15,8 @@ export class AddBannerComponent implements OnInit {
   bannerId: any;
   banner: any = [];
   paths: any = [];
-  path: any;
-  link: any;
+  path: string = '';
+  link: string = '';
 
   selectedFileContent: any = [];
 

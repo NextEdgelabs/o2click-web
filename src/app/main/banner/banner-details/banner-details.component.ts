@@ -133,7 +133,7 @@ export class BannerDetailsComponent implements OnInit {
     this.isLoading = true;
     var formdata = new FormData();
 
-    formdata.set('fileContent', this.selectedFileContent1st);
+    formdata.set('fileContent', this.selectedFileContent1st? this.selectedFileContent1st: this.banner['imageUrl'] );
     formdata.set('link', this.link ? this.link : '');
     formdata.set('path', this.path ? this.path : this.banner['path']);
     formdata.set('id', this.bannerId);
