@@ -16,6 +16,9 @@ export class DashboardComponent implements OnInit {
   isLoading: Boolean = false;
   data: any = [];
   userDetail: any;
+  revenue:any;
+  debit:any;
+  credit:any;
   modelView:any;
   count:any;
   constructor(private service: AppService, private matDialog: MatDialog,private _Activatedroute : ActivatedRoute) {
@@ -63,7 +66,15 @@ export class DashboardComponent implements OnInit {
       });
       this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         this.data = data.result;
-        console.log(this.data);
+        // this.revenue = data.result.revenue[1].totalAmount - data.result.revenue[0].totalAmount;
+        data.result.revenue.forEach((element:any) => {
+            if(element._id == 'Debit'){
+              this.debit = element.totalAmount;
+            }else{
+              this.credit = element.totalAmount;
+            }
+        });
+        this.revenue = this.debit - this.credit;
         this.isLoading = false;
       });
     } catch (err) {
