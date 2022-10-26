@@ -172,7 +172,13 @@ export const API = {
     removeProfileImage : '/api/adminEmployee/removeProfileImage',
 
     //update logged in user profile details
-    updateProfileDetails: '/api/adminEmployee/updateProfileDetails'
+    updateProfileDetails: '/api/adminEmployee/updateProfileDetails',
+
+    //fetch chart data in dashboard section
+    fetchRevenueData: '/api/adminDashboard/fetchRevenueData',
+
+    //fetch task data 
+    fetchTaskData: '/api/adminDashboard/fetchTaskData'
   }
 
 };

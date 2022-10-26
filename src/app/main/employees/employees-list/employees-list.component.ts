@@ -12,6 +12,7 @@ import { DropDownItem } from '../../1component/dropdown/dropdown.component';
 })
 export class EmployeesListComponent implements OnInit {
   Employees: any = [];
+  Page =1;
   isLoading: Boolean = false;
   userDetail: any;
   value :any;

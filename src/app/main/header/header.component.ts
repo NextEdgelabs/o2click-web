@@ -14,21 +14,21 @@ export class HeaderComponent implements OnInit {
   _opened: boolean = false;
   closeDropDown: boolean = false;
   dropDownItem: Array<DropDownItem> = [
-    {
-      label: 'Profile',
-      value: 'Profile',
-      prefixIcon: '../../../assets/img/user.png',
-      suffixText: '',
-      defaultSelected: false,
-    },
+    // {
+    //   label: 'Profile',
+    //   value: 'Profile',
+    //   prefixIcon: '../../../assets/img/user.png',
+    //   suffixText: '',
+    //   defaultSelected: false,
+    // },
 
-    {
-      label: 'Notification',
-      value: 'Notification',
-      prefixIcon: '../../../assets/img/setting.png',
-      suffixText: '',
-      defaultSelected: false,
-    },
+    // {
+    //   label: 'Notification',
+    //   value: 'Notification',
+    //   prefixIcon: '../../../assets/img/setting.png',
+    //   suffixText: '',
+    //   defaultSelected: false,
+    // },
 
     {
       label: 'Logout',

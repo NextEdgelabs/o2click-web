@@ -7,6 +7,8 @@ import { BrowserAnimationsModule } from
 '@angular/platform-browser/animations';
 import { MatTabsModule } from '@angular/material/tabs';
 import {MainModule} from './main/main.module'
+import { ChartsModule } from 'ng2-charts';
+
 
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { ToastrModule } from 'ngx-toastr';
@@ -22,7 +24,9 @@ import { ToastrModule } from 'ngx-toastr';
     BrowserAnimationsModule,
     MatTabsModule,
     MainModule,
-    ToastrModule.forRoot()
+    ChartsModule,
+    ToastrModule.forRoot(),
+    
   ],
   providers: [],
   bootstrap: [AppComponent]

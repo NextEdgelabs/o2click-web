@@ -8,6 +8,7 @@ import { MainModule } from '../main.module';
 import { UsersListComponent } from './users-list/users-list.component';
 import { UsersRoutingModule } from './users-routing.module';
 import { NgxPaginationModule } from 'ngx-pagination';
+
 import { UsersDetailsComponent } from './users-details/users-details.component';
 
 

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EmployessRoutingModule } from './employees-routing.module';
-
+import { NgxPaginationModule } from 'ngx-pagination';
 import { MainModule } from '../main.module';
 import { EmployeesListComponent } from './employees-list/employees-list.component';
 import { AddEmployeesComponent } from './add-employees/add-employees.component';
@@ -22,6 +22,7 @@ import { EditEmployeeDetailsComponent } from './edit-employee-details/edit-emplo
         CommonModule,
         FormsModule,
         EmployessRoutingModule,
+        NgxPaginationModule,
         MainModule,
         MatFormFieldModule,
         NgMultiSelectDropDownModule

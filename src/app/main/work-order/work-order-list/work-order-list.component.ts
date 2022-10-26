@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ChartDataset, ChartType } from 'chart.js';
 import { AppService } from '../../../app.service';
 import { API } from '../../../api'
 import { Router } from '@angular/router';

@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
+import { NgxPaginationModule } from 'ngx-pagination';
 
 import { MainModule } from '../main.module';
 import { TransactionRoutingModule } from './transaction-routing.module';
@@ -27,6 +27,7 @@ import { SelectDropDownModule } from 'ngx-select-dropdown'
         CommonModule,
         FormsModule,
         MainModule,
+        NgxPaginationModule ,
         TransactionRoutingModule,
         MatFormFieldModule,
         NgMultiSelectDropDownModule,

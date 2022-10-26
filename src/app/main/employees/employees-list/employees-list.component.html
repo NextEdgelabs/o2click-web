@@ -23,7 +23,8 @@
     <div *ngIf="!isLoading" class="listItem">
       <div
         class="field__items"
-        *ngFor="let employee of Employees; let i = index"
+        *ngFor="let employee of Employees | paginate
+        : { id: 'pagination', itemsPerPage: 10, currentPage: Page }; let i = index"
       >
         <div class="align">{{ i + 1 }}</div>
         <div class="align">{{ employee.fullName }}</div>
@@ -46,4 +47,9 @@
       </mat-progress-spinner>
     </div>
   </div>
+   <pagination-controls
+    style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+    id="pagination"
+    (pageChange)="Page = $event"
+  ></pagination-controls>
 </div>

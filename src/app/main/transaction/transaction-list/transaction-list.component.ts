@@ -12,10 +12,12 @@ import { TransactionFilterComponent } from '../transaction-filter/transaction-fi
   styleUrls: ['./transaction-list.component.scss'],
 })
 export class TransactionListComponent implements OnInit {
+  Page = 1;
   transactionDetails: any = [];
   transactionID: any = [];
   isLoading: Boolean = false;
   userDetails: any;
+  
   filterObject: any;
   data:any;
 

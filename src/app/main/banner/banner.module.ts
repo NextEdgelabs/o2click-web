@@ -9,6 +9,7 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { BannerListComponent } from './banner-list/banner-list.component';
 import { BannerDetailsComponent } from './banner-details/banner-details.component';
 import { AddBannerComponent } from './add-banner/add-banner.component';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
     declarations: [
@@ -20,6 +21,7 @@ import { AddBannerComponent } from './add-banner/add-banner.component';
         CommonModule,
         FormsModule,
         BannerRoutingModule,
+        NgxPaginationModule ,
         MainModule,
         MdbCarouselModule,
         NgMultiSelectDropDownModule

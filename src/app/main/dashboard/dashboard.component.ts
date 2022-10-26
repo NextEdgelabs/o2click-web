@@ -1,11 +1,20 @@
 import { HttpHeaders } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
-import { Chart, ChartType } from 'chart.js';
+import {
+  Component,
+  ViewChild,
+  ElementRef,
+  OnInit,
+  AfterViewInit,
+  Input,
+} from '@angular/core';
+import { ChartDataSets, ChartOptions } from 'chart.js';
+import { Label, Color, BaseChartDirective } from 'ng2-charts';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ExpreesServiceModelComponent } from './exprees-service-model/exprees-service-model.component';
 import { ActivatedRoute } from '@angular/router';
+import { DropDownItem } from '../1component/dropdown/dropdown.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -14,46 +23,147 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class DashboardComponent implements OnInit {
   isLoading: Boolean = false;
+  gradient: any;
   data: any = [];
   userDetail: any;
-  revenue:any;
-  debit:any;
-  credit:any;
-  modelView:any;
-  count:any;
-  constructor(private service: AppService, private matDialog: MatDialog,private _Activatedroute : ActivatedRoute) {
+  revenue: any;
+  debit: any;
+
+  taskChartMax: any = 0;
+  credit: any;
+  modelView: any;
+  @ViewChild(BaseChartDirective, { static: true }) chart!: BaseChartDirective;
+  @ViewChild('myCanvas') canvas!: ElementRef;
+  count: any;
+  @Input() todayDate: Date = new Date();
+
+  fromValue: Date = new Date();
+  fromMax!: Date;
+  toValue: Date = new Date();
+  daysInSlot!: number;
+
+  constructor(
+    private service: AppService,
+    private matDialog: MatDialog,
+    private _Activatedroute: ActivatedRoute
+  ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
-  public barChartOptions = {
-    scaleShowVerticalLines: false,
-    responsive: true,
-  };
-  public lineChartLabels = [
-    '2000',
-    '2001',
-    '2002',
-    '2003',
-    '2004',
-    '2005',
-    '2006',
-  ];
-  public lineChartType: ChartType = 'line';
-  public lineChartLegend = true;
-  public lineChartData = [
-    { data: [75, 49, 89, 31, 86, 35, 50], label: 'Series A' },
-    { data: [48, 38, 65, 39, 66, 17, 80], label: 'Series B' },
-  ];
-
   ngOnInit(): void {
     this.getData();
-    // this.openModel();
-    // this.expressServiceCount();
+
     this.modelView = this._Activatedroute.snapshot.paramMap.get('expressView');
-    if(this.modelView){
+    if (this.modelView) {
       this.openModel();
     }
+    //this.createChart();
+    this.myfunTask(7);
+    this.myfunRevenue(7);
   }
+  revenueLabels: string[] = [];
+  taskLabels: string[] = [];
+  public chartLabels: Label[] = [];
+  public revenueChartData: ChartDataSets[] = [
+    {
+      data: [],
+      label: 'Revenue',
+      fill: true,
+    },
+  ];
+
+  public taskChartData: ChartDataSets[] = [
+    {
+      data: [],
+      label: 'Task',
+      fill: true,
+    },
+  ];
+
+  public revenueChartOptions: ChartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      yAxes: [
+        {
+          display: true,
+          position: 'right',
+          ticks: {
+            fontSize: 14,
+            padding: 0,
+            fontColor: '#000',
+            stepSize: 100,
+            beginAtZero: true,
+          },
+        },
+      ],
+      xAxes: [
+        {
+          display: true,
+          ticks: {
+            fontSize: 14,
+            padding: 0,
+            fontColor: '#000',
+            beginAtZero: true,
+          },
+        },
+      ],
+    },
+  };
+
+  public taskChartOptions: ChartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      yAxes: [
+        {
+          display: true,
+          position: 'right',
+          ticks: {
+            fontSize: 14,
+            padding: 0,
+            fontColor: '#000',
+            beginAtZero: true,
+          },
+        },
+      ],
+      xAxes: [
+        {
+          display: true,
+          ticks: {
+            fontSize: 14,
+            padding: 0,
+            fontColor: '#000',
+            beginAtZero: true,
+          },
+        },
+      ],
+    },
+  };
+
+  public chartColors: Color[] = [
+    {
+      pointRadius: 3.5,
+    },
+  ];
+
+  ngAfterViewInit(): void {
+    const ctx = this.canvas.nativeElement.getContext('2d');
+
+    const gradientFill = ctx.createLinearGradient(0, 100, 0, 190);
+    gradientFill.addColorStop(0, 'rgba(250, 124, 89)');
+    gradientFill.addColorStop(1, 'rgba(217, 217, 217)');
+
+    this.chartColors = [
+      {
+        borderColor: 'rgba(250, 124, 89,1)',
+        pointBackgroundColor: 'rgba(250, 124, 89)',
+        backgroundColor: gradientFill,
+        borderWidth: 1.8,
+      },
+    ];
+  }
+  public lineChartLegend = false;
 
   getData() {
     this.isLoading = true;
@@ -66,13 +176,12 @@ export class DashboardComponent implements OnInit {
       });
       this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         this.data = data.result;
-        // this.revenue = data.result.revenue[1].totalAmount - data.result.revenue[0].totalAmount;
-        data.result.revenue.forEach((element:any) => {
-            if(element._id == 'Debit'){
-              this.debit = element.totalAmount;
-            }else{
-              this.credit = element.totalAmount;
-            }
+        data.result.revenue.forEach((element: any) => {
+          if (element._id == 'Debit') {
+            this.debit = element.totalAmount;
+          } else {
+            this.credit = element.totalAmount;
+          }
         });
         this.revenue = this.debit - this.credit;
         this.isLoading = false;
@@ -100,10 +209,9 @@ export class DashboardComponent implements OnInit {
   //   }
   // }
 
-
   openModel() {
     const dialogConfigAssgin = new MatDialogConfig();
-    dialogConfigAssgin.data = { value : this.count};
+    dialogConfigAssgin.data = { value: this.count };
     dialogConfigAssgin.width = '40vw';
     dialogConfigAssgin.height = '40vh';
     dialogConfigAssgin.panelClass = 'custom-Notification-container';
@@ -125,4 +233,84 @@ export class DashboardComponent implements OnInit {
       }
     );
   }
+
+  myfunRevenue(val: any) {
+    this.revenueLabels = [];
+    this.revenueLabels.reverse();
+    const end = new Date();
+    const start = new Date(new Date().getTime());
+    start.setDate(new Date().getDate() - val);
+    this.fetchRevenue(start,end);
+  }
+
+  myfunTask(val: any) {
+    this.taskLabels = [];
+    this.taskLabels.reverse();
+    const end = new Date();
+    const start = new Date(new Date().getTime());
+    start.setDate(new Date().getDate() - val);
+    this.fetchTask(start,end);
+  }
+
+  fetchRevenue(start:any, end:any) {
+    this.isLoading = true;
+    try {
+      let URL = '';
+      let param = {
+        start:start,
+        end:end
+      };
+      URL = `${API.domain + API.endPoint.fetchRevenueData}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          this.revenueChartData[0].data = [];
+          this.revenueLabels = [];
+          data['result'].forEach((element: any) => {
+            let date = new Date(element._id);
+            this.revenueLabels.push(date.toDateString().substring(4, 10));
+            this.revenueChartData[0].data?.push(element.amount);
+          });
+          console.log(data['result'])
+          console.log(this.revenueLabels, this.revenueChartData[0].data);
+
+        });
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  fetchTask(start:any, end:any) {
+    this.isLoading = true;
+    try {
+      let URL = '';
+      let param = {
+        start:start,
+        end:end
+      };
+      URL = `${API.domain + API.endPoint.fetchTaskData}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          this.taskChartData[0].data = [];
+          this.taskLabels = [];
+          data['result'].forEach((element: any) => {
+            let date = new Date(element._id);
+            this.taskLabels.push(date.toDateString().substring(4, 10));
+            this.taskChartData[0].data?.push(element.count);
+          });
+          console.log(this.taskLabels)
+         console.log(this.taskChartData[0].data);
+        });
+    } catch (err) {
+      console.log(err);
+    }
+  }
 }
+

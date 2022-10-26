@@ -1,62 +1,125 @@
 <div class="container">
-    <div class="container__top">
-        <div class="container__top__content">
-            <h1 class="container__top__content--heading">Site Statistics</h1>
-            <div class="container__top__content__box box-1">
-                <h4>Total Orders</h4>
-                <h3>{{data['workorders']}}</h3>
-            </div>
-            <div class="container__top__content__box box-2">
-                <h4>Total User</h4>
-                <h3>{{data['users']}}</h3>
-            </div>
-            <div class="container__top__content__box box-3">
-                <h4>Employee</h4>
-                <h3>{{data['employees']}}</h3>
-            </div>
-            <div class="container__top__content__box box-4">
-                <h4>Total Revenue</h4>
-                <h3>{{this.revenue}}</h3>
-            </div>
-        </div>
+  <div class="container__top">
+    <div class="container__top__content">
+      <h1 class="container__top__content--heading">Site Statistics</h1>
+      <div class="container__top__content__box box-1">
+        <h4>Total Orders</h4>
+        <h3>{{ data["workorders"] }}</h3>
+      </div>
+      <div class="container__top__content__box box-2">
+        <h4>Total User</h4>
+        <h3>{{ data["users"] }}</h3>
+      </div>
+      <div class="container__top__content__box box-3">
+        <h4>Employee</h4>
+        <h3>{{ data["employees"] }}</h3>
+      </div>
+      <div class="container__top__content__box box-4">
+        <h4>Total Revenue</h4>
+        <h3>₹ {{ this.revenue }}</h3>
+      </div>
     </div>
-    <div class="container__mid">
-        <div class="container__mid__content">
-            <h1 class="container__mid__content--heading">Order Statistics</h1>
-            <div class="container__mid__content__box box-1">
-                <h4>This Month Orders</h4>
-                <h3>{{data['order']}}</h3>
-            </div>
-            <div class="container__mid__content__box box-2">
-                <h4>Today's Task</h4>
-                <h3>{{data['todaysOrder']}}</h3>
-            </div>
-            <div class="container__mid__content__box box-3">
-                <h4>Pending</h4>
-                <h3>{{data['pending']}}</h3>
-            </div>
-            <div class="container__mid__content__box box-4">
-                <h4>Complete</h4>
-                <h3> {{data['completed']}} </h3>
-            </div>
-        </div>
+  </div>
+  <div class="container__mid">
+    <div class="container__mid__content">
+      <h1 class="container__mid__content--heading">Order Statistics</h1>
+      <div class="container__mid__content__box box-1">
+        <h4>This Month Orders</h4>
+        <h3>{{ data["order"] }}</h3>
+      </div>
+      <div class="container__mid__content__box box-2">
+        <h4>Today's Task</h4>
+        <h3>{{ data["todaysOrder"] }}</h3>
+      </div>
+      <div class="container__mid__content__box box-3">
+        <h4>Pending</h4>
+        <h3>{{ data["pending"] }}</h3>
+      </div>
+      <div class="container__mid__content__box box-4">
+        <h4>Complete</h4>
+        <h3>{{ data["completed"] }}</h3>
+      </div>
     </div>
-    <!-- <div class="container__bottom">
-        <div class="container__bottom__1">
-            <canvas class="canvas" baseChart
-            [datasets]="lineChartData"
-            [labels]="lineChartLabels"
-            [legend]="lineChartLegend"
-            [type]="lineChartType">
-    </canvas>
-        </div>
-        <div class="container__bottom__2">
-            <canvas class="canvas" baseChart
-            [datasets]="lineChartData"
-            [labels]="lineChartLabels"
-            [legend]="lineChartLegend"
-            [type]="lineChartType">
-    </canvas>
-        </div>
-    </div> -->
+  </div>
+  <div class="container__bottom">
+    <div class="container__bottom__1">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          padding: 0.5rem 2rem;
+        "
+      >
+        <h3>Revenue</h3>
+        <select
+          name="date-period"
+          id="date-period"
+          class="select"
+          #numOfRevenueDays
+          (change)="myfunRevenue(numOfRevenueDays.value)"
+        >
+          <!-- <option disabled selected>Select Days</option> -->
+          <option class="option-style" value="7">Last 7 days</option>
+          <!-- [selected]="thisSlot()" -->
+          <option class="option-style" value="15">Last 15 days</option>
+          <option class="option-style" value="30">Last one month</option>
+          <!-- <option class="option-style" value="">
+            Last six month 
+          </option> -->
+        </select>
+      </div>
+
+      <canvas
+        class="chart"
+        #myCanvas
+        baseChart
+        [datasets]="revenueChartData"
+        [labels]="revenueLabels"
+        [options]="revenueChartOptions"
+        [colors]="chartColors"
+        [legend]="lineChartLegend"
+        chartType="line"
+      >
+      </canvas>
+    </div>
+    <div class="container__bottom__2">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          padding: 0.5rem 2rem;
+        "
+      >
+        <h3>Task</h3>
+        <select
+          name="date-period"
+          id="date-period"
+          class="select"
+          #numOfTaskDays
+          (change)="myfunTask(numOfTaskDays.value)"
+        >
+          <option class="option-style" value="7">Last 7 days</option>
+          <!-- [selected]="thisSlot()" -->
+          <option class="option-style" value="15">Last 15 days</option>
+          <option class="option-style" value="30">Last one month</option>
+          <!-- <option class="option-style" value="">
+              Last six month 
+            </option> -->
+        </select>
+      </div>
+
+      <canvas
+        class="chart"
+        #myCanvas
+        baseChart
+        [datasets]="taskChartData"
+        [labels]="taskLabels"
+        [options]="taskChartOptions"
+        [colors]="chartColors"
+        [legend]="lineChartLegend"
+        chartType="line"
+      >
+      </canvas>
+    </div>
+  </div>
 </div>

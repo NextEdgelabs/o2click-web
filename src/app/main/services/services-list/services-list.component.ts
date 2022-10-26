@@ -13,6 +13,7 @@ import { HttpHeaders } from '@angular/common/http';
   styleUrls: ['./services-list.component.scss'],
 })
 export class ServicesListComponent implements OnInit {
+  Page = 1;
   services: any = [];
   searchString: any = '';
   activeServices: any = [];

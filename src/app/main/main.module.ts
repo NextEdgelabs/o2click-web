@@ -3,7 +3,8 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MainRoutingModule } from './main-routing.module'
 import { MainComponent } from './main.component';
-import { NgChartsModule } from 'ng2-charts';
+import { ChartsModule } from 'ng2-charts';
+
 
 import { HeaderComponent } from './header/header.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
@@ -78,6 +79,8 @@ import { NotificationComponent } from './notification/notification.component';
 import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/exprees-service-model.component';
 
 
+
+
 @NgModule({
     declarations: [
         MainComponent, HeaderComponent, DashboardComponent, WorkOrderComponent, InboxComponent, EmployeesComponent, UsersComponent, ServicesComponent, SettingComponent, HelpComponent, TransactionComponent, BannerComponent,
@@ -85,6 +88,7 @@ import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/
 
         // AlertComponent,
         AvatarComponent,
+        
         BadgeComponent,
         TagComponent,
         ButtonComponent,
@@ -108,8 +112,8 @@ import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/
         FormsModule,
         ReactiveFormsModule,
         MainRoutingModule,
-        NgChartsModule,
-        MatTabsModule
+        MatTabsModule,
+        ChartsModule
     ],
     providers: [MessageService],
     exports: [

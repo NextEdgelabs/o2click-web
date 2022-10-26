@@ -11,6 +11,7 @@ import { HttpHeaders } from '@angular/common/http';
 })
 export class BannerListComponent implements OnInit {
   isLoading: Boolean = false;
+  Page = 1;
   banners: any = [];
   timer: any;
   searchString: String = '';

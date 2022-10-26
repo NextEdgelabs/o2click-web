@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { data } from 'jquery';
 import { API } from './api';
@@ -21,13 +21,11 @@ export class AppService {
   userDetail: any;
   userInfo: any;
 
-
   validUsersDetail: any;
   usersDetailForSignUp: any;
   information: any;
   serviceDetailsData: any;
   userDetailData: any;
-
 
   constructor(
     private _httpClient: HttpClient,
@@ -36,12 +34,12 @@ export class AppService {
   ) {
     // this.sideBar();
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
-    
+    // this.sideBar() ;
   }
   get windowRef() {
     return window;
   }
-  
+
   sidebarOptions: any = [
     {
       title: 'Dashboard',
@@ -97,6 +95,18 @@ export class AppService {
       route: '/main/settings',
       isSelected: false,
     },
+    {
+      title: 'Help',
+      svgUrl: '../assets/svgIcons/helpicon.svg',
+      route: '/main/settings',
+      isSelected: false,
+    },
+    {
+      title: 'Logout',
+      svgUrl: '../assets/svgIcons/logout.svg',
+      route: '/main/settings',
+      isSelected: false,
+    },
   ];
 
   sideBarCopy = [...this.sidebarOptions];
@@ -118,35 +128,41 @@ export class AppService {
       const param = {
         email: this.userDetails['email'].trim(),
       };
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
       const URL = `${API.domain + API.endPoint.fetchEmployee}`;
-      await this.postMethod(param, URL).then((data: any) => {
-        if (data['success']) {
-          if (data['result'] != null) {
-            this.userInfo = data['result'];
-            var list: any = [];
-            if (this.userInfo != null) {
-              if (this.userInfo['accessControlList'].length > 0) {
-                this.userInfo['accessControlList'].forEach((access: any) => {
-                  var side = this.sidebarOptions.filter(
-                    (sidebar: any) => sidebar['title'] == access
-                  );
-                  list.push(side[0]);
-                });
-                this.sidebarOptions = [...list];
-                // this.gotoComponent(this.sidebarOptions [0]['title']);
+      await this.postMethodWithToken(param, URL, httpHeaders).then(
+        (data: any) => {
+          if (data['success']) {
+            if (data['result'] != null) {
+              this.userInfo = data['result'];
+              var list: any = [];
+              if (this.userInfo != null) {
+                if (this.userInfo['accessControlList'].length > 0) {
+                  this.userInfo['accessControlList'].forEach((access: any) => {
+                    var side = this.sidebarOptions.filter(
+                      (sidebar: any) => sidebar['title'] == access
+                    );
+                    list.push(side[0]);
+                  });
+                  this.sidebarOptions = [...list];
+                  // this.gotoComponent(this.sidebarOptions [0]['title']);
+                }
+                return true;
+              } else {
+                this.router.navigate(['/auth/login']);
+                return false;
               }
-              return true;
-            } else {
-              this.router.navigate(['/auth/login']);
-              return false;
             }
           }
+          return true;
         }
-        return true;
-      });
+      );
       return true;
     }
   }
+
   async setSideBarState(urlPath: any) {
     let valid = await this.sideBar();
     if (!valid) {
@@ -170,6 +186,7 @@ export class AppService {
       }
     }
   }
+
   checkIfUrlIsValid() {
     let urlPath = window.location.href.split('/');
     let index = this.sidebarOptions.findIndex(
@@ -181,6 +198,7 @@ export class AppService {
       return true;
     }
   }
+
   gotoComponent(title: String) {
     this.sidebarOptions.forEach((option: any) => {
       if (option != null && option != undefined) {
@@ -221,6 +239,10 @@ export class AppService {
         break;
       case 'Settings':
         this.router.navigate(['/main/settings']);
+        break;
+      case 'Logout':
+        localStorage.removeItem('O2-click-WEB');
+        this.router.navigate(['/auth/login']);
         break;
       default:
         this.router.navigate(['/main/dashboard']);

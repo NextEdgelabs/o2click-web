@@ -21,7 +21,8 @@
       <div class="field-name-7 align"></div>
     </div>
     <div *ngIf="!isLoading" class="listItem">
-      <div [ngStyle]="{'display':data? '' : 'none'}" class="field__items" *ngFor="let info of transactionDetails">
+      <div [ngStyle]="{'display':data? '' : 'none'}" class="field__items" *ngFor="let info of transactionDetails | paginate
+      : { id: 'pagination', itemsPerPage: 10, currentPage: Page };">
         <div class="align">{{ info.transactionID }}</div>
         <div class="align">{{ info.transactionFor=='Work Order' ? info.service.name : info.transactionFor=='Refund'?'Refund': info.transactionFor=='Cashback'?'Cashback':0 }}</div>
         <div class="align">{{ info.customer.fullName }}</div>
@@ -63,4 +64,9 @@
       </mat-progress-spinner>
     </div>
   </div>
+  <pagination-controls
+    style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+    id="pagination"
+    (pageChange)="Page = $event"
+  ></pagination-controls>
 </div>

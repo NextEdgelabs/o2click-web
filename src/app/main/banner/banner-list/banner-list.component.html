@@ -46,7 +46,15 @@
       <div class="field-name-5 align">Details</div>
     </div>
     <div *ngIf="!isLoading" class="listItem">
-      <div class="field__items" *ngFor="let info of banners; let i = index">
+      <div
+        class="field__items"
+        *ngFor="
+          let info of banners
+            | paginate
+              : { id: 'pagination', itemsPerPage: 10, currentPage: Page };
+          let i = index
+        "
+      >
         <div class="align">{{ i + 1 }}</div>
         <div class="align field__items-2">
           {{ info.link ? info.link : "-" }}
@@ -82,4 +90,9 @@
       </mat-progress-spinner>
     </div>
   </div>
+  <pagination-controls
+    style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+    id="pagination"
+    (pageChange)="Page = $event"
+  ></pagination-controls>
 </div>
