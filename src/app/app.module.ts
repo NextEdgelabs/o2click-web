@@ -12,10 +12,12 @@ import { ChartsModule } from 'ng2-charts';
 
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { ToastrModule } from 'ngx-toastr';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 @NgModule({
   declarations: [
     AppComponent,
     PageNotFoundComponent,
+    PrivacyPolicyComponent,
   ],
   imports: [
     BrowserModule,

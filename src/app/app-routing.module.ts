@@ -4,6 +4,7 @@ import { AuthenticationComponent } from './authentication/authentication.compone
 import { MainComponent } from './main/main.component';
 // import { NotificationComponent } from './notification/notification.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 const routes: Routes = [
   {
@@ -25,6 +26,10 @@ const routes: Routes = [
   {
     path: 'page-not-found',
     component: PageNotFoundComponent,
+  },
+  {
+    path:'privacy-policy',
+    component:PrivacyPolicyComponent,
   },
   { path: '', pathMatch: 'full', redirectTo: '/auth/login' },
 ];
