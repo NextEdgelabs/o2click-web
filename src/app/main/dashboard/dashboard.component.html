@@ -4,19 +4,19 @@
       <h1 class="container__top__content--heading">Site Statistics</h1>
       <div class="container__top__content__box box-1">
         <h4>Total Orders</h4>
-        <h3>{{ data["workorders"] }}</h3>
+        <h3>{{ data["workorders"] ? data["workorders"] : 0 }}</h3>
       </div>
       <div class="container__top__content__box box-2">
         <h4>Total User</h4>
-        <h3>{{ data["users"] }}</h3>
+        <h3>{{ data["users"] ? data["users"] : 0 }}</h3>
       </div>
       <div class="container__top__content__box box-3">
         <h4>Employee</h4>
-        <h3>{{ data["employees"] }}</h3>
+        <h3>{{ data["employees"] ? data["employees"] : 0 }}</h3>
       </div>
       <div class="container__top__content__box box-4">
         <h4>Total Revenue</h4>
-        <h3>₹ {{ this.revenue }}</h3>
+        <h3>₹ {{ this.revenue ? this.revenue : 0 }}</h3>
       </div>
     </div>
   </div>
@@ -50,7 +50,17 @@
           padding: 0.5rem 2rem;
         "
       >
-        <h3>Revenue</h3>
+        <h1
+          class="container__top__content--heading"
+          style="
+            margin-bottom: unset;
+            margin-left: 2rem;
+            display: flex;
+            align-items: center;
+          "
+        >
+          Revenue
+        </h1>
         <select
           name="date-period"
           id="date-period"
@@ -90,7 +100,17 @@
           padding: 0.5rem 2rem;
         "
       >
-        <h3>Task</h3>
+        <h1
+          class="container__top__content--heading"
+          style="
+            margin-bottom: unset;
+            margin-left: 2rem;
+            display: flex;
+            align-items: center;
+          "
+        >
+          Task
+        </h1>
         <select
           name="date-period"
           id="date-period"

@@ -180,12 +180,14 @@
       align-self: center;
       row-gap: 0.1rem;
       &-name {
-        font-size: 1.3rem;
+        font-size: 1.4rem;
         font-weight: 600;
+        margin-bottom: unset;
       }
       &-role {
         font-size: 1.2rem;
         font-weight: 500;
+        margin-bottom: unset;
       }
     }
   }

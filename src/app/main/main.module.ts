@@ -77,13 +77,14 @@ import { TagComponent } from './1component/tag/tag.component';
 import { MessageService } from './work-order/message.service';
 import { NotificationComponent } from './notification/notification.component';
 import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/exprees-service-model.component';
-
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { QuillConfigModule } from 'ngx-quill/config';
 
 
 
 @NgModule({
     declarations: [
-        MainComponent, HeaderComponent, DashboardComponent, WorkOrderComponent, InboxComponent, EmployeesComponent, UsersComponent, ServicesComponent, SettingComponent, HelpComponent, TransactionComponent, BannerComponent,
+        MainComponent, HeaderComponent, DashboardComponent, WorkOrderComponent, InboxComponent, EmployeesComponent, UsersComponent, ServicesComponent, SettingComponent, HelpComponent, TransactionComponent, BannerComponent,PrivacyPolicyComponent,
         //  UI Component Library
 
         // AlertComponent,
@@ -106,6 +107,7 @@ import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/
         BarChartComponent,
         NotificationComponent,
         ExpreesServiceModelComponent,
+        PrivacyPolicyComponent,
     ],
     imports: [
         CommonModule,
@@ -113,7 +115,33 @@ import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/
         ReactiveFormsModule,
         MainRoutingModule,
         MatTabsModule,
-        ChartsModule
+        ChartsModule,
+        QuillConfigModule.forRoot({
+          modules: {
+            syntax: false,
+            toolbar: [
+              ['bold', 'italic', 'underline', 'strike'], // toggled buttons
+              ['blockquote', 'code-block'],
+    
+              [{ header: 1 }, { header: 2 }], // custom button values
+              [{ list: 'ordered' }, { list: 'bullet' }],
+              [{ script: 'sub' }, { script: 'super' }], // superscript/subscript
+              [{ indent: '-1' }, { indent: '+1' }], // outdent/indent
+              [{ direction: 'rtl' }], // text direction
+    
+              [{ size: ['small', false, 'large', 'huge'] }], // custom dropdown
+              [{ header: [1, 2, 3, 4, 5, 6, false] }],
+    
+              [{ color: [] }, { background: [] }], // dropdown with defaults from theme
+              [{ font: [] }],
+              [{ align: [] }],
+    
+              ['clean'], // remove formatting button
+    
+              ['link'],
+            ],
+          },
+        })    
     ],
     providers: [MessageService],
     exports: [

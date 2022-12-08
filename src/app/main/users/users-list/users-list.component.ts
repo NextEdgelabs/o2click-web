@@ -11,6 +11,7 @@ import { HttpHeaders } from '@angular/common/http';
 })
 export class UsersListComponent implements OnInit {
   users: any = [];
+  data: any;
   isLoading: boolean = false;
   Page = 1;
   address: any;
@@ -36,10 +37,19 @@ export class UsersListComponent implements OnInit {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
-      this.service.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
-        this.users = data.result;
-        this.isLoading = false;
-      }); 
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((res: any) => {
+          if (res['success']) {
+            this.users = res.result;
+            this.isLoading = false;
+            if (res['result'].length == 0) {
+              this.data = false;
+            } else {
+              this.data = true;
+            }
+          }
+        });
     } catch (err) {
       console.log(err);
       this.isLoading = false;

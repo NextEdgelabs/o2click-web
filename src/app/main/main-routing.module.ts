@@ -6,6 +6,7 @@ import { EmployeesComponent } from './employees/employees.component';
 import { HeaderComponent } from './header/header.component';
 import { HelpComponent } from './help/help.component';
 import { InboxComponent } from './inbox/inbox.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { ServicesComponent } from './services/services.component';
 import { SettingComponent } from './setting/setting.component';
 import { TransactionComponent } from './transaction/transaction.component';
@@ -102,6 +103,10 @@ const routes: Routes = [
         loadChildren: () => import('./banner/banner.module').then(m => m.BannerModule)
       },
     ],
+  },
+  {
+    path:'privacy-policy',
+    component:PrivacyPolicyComponent,
   }
  
 ];

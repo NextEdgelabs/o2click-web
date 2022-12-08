@@ -26,7 +26,6 @@ import { ToastrModule } from 'ngx-toastr';
     MainModule,
     ChartsModule,
     ToastrModule.forRoot(),
-    
   ],
   providers: [],
   bootstrap: [AppComponent]

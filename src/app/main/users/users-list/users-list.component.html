@@ -1,6 +1,6 @@
-<div *ngIf="isLoading" class="container"></div>
+<!-- <div *ngIf="isLoading" class="container"></div> -->
 
-<div *ngIf="!isLoading" class="container">
+<div class="container">
   <div class="container__User">
     <div class="header">
       <h1>Users ({{ users.length }})</h1>
@@ -29,9 +29,10 @@
       <div style="justify-self: start" class="field-name-6 align">Address</div>
       <div class="field-name-7 align">Action</div>
     </div>
-    <div class="listItem" *ngIf="!isLoading">
+    <div *ngIf="!isLoading" class="listItem">
       <div
         class="field-items"
+        [ngStyle]="{ display: data ? '' : 'none' }"
         *ngFor="
           let user of users
             | paginate
@@ -50,9 +51,9 @@
           class="align field-items-6"
         >
           <!-- {{  user.addresses[0].residence? user.addresses[0].residence : user.addresses[0].landmark? user.addresses[0].landmark : user.addresses[0].city? user.addresses[0].city : user.addresses[0].state? user.addresses[0].state : user.addresses[0].pincode? user.addresses[0].pincode : 0 }} -->
-          {{ user.addresses[0].residence }} {{ user.addresses[0].landmark
-          }} {{ user.addresses[0].city }}  {{ user.addresses[0].state
-          }} {{ user.addresses[0].pincode }}
+          {{ user.addresses[0].residence }} {{ user.addresses[0].landmark }}
+          {{ user.addresses[0].city }} {{ user.addresses[0].state }}
+          {{ user.addresses[0].pincode }}
         </div>
         <div
           *ngIf="user.addresses == ''"
@@ -65,17 +66,15 @@
           Details
         </button>
       </div>
+      <div [ngStyle]="{ display: data ? 'none' : '' }" class="noData">
+        No data to display !
+      </div>
     </div>
-    <div
-      *ngIf="isLoading"
-      class="listItem"
-      style="justify-content: center; height: 65vh"
-    >
+    <div *ngIf="isLoading" class="listItem" style="justify-content: center">
       <mat-progress-spinner
         mode="indeterminate"
         diameter="40"
         style="margin: 0 auto"
-        class="spinner"
       >
       </mat-progress-spinner>
     </div>

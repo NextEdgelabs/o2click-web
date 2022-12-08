@@ -178,7 +178,10 @@ export const API = {
     fetchRevenueData: '/api/adminDashboard/fetchRevenueData',
 
     //fetch task data 
-    fetchTaskData: '/api/adminDashboard/fetchTaskData'
+    fetchTaskData: '/api/adminDashboard/fetchTaskData',
+
+    //fetch privacy policy 
+    fetchPrivacyPolicy : '/api/adminConfig/fetchPrivacyPolicy'
   }
 
 };

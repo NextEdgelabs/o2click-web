@@ -95,10 +95,16 @@ export class AppService {
       route: '/main/settings',
       isSelected: false,
     },
+    // {
+    //   title: 'Help',
+    //   svgUrl: '../assets/svgIcons/helpicon.svg',
+    //   route: '/main/settings',
+    //   isSelected: false,
+    // },
     {
-      title: 'Help',
-      svgUrl: '../assets/svgIcons/helpicon.svg',
-      route: '/main/settings',
+      title: 'Privacy Policy',
+      svgUrl: '../assets/svgIcons/home.svg',
+      route: '/main/privacyPolicy',
       isSelected: false,
     },
     {
@@ -239,6 +245,9 @@ export class AppService {
         break;
       case 'Settings':
         this.router.navigate(['/main/settings']);
+        break;
+      case 'Privacy Policy':
+        this.router.navigate(['/main/privacy-policy']);
         break;
       case 'Logout':
         localStorage.removeItem('O2-click-WEB');
