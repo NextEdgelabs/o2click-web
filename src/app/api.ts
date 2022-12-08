@@ -1,8 +1,8 @@
 
 
 export const API = {
-   domain: 'http://localhost:7200', //DEV
-  //domain: 'http://3.6.251.228:7200', //Prod
+  //  domain: 'http://localhost:7200', //DEV
+  domain: 'http://3.6.251.228:7200', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -155,9 +155,9 @@ export const API = {
     fetchNotification: '/api/adminNotification/fetchNotification',
 
     //redirect to notification
-    redirectToNotification : '/api/adminNotification/redirectToNotification',
+    redirectToNotification: '/api/adminNotification/redirectToNotification',
 
-    fetchExpressServiceCount:'/api/adminService/fetchExpressServiceCount',
+    fetchExpressServiceCount: '/api/adminService/fetchExpressServiceCount',
 
     //fetch EmployeeCut information
     fetchEmployeeCutInfo: '/api/adminConfig/fetchEmployeeCutInfo',
@@ -169,7 +169,7 @@ export const API = {
     changeProfileImage: '/api/adminEmployee/changeProfileImage',
 
     // remove profile image 
-    removeProfileImage : '/api/adminEmployee/removeProfileImage',
+    removeProfileImage: '/api/adminEmployee/removeProfileImage',
 
     //update logged in user profile details
     updateProfileDetails: '/api/adminEmployee/updateProfileDetails',
