@@ -1,3 +1,8 @@
-<div *ngIf="!isGetEmpLastLoginTimeLoading">
-  <router-outlet></router-outlet>
+<div *ngIf="routeName=='privacy-policy'">
+  <app-privacy-policy></app-privacy-policy>
+</div>
+<div *ngIf="routeName!='privacy-policy'">
+  <div *ngIf="!isGetEmpLastLoginTimeLoading">
+    <router-outlet></router-outlet>
+  </div>
 </div>
