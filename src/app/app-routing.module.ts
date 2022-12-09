@@ -31,7 +31,7 @@ const routes: Routes = [
     path:'privacy-policy',
     component:PrivacyPolicyComponent,
   },
-  // { path: '', pathMatch: 'full', redirectTo: '/auth/login' },
+  { path: '', pathMatch: 'full', redirectTo: '/auth/login' },
 ];
 
 @NgModule({
