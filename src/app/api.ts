@@ -1,7 +1,7 @@
 
 
 export const API = {
-  //  domain: 'http://localhost:7200', //DEV
+  // domain: 'http://localhost:7200', //DEV
   domain: 'http://3.6.251.228:7200', //Prod
 
   endPoint: {
@@ -181,7 +181,7 @@ export const API = {
     fetchTaskData: '/api/adminDashboard/fetchTaskData',
 
     //fetch privacy policy 
-    fetchPrivacyPolicy : '/api/adminConfig/fetchPrivacyPolicy'
+    fetchPrivacyPolicy: '/api/adminConfig/fetchPrivacyPolicy'
   }
 
 };
