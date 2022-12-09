@@ -36,8 +36,12 @@ export class AppComponent {
         this.router.navigate(['/auth/login']);
       }
     } else {
-      this.fetchEmployeelastLoginTime(this.userDetail['phone']);
+      if (this.routeName == 'privacy-policy') {
+        this.isGetEmpLastLoginTimeLoading = false;
+      } else {
+        this.fetchEmployeelastLoginTime(this.userDetail['phone']);
 
+      }
     }
   }
   async fetchEmployeelastLoginTime(phone: any) {
