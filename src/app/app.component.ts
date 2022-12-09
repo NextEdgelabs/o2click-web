@@ -13,7 +13,7 @@ export class AppComponent {
   title = 'o2-click-web';
   userDetail: any;
   lastActiveTime: any;
-  isGetEmpLastLoginTimeLoading: boolean = true;
+  isGetEmpLastLoginTimeLoading: boolean = false;
 
   constructor(private router: Router, public as: AppService) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
@@ -23,7 +23,7 @@ export class AppComponent {
 
   ngOnInit(): void {
     if (this.userDetail == null) {
-      this.router.navigate(['/auth/login']);
+      // this.router.navigate(['/auth/login']);
     } else {
       this.fetchEmployeelastLoginTime(this.userDetail['phone']);
       
