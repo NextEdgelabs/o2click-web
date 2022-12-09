@@ -22,16 +22,17 @@ const routes: Routes = [
       },
     ],
   },
-  
+
   {
     path: 'page-not-found',
     component: PageNotFoundComponent,
   },
   {
-    path:'privacy-policy',
-    component:PrivacyPolicyComponent,
+    path: 'privacy-policy',
+    component: PrivacyPolicyComponent,
   },
-  { path: '', pathMatch: 'full', redirectTo: '/auth/login' },
+  // { path: '', pathMatch: 'full', redirectTo: '/auth/login' },
+  { path: '**', redirectTo: '/auth/login' },
 ];
 
 @NgModule({

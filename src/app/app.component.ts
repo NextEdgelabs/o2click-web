@@ -1,6 +1,6 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { API } from './api';
 import { AppService } from './app.service';
 
@@ -14,19 +14,30 @@ export class AppComponent {
   userDetail: any;
   lastActiveTime: any;
   isGetEmpLastLoginTimeLoading: boolean = true;
-
-  constructor(private router: Router, public as: AppService) {
+  paramOnUrl: any;
+  routeName: any;
+  constructor(private router: Router, public as: AppService, private routes: ActivatedRoute,) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
-
+    this.routes.queryParamMap.subscribe((params) => {
+      let allParam: any = { ...params.keys, ...params };
+      this.paramOnUrl = allParam['params'];
+    });
+    console.log(this.paramOnUrl);
+    console.log(window.location.href.split('/'));
+    this.routeName = window.location.href.split('/')[3];
+    console.log(this.routeName);
     // this.as.setSideBarState(window.location.href.split('/'));
   }
 
   ngOnInit(): void {
     if (this.userDetail == null) {
-      this.router.navigate(['/auth/login']);
+      if (this.routeName != 'privacy-policy') {
+        this.isGetEmpLastLoginTimeLoading = false;
+        this.router.navigate(['/auth/login']);
+      }
     } else {
       this.fetchEmployeelastLoginTime(this.userDetail['phone']);
-      
+
     }
   }
   async fetchEmployeelastLoginTime(phone: any) {
@@ -39,10 +50,10 @@ export class AppComponent {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
-      await this.as.postMethodWithToken(param, URL,httpHeaders).then((data: any) => {
+      await this.as.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
         if (data['success'] == true) {
           this.lastActiveTime = data.result['lastActiveTime'];
-          console.log(new Date(this.lastActiveTime).getHours()  +"<" + new Date().getHours())
+          console.log(new Date(this.lastActiveTime).getHours() + "<" + new Date().getHours())
           if (new Date(this.lastActiveTime).getHours() < new Date().getHours()) {
             this.router.navigate(['/main/dashboard', { expressView: true }]);
           } else {
