@@ -145,12 +145,21 @@ export class LoginPageComponent implements OnInit {
   }
 
   showWarningToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.warning(message, title);
+    this.toastrService.warning(message, title,{
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.success(message, title);
+    this.toastrService.success(message, title,{
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
   }
   showErrorToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.error(message, title);
+    this.toastrService.error(message, title,{
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
   }
 }

@@ -135,9 +135,15 @@ export class AddBannerComponent implements OnInit {
   }
 
   showErrorToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.error(message, title);
+    this.toastrService.error(message, title,{
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.success(message, title);
+    this.toastrService.success(message, title,{
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    });
   }
 }

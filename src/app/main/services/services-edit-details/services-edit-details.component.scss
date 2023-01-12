@@ -1,6 +1,5 @@
 .container {
-     height: 90vh;
-    //height: calc(100vh - 76px);
+  height: calc(100vh - 58px);
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     grid-template-rows: repeat(12, 1fr);

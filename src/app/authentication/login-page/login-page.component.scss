@@ -21,6 +21,8 @@
     justify-content: center;
 
     .primary_heading {
+      display: flex;
+      align-items: center;
       color: #FA7C59;
       font-size: 2rem;
       font-weight: 700;
@@ -43,6 +45,7 @@
       line-height: 2.8rem;
       color: #3E3E3E;
       justify-self: center;
+      text-align: center;
     }
 
     .para {
@@ -93,6 +96,7 @@
         border-radius: 10px;
         border: none;
         color: white;
+        cursor: pointer;
       }
 
       .form-control {

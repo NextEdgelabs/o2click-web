@@ -107,12 +107,12 @@ export class AppService {
     //   route: '/main/privacyPolicy',
     //   isSelected: false,
     // },
-    {
-      title: 'Logout',
-      svgUrl: '../assets/svgIcons/logout.svg',
-      route: '/main/settings',
-      isSelected: false,
-    },
+    // {
+    //   title: 'Logout',
+    //   svgUrl: '../assets/svgIcons/logout.svg',
+    //   route: '/main/settings',
+    //   isSelected: false,
+    // },
   ];
 
   sideBarCopy = [...this.sidebarOptions];

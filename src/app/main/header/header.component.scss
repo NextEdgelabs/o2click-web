@@ -10,14 +10,15 @@
 }
 
 .main-content {
-  margin-left: 230px;
-  width: calc(100% - 230px);
+  margin-left: 210px;
+  width: calc(100% - 210px);
   // width: 100%;
   // background-color: rgb(234, 234, 234) !important;
 }
 
 .header-wrap {
   display: flex;
+  justify-content: flex-end;
 }
 
 .header-right-search-icon {
@@ -140,7 +141,8 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
-  padding: 1.5rem;
+  padding: 10px 15px;
+  // padding: 1.5rem;
   position: relative;
 
   .icon {
@@ -169,7 +171,7 @@
     grid-gap: 1rem;
 
     &__img {
-      width: 4.6rem;
+      width: 3.6rem;
 
       border-radius: 6rem;
       justify-self: center;

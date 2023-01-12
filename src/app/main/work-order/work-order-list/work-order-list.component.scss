@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: repeat(9, minmax(3.5rem, max-content));
-  height: 90%;
+  height: calc(100vh - 58px);
   // height: calc(100vh - 76px);
   padding: 2.5rem 3rem;
   grid-gap: 1rem;

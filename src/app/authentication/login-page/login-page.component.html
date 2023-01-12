@@ -1,72 +1,42 @@
 <div class="Container">
   <div class="Container__left">
-    <h3 class="primary_heading">O2 Click</h3>
+    <h3 class="primary_heading">
+      <img style="height:  4rem;" src="../../../assets/logo/logo.png" alt="">
+      <span style="
+  font-size: 15px;
+  margin-left: 10px;
+">CLICK</span>
+    </h3>
     <div class="img">
-      <img
-        class="img-1"
-        src="../../../assets/img/login-removebg-preview.jpg"
-        alt=""
-        srcset=""
-      />
+      <img class="img-1" src="../../../assets/img/login-removebg-preview.jpg" alt="" srcset="" />
     </div>
-    <h2 class="secondary_heading">Lorem ipsum dolor sit, amet</h2>
+    <h2 class="secondary_heading">Your Personal Assistant for doing any Government Office related work.</h2>
     <p class="para">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mattis eu,
-      suscipit
+      We consult and request the government officials on your behalf to get any official document related or any other
+      common day to day query resolved within days.
     </p>
   </div>
   <div class="Container__right">
     <form class="Container__form" #f="ngForm">
       <div class="Container__form-1">
         <label class="label" for="exampleInputEMail">Mobile Number:</label>
-        <input
-          type="text"
-          maxlength="10"
-          class="form-control"
-          placeholder="Enter your Phone number"
-          ngModel
-          name="mobileNo"
-          required
-        />
+        <input type="text" maxlength="10" class="form-control" placeholder="Enter your Phone number" ngModel
+          name="mobileNo" required />
       </div>
-      <div
-        class="Container__form-2"
-        *ngIf="toggleOtp"
-        [ngStyle]="{ 'grid-row': toggleOtp ? '3' : '' }"
-      >
+      <div class="Container__form-2" *ngIf="toggleOtp" [ngStyle]="{ 'grid-row': toggleOtp ? '3' : '' }">
         <label class="label" for="exampleInputEMail">Enter your Otp:</label>
-        <input
-          type="text"
-          pattern="\d*" 
-          class="form-control"
-          maxlength="6"
-          placeholder="Enter your otp "
-          ngModel
-          name="otp"
-          required
-        />
+        <input type="text" pattern="\d*" class="form-control" maxlength="6" placeholder="Enter your otp " ngModel
+          name="otp" required />
       </div>
-      <button
-        *ngIf="!isSendOTPClicked"
-        class="Container__form-btn"
-        (click)="onSubmit(f)"
-      >
+      <button *ngIf="!isSendOTPClicked" class="Container__form-btn" (click)="onSubmit(f)">
         <div *ngIf="!isSendOTPLoading">Get Otp</div>
         <div *ngIf="isSendOTPLoading">
-          <mat-progress-spinner
-            mode="indeterminate"
-            diameter="20"
-            style="margin: 0 auto"
-          >
+          <mat-progress-spinner mode="indeterminate" diameter="20" style="margin: 0 auto">
           </mat-progress-spinner>
         </div>
       </button>
-      <button
-        *ngIf="isSendOTPClicked"
-        [ngStyle]="{ 'grid-row': isSendOTPClicked ? '4' : '' }"
-        class="Container__form-btn"
-        (click)="verifyOtp(f)"
-      >
+      <button *ngIf="isSendOTPClicked" [ngStyle]="{ 'grid-row': isSendOTPClicked ? '4' : '' }"
+        class="Container__form-btn" (click)="verifyOtp(f)">
         Verify otp
       </button>
     </form>

@@ -3,10 +3,11 @@
 .sidebar {
     background-color: #ffff;
     // padding-top: 70px;
-    
+
     position: fixed;
     left: 0;
-    width: 230px;
+    top: 0;
+    width: 210px;
     height: 100%;
     transition: 0.5s;
     transition-property: left;
@@ -50,11 +51,11 @@
     align-items: center;
     justify-content: start;
     width: 100%;
-    line-height: 3rem;
+    line-height: 1.4rem;
     text-decoration: none;
     box-sizing: border-box;
     transition: 0.5s;
-    font-size: 15px;
+    font-size: 13px;
     // font-family: 'Noto Sans', sans-serif;
     font-weight: 500;
     outline: none;
@@ -63,85 +64,55 @@
 
 .sidebar .components .selected {
     outline: none;
-    background: #FFFFFF;
-    padding: 5px;
-    
+    // background: #2B478B;
+    background: #ffb682;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+
+    padding: 8px;
+    margin: 10px 0px 10px 0px;
 }
 
 .sidebar .components .selected .div-style span {
-    color: $secondary-color;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.slidebar-btn {
-    display: grid;
-    grid-template-rows: repeat(6, minmax(4rem, min-content));
-    grid-template-columns: repeat(6, minmax(4.4rem, min-content));
-    column-gap: 1rem;
-    &-img1{
-        grid-row: 5;
-        grid-column: 1/2;
-        align-self: center;
-        justify-self: end;
-    }
-    &-img2{
-        grid-row: 6;
-        grid-column: 1/2;
-        align-self: center;
-        justify-self: end;
-    }
-    &-1 {
-        grid-row: 5;
-        grid-column: 2/4;
-        border: none;
-        justify-self: start;
-        background-color: white;
-        font-size: 1.3rem;
-        font-weight: 500;
-    }
-
-    &-2 {
-        grid-row: 6;
-        grid-column: 2/4;
-        border: none;
-        justify-self: start;
-        background-color: white;
-        font-size: 1.3rem;
-        font-weight: 500;
-    }
+    color: white;
 }
 
 .sidebar .components .selected .div-style img {
     margin-right: 1em;
-     filter: invert(54%) sepia(61%) saturate(1273%) hue-rotate(327deg) brightness(110%) contrast(96%);
+    filter: invert(146%) sepia(61%) saturate(0%) hue-rotate(59deg) brightness(241%) contrast(200%);
+    // filter: invert(100%) sepia(14%) saturate(0%) hue-rotate(21deg) brightness(161%) contrast(101%);
+
 }
 
 .sidebar .components .unselected {
-    padding: 5px;
+    padding: 8px;
     outline: none;
+    margin: 10px 0px 10px 0px;
 }
 
 .sidebar .components .unselected .div-style span {
-    color: $black-label;
-    font-size: 14px;
+    color: #9798A3
 }
 
 .sidebar .components .unselected .div-style img {
     margin-right: 1em;
-    
+    // filter: invert(72%) sepia(1%) saturate(1922%) hue-rotate(197deg) brightness(86%) contrast(81%);
+    filter: invert(75%) sepia(14%) saturate(130%) hue-rotate(149deg) brightness(125%) contrast(82%);
+
 }
 
 .components {
     margin-bottom: 10px;
-    padding: 0 2rem;
+    padding: 0 1.3rem;
     height: calc(100vh - 64px);
     // height: calc(100vh - 64px - 70px);
+    overflow-y: scroll;
+    padding-bottom: 4rem;
 }
 
-.child:nth-child(8){
-    margin-bottom: 19rem !important;
-}
+// .child:nth-child(8) {
+//     margin-bottom: 16rem !important;
+// }
 
 .components::-webkit-scrollbar {
     width: 3px;
