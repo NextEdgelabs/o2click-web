@@ -633,9 +633,10 @@
         background-color: #677af3;
         justify-self: end;
         width: 29rem;
+        max-width: 30em;
         box-shadow: 0px 2px 4px rgba(52, 60, 68, 0.16);
         border-radius: 12px 12px 0px 12px;
-        height: 7.5rem;
+        height: 14.5rem;
         display: grid;
         padding: 1rem;
         color: white;
@@ -768,6 +769,7 @@
         outline: none;
         background-color: #e8ecff;
         border-radius: 10px;
+        cursor: pointer;
       }
     }
   }
@@ -824,8 +826,10 @@
 
     background: rgba(172, 172, 180, 0.4);
     border-radius: 0px 0px 16px 16px;
-    width: 17rem;
-    height: 15rem;
+    // width: 17rem;
+    max-width: 30rem;
+    width: 27rem;
+    height: 13rem;
   }
 }
 

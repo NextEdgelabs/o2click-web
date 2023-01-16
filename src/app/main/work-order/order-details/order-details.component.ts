@@ -14,6 +14,9 @@ import { EditMessageDialogComponent } from '../../inbox/edit-message-dialog/edit
 import { AnyCatcher } from 'rxjs/internal/AnyCatcher';
 import { formatDate } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
+import { SocketioService } from '../socketio.service';
+import { DomSanitizer } from '@angular/platform-browser';
+import { AudioRecorderComponent } from '../../inbox/audio-recorder/audio-recorder.component';
 
 @Component({
   selector: 'app-order-details',
@@ -58,9 +61,11 @@ export class OrderDetailsComponent implements OnInit {
   maxStartDate: any;
   constructor(
     private service: AppService,
+    public socketService: SocketioService, 
     private route: Router,
-    private matDialog: MatDialog, private toastrService: ToastrService,
+    private matDialog: MatDialog, private toastrService: ToastrService,private domSanitizer: DomSanitizer,
     public ms: MessageService,
+    public sockerService: SocketioService,
     private _Activatedroute: ActivatedRoute
   ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
@@ -83,6 +88,9 @@ export class OrderDetailsComponent implements OnInit {
     this.getDetails();
     // this.fetchAssignedEmployee()
   }
+  sanitize(url: string) {
+    return this.domSanitizer.bypassSecurityTrustUrl(url);
+  }
   closeDocumentView() {
     this.isChatBoxOpen = false;
     this.defaultView = true;
@@ -97,9 +105,11 @@ export class OrderDetailsComponent implements OnInit {
   OpenChatBox() {
     this.isChatBoxOpen = true;
     if (this.isChatBoxOpen) {
-      this.ms.getMessageInitially();
+      this.sockerService.workOrderId = this.workOrderId;
+      this.sockerService.chatRoomId = this.workOrderId;
+      this.sockerService.fetchMessageOfOrderChat();
     }
-    this.fetchMessageOfOrderChat();
+    // this.fetchMessageOfOrderChat();
     this.defaultView = false;
     this.isDocumentViewOpen = false;
   }
@@ -108,24 +118,6 @@ export class OrderDetailsComponent implements OnInit {
     this.defaultView = true;
     this.isDocumentViewOpen = false;
   }
-  // fetchAssignedEmployee() {
-  //   try {
-  //     let URL = '';
-  //     let param = {
-  //       id: this.workDetails.employee,
-  //     }
-  //     URL = `${API.domain + API.endPoint.fetchAssignedEmployee}`;
-
-  //     this.service.postMethod(param, URL).then((data: any) => {
-  //       console.log(data);
-  //       this.assignedEmployeeName = data.result.fullName
-  //       console.log(this.assignedEmployeeName)
-  //     });
-
-  //   } catch (err) {
-  //     console.log(err)
-  //   }
-  // }
 
   assignTask() {
     const dialogConfigAssgin = new MatDialogConfig();
@@ -274,12 +266,10 @@ export class OrderDetailsComponent implements OnInit {
             console.log(this.selectedFileContentExtension);
           }
         }
-        // this.fetchMessageOfOrderChat();
         this.isLoading = false;
       });
     } catch (err) {
       this.workDetails = [];
-      // this.fetchMessageOfOrderChat();
       this.isLoading = false;
       console.log(err);
     }
@@ -287,19 +277,6 @@ export class OrderDetailsComponent implements OnInit {
 
   fetchMessageOfOrderChat() {
     try {
-      // let param = { orderId: this.workOrderId };
-      // let URL = '';
-      // URL = `${API.domain + API.endPoint.fetchMessageOfOrderChat}`;
-      // const httpHeaders = new HttpHeaders({
-      //   Authorization: `Bearer ${this.userDetail['accessToken']}`,
-      // });
-      // this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
-      //   if (data['success']) {
-      //     this.listOfMessages = data.result;
-      //     console.log(this.listOfMessages);
-      //   }
-      //   this.getDetails();
-      // });
       this.listOfMessage$ = this.ms.getAllMessages();
       this.isLoading = false;
     } catch (err) {
@@ -307,7 +284,12 @@ export class OrderDetailsComponent implements OnInit {
       console.log(err);
     }
   }
-
+  handleKeyDownEvent(e: any) {
+    if (e.key == 'Enter' && !e.shiftKey) {
+      // prevent default behavior
+      e.preventDefault();
+    }
+  }
   async sendMessage() {
     this.isMessageSendLoading = true;
 
@@ -574,6 +556,32 @@ export class OrderDetailsComponent implements OnInit {
       }
     );
   }
+  openAudioRecorderDialog() {
+    let param = {
+      workOrderId: this.workOrderId,
+    };
+    console.log(param);
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = { source: param };
+    console.log(dialogConfig.data);
+    let dialogRef = this.matDialog.open(AudioRecorderComponent, dialogConfig);
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          console.log(res);
+          if (res['result']) {
+          }
+        }
+      }
+    );
+  }
 
   deletedMessage(message: any) {
     try {
@@ -670,4 +678,9 @@ export class OrderDetailsComponent implements OnInit {
       messageClass: "messageClass"
     },);
   }
+
+
+
+  
+
 }

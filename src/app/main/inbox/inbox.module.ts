@@ -10,13 +10,15 @@ import { InboxMainComponent } from './inbox-main/inbox-main.component';
 import { DropdownComponent } from '../1component/dropdown/dropdown.component';
 import { MediaDialogComponent } from './media-dialog/media-dialog.component';
 import { EditMessageDialogComponent } from './edit-message-dialog/edit-message-dialog.component';
+import { AudioRecorderComponent } from './audio-recorder/audio-recorder.component';
 
 @NgModule({
     declarations: [
 
     InboxMainComponent,
       MediaDialogComponent,
-      EditMessageDialogComponent
+      EditMessageDialogComponent,
+      AudioRecorderComponent
   ],
     imports: [
         CommonModule,

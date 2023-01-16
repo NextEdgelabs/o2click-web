@@ -166,8 +166,8 @@
           }}
         </p>
         <mat-form-field style="display: none">
-          <input matInput [matDatepicker]="picker" [max]="maxStartDate" style="display: none" [value]="workDetails.employeeDueDate"
-            (dateChange)="changeDueDate($event, workDetails._id)" />
+          <input matInput [matDatepicker]="picker" [max]="maxStartDate" style="display: none"
+            [value]="workDetails.employeeDueDate" (dateChange)="changeDueDate($event, workDetails._id)" />
           <mat-datepicker [touchUi]="true" #picker></mat-datepicker>
         </mat-form-field>
         <button class="btn btn-1" (click)="picker.open()">Update</button>
@@ -420,13 +420,20 @@
         </h2>
         <!-- <p class="container__chatBoxRight__header__para">Online</p> -->
       </div>
-      <button class="container__chatBoxRight__header__btn" style="cursor: pointer;" (click)="goToUserDetails(workDetails.customer._id)">Details</button>
+      <button class="container__chatBoxRight__header__btn" style="cursor: pointer;"
+        (click)="goToUserDetails(workDetails.customer._id)">Details</button>
     </div>
 
     <!-- Chat Box -->
-    <div class="container__chatBoxRight__chat-box" #content [scrollTop]="content.scrollHeight">
-      <div class="chat-div" *ngIf="listOfMessage$ | async as listOfMessage">
-        <div class="message" *ngFor="let message of listOfMessage['result']" [ngStyle]="{
+    <div *ngIf="socketService.isMessageLoading">
+      <mat-progress-spinner mode="indeterminate" diameter="20" style="margin: 0 auto">
+      </mat-progress-spinner>
+    </div>
+    <div class="container__chatBoxRight__chat-box" #content [scrollTop]="content.scrollHeight"
+      *ngIf="!socketService.isMessageLoading">
+      <div class="chat-div">
+        <!-- *ngIf="listOfMessage$ | async as listOfMessage" -->
+        <div class="message" *ngFor="let message of this.socketService.listOfMessage;let i=index" [ngStyle]="{
             'background-color':
               message.sender === userDetail['userId'] ? '#677AF3' : '#ffff',
             color:
@@ -437,8 +444,8 @@
               message.sender === userDetail['userId']
                 ? '12px 12px 0px 12px'
                 : '12px 12px 12px 0px',
-            width: message.content['type'] === 'Text' ? '29rem' : '19rem',
-            height: message.content['type'] === 'Text' ? '8rem' : '21rem',
+            width: message.content['type'] === 'Text' ? '29rem' : '29rem',
+            height: message.content['type'] === 'Text' ? '8rem' : (message.content['type'] != 'Audio'?'21rem':'14.5rem'),
             border: message['isDeleted'] == true ? '1px solid red' : ''
           }">
           <!-- 'width':message.content['type'] === 'Text' || message.content['type'] === 'audio'  ? '29rem' : '19rem' , 'height':message.content['type'] === 'text' || message.content['type'] === 'audio'  ? '7rem' : '19rem' -->
@@ -447,16 +454,15 @@
             {{ message.content["text"] }}
           </p>
 
-          <img *ngIf="
+          <!-- <img *ngIf="
               message.content['type'] == 'Audio' && message.sender == '234'
             " class="message-content" src="../../../../assets/svgIcons/audio.svg" alt="" srcset="" />
-          <!-- <audio *ngIf="message.content['type'] == 'Audio'" autoplay [autoplay]="istrue"
-                        class="message-content" #audioOption [src]="message.content.url">helo</audio> -->
+
 
           <img *ngIf="
               message.content['type'] == 'Audio' &&
               message.sender == userDetail['userId']
-            " class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="" />
+            " class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="" /> -->
 
           <div *ngIf="message.content['type'] == 'Image'" class="message-content" style="position: relative">
             <img class="image-content" [src]="message.content.url" alt="" srcset="" />
@@ -472,7 +478,7 @@
               ">
               {{ message.content["text"] }}
             </p>
-            <label class="img-download" (click)="downloadImage(message.content.url)">
+            <label class="img-download" (click)="downloadImage(message.content.url)" *ngIf="message.content['type'] != 'Audio'">
               <mat-icon class="matIcon" style="font-size: 14px">download</mat-icon>
             </label>
           </div>
@@ -484,13 +490,13 @@
             <!-- <img class="image-content" [src]="message.content.url" alt="" srcset=""> -->
             <div class="media-div" *ngIf="getFileExtension(message.content.url) == 'pdf'">
               <img class="image-content" src="../../../../assets/wa-img/pdf.png" alt="" srcset=""
-                style="height: 15rem" />
+                style="height: 15rem;background:none;" />
             </div>
             <div class="media-div" *ngIf="
                 getFileExtension(message.content.url) == 'doc' ||
                 getFileExtension(message.content.url) == 'docx'
               ">
-              <img class="image-content" src="../../../../assets/wa-img/doc.png" alt="" srcset="" style="height: 5em" />
+              <img class="image-content" src="../../../../assets/wa-img/doc.png" alt="" srcset="" style="height: 5em;background:none;" />
             </div>
             <div class="media-div" *ngIf="
                 getFileExtension(message.content.url) == 'csv' ||
@@ -499,26 +505,30 @@
                 getFileExtension(message.content.url) == 'xlsx'
               ">
               <img class="image-content" src="../../../../assets/wa-img/sheets.png" alt="" srcset=""
-                style="height: 15rem" />
+                style="height: 15rem;background:none;" />
             </div>
             <div class="media-div" *ngIf="
                 getFileExtension(message.content.url) == 'jpeg' ||
                 getFileExtension(message.content.url) == 'png' ||
                 getFileExtension(message.content.url) == 'jpg'
               ">
-              <img class="image-content" [src]="message.content.url" alt="" srcset="" style="height: 15rem" />
+              <img class="image-content" [src]="message.content.url" alt="" srcset="" style="height: 15rem;" />
             </div>
-            <div class="media-div" *ngIf="getFileExtension(message.content.url) == 'mp3'">
-              <img class="image-content" src="../../../../assets/wa-img/audio.png" alt="" srcset=""
-                style="height: 15rem" />
+            <div class="media-div"
+              *ngIf="getFileExtension(message.content.url) == 'mp3' || getFileExtension(message.content.url) == 'wav'">
+              <!-- <img class="image-content" src="../../../../assets/wa-img/audio.png" alt="" srcset=""
+                style="height: 15rem" /> -->
+              <audio controls style="    width: 21em;">
+                <source [src]="sanitize(message.content.url)" type="audio/wav">
+              </audio>
             </div>
             <div class="media-div" *ngIf="getFileExtension(message.content.url) == 'mp4'">
               <img class="image-content" src="../../../../assets/wa-img/video.png" alt="" srcset=""
-                style="height: 15rem" />
+                style="height: 15rem;background:none;" />
             </div>
             <div class="media-div" *ngIf="getFileExtension(message.content.url) == 'txt'">
               <img class="image-content" src="./../../../assets/wa-img/txt.png" alt="" srcset=""
-                style="height: 15rem" />
+                style="height: 15rem;background:none;" />
             </div>
             <p *ngIf="
                 message.content['text'] != null &&
@@ -532,7 +542,7 @@
               ">
               {{ message.content["text"] }}
             </p>
-            <label class="img-download" (click)="downloadImage(message.content.url)">
+            <label class="img-download" (click)="downloadImage(message.content.url)" *ngIf="message.content['type'] != 'Audio'">
               <mat-icon class="matIcon" style="font-size: 14px">download</mat-icon>
             </label>
           </div>
@@ -582,12 +592,20 @@
 
     <!-- Chat box controller -->
     <div class="container__chatBoxRight__chat-controller">
-      <input placeholder="Type here..." [(ngModel)]="textMessage" />
-      <label for="upload" class="img-2"><img src="../../../../assets/svgIcons/addDocument.svg" alt=""
-          srcset="" /></label>
+      <input placeholder="Type here..." [(ngModel)]="textMessage" (keydown)="handleKeyDownEvent($event)"
+        (keyup.enter)="sendMessage()" />
+      <label for="upload" class="img-2"><img src="../../../../assets/svgIcons/addDocument.svg" style="cursor: pointer;"
+          alt="" srcset="" /></label>
       <input type="file" for="upload" id="upload" style="display: none" (change)="openInsetDocumentDialog($event)" />
-      <label for="upload" class="img-3"><img src="../../../../assets/svgIcons/mic.svg" alt="" srcset="" /></label>
-
+      <!-- <label for="upload" class="img-3"> 
+         <img src="../../../../assets/svgIcons/mic.svg" style="cursor: pointer;" alt="" srcset="" />
+      </label>-->
+      <label class="img-3">
+        <img src="../../../../assets/svgIcons/mic.svg" (click)="openAudioRecorderDialog()" style="cursor: pointer;"
+          alt="" srcset="" />
+        <!-- <img *ngIf="recording" src="../../../../assets/svgIcons/delete.svg" (click)="stopRecording()"
+          style="cursor: pointer;height: 2em;width: 2em;" alt="" srcset="" /> -->
+      </label>
       <button class="btn" (click)="textMessage == '' ? null : sendMessage()">
         <div *ngIf="isMessageSendLoading">
           <mat-progress-spinner mode="indeterminate" diameter="20" style="margin: 0 auto">
