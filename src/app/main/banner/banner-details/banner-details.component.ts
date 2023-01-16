@@ -15,6 +15,7 @@ export class BannerDetailsComponent implements OnInit {
   isButtonClicked: Boolean = false;
   isupdatevisible: Boolean = true;
   isLoading: Boolean = false;
+  isEditBannerLoading: Boolean = false;
   path: any;
   link: any;
   bannerId: any;
@@ -130,10 +131,15 @@ export class BannerDetailsComponent implements OnInit {
     this.path = data;
   }
   updateBanner() {
-    this.isLoading = true;
+    this.isEditBannerLoading = true;
     var formdata = new FormData();
 
-    formdata.set('fileContent', this.selectedFileContent1st? this.selectedFileContent1st: this.banner['imageUrl'] );
+    formdata.set(
+      'fileContent',
+      this.selectedFileContent1st
+        ? this.selectedFileContent1st
+        : this.banner['imageUrl']
+    );
     formdata.set('link', this.link ? this.link : '');
     formdata.set('path', this.path ? this.path : this.banner['path']);
     formdata.set('id', this.bannerId);
@@ -155,41 +161,41 @@ export class BannerDetailsComponent implements OnInit {
             let data = result.json();
             data.then((res) => {
               if (res['success']) {
-                this.isLoading = false;
+                this.isEditBannerLoading = false;
                 this.showSuccessToaster(res['message'], 'Success');
                 this.route.navigate(['main/banner']);
                 this.isButtonClicked = false;
                 this.isupdatevisible = true;
                 this.isUpdateClicked = false;
               } else {
-                this.isLoading = false;
-                this.showErrorToaster(res['message'], 'Error');
+                this.isEditBannerLoading = false;
+                this.showWarningToaster('Unable to edit banner', 'Warning');
               }
             });
           }
         })
         .catch((error) => {
-          this.isLoading = false;
-          // this.cancel('Error');
+          this.isEditBannerLoading = false;
+          this.showWarningToaster('Unable to edit banner', 'Warning');
           console.log('error', error);
         });
       return;
     } catch (error) {
-      this.isLoading = false;
-      // this.cancel('Error');
+      this.isEditBannerLoading = false;
+      this.showWarningToaster('Unable to edit banner', 'Warning');
     }
   }
 
-  showErrorToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.error(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.success(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
 }

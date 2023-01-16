@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
   <div class="container__Employee">
     <div class="header">
       <h1>Employee ({{ Employees.length }})</h1>
@@ -52,4 +52,112 @@
     id="pagination"
     (pageChange)="Page = $event"
   ></pagination-controls>
+</div> -->
+
+<div class="container__employeeList">
+  <div class="container__employeeList__header">
+    <div class="container__employeeList__header__title">
+      Employee ({{ Employees.length }})
+    </div>
+    <div class="searchBox">
+      <div style="margin-left: 2rem">
+        <button
+          class="container__employeeList__header__addEmployee"
+          routerLink="/main/employees/add-employees"
+        >
+          + Add Employee
+        </button>
+      </div>
+
+      <app-dropdown
+        (callBackFunction)="callBackHandler($event)"
+        dropDownType="Menu"
+        [dropDownItem]="dropDownItem"
+        dropDownLabel="Select Item"
+        [dropDownStyle]="dropDownStyle"
+        [suffixStyle]="suffixStyle"
+        style="display: grid; align-self: center; justify-self: center"
+      >
+        <img
+          toggleContent
+          class="container__employeeList__header__filter"
+          src="../../../../assets/svgIcons/filterIcon.svg"
+          alt=""
+          srcset=""
+          style="
+            align-self: center;
+            grid-column: 8/9;
+            height: 4rem;
+            width: 4rem;
+          "
+        />
+      </app-dropdown>
+    </div>
+  </div>
+  <div class="container__employeeList__list">
+    <div class="container__employeeList__list__box">
+      <div class="container__employeeList__list__box__header">
+        <div class="listTitle listTitle-1">Sr No.</div>
+        <div class="listTitle listTitle-2">Name</div>
+        <div class="listTitle listTitle-3">Phone</div>
+        <div class="listTitle listTitle-4">Completed</div>
+        <div class="listTitle listTitle-5">Assigned</div>
+        <div class="listTitle listTitle-6">Overdue</div>
+        <div class="listTitle listTitle-7"></div>
+      </div>
+      <div
+        class="container__employeeList__list__box__content"
+        *ngIf="!isLoading"
+      >
+        <div *ngIf="Employees.length == 0" class="noData" style="height: 100%">
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="Employees.length != 0">
+          <div
+            class="container__employeeList__list__box__listItem"
+            *ngFor="
+              let info of Employees
+                | paginate
+                  : {
+                      id: 'pagination',
+                      itemsPerPage: 50,
+                      currentPage: Page
+                    };
+              let i = index
+            "
+          >
+            <div class="listItem listItem-1">{{ i + 1 }}</div>
+            <div class="listItem listItem-2">{{ info.fullName }}</div>
+            <div class="listItem listItem-3">{{ info.phone }}</div>
+            <div class="listItem listItem-4">{{ info.completedCount }}</div>
+            <div class="listItem listItem-5">{{ info.assignedCount }}</div>
+            <div class="listItem listItem-6">{{ info.overdueCount }}</div>
+
+            <div class="listItem listItem-7" (click)="goToDetails(info._id)">
+              Details
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__employeeList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+
+  <div class="container__employeeList__pagination">
+    <pagination-controls
+      style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+      id="pagination"
+    ></pagination-controls>
+  </div>
 </div>

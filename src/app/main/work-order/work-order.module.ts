@@ -10,7 +10,7 @@ import { AssignTaskComponent } from './assign-task/assign-task.component';
 import { ResponseConfirmationComponent } from './response-confirmation/response-confirmation.component';
 import { ResponseUploadFileComponent } from './response-upload-file/response-upload-file.component';
 import { ApprovalConfirmationComponent } from './approval-confirmation/approval-confirmation.component';
-
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
     declarations: [
@@ -26,7 +26,8 @@ import { ApprovalConfirmationComponent } from './approval-confirmation/approval-
         FormsModule,
         WorkOrderRoutingModule,
         MainModule,
-        MatDialogModule
+        MatDialogModule,
+        NgxPaginationModule
     ],
 
     providers: [],

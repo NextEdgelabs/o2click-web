@@ -2,6 +2,7 @@ import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 
@@ -12,16 +13,22 @@ import { AppService } from 'src/app/app.service';
 })
 export class SettingProfileComponent implements OnInit {
   userDetails: any;
-  isChangeImageLoading:boolean = false;
+  isChangeImageLoading: boolean = false;
+  isImageRemoveLoading: boolean = false;
   isEditClicked: boolean = false;
   isLoading: boolean = false;
+  isEditProfileLoading: boolean = false;
   employee: any = [];
   selectedFileContent: any = [];
   selectedFileContent1st: any = null;
   selectedFileContentName: any = null;
   selectedFileContentExtension: any = null;
   defaultFileContent: any;
-  constructor(private service: AppService, private route: Router) {
+  constructor(
+    private service: AppService,
+    private toastrService: ToastrService,
+    private route: Router
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -72,27 +79,35 @@ export class SettingProfileComponent implements OnInit {
               if (res['success']) {
                 console.log(res['result']);
                 this.isChangeImageLoading = false;
+                this.showSuccessToaster(
+                  'Profile image changed successfully',
+                  'Success'
+                );
                 this.fetchLoginEmployeeDetails();
               } else {
-                // this.showErrorToaster(res['message'], 'Error');
+                this.isChangeImageLoading = false;
+                this.showWarningToaster(
+                  'Unable to change profile image',
+                  'Warning'
+                );
               }
             });
           }
         })
         .catch((error) => {
           this.isChangeImageLoading = false;
-          // this.cancel('Error');
+          this.showWarningToaster('Unable to change profile image', 'Warning');
           console.log('error', error);
         });
       return;
     } catch (error) {
-      // this.isLoading = false;
-      // this.cancel('Error');
+      this.isChangeImageLoading = false;
+      this.showWarningToaster('Unable to change profile image', 'Warning');
     }
   }
 
   removeProfileImage() {
-    this.isLoading = true;
+    this.isImageRemoveLoading = true;
     try {
       let URL = '';
       let param = {
@@ -106,11 +121,17 @@ export class SettingProfileComponent implements OnInit {
         .postMethodWithToken(param, URL, httpHeaders)
         .then((data: any) => {
           if (data['success']) {
+            this.isImageRemoveLoading = false;
+            this.showSuccessToaster(
+              'Profile image removed successfully',
+              'Success'
+            );
             this.fetchLoginEmployeeDetails();
           }
         });
     } catch (err) {
-      this.isLoading = false;
+      this.isImageRemoveLoading = false;
+      this.showWarningToaster('Unable to removed profile image', 'Warning');
       console.log(err);
     }
   }
@@ -148,14 +169,14 @@ export class SettingProfileComponent implements OnInit {
   }
 
   onSubmit(form: NgForm) {
-    this.isLoading = true;
+    this.isEditProfileLoading = true;
     try {
       let URL = '';
       let param = {
-        id : this.employee['_id'],
+        id: this.employee['_id'],
         name: form.value.fullName,
         address: form.value.address,
-        email: form.value.email
+        email: form.value.email,
       };
       URL = `${API.domain + API.endPoint.updateProfileDetails}`;
       const httpHeaders = new HttpHeaders({
@@ -166,12 +187,30 @@ export class SettingProfileComponent implements OnInit {
         .then((data: any) => {
           if (data['success']) {
             this.isEditClicked = false;
+            this.isEditProfileLoading = false;
+            this.showSuccessToaster(
+              'Profile details edited successfully',
+              'Success'
+            );
             this.fetchLoginEmployeeDetails();
           }
         });
     } catch (err) {
-      this.isLoading = false;
+      this.isEditProfileLoading = false;
+      this.showWarningToaster('Unable to edit profile details', 'Warning');
       console.log(err);
     }
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
 }

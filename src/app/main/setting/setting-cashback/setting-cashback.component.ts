@@ -1,6 +1,7 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 
@@ -13,12 +14,16 @@ export class SettingCashbackComponent implements OnInit {
   isEditClicked: Boolean = false;
   info: any = [];
   isLoading: Boolean = false;
+  isEditCashBackLoading: Boolean = false;
   id: any;
   value: any;
   checked: any;
   CashbackPerOrder: any;
   userDetails: any;
-  constructor(private service: AppService) {
+  constructor(
+    private service: AppService,
+    private toastrService: ToastrService
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -59,7 +64,9 @@ export class SettingCashbackComponent implements OnInit {
     this.value = event.target.id;
     console.log(event.target.id);
   }
+
   onApply(form: NgForm) {
+    this.isEditCashBackLoading = true
     var isPercent, cashBack;
     console.log(form.value);
     if (this.value == null) {
@@ -87,8 +94,10 @@ export class SettingCashbackComponent implements OnInit {
         id: this.id,
         cashBack: cashBack,
         orderCount: form.value.orderCount,
+        withinMonths: parseInt(form.value.withinMonths),
         isPercent: isPercent,
       };
+
       URL = `${API.domain + API.endPoint.updateCashbackInfo}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
@@ -99,12 +108,36 @@ export class SettingCashbackComponent implements OnInit {
           if (data['success']) {
             this.fetchCashBackDetails();
             this.isEditClicked = false;
+            this.isEditCashBackLoading = false;
+            this.showSuccessToaster(
+              'Casback details edited successfully',
+              'Success'
+            );
             console.log(data);
+          } else {
+            this.isEditCashBackLoading = false;
+            this.showWarningToaster(
+              'Unable to edit Casback details',
+              'Warning'
+            );
           }
         });
     } catch (err) {
-      this.isLoading = false;
+      this.isEditCashBackLoading = false;
+      this.showWarningToaster('Unable to edit Casback details', 'Warning');
       console.log(err);
     }
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
 }

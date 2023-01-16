@@ -1,14 +1,14 @@
 <div *ngIf="isLoading" class="box">
   <mat-progress-spinner
-        mode="indeterminate"
-        diameter="40"
-        style="margin: 0 auto"
-        class="spinner"
-      ></mat-progress-spinner>
+    mode="indeterminate"
+    diameter="40"
+    style="margin: 0 auto"
+    class="spinner"
+  ></mat-progress-spinner>
 </div>
 <div *ngIf="!isLoading" class="box">
   <form class="box__form" #f="ngForm" (ngSubmit)="onSubmit(f)">
-    <h2 style="margin-bottom: 3rem">Configuration</h2>
+    <h2 style="margin-bottom: 1.5rem">Configuration</h2>
     <div class="mb-3 box__form-1">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
         >Razorpay Key ID</label
@@ -18,7 +18,7 @@
         class="form-control"
         style="padding: 0.8rem"
       >
-        {{ razorpay['value'] }}
+        {{ razorpay["value"] }}
       </div>
       <input
         *ngIf="isUpdateClicked"
@@ -60,8 +60,8 @@
 
     <div class="mb-3 box__form-3">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
-        >Employee Cut </label
-      >
+        >Employee Cut
+      </label>
       <br />
       <div
         *ngIf="!isUpdateClicked"
@@ -71,9 +71,8 @@
         required
         style="padding: 0.8rem"
       >
-        
         <span *ngIf="!checked && !isUpdateClicked">(₹)</span>
-        {{ employeeCutInfo['value'].cut }}
+        {{ employeeCutInfo["value"].cut }}
         <span *ngIf="checked && !isUpdateClicked">(%)</span>
       </div>
 
@@ -151,7 +150,13 @@
       </div>
     </div>
 
-    <div class="align">
+    <div
+      class="align"
+      [ngStyle]="{
+        'grid-row': isUpdateClicked ? '4' : '',
+        'grid-column': isUpdateClicked ? '7/-1' : ''
+      }"
+    >
       <button
         *ngIf="!isUpdateClicked"
         type="button"
@@ -160,9 +165,25 @@
       >
         Edit
       </button>
-      <button *ngIf="isUpdateClicked" type="submit" class="box__form--btn-1">
+      <button
+        *ngIf="isUpdateClicked && !isEditConfigLoading"
+        type="submit"
+        class="box__form--btn-1"
+      >
         save
       </button>
+      <div
+        class="box__form--btn-1"
+        style="display: flex; align-items: center"
+        *ngIf="isEditConfigLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="20"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
       <button
         *ngIf="isUpdateClicked"
         type="button"

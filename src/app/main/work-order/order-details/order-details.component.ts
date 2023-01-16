@@ -61,9 +61,9 @@ export class OrderDetailsComponent implements OnInit {
     private _Activatedroute: ActivatedRoute
   ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
-    this.route.routeReuseStrategy.shouldReuseRoute = function() {
+    this.route.routeReuseStrategy.shouldReuseRoute = function () {
       return false;
-  };
+    };
   }
 
   ngOnInit(): void {
@@ -126,13 +126,12 @@ export class OrderDetailsComponent implements OnInit {
 
   assignTask() {
     const dialogConfigAssgin = new MatDialogConfig();
-    dialogConfigAssgin.data = { source: this.workOrderId };
+    dialogConfigAssgin.data = { id: this.workOrderId };
     console.log(dialogConfigAssgin.data);
     dialogConfigAssgin.panelClass = 'custom-dialog-container';
-    dialogConfigAssgin.width = '75vw';
-    dialogConfigAssgin.maxWidth = '60vw';
+    dialogConfigAssgin.width = '60vw';
+    dialogConfigAssgin.height = '68vh'
     // dialogConfigAssgin.height = '35rem';
-    dialogConfigAssgin.maxHeight = '40rem';
     let dialogRef = this.matDialog.open(
       AssignTaskComponent,
       dialogConfigAssgin
@@ -156,12 +155,16 @@ export class OrderDetailsComponent implements OnInit {
     );
   }
 
-  reassignEmployee() {
+  goToDetails(id: any) {
+    this.route.navigate(['main/employees/employees-details', { id: id }]);
+  }
+
+  reassignEmployee(id: any) {
     const dialogConfigAssgin = new MatDialogConfig();
-    dialogConfigAssgin.data = { employeeId: this.workDetails.employee['_id'] };
-    dialogConfigAssgin.width = '75vw';
-    dialogConfigAssgin.maxWidth = '60vw';
-    dialogConfigAssgin.maxHeight = '20rem';
+    dialogConfigAssgin.data = { id: id };
+    dialogConfigAssgin.width = '60vw';
+    dialogConfigAssgin.height = '68vh'
+    // dialogConfigAssgin.maxHeight = '20rem';
     dialogConfigAssgin.panelClass = 'custom-dialog-container';
     let dialogRefedit = this.matDialog.open(
       AssignTaskComponent,
@@ -176,6 +179,8 @@ export class OrderDetailsComponent implements OnInit {
       async (res: null) => {
         if (res == null) {
           return;
+        } else {
+          this.getDetails();
         }
       }
     );

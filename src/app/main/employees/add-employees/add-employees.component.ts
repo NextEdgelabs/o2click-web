@@ -15,6 +15,7 @@ import { HttpHeaders } from '@angular/common/http';
 export class AddEmployeesComponent implements OnInit {
   isManager: Boolean = false;
   services: any = [];
+  isAddEmployeeLoading: boolean = false;
 
   lngDropdownSettings: IDropdownSettings = {
     singleSelection: false,
@@ -22,7 +23,7 @@ export class AddEmployeesComponent implements OnInit {
     textField: 'name',
     selectAllText: 'Select All',
     unSelectAllText: 'UnSelect All',
-    itemsShowLimit: 5,
+    itemsShowLimit: 3,
     allowSearchFilter: true,
   };
 
@@ -93,26 +94,11 @@ export class AddEmployeesComponent implements OnInit {
   }
 
   onSubmit(form: NgForm) {
-    // try {
-    //   let URL = '';
-    //   var rights: any = [];
-
-    //   this.selectedRights.forEach((acl: any) => {
-    //     rights.push(acl.name);
-    //   });
-    //   let param = { ...form.value, accessControlList: JSON.stringify(rights) };
-    //   console.log(param);
-    //   URL = `${API.domain + API.endPoint.addEmployee}`;
-
-    //   this.service.postMethod(param, URL).then((data: any) => {
-    //     // console.log(data)
-    //     form.reset();
-    //     this.route.navigate(['/main/employees']);
-    //   });
-    // } catch (err) {
-    //   console.log(err);
-    // }
-
+    this.isAddEmployeeLoading = true;
+    if (form.form.invalid) {
+      this.isAddEmployeeLoading = false;
+      return;
+    }
     var rights: any = [];
 
     this.selectedRights.forEach((acl: any) => {
@@ -154,23 +140,28 @@ export class AddEmployeesComponent implements OnInit {
             data.then((res) => {
               if (res['success']) {
                 form.reset();
+                this.isAddEmployeeLoading = false;
+                this.showSuccessToaster(
+                  'Employee added successfully',
+                  'Success'
+                );
                 this.route.navigate(['/main/employees']);
-              }
-              else{
-                this.showErrorToaster(res['message'], 'Error');
+              } else {
+                this.isAddEmployeeLoading = false;
+                this.showWarningToaster('Unable to add employee', 'Warning');
               }
             });
           }
         })
         .catch((error) => {
-          // this.isLoading = false;
-          // this.cancel('Error');
+          this.isAddEmployeeLoading = false;
+          this.showWarningToaster('Unable to add employee', 'Warning');
           console.log('error', error);
         });
       return;
     } catch (error) {
-      // this.isLoading = false;
-      // this.cancel('Error');
+      this.isAddEmployeeLoading = false;
+      this.showWarningToaster('Unable to add employee', 'Warning');
     }
   }
 
@@ -181,16 +172,16 @@ export class AddEmployeesComponent implements OnInit {
       this.isManager = false;
     }
   }
-  showErrorToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.error(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.success(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
 }

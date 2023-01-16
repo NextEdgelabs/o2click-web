@@ -35,8 +35,8 @@ export class TransactionListComponent implements OnInit {
   opneFilterModel() {
     const dialogConfigAssgin = new MatDialogConfig();
     dialogConfigAssgin.data = { filterObject: this.filterObject };
-    dialogConfigAssgin.width = '50vw';
-    dialogConfigAssgin.height = '65vh';
+    dialogConfigAssgin.width = '60vw';
+    dialogConfigAssgin.height = '70vh';
     dialogConfigAssgin.panelClass = 'custom-filter-container';
     let dialogRefedit = this.matDialog.open(
       TransactionFilterComponent,

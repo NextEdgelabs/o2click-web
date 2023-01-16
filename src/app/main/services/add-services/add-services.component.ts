@@ -14,10 +14,15 @@ export class AddServicesComponent implements OnInit {
   selectedFileContent: any = [];
   selectedFileContent1st: any = null;
   selectedFileContentName: any = null;
+  isAddServiceLoading: boolean = false;
   selectedFileContentExtension: any = null;
-  userDetails:any;
+  userDetails: any;
   defaultFileContent: any;
-  constructor(private service: AppService, private route: Router,private toastrService: ToastrService) {
+  constructor(
+    private service: AppService,
+    private route: Router,
+    private toastrService: ToastrService
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -39,18 +44,11 @@ export class AddServicesComponent implements OnInit {
     reader.readAsDataURL(this.selectedFileContent1st);
   }
   onSubmit(form: NgForm) {
-    // try {
-    //   let param = form.value
-    //   const URL = `${API.domain + API.endPoint.addService}`;
-    //   this.service.postMethod(param, URL).then((data: any) => {
-    //     form.reset();
-    //     this.route.navigate(['/main/services'])
-    //   });
-
-    // } catch (err) {
-    //   console.log(err)
-    // }
-
+    this.isAddServiceLoading = true;
+    if (form.form.invalid) {
+      this.isAddServiceLoading = false;
+      return;
+    }
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
@@ -77,34 +75,43 @@ export class AddServicesComponent implements OnInit {
             data.then((res) => {
               if (res['success']) {
                 this.route.navigate(['main/services']);
-              }else{
-                this.showErrorToaster(res['message'], 'Error');
+                this.showSuccessToaster(res['message'], 'Success');
+                this.isAddServiceLoading = false;
+              } else {
+                this.isAddServiceLoading = false;
+                this.showWarningToaster(res['message'], 'Warning');
               }
             });
           }
         })
         .catch((error) => {
-          // this.isLoading = false;
-          // this.cancel('Error');
+          this.isAddServiceLoading = false;
+          this.showWarningToaster('Unable to add service', 'Warning');
           console.log('error', error);
         });
       return;
     } catch (error) {
-      // this.isLoading = false;
-      // this.cancel('Error');
+      this.isAddServiceLoading = false;
+      this.showWarningToaster('Unable to add service', 'Warning');
     }
   }
 
   showErrorToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.error(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+    this.toastrService.error(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.success(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
 }

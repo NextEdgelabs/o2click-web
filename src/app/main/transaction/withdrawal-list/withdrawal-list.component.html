@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
   <div class="container__Transaction">
     <div class="list">
       <div class="header">
@@ -25,5 +25,80 @@
         </div>
       </div>
     </div>
+  </div>
+</div> -->
+
+<div class="container__withdrawalList">
+  <div class="container__withdrawalList__header">
+    <div class="container__withdrawalList__header__title">
+      Withdrawal Request
+    </div>
+  </div>
+  <div class="container__withdrawalList__list">
+    <div class="container__withdrawalList__list__box">
+      <div class="container__withdrawalList__list__box__header">
+        <div class="listTitle listTitle-1">Sr. No.</div>
+        <div class="listTitle listTitle-2">Name</div>
+        <div class="listTitle listTitle-3">Date</div>
+        <div class="listTitle listTitle-4">Amount</div>
+        <div class="listTitle listTitle-5"></div>
+      </div>
+      <div
+        class="container__withdrawalList__list__box__content"
+        *ngIf="!isLoading"
+      >
+        <div
+          *ngIf="transactionDetails.length == 0"
+          class="noData"
+          style="height: 100%"
+        >
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="transactionDetails.length != 0">
+          <div
+            class="container__withdrawalList__list__box__listItem"
+            *ngFor="
+              let info of transactionDetails
+                | paginate
+                  : {
+                      id: 'pagination',
+                      itemsPerPage: 50,
+                      currentPage: Page
+                    };
+              let i = index
+            "
+          >
+            <div class="listItem listItem-1">{{ i + 1 }}</div>
+            <div class="listItem listItem-2">
+              {{ info["employee"]["fullName"] }}
+            </div>
+            <div class="listItem listItem-3">{{ info.createdAt | date }}</div>
+            <div class="listItem listItem-4">
+              {{ info.amount }}
+            </div>
+            <div class="listItem listItem-5" (click)="goSend(info._id)">Send</div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__withdrawalList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+
+  <div class="container__withdrawalList__pagination">
+    <pagination-controls
+      style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+      id="pagination"
+    ></pagination-controls>
   </div>
 </div>

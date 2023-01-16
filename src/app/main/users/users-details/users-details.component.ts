@@ -1,6 +1,6 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
 import { API } from '../../../api';
 
@@ -12,36 +12,59 @@ import { API } from '../../../api';
 export class UsersDetailsComponent implements OnInit {
   isLoading: boolean = true;
   userDetails: any;
-  userServiceDetails: any;
+  userServiceDetails: any= [];
   PendingService: any = [];
-  userDetail:any
+  userId: any;
+  userDetail: any;
   newArr: any;
-  constructor(private service: AppService, private route: Router) {
+  constructor(
+    private service: AppService,
+    private ActivedRoute: ActivatedRoute,
+    private route: Router
+  ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
-    this.userDetails = this.service.getUserData();
-    console.log(this.userDetails)
-    console.log(this.userDetails);
-    if (this.userDetails == null) {
-      this.route.navigate(['main/users']);
-    }
+    this.userId = this.ActivedRoute.snapshot.paramMap.get('id');
+    this.getDetails();
     this.getData();
-    console.log(this.userDetails);
   }
+  getDetails() {
+    this.isLoading = true;
+    try {
+      let URL = '';
+      URL = `${
+        API.domain + API.endPoint.fetchUserWithId + `/${this.userId}`
+      }`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
+        if (data['success']) {
+          this.userDetails = data.result;
+          this.isLoading = false;
+        }
+        
+      });
+    } catch (err) {
+      this.isLoading = false;
+      console.log(err);
+    }
+  }
+
   getData() {
     this.isLoading = true;
     try {
       let URL = '';
       let param = {
-        id: this.userDetails._id,
+        id: this.userId,
       };
       URL = `${API.domain + API.endPoint.fetchUserEnrollService}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
-      
+
       this.service
         .postMethodWithToken(param, URL, httpHeaders)
         .then((data: any) => {

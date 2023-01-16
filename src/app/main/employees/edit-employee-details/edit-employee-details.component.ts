@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import { ToastrService } from 'ngx-toastr';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 
@@ -13,6 +14,7 @@ import { AppService } from 'src/app/app.service';
 })
 export class EditEmployeeDetailsComponent implements OnInit {
   isManager: Boolean = false;
+  isEditEmployeeLoading:boolean = false;
   services: any = [];
   employeeId: any;
   employeeDetails: any = [];
@@ -28,7 +30,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
     textField: 'name',
     selectAllText: 'Select All',
     unSelectAllText: 'UnSelect All',
-    itemsShowLimit: 5,
+    itemsShowLimit: 2,
     allowSearchFilter: true,
   };
 
@@ -50,6 +52,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
   constructor(
     private service: AppService,
     private _Activatedroute: ActivatedRoute,
+    private toastrService: ToastrService,
     private route: Router
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
@@ -165,25 +168,11 @@ export class EditEmployeeDetailsComponent implements OnInit {
 
   // }
   onSubmit(form: NgForm) {
-    // try {
-    //   let URL = '';
-    //   var rights: any = [];
-
-    //   this.selectedRights.forEach((acl: any) => {
-    //     rights.push(acl.name);
-    //   });
-    //   let param = { ...form.value, accessControlList: JSON.stringify(rights) };
-    //   console.log(param);
-    //   URL = `${API.domain + API.endPoint.addEmployee}`;
-
-    //   this.service.postMethod(param, URL).then((data: any) => {
-    //     // console.log(data)
-    //     form.reset();
-    //     this.route.navigate(['/main/employees']);
-    //   });
-    // } catch (err) {
-    //   console.log(err);
-    // }
+    this.isEditEmployeeLoading = true
+    if (form.form.invalid) {
+      this.isEditEmployeeLoading = false;
+      return;
+    }
 
     var rights: any = [];
 
@@ -227,20 +216,38 @@ export class EditEmployeeDetailsComponent implements OnInit {
             data.then((res) => {
               if (res['success']) {
                 form.reset();
+                this.isEditEmployeeLoading = false;
+                this.showSuccessToaster(
+                  'Employee edited successfully',
+                  'Success'
+                );
                 this.route.navigate(['/main/employees']);
               }
             });
           }
         })
         .catch((error) => {
-          // this.isLoading = false;
-          // this.cancel('Error');
+          this.isEditEmployeeLoading = false;
+          this.showWarningToaster('Unable to edit employee', 'Warning');
           console.log('error', error);
         });
       return;
     } catch (error) {
-      // this.isLoading = false;
+      this.isEditEmployeeLoading = false;
+      this.showWarningToaster('Unable to edit employee', 'Warning');
       // this.cancel('Error');
     }
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
 }

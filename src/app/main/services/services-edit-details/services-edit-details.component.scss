@@ -61,6 +61,8 @@
       .align {
         text-align: center;
         /* grid-row: 11; */
+        display: flex;
+        justify-content: center;
         grid-column: 1/-1;
       }
   

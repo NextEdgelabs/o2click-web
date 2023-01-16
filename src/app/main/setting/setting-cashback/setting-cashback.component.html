@@ -39,8 +39,18 @@
         type="text"
         class="form-control"
         required
-      ></div>
-      <input *ngIf="isEditClicked" type="email" class="form-control" required />
+      >
+        {{ info.withinMonths }}
+      </div>
+      <input
+        *ngIf="isEditClicked"
+        ngModel
+        name="withinMonths"
+        type="text"
+        [(ngModel)]="info.withinMonths"
+        class="form-control"
+        required
+      />
     </div>
     <div class="mb-3 box__form-3">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
@@ -55,7 +65,6 @@
         required
         style="padding: 0.8rem"
       >
-        
         <span *ngIf="!checked && !isEditClicked">(₹)</span>
         {{ CashbackPerOrder }}
         <span *ngIf="checked && !isEditClicked">(%)</span>
@@ -148,13 +157,25 @@
         Edit
       </button>
       <button
-        *ngIf="isEditClicked"
+        *ngIf="isEditClicked && !isEditCashBackLoading"
         type="submit"
         class="box__form--btn-1"
         (click)="onApply(f)"
       >
         apply
       </button>
+      <div
+        class="box__form--btn-1"
+        style="display: flex; align-items: center"
+        *ngIf="isEditCashBackLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="20"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
       <button
         *ngIf="isEditClicked"
         type="submit"

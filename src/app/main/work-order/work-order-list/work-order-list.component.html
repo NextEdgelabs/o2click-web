@@ -1,67 +1,70 @@
 <div class="container">
-    <div class="container__top">
-        <div class="container__top__content">
-            <h1 class="container__top__content--heading">Site Statistics</h1>
-            <div class="container__top__content__box box-1">
-                <div class="heading">
-                    <h4>Assigned</h4>
-                </div>
-
-                <div class="bar">
-                    <img src="../../../assets/img/bar.png" alt="" srcset="">
-                    <div class="bar__typo">
-                        <p class="typo-1">{{stats['assigned']}}</p>
-                        <p class="typo-2">Todays</p>
-                    </div>
-                </div>
-            </div>
-            <div class="container__top__content__box box-2">
-                <div class="heading">
-                    <h4>Inprogress</h4>
-                </div>
-                <div class="bar">
-                    <img src="../../../assets/img/bar.png" alt="" srcset="">
-                    <div class="bar__typo">
-                        <p class="typo-1">{{stats['inprogress']}}</p>
-                        <p class="typo-2">Todays</p>
-                    </div>
-                </div>
-            </div>
-            <div class="container__top__content__box box-3">
-                <div class="heading">
-                    <h4>Overdue</h4>
-                </div>
-
-                <div class="bar">
-                    <img src="../../../assets/img/bar.png" alt="" srcset="">
-                    <div class="bar__typo">
-                        <p class="typo-1">{{stats['overdue']}}</p>
-                        <p class="typo-2">Todays</p>
-                    </div>
-                </div>
-            </div>
-            <div class="container__top__content__box box-4">
-                <div class="heading">
-                    <h4>Completed</h4>
-                </div>
-
-                <div class="bar">
-                    <img src="../../../assets/img/bar.png" alt="" srcset="">
-                    <div class="bar__typo">
-                        <p class="typo-1">{{stats['completed']}}</p>
-                        <p class="typo-2">Todays</p>
-                    </div>
-                </div>
-            </div>
+  <div class="container__top">
+    <div class="container__top__content">
+      <h1 class="container__top__content--heading">Site Statistics</h1>
+      <div class="container__top__content__box box-1">
+        <div class="heading">
+          <h4>Assigned</h4>
         </div>
+
+        <div class="bar">
+          <img src="../../../assets/img/bar.png" alt="" srcset="" />
+          <div class="bar__typo">
+            <p class="typo-1">{{ stats["assigned"] }}</p>
+            <p class="typo-2">Todays</p>
+          </div>
+        </div>
+      </div>
+      <div class="container__top__content__box box-2">
+        <div class="heading">
+          <h4>Inprogress</h4>
+        </div>
+        <div class="bar">
+          <img src="../../../assets/img/bar.png" alt="" srcset="" />
+          <div class="bar__typo">
+            <p class="typo-1">{{ stats["inprogress"] }}</p>
+            <p class="typo-2">Todays</p>
+          </div>
+        </div>
+      </div>
+      <div class="container__top__content__box box-3">
+        <div class="heading">
+          <h4>Overdue</h4>
+        </div>
+
+        <div class="bar">
+          <img src="../../../assets/img/bar.png" alt="" srcset="" />
+          <div class="bar__typo">
+            <p class="typo-1">{{ stats["overdue"] }}</p>
+            <p class="typo-2">Todays</p>
+          </div>
+        </div>
+      </div>
+      <div class="container__top__content__box box-4">
+        <div class="heading">
+          <h4>Completed</h4>
+        </div>
+
+        <div class="bar">
+          <img src="../../../assets/img/bar.png" alt="" srcset="" />
+          <div class="bar__typo">
+            <p class="typo-1">{{ stats["completed"] }}</p>
+            <p class="typo-2">Todays</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="container__bottom">
-        <mat-tab-group mat-align-tabs="start" animationDuration="0ms" (selectedTabChange)="Onchange($event)">
-
-
-            <!-- new workorders list -->
-            <mat-tab class="tab" label="New" >
-                <div class="list">
+  </div>
+  <div class="container__bottom">
+    <mat-tab-group
+      style="height: 85vh"
+      mat-align-tabs="start"
+      animationDuration="0ms"
+      (selectedTabChange)="Onchange($event)"
+    >
+      <!-- new workorders list -->
+      <mat-tab class="tab" label="New">
+        <!-- <div class="list">
                     <div class="list__heading">
                         <div class="list__heading-1 align">Sr No.</div>
                         <div class="list__heading-2 align">Name</div>
@@ -85,155 +88,619 @@
                        <mat-spinner class="spinner"></mat-spinner>
                     </div>
 
+                </div> -->
+        <div class="container__workOrderList">
+          <div class="container__workOrderList__list">
+            <div class="container__workOrderList__list__box">
+              <div class="container__workOrderList__list__box__header">
+                <div class="listTitle listTitle-1">Sr No.</div>
+                <div class="listTitle listTitle-2">Name</div>
+                <div class="listTitle listTitle-3">Phone</div>
+                <div class="listTitle listTitle-4">Request</div>
+                <div class="listTitle listTitle-5"></div>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                *ngIf="!isLoading"
+              >
+                <div
+                  *ngIf="workOrders.length == 0"
+                  class="noData"
+                  style="height: 100%"
+                >
+                  No Data Available To Show !
                 </div>
-            </mat-tab>
+                <ng-container *ngIf="workOrders.length != 0">
+                  <div
+                    class="container__workOrderList__list__box__listItem"
+                    *ngFor="
+                      let info of workOrders
+                        | paginate
+                          : {
+                              id: 'pagination',
+                              itemsPerPage: 50,
+                              currentPage: Page
+                            };
+                      let i = index
+                    "
+                  >
+                    <div class="listItem listItem-1">
+                      {{ i + 1 }}
+                    </div>
+                    <div class="listItem listItem-2">
+                      {{ info.customer.fullName }}
+                    </div>
+                    <div class="listItem listItem-3">
+                      {{ info.customer.phone }}
+                    </div>
+                    <div class="listItem listItem-4">{{ info.query }}</div>
+                    <div
+                      class="listItem listItem-5"
+                      (click)="goToDetails(info)"
+                    >
+                      Details
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                style="display: flex; align-items: center"
+                *ngIf="isLoading"
+              >
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="30"
+                  style="margin: 0 auto"
+                >
+                </mat-progress-spinner>
+              </div>
+            </div>
+          </div>
 
+          <div class="container__workOrderList__pagination">
+            <pagination-controls
+              style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+              id="pagination"
+            ></pagination-controls>
+          </div>
+        </div>
+      </mat-tab>
 
-            <!-- Assinged workorders list -->
-            <mat-tab label="Assigned">
-                <div class="list">
-                    <div class="list__heading">
-                        <div class="list__heading-1 align">Sr No.</div>
-                        <div class="list__heading-2 align">Name</div>
-                        <div class="list__heading-3 align">Number</div>
-                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
-                        <div class="list__heading-5"></div>
-                    </div>
-                    <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div [ngStyle]="{'display':data? '' : 'none'}" class="list__item" *ngFor="let customer of workOrders; let i=index">
-                            <div class="align">{{i+1}}</div>
-                            <div class="align"> {{customer.customer.fullName}} </div>
-                            <div class="align"> {{customer.customer.phone}} </div>
-                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
-                        </div>
-                        <div [ngStyle]="{'display':data? 'none' : ''}" class="noData" >
-                            No data to display !
-                        </div>
-                    </div>
-                    <div *ngIf="isLoading" style="grid-template-rows: unset;" class="listItem">
-                       <mat-spinner class="spinner"></mat-spinner>
-                    </div>
+      <!-- Assinged workorders list -->
+      <mat-tab label="Assigned">
+        <!-- <div class="list">
+          <div class="list__heading">
+            <div class="list__heading-1 align">Sr No.</div>
+            <div class="list__heading-2 align">Name</div>
+            <div class="list__heading-3 align">Number</div>
+            <div
+              class="list__heading-4 align"
+              style="justify-self: start; padding: 0 2rem"
+            >
+              Request
+            </div>
+            <div class="list__heading-5"></div>
+          </div>
+          <div
+            *ngIf="!isLoading"
+            class="listItem"
+            [ngStyle]="{ height: size.length <= 4 ? 'unset' : '44vh' }"
+          >
+            <div
+              [ngStyle]="{ display: data ? '' : 'none' }"
+              class="list__item"
+              *ngFor="let customer of workOrders; let i = index"
+            >
+              <div class="align">{{ i + 1 }}</div>
+              <div class="align">{{ customer.customer.fullName }}</div>
+              <div class="align">{{ customer.customer.phone }}</div>
+              <div class="align list__item-4" style="justify-self: start">
+                {{ customer.query }}
+              </div>
+              <button class="align btn" (click)="goToDetails(customer)">
+                Details
+              </button>
+            </div>
+            <div [ngStyle]="{ display: data ? 'none' : '' }" class="noData">
+              No data to display !
+            </div>
+          </div>
+          <div
+            *ngIf="isLoading"
+            style="grid-template-rows: unset"
+            class="listItem"
+          >
+            <mat-spinner class="spinner"></mat-spinner>
+          </div>
+        </div> -->
+        <div class="container__workOrderList">
+          <div class="container__workOrderList__list">
+            <div class="container__workOrderList__list__box">
+              <div class="container__workOrderList__list__box__header">
+                <div class="listTitle listTitle-1">Sr No.</div>
+                <div class="listTitle listTitle-2">Name</div>
+                <div class="listTitle listTitle-3">Phone</div>
+                <div class="listTitle listTitle-4">Request</div>
+                <div class="listTitle listTitle-5"></div>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                *ngIf="!isLoading"
+              >
+                <div
+                  *ngIf="workOrders.length == 0"
+                  class="noData"
+                  style="height: 100%"
+                >
+                  No Data Available To Show !
                 </div>
-            </mat-tab>
+                <ng-container *ngIf="workOrders.length != 0">
+                  <div
+                    class="container__workOrderList__list__box__listItem"
+                    *ngFor="
+                      let info of workOrders
+                        | paginate
+                          : {
+                              id: 'pagination',
+                              itemsPerPage: 50,
+                              currentPage: Page
+                            };
+                      let i = index
+                    "
+                  >
+                    <div class="listItem listItem-1">
+                      {{ i + 1 }}
+                    </div>
+                    <div class="listItem listItem-2">
+                      {{ info.customer.fullName }}
+                    </div>
+                    <div class="listItem listItem-3">
+                      {{ info.customer.phone }}
+                    </div>
+                    <div class="listItem listItem-4">{{ info.query }}</div>
+                    <div
+                      class="listItem listItem-5"
+                      (click)="goToDetails(info)"
+                    >
+                      Details
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                style="display: flex; align-items: center"
+                *ngIf="isLoading"
+              >
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="30"
+                  style="margin: 0 auto"
+                >
+                </mat-progress-spinner>
+              </div>
+            </div>
+          </div>
 
+          <div class="container__workOrderList__pagination">
+            <pagination-controls
+              style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+              id="pagination"
+            ></pagination-controls>
+          </div>
+        </div>
+      </mat-tab>
 
-            <!-- Inprogress workorders list -->
-            <mat-tab label="Inprogress">
-                <div class="list">
-                    <div class="list__heading">
-                        <div class="list__heading-1 align">Sr No.</div>
-                        <div class="list__heading-2 align">Name</div>
-                        <div class="list__heading-3 align">Number</div>
-                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
-                        <div class="list__heading-5"></div>
-                    </div>
-                    <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div [ngStyle]="{'display':data? '' : 'none'}" class="list__item" *ngFor="let customer of workOrders; let i=index">
-                            <div class="align">{{i+1}}</div>
-                            <div class="align"> {{customer.customer.fullName}} </div>
-                            <div class="align"> {{customer.customer.phone}} </div>
-                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
-                        </div>
-                        <div [ngStyle]="{'display':data? 'none' : ''}" class="noData" >
-                            No data to display !
-                        </div>
-                    </div>
-                    <div *ngIf="isLoading" style="grid-template-rows: unset;" class="listItem">
-                       <mat-spinner class="spinner"></mat-spinner>
-                    </div>
+      <!-- Inprogress workorders list -->
+      <mat-tab label="Inprogress">
+        <!-- <div class="list">
+          <div class="list__heading">
+            <div class="list__heading-1 align">Sr No.</div>
+            <div class="list__heading-2 align">Name</div>
+            <div class="list__heading-3 align">Number</div>
+            <div
+              class="list__heading-4 align"
+              style="justify-self: start; padding: 0 2rem"
+            >
+              Request
+            </div>
+            <div class="list__heading-5"></div>
+          </div>
+          <div
+            *ngIf="!isLoading"
+            class="listItem"
+            [ngStyle]="{ height: size.length <= 4 ? 'unset' : '44vh' }"
+          >
+            <div
+              [ngStyle]="{ display: data ? '' : 'none' }"
+              class="list__item"
+              *ngFor="let customer of workOrders; let i = index"
+            >
+              <div class="align">{{ i + 1 }}</div>
+              <div class="align">{{ customer.customer.fullName }}</div>
+              <div class="align">{{ customer.customer.phone }}</div>
+              <div class="align list__item-4" style="justify-self: start">
+                {{ customer.query }}
+              </div>
+              <button class="align btn" (click)="goToDetails(customer)">
+                Details
+              </button>
+            </div>
+            <div [ngStyle]="{ display: data ? 'none' : '' }" class="noData">
+              No data to display !
+            </div>
+          </div>
+          <div
+            *ngIf="isLoading"
+            style="grid-template-rows: unset"
+            class="listItem"
+          >
+            <mat-spinner class="spinner"></mat-spinner>
+          </div>
+        </div> -->
+        <div class="container__workOrderList">
+          <div class="container__workOrderList__list">
+            <div class="container__workOrderList__list__box">
+              <div class="container__workOrderList__list__box__header">
+                <div class="listTitle listTitle-1">Sr No.</div>
+                <div class="listTitle listTitle-2">Name</div>
+                <div class="listTitle listTitle-3">Phone</div>
+                <div class="listTitle listTitle-4">Request</div>
+                <div class="listTitle listTitle-5"></div>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                *ngIf="!isLoading"
+              >
+                <div
+                  *ngIf="workOrders.length == 0"
+                  class="noData"
+                  style="height: 100%"
+                >
+                  No Data Available To Show !
                 </div>
-            </mat-tab>
+                <ng-container *ngIf="workOrders.length != 0">
+                  <div
+                    class="container__workOrderList__list__box__listItem"
+                    *ngFor="
+                      let info of workOrders
+                        | paginate
+                          : {
+                              id: 'pagination',
+                              itemsPerPage: 50,
+                              currentPage: Page
+                            };
+                      let i = index
+                    "
+                  >
+                    <div class="listItem listItem-1">
+                      {{ i + 1 }}
+                    </div>
+                    <div class="listItem listItem-2">
+                      {{ info.customer.fullName }}
+                    </div>
+                    <div class="listItem listItem-3">
+                      {{ info.customer.phone }}
+                    </div>
+                    <div class="listItem listItem-4">{{ info.query }}</div>
+                    <div
+                      class="listItem listItem-5"
+                      (click)="goToDetails(info)"
+                    >
+                      Details
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                style="display: flex; align-items: center"
+                *ngIf="isLoading"
+              >
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="30"
+                  style="margin: 0 auto"
+                >
+                </mat-progress-spinner>
+              </div>
+            </div>
+          </div>
 
+          <div class="container__workOrderList__pagination">
+            <pagination-controls
+              style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+              id="pagination"
+            ></pagination-controls>
+          </div>
+        </div>
+      </mat-tab>
 
-            <!-- stuck workorder list -->
-            <mat-tab label="Stuck">
-                <div class="list">
-                    <div class="list__heading">
-                        <div class="list__heading-1 align">Sr No.</div>
-                        <div class="list__heading-2 align">Name</div>
-                        <div class="list__heading-3 align">Number</div>
-                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
-                        <div class="list__heading-5"></div>
-                    </div>
-                    <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div [ngStyle]="{'display':data? '' : 'none'}" class="list__item" *ngFor="let customer of workOrders; let i=index">
-                            <div class="align">{{i+1}}</div>
-                            <div class="align"> {{customer.customer.fullName}} </div>
-                            <div class="align"> {{customer.customer.phone}} </div>
-                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
-                        </div>
-                        <div [ngStyle]="{'display':data? 'none' : ''}" class="noData" >
-                            No data to display !
-                        </div>
-                    </div>
-                    <div *ngIf="isLoading" style="grid-template-rows: unset;" class="listItem">
-                       <mat-spinner class="spinner"></mat-spinner>
-                    </div>
+      <!-- stuck workorder list -->
+      <mat-tab label="Stuck">
+        <!-- <div class="list">
+          <div class="list__heading">
+            <div class="list__heading-1 align">Sr No.</div>
+            <div class="list__heading-2 align">Name</div>
+            <div class="list__heading-3 align">Number</div>
+            <div
+              class="list__heading-4 align"
+              style="justify-self: start; padding: 0 2rem"
+            >
+              Request
+            </div>
+            <div class="list__heading-5"></div>
+          </div>
+          <div
+            *ngIf="!isLoading"
+            class="listItem"
+            [ngStyle]="{ height: size.length <= 4 ? 'unset' : '44vh' }"
+          >
+            <div
+              [ngStyle]="{ display: data ? '' : 'none' }"
+              class="list__item"
+              *ngFor="let customer of workOrders; let i = index"
+            >
+              <div class="align">{{ i + 1 }}</div>
+              <div class="align">{{ customer.customer.fullName }}</div>
+              <div class="align">{{ customer.customer.phone }}</div>
+              <div class="align list__item-4" style="justify-self: start">
+                {{ customer.query }}
+              </div>
+              <button class="align btn" (click)="goToDetails(customer)">
+                Details
+              </button>
+            </div>
+            <div [ngStyle]="{ display: data ? 'none' : '' }" class="noData">
+              No data to display !
+            </div>
+          </div>
+          <div
+            *ngIf="isLoading"
+            style="grid-template-rows: unset"
+            class="listItem"
+          >
+            <mat-spinner class="spinner"></mat-spinner>
+          </div>
+        </div> -->
+        <div class="container__workOrderList">
+          <div class="container__workOrderList__list">
+            <div class="container__workOrderList__list__box">
+              <div class="container__workOrderList__list__box__header">
+                <div class="listTitle listTitle-1">Sr No.</div>
+                <div class="listTitle listTitle-2">Name</div>
+                <div class="listTitle listTitle-3">Phone</div>
+                <div class="listTitle listTitle-4">Request</div>
+                <div class="listTitle listTitle-5"></div>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                *ngIf="!isLoading"
+              >
+                <div
+                  *ngIf="workOrders.length == 0"
+                  class="noData"
+                  style="height: 100%"
+                >
+                  No Data Available To Show !
                 </div>
-            </mat-tab>
+                <ng-container *ngIf="workOrders.length != 0">
+                  <div
+                    class="container__workOrderList__list__box__listItem"
+                    *ngFor="
+                      let info of workOrders
+                        | paginate
+                          : {
+                              id: 'pagination',
+                              itemsPerPage: 50,
+                              currentPage: Page
+                            };
+                      let i = index
+                    "
+                  >
+                    <div class="listItem listItem-1">
+                      {{ i + 1 }}
+                    </div>
+                    <div class="listItem listItem-2">
+                      {{ info.customer.fullName }}
+                    </div>
+                    <div class="listItem listItem-3">
+                      {{ info.customer.phone }}
+                    </div>
+                    <div class="listItem listItem-4">{{ info.query }}</div>
+                    <div
+                      class="listItem listItem-5"
+                      (click)="goToDetails(info)"
+                    >
+                      Details
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                style="display: flex; align-items: center"
+                *ngIf="isLoading"
+              >
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="30"
+                  style="margin: 0 auto"
+                >
+                </mat-progress-spinner>
+              </div>
+            </div>
+          </div>
 
+          <div class="container__workOrderList__pagination">
+            <pagination-controls
+              style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+              id="pagination"
+            ></pagination-controls>
+          </div>
+        </div>
+      </mat-tab>
 
-            <!-- Overdue workorders list -->
-            <mat-tab label="Overdue">
-                <div class="list">
-                    <div class="list__heading">
-                        <div class="list__heading-1 align">Sr No.</div>
-                        <div class="list__heading-2 align">Name</div>
-                        <div class="list__heading-3 align">Number</div>
-                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
-                        <div class="list__heading-5"></div>
-                    </div>
-                    <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div [ngStyle]="{'display':data? '' : 'none'}" class="list__item" *ngFor="let customer of workOrders; let i=index">
-                            <div class="align">{{i+1}}</div>
-                            <div class="align"> {{customer.customer.fullName}} </div>
-                            <div class="align"> {{customer.customer.phone}} </div>
-                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
-                        </div>
-                        <div [ngStyle]="{'display':data? 'none' : ''}" class="noData" >
-                            No data to display !
-                        </div>
-                    </div>
-                    <div *ngIf="isLoading" style="grid-template-rows: unset;" class="listItem">
-                       <mat-spinner class="spinner"></mat-spinner>
-                    </div>
+      <!-- Overdue workorders list -->
+      <mat-tab label="Overdue">
+        <div class="container__workOrderList">
+          <div class="container__workOrderList__list">
+            <div class="container__workOrderList__list__box">
+              <div class="container__workOrderList__list__box__header">
+                <div class="listTitle listTitle-1">Sr No.</div>
+                <div class="listTitle listTitle-2">Name</div>
+                <div class="listTitle listTitle-3">Phone</div>
+                <div class="listTitle listTitle-4">Request</div>
+                <div class="listTitle listTitle-5"></div>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                *ngIf="!isLoading"
+              >
+                <div
+                  *ngIf="workOrders.length == 0"
+                  class="noData"
+                  style="height: 100%"
+                >
+                  No Data Available To Show !
                 </div>
-            </mat-tab>
+                <ng-container *ngIf="workOrders.length != 0">
+                  <div
+                    class="container__workOrderList__list__box__listItem"
+                    *ngFor="
+                      let info of workOrders
+                        | paginate
+                          : {
+                              id: 'pagination',
+                              itemsPerPage: 50,
+                              currentPage: Page
+                            };
+                      let i = index
+                    "
+                  >
+                    <div class="listItem listItem-1">
+                      {{ i + 1 }}
+                    </div>
+                    <div class="listItem listItem-2">
+                      {{ info.customer.fullName }}
+                    </div>
+                    <div class="listItem listItem-3">
+                      {{ info.customer.phone }}
+                    </div>
+                    <div class="listItem listItem-4">{{ info.query }}</div>
+                    <div
+                      class="listItem listItem-5"
+                      (click)="goToDetails(info)"
+                    >
+                      Details
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                style="display: flex; align-items: center"
+                *ngIf="isLoading"
+              >
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="30"
+                  style="margin: 0 auto"
+                >
+                </mat-progress-spinner>
+              </div>
+            </div>
+          </div>
 
+          <div class="container__workOrderList__pagination">
+            <pagination-controls
+              style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+              id="pagination"
+            ></pagination-controls>
+          </div>
+        </div>
+      </mat-tab>
 
-            <!-- Completed workorders list -->
-            <mat-tab label="Completed">
-                <div class="list">
-                    <div class="list__heading">
-                        <div class="list__heading-1 align">Sr No.</div>
-                        <div class="list__heading-2 align">Name</div>
-                        <div class="list__heading-3 align">Number</div>
-                        <div class="list__heading-4 align" style="justify-self: start;padding: 0 2rem;">Request</div>
-                        <div class="list__heading-5"></div>
-                    </div>
-                    <div *ngIf="!isLoading" class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-                        <div [ngStyle]="{'display':data? '' : 'none'}" class="list__item" *ngFor="let customer of workOrders; let i=index">
-                            <div class="align">{{i+1}}</div>
-                            <div class="align"> {{customer.customer.fullName}} </div>
-                            <div class="align"> {{customer.customer.phone}} </div>
-                            <div class="align list__item-4" style="justify-self: start;">{{customer.query}}</div>
-                            <button class="align btn" (click)="goToDetails(customer)">Details</button>
-                        </div>
-                        <div [ngStyle]="{'display':data? 'none' : ''}" class="noData" >
-                            No data to display !
-                        </div>
-                    </div>
-                    <div *ngIf="isLoading" style="grid-template-rows: unset;" class="listItem">
-                       <mat-spinner class="spinner"></mat-spinner>
-                    </div>
+      <!-- Completed workorders list -->
+      <mat-tab label="Completed">
+        <div class="container__workOrderList">
+          <div class="container__workOrderList__list">
+            <div class="container__workOrderList__list__box">
+              <div class="container__workOrderList__list__box__header">
+                <div class="listTitle listTitle-1">Sr No.</div>
+                <div class="listTitle listTitle-2">Name</div>
+                <div class="listTitle listTitle-3">Phone</div>
+                <div class="listTitle listTitle-4">Request</div>
+                <div class="listTitle listTitle-5"></div>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                *ngIf="!isLoading"
+              >
+                <div
+                  *ngIf="workOrders.length == 0"
+                  class="noData"
+                  style="height: 100%"
+                >
+                  No Data Available To Show !
                 </div>
-            </mat-tab>
+                <ng-container *ngIf="workOrders.length != 0">
+                  <div
+                    class="container__workOrderList__list__box__listItem"
+                    *ngFor="
+                      let info of workOrders
+                        | paginate
+                          : {
+                              id: 'pagination',
+                              itemsPerPage: 50,
+                              currentPage: Page
+                            };
+                      let i = index
+                    "
+                  >
+                    <div class="listItem listItem-1">
+                      {{ i + 1 }}
+                    </div>
+                    <div class="listItem listItem-2">
+                      {{ info.customer.fullName }}
+                    </div>
+                    <div class="listItem listItem-3">
+                      {{ info.customer.phone }}
+                    </div>
+                    <div class="listItem listItem-4">{{ info.query }}</div>
+                    <div
+                      class="listItem listItem-5"
+                      (click)="goToDetails(info)"
+                    >
+                      Details
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                style="display: flex; align-items: center"
+                *ngIf="isLoading"
+              >
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="30"
+                  style="margin: 0 auto"
+                >
+                </mat-progress-spinner>
+              </div>
+            </div>
+          </div>
 
-
-        </mat-tab-group>
-    </div>
+          <div class="container__workOrderList__pagination">
+            <pagination-controls
+              style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+              id="pagination"
+            ></pagination-controls>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
 </div>

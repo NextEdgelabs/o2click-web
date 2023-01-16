@@ -35,6 +35,10 @@
     border-radius: .5rem;
     padding: 4rem 4rem 0rem 4rem;
 
+    &-0 {
+      grid-column: 1/-1;
+      justify-self: center;
+    }
 
     &-1 {
       grid-column: 1/-1;
@@ -83,7 +87,7 @@
       border-radius: 5px;
       border: none;
       opacity: 1;
-      height: 3.6rem;
+      height: 4.5rem;
       padding-left: 1rem;
       font-size: 1.3rem;
       margin: 0.8rem 0;
@@ -112,6 +116,7 @@
 
     .img {
       width: 20rem;
+      ;
       height: 20rem;
       border-radius: 10rem;
       border: 1px solid #ffe7e7;

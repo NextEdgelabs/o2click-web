@@ -71,13 +71,15 @@
     .align {
       text-align: end;
       /* grid-row: 11; */
+      display: flex;
+      justify-content: end;
       grid-column: 1/-1;
     }
-    .cashbackField{
+    .cashbackField {
       height: 3rem;
       padding-left: 1rem;
       width: 100%;
-      background: #FFF8F3;
+      background: #fff8f3;
       border-radius: 5px;
       border: unset;
       outline: none;
@@ -96,7 +98,8 @@
       outline: none;
       height: 3.6rem;
       padding-left: 0.5rem;
-      display: inline-block;
+      display: flex;
+      align-items: center;
       font-size: 1.3rem;
       margin: 0.8rem 0;
       padding-right: 0.7rem;

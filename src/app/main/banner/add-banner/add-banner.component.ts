@@ -12,6 +12,7 @@ import { AppService } from 'src/app/app.service';
 })
 export class AddBannerComponent implements OnInit {
   isLoading: Boolean = false;
+  isAddBannerLoading: Boolean = false;
   bannerId: any;
   banner: any = [];
   paths: any = [];
@@ -63,7 +64,13 @@ export class AddBannerComponent implements OnInit {
     reader.readAsDataURL(this.selectedFileContent1st);
   }
 
-  createBannner() {
+  onSubmit(f: any) {
+    this.isAddBannerLoading = true;
+    if (f.form.invalid) {
+      this.isAddBannerLoading = false;
+      return;
+    }
+
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
@@ -87,24 +94,25 @@ export class AddBannerComponent implements OnInit {
             let data = result.json();
             data.then((res) => {
               if (res['success']) {
+                this.isAddBannerLoading = false;
                 this.showSuccessToaster(res['message'], 'Success');
                 this.route.navigate(['main/banner']);
               } else {
-                this.isLoading = false;
-                this.showErrorToaster(res['message'], 'Error');
+                this.isAddBannerLoading = false;
+                this.showWarningToaster('Unable to create banner', 'Warning');
               }
             });
           }
         })
         .catch((error) => {
-          // this.isLoading = false;
-          // this.cancel('Error');
+          this.isAddBannerLoading = false;
+          this.showWarningToaster('Unable to create banner', 'Warning');
           console.log('error', error);
         });
       return;
     } catch (error) {
-      // this.isLoading = false;
-      // this.cancel('Error');
+      this.isAddBannerLoading = false;
+      this.showWarningToaster('Unable to create banner', 'Warning');
     }
   }
 
@@ -134,16 +142,16 @@ export class AddBannerComponent implements OnInit {
     }
   }
 
-  showErrorToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.error(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.success(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
 }

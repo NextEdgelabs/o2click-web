@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { API } from '../../../api';
 import { AppService } from 'src/app/app.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgForm } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-services-edit-details',
@@ -17,21 +18,45 @@ export class ServicesEditDetailsComponent implements OnInit {
   selectedFileContentExtension: any = null;
   defaultFileContent: any;
   isLoading: boolean = false;
+  isEditServiceLoading:boolean = false;
   userDetails:any;
+  serviceId: any;
   constructor(
     private service: AppService,
     private route: Router,
-    private toastrService: ToastrService
+    private toastrService: ToastrService,
+    private ActivatedRoute : ActivatedRoute
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
-    this.services = this.service.getServiceDetailsData();
-    if (this.services == null) {
-      this.route.navigate(['main/services']);
+    this.serviceId = this.ActivatedRoute.snapshot.paramMap.get('id');
+    this.getDetails();
+  }
+
+  getDetails() {
+    this.isLoading = true;
+    try {
+      let URL = '';
+      URL = `${
+        API.domain + API.endPoint.fetchServiceWithId + `/${this.serviceId}`
+      }`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
+        if (data['success']) {
+          this.services = data.result;
+          this.isLoading = false;
+        }
+      });
+    } catch (err) {
+      this.isLoading = false;
+      console.log(err);
     }
   }
+
 
   selectFile(event: any) {
     // this.selectedFileContent = event.target.files;
@@ -74,7 +99,7 @@ export class ServicesEditDetailsComponent implements OnInit {
   // }
 
   onSubmit(form: NgForm) {
-    this.isLoading = true;
+    this.isEditServiceLoading = true;
     let data = form.value;
     console.log(data);
     var formdata = new FormData();
@@ -104,25 +129,26 @@ export class ServicesEditDetailsComponent implements OnInit {
             let data = result.json();
             data.then((res) => {
               if (res['success']) {
-                this.isLoading = false;
-                this.showSuccessToaster(res['message'], 'Success');
+                this.isEditServiceLoading = false;
+                this.showSuccessToaster('Service edited successfully', 'Success');
                 this.route.navigate(['main/services']);
               } else {
-                this.isLoading = false;
-                this.showErrorToaster(res['message'], 'Error');
+                this.isEditServiceLoading = false;
+                this.showWarningToaster('Unable to edit service', 'Warning');
               }
             });
           }
         })
         .catch((error) => {
-          this.isLoading = false;
-          // this.cancel('Error');
+          this.isEditServiceLoading = false;
+          this.showWarningToaster('Unable to edit service', 'Warning');
+
           console.log('error', error);
         });
       return;
     } catch (error) {
-      this.isLoading = false;
-      // this.cancel('Error');
+      this.isEditServiceLoading = false;
+      this.showWarningToaster('Unable to edit service', 'Warning');
     }
   }
 
@@ -134,6 +160,13 @@ export class ServicesEditDetailsComponent implements OnInit {
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.success(message, title,{
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    });
+  }
+
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
       titleClass: "titleClass",
       messageClass: "messageClass"
     });

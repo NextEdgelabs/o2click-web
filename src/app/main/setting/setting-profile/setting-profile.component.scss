@@ -30,6 +30,7 @@
             background-color: #FA7C59;
             border-radius: 8px;
             display: flex;
+            cursor: pointer;
             justify-content: center;
             align-items: center;
             color: white;
@@ -78,6 +79,8 @@
             text-align: end;
             /* grid-row: 11; */
             grid-column: 1/-1;
+            display: flex;
+            justify-content: end;
         }
 
 

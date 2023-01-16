@@ -1,4 +1,4 @@
-<!-- <div *ngIf="isLoading" class="container"></div> -->
+<!-- <div *ngIf="isLoading" class="container"></div>
 
 <div class="container">
   <div class="container__User">
@@ -50,7 +50,7 @@
           style="justify-self: start"
           class="align field-items-6"
         >
-          <!-- {{  user.addresses[0].residence? user.addresses[0].residence : user.addresses[0].landmark? user.addresses[0].landmark : user.addresses[0].city? user.addresses[0].city : user.addresses[0].state? user.addresses[0].state : user.addresses[0].pincode? user.addresses[0].pincode : 0 }} -->
+          {{  user.addresses[0].residence? user.addresses[0].residence : user.addresses[0].landmark? user.addresses[0].landmark : user.addresses[0].city? user.addresses[0].city : user.addresses[0].state? user.addresses[0].state : user.addresses[0].pincode? user.addresses[0].pincode : 0 }} 
           {{ user.addresses[0].residence }} {{ user.addresses[0].landmark }}
           {{ user.addresses[0].city }} {{ user.addresses[0].state }}
           {{ user.addresses[0].pincode }}
@@ -84,4 +84,101 @@
     id="pagination"
     (pageChange)="Page = $event"
   ></pagination-controls>
+</div> -->
+
+<div class="container__userList">
+  <div class="container__userList__header">
+    <div class="container__userList__header__title">
+      Users ({{ users.length }})
+    </div>
+    <div class="searchBox">
+      <div style="position: relative">
+        <input
+          class="container__userList__header__searchBar"
+          type="text"
+          placeholder="Search by name"
+          [(ngModel)]="searchString"
+          (keyup.enter)="searchUser()"
+          (keydown)="searchUserWhileTyping()"
+        />
+
+        <img
+          class="searchIcon"
+          src="../../../../../assets/svgIcons/searchIcon.svg"
+          alt=""
+          srcset=""
+        />
+      </div>
+    </div>
+  </div>
+  <div class="container__userList__list">
+    <div class="container__userList__list__box">
+      <div class="container__userList__list__box__header">
+        <div class="listTitle listTitle-1">Sr No.</div>
+        <div class="listTitle listTitle-2">Name</div>
+        <div class="listTitle listTitle-3">Phone</div>
+        <div class="listTitle listTitle-4">Ongoing</div>
+        <div class="listTitle listTitle-5">Payment</div>
+        <div class="listTitle listTitle-6">Address</div>
+        <div class="listTitle listTitle-7">Action</div>
+      </div>
+      <div class="container__userList__list__box__content" *ngIf="!isLoading">
+        <div *ngIf="users.length == 0" class="noData" style="height: 100%">
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="users.length != 0">
+          <div
+            class="container__userList__list__box__listItem"
+            *ngFor="
+              let info of users
+                | paginate
+                  : {
+                      id: 'pagination',
+                      itemsPerPage: 50,
+                      currentPage: Page
+                    };
+              let i = index
+            "
+          >
+            <div class="listItem listItem-1">{{ i + 1 }}</div>
+            <div class="listItem listItem-2">{{ info.fullName }}</div>
+            <div class="listItem listItem-3">{{ info.phone }}</div>
+            <div class="listItem listItem-4">2</div>
+            <div class="listItem listItem-5">200</div>
+            <div class="listItem listItem-6" *ngIf="info.addresses != ''">
+              {{ info.addresses[0].residence }}
+              {{ info.addresses[0].landmark }} {{ info.addresses[0].city }}
+              {{ info.addresses[0].state }} {{ info.addresses[0].pincode }}
+            </div>
+            <div class="listItem listItem-6" *ngIf="info.addresses == ''">
+              -
+            </div>
+
+            <div class="listItem listItem-7" (click)="goTODetails(info._id)">
+              Details
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__userList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+
+  <div class="container__userList__pagination">
+    <pagination-controls
+      style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+      id="pagination"
+    ></pagination-controls>
+  </div>
 </div>

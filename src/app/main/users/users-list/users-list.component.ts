@@ -94,8 +94,7 @@ export class UsersListComponent implements OnInit {
     }, 2000);
   }
 
-  goTODetails(user: any) {
-    this.service.setUserData(user);
-    this.route.navigate(['/main/users/users-details']);
+  goTODetails(id: any) {
+    this.route.navigate(['/main/users/users-details', { id: id }]);
   }
 }

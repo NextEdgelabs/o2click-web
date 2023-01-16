@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
   <div class="container__Transaction">
     <div class="header">
       <h1>Transaction</h1>
@@ -69,4 +69,125 @@
     id="pagination"
     (pageChange)="Page = $event"
   ></pagination-controls>
+</div> -->
+
+<div class="container__transactionList">
+  <div class="container__transactionList__header">
+    <div class="container__transactionList__header__title">Transaction</div>
+    <div class="searchBox">
+      <div style="margin-left: 2rem">
+        <button
+          class="container__transactionList__header__withdrawal"
+          routerLink="/main/transaction/withdrawal-request"
+        >
+          Withdrawal Request
+        </button>
+      </div>
+      <img
+        class="container__transactionList__header__filter"
+        (click)="opneFilterModel()"
+        src="../../../../assets/svgIcons/filterIcon.svg"
+        alt=""
+        srcset=""
+      />
+    </div>
+  </div>
+  <div class="container__transactionList__list">
+    <div class="container__transactionList__list__box">
+      <div class="container__transactionList__list__box__header">
+        <div class="listTitle listTitle-1">Transaction ID</div>
+        <div class="listTitle listTitle-2">Service</div>
+        <div class="listTitle listTitle-3">from/To</div>
+        <div class="listTitle listTitle-4">Amount</div>
+        <div class="listTitle listTitle-5">Date</div>
+        <div class="listTitle listTitle-6">Status</div>
+        <div class="listTitle listTitle-7"></div>
+      </div>
+      <div
+        class="container__transactionList__list__box__content"
+        *ngIf="!isLoading"
+      >
+        <div
+          *ngIf="transactionDetails.length == 0"
+          class="noData"
+          style="height: 100%"
+        >
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="transactionDetails.length != 0">
+          <div
+            class="container__transactionList__list__box__listItem"
+            *ngFor="
+              let info of transactionDetails
+                | paginate
+                  : {
+                      id: 'pagination',
+                      itemsPerPage: 50,
+                      currentPage: Page
+                    };
+              let i = index
+            "
+          >
+            <div class="listItem listItem-1">{{ info.transactionID }}</div>
+            <div class="listItem listItem-2">
+              {{
+                info.transactionFor == "Work Order"
+                  ? info.service.name
+                  : info.transactionFor == "Refund"
+                  ? "Refund"
+                  : info.transactionFor == "Cashback"
+                  ? "Cashback"
+                  : 0
+              }}
+            </div>
+            <div class="listItem listItem-3">{{ info.customer.fullName }}</div>
+            <div class="listItem listItem-4">
+              <img
+                style="align-self: center; margin-right: 0.5rem"
+                *ngIf="info.transactionType == 'Debit'"
+                src="../../../../assets/svgIcons/credit.svg"
+                alt=""
+                srcset=""
+              />
+              <img
+                style="align-self: center; margin-right: 0.5rem"
+                *ngIf="info.transactionType == 'Credit'"
+                src="../../../../assets/svgIcons/debit.svg"
+                alt=""
+                srcset=""
+              />
+              <p style="align-self: center; margin: unset">
+                {{ info.totalAmount | currency : "INR" : "symbol" }}
+              </p>
+            </div>
+            <div class="listItem listItem-5">{{ info.updatedAt | date }}</div>
+            <div class="listItem listItem-6">{{ info.transactionStatus }}</div>
+
+            <div class="listItem listItem-7" (click)="goToDetails(info._id)">
+              Details
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__transactionList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+
+  <div class="container__transactionList__pagination">
+    <pagination-controls
+      style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+      id="pagination"
+    ></pagination-controls>
+  </div>
 </div>

@@ -103,11 +103,12 @@
             workDetails.employeeServiceStatus != 'Completed'
           "
           class="btn-details btn2"
-          (click)="reassignEmployee()"
+          style="cursor:pointer" 
+          (click)="reassignEmployee(workDetails._id)"
         >
           Reassign
         </button>
-        <button class="btn-details">Details</button>
+        <button class="btn-details" style="cursor:pointer" (click)="goToDetails(workDetails.employee._id)">Details</button>
       </div>
     </div>
 
@@ -289,14 +290,14 @@
     >
       <p>Past Service</p>
 
-      <button class="btn-details">View</button>
+      <button class="btn-details" style="cursor:pointer">View</button>
     </div>
 
     <div
       class="container__right-8"
       *ngIf="workDetails.employeeServiceStatus == 'Pending'"
     >
-      <button class="btn" (click)="assignTask()">Assign Task</button>
+      <button class="btn" style="cursor:pointer" (click)="assignTask()">Assign Task</button>
     </div>
   </div>
 

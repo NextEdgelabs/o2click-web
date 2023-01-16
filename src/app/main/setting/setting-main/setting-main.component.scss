@@ -7,6 +7,7 @@
     grid-gap: 1.5rem;
     background-color: #F5F5F5;
     padding: 2.5rem 3rem;
+    height: 100vh;
 }
 
 .box {
@@ -47,6 +48,7 @@
             border: none;
             background-color: transparent;
             color: #5E5E5E;
+            cursor: pointer;
             border-radius: 8px;
             font-weight: 500;
             font-size: 1.4rem;

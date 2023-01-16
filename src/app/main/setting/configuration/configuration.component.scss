@@ -27,9 +27,11 @@
 
     .align {
       text-align: end;
-      grid-row: 4;
-      grid-column: 6/-1;
-      align-self: center;
+      grid-row: 5;
+      grid-column: 1/-1;
+      display: flex;
+      align-self: end;
+      justify-self: end;
     }
 
     .cashbackField {

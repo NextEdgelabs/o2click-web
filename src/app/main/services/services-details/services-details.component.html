@@ -1,33 +1,84 @@
 <div class="container">
-    <h1 style="grid-column: 1/10;color: #3E3E3E; font-size: 1.8rem; align-self: center;">Service Details</h1>
-    <button class="align btn list__items-5" routerLink="/main/services/edit-services">Edit Details</button>
-    <form class="container__AddServiceform">
-        <div class="mb-3 container__AddServiceform-0" *ngIf="services.imageUrl">
-            <img class="img"  [src]="services.imageUrl" alt="" srcset="">
-        </div>
-        <div class="mb-3 container__AddServiceform-0" *ngIf="!services.imageUrl">
-            <img class="img"  src="../../../../assets/img/noImage.png" alt="" srcset="">
-        </div>
-        <div class="mb-3 container__AddServiceform-1">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail"> Service Name</label>
-            <div class="form-control"><p>{{services.name}}</p></div>
-        </div>
-        
-        <div class="mb-3 container__AddServiceform-2">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Charges (Ex. GST)</label>
-            <div  class="form-control"><p>{{services.price['normal']}}</p></div>
-        </div>
-        <div class="mb-3 container__AddServiceform-3">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Express Service Charges</label>
-            <div  class="form-control"><p>{{services.price['express']}}</p></div>
-        </div>
-        <div class="mb-3 container__AddServiceform-4">
-            <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Created At</label>
-            <div  class="form-control"><p>{{services.createdAt | date}}</p></div>
-        </div>
-        <div class="mb-3 container__AddServiceform-5">
-            <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Add Desciption</label>
-            <div style="height: 8rem;"  class="form-control"><p>{{services.description}}</p></div>
-        </div>
-    </form>
+  <h1
+    style="
+      grid-column: 1/10;
+      color: #3e3e3e;
+      font-size: 1.8rem;
+      align-self: center;
+    "
+  >
+    Service Details
+  </h1>
+  <button
+    class="align btn list__items-5"
+    (click)="goToDetails(services['_id'])"
+  >
+    Edit Details
+  </button>
+  <form class="container__AddServiceform" *ngIf="!isLoading">
+    <div class="mb-3 container__AddServiceform-0" *ngIf="services.imageUrl">
+      <img class="img" [src]="services.imageUrl" alt="" srcset="" />
+    </div>
+    <div class="mb-3 container__AddServiceform-0" *ngIf="!services.imageUrl">
+      <img
+        class="img"
+        src="../../../../assets/img/noImage.png"
+        alt=""
+        srcset=""
+      />
+    </div>
+    <div class="mb-3 container__AddServiceform-1">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail">
+        Service Name</label
+      >
+      <div class="form-control">
+        <p>{{ services.name }}</p>
+      </div>
+    </div>
+
+    <div class="mb-3 container__AddServiceform-2">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Charges (Ex. GST)</label
+      >
+      <div class="form-control">
+        <p>{{ services.price["normal"] }}</p>
+      </div>
+    </div>
+    <div class="mb-3 container__AddServiceform-3">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Express Service Charges</label
+      >
+      <div class="form-control">
+        <p>{{ services.price["express"] }}</p>
+      </div>
+    </div>
+    <div class="mb-3 container__AddServiceform-4">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Created At</label
+      >
+      <div class="form-control">
+        <p>{{ services.createdAt | date }}</p>
+      </div>
+    </div>
+    <div class="mb-3 container__AddServiceform-5">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Add Desciption</label
+      >
+      <div style="height: 8rem" class="form-control">
+        <p>{{ services.description }}</p>
+      </div>
+    </div>
+  </form>
+  <div
+    class="container__AddServiceform"
+    style="display: flex; justify-content: center; align-items: center"
+    *ngIf="isLoading"
+  >
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="30"
+      style="margin: 0 auto"
+    >
+    </mat-progress-spinner>
+  </div>
 </div>

@@ -94,6 +94,8 @@
 
     .align {
       text-align: center;
+      display: flex;
+      justify-content: center;
       grid-row: 13;
       /* grid-row: 11; */
       grid-column: 1/-1;
@@ -153,4 +155,20 @@
 }
 ::ng-deep .mat-form-field-infix {
   padding: unset !important;
+}
+
+::ng-deep .mat-form-field-wrapper {
+  padding-bottom: 1px !important;
+  display: flex;
+  height: 80%;
+  /* justify-content: center; */
+  align-items: center;
+}
+::ng-deep .dropdown-btn {
+  height: 4.6rem !important;
+  width: 100%;
+  padding: unset !important;
+  display: flex!important;
+  border: unset!important;
+  align-items: center;
 }

@@ -29,12 +29,21 @@
       <p style="justify-self: start; align-self: flex-start" class="para1">
         Address :
       </p>
-      <p *ngIf="userDetails.addresses != ''" style="justify-self: start; align-self: flex-start" class="para2">
-        {{ userDetails.addresses[0].residence }} {{ userDetails.addresses[0].landmark
-        }} <br> {{ userDetails.addresses[0].city }} {{ userDetails.addresses[0].state
+      <p
+        *ngIf="userDetails.addresses != ''"
+        style="justify-self: start; align-self: flex-start"
+        class="para2"
+      >
+        {{ userDetails.addresses[0].residence }}
+        {{ userDetails.addresses[0].landmark }} <br />
+        {{ userDetails.addresses[0].city }} {{ userDetails.addresses[0].state
         }}{{ userDetails.addresses[0].pincode }}
       </p>
-      <p *ngIf="userDetails.addresses == ''" style="justify-self: start; align-self: flex-start" class="para2">
+      <p
+        *ngIf="userDetails.addresses == ''"
+        style="justify-self: start; align-self: flex-start"
+        class="para2"
+      >
         -
       </p>
     </div>
@@ -43,19 +52,25 @@
   <div class="container__UserDetails__right">
     <div class="container__UserDetails__right-1">
       <h3>Description</h3>
-      <p>{{ PendingService[0].query }}</p>
+      <p>{{ PendingService['length'] != 0 ? PendingService[0].query : "N/A" }}</p>
     </div>
     <div class="container__UserDetails__right-2">
       <p class="para1">Payment</p>
       <p class="para2">Due Date</p>
-      <button class="btn btn-1">{{ PendingService[0].amount }}</button>
-      <button class="btn btn-2">
+      <div class="btn btn-1">
+        ₹ {{ PendingService['length'] != 0 ? PendingService[0].cashAmount
+        : "N/A" }}
+      </div>
+      <div class="btn btn-2" *ngIf="PendingService['length'] != 0">
         {{ PendingService[0].customerDueDate | date }}
-      </button>
+      </div>
+      <div class="btn btn-2" *ngIf="PendingService['length'] == 0">N/A</div>
     </div>
     <div class="container__UserDetails__right-3">
       <h3>Instruction</h3>
-      <div class="search">{{ PendingService[0].instruction }}</div>
+      <div class="search">
+        {{ PendingService['length'] != 0 ? PendingService[0].instruction : "N/A" }}
+      </div>
     </div>
     <div class="container__UserDetails__right-4">
       <p class="para1">Document</p>
@@ -78,19 +93,26 @@
         <div class="list__heading-6 align">Status</div>
       </div>
       <div class="listItem">
-        <div class="list__items" *ngFor="let user of userServiceDetails">
-          <div class="align">1</div>
-          <div class="align list__items-2">{{ user.service.name }}</div>
-          <div class="align list__items-3">
-            {{ user.employee?.fullName ? user.employee?.fullName : "-" }}
+        <ng-container *ngIf="userServiceDetails.length != 0">
+          <div class="list__items" *ngFor="let user of userServiceDetails">
+            <div class="align">1</div>
+            <div class="align list__items-2">{{ user.service.name }}</div>
+            <div class="align list__items-3">
+              {{ user.employee?.fullName ? user.employee?.fullName : "-" }}
+            </div>
+            <div class="align list__items-4">
+              {{ user.employee?.phone ? user.employee?.phone : "-" }}
+            </div>
+            <div class="align list__items-5">{{ user.cashAmount
+            }}</div>
+            <div class="align list__items-6">
+              {{ user.customerServiceStatus }}
+            </div>
           </div>
-          <div class="align list__items-4">
-            {{ user.employee?.phone ? user.employee?.phone : "-" }}
-          </div>
-          <div class="align list__items-5">{{ user.amount }}</div>
-          <div class="align list__items-6">
-            {{ user.customerServiceStatus }}
-          </div>
+        </ng-container>
+
+        <div class="noData" style="height: 100%">
+          No Data Available To Show !
         </div>
       </div>
     </div>

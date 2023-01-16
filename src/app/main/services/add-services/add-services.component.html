@@ -1,39 +1,134 @@
 <div class="container">
-    <h1 style="grid-column: 1/-1;color: #3E3E3E; font-size: 1.8rem;">Add Service</h1>
-    <form class="container__AddServiceform" (ngSubmit)="onSubmit(f)" #f="ngForm">
-        <div class="mb-3 container__AddServiceform-0" style="display: flex;    grid-column: 1/-1;">
-            <img class="img" *ngIf="defaultFileContent" [src]="defaultFileContent" alt="" srcset="">
-            <img class="img" *ngIf="!defaultFileContent" src="../../../../assets/img/upload.png" alt="" srcset="">
+  <h1 style="grid-column: 1/-1; color: #3e3e3e; font-size: 1.8rem">
+    Add Service
+  </h1>
+  <form class="container__AddServiceform" (ngSubmit)="onSubmit(f)" #f="ngForm">
+    <div
+      class="mb-3 container__AddServiceform-0"
+      style="display: flex; grid-column: 1/-1; justify-self: center"
+    >
+      <img
+        class="img"
+        *ngIf="defaultFileContent"
+        [src]="defaultFileContent"
+        alt=""
+        srcset=""
+      />
+      <img
+        class="img"
+        *ngIf="!defaultFileContent"
+        src="../../../../assets/img/upload.png"
+        alt=""
+        srcset=""
+      />
 
-            <label
-                style="font-size: 1.3rem; display: flex; align-items: center; width: 14rem; justify-content: center; color: hsl(0, 0%, 37%);"
-                for="upload">
-                <img class="uploadImg" src="../../../../assets/svgIcons/uploadButton.svg" alt="" srcset="">
-            </label>
+      <label
+        style="
+          font-size: 1.3rem;
+          display: flex;
+          align-items: center;
+          width: 14rem;
+          justify-content: center;
+          color: hsl(0, 0%, 37%);
+        "
+        for="upload"
+      >
+        <img
+          class="uploadImg"
+          src="../../../../assets/svgIcons/uploadButton.svg"
+          alt=""
+          srcset=""
+        />
+      </label>
 
-            <input for="upload" id="upload" type="file" accept="image/*" style="display: none;" class="form-control"
-                (change)="selectFile($event)" ngModel name="image" required>
-        </div>
-        <div class="mb-3 container__AddServiceform-1">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Service Name</label>
-            <input autofocus="false" type="text" class="form-control" ngModel name="name" required>
-        </div>
-        <div class="mb-3 container__AddServiceform-2">
-            <label style="font-size: 1.3rem; color: #5E5E5E; " for="exampleInputEMail">Add Description</label>
-            <input style="height: 8rem; align-self: start;" type="email" class="form-control" ngModel name="description"
-                required>
-        </div>
-        <div class="mb-3 container__AddServiceform-3">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Charges (Ex. GST)</label>
-            <input type="number" class="form-control" ngModel name="normal" required>
-        </div>
-        <div class="mb-3 container__AddServiceform-4">
-            <label style="font-size: 1.3rem; color: #5E5E5E;" for="exampleInputEMail">Add Express Service Charges
-                Charges</label>
-            <input type="number" class="form-control" ngModel name="express" required>
-        </div>
-        <div class="align">
-            <button type="submit" class="container__AddServiceform--btn-1">Save</button>
-        </div>
-    </form>
+      <input
+        for="upload"
+        id="upload"
+        type="file"
+        accept="image/*"
+        style="display: none"
+        class="form-control"
+        (change)="selectFile($event)"
+        ngModel
+        name="image"
+        required
+      />
+    </div>
+    <div class="mb-3 container__AddServiceform-1">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Add Service Name</label
+      >
+      <input
+        autofocus="false"
+        placeholder="Enter service name"
+        type="text"
+        class="form-control"
+        ngModel
+        name="name"
+        required
+      />
+    </div>
+    <div class="mb-3 container__AddServiceform-2">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Add Description</label
+      >
+      <textarea
+        style="height: 8rem; font-size: 1.5rem; padding: 1rem"
+        placeholder="Enter Description"
+        type="text"
+        class="form-control"
+        ngModel
+        name="description"
+        required
+      ></textarea>
+    </div>
+    <div class="mb-3 container__AddServiceform-3">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Add Charges (Ex. GST)</label
+      >
+      <input
+        type="number"
+        placeholder="Enter charges"
+        class="form-control"
+        ngModel
+        name="normal"
+        required
+      />
+    </div>
+    <div class="mb-3 container__AddServiceform-4">
+      <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
+        >Add Express Service Charges</label
+      >
+      <input
+        type="number"
+        placeholder="Enter express service charges"
+        class="form-control"
+        ngModel
+        name="express"
+        required
+      />
+    </div>
+    <div class="align">
+      <button
+        [ngClass]="f.form.invalid? 'fade' : 'light'"
+        *ngIf="!isAddServiceLoading"
+        type="submit"
+        class="container__AddServiceform--btn-1"
+      >
+        Save
+      </button>
+      <div
+        class="container__AddServiceform--btn-1"
+        style="display: flex; align-items: center"
+        *ngIf="isAddServiceLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="20"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </form>
 </div>

@@ -13,6 +13,10 @@ import { HttpHeaders } from '@angular/common/http';
 })
 export class AssignTaskComponent implements OnInit {
   Employees: any = [];
+  searchString: any = '';
+  isLoading: Boolean = false;
+  timer: any;
+  searched: any;
   size: any = [];
   userDetail: any;
   @Output() closeActivityAtDialog: EventEmitter<any> = new EventEmitter();
@@ -42,12 +46,15 @@ export class AssignTaskComponent implements OnInit {
     try {
       let URL = '';
       this.Employees = [];
+      let param = {
+        searchString: this.searchString,
+      };
       URL = `${API.domain + API.endPoint.fetchAllEmployees}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
       this.service
-        .postMethodWithToken({}, URL, httpHeaders)
+        .postMethodWithToken(param, URL, httpHeaders)
         .then((data1: any) => {
           if (data1['success']) {
             console.log(data1);
@@ -63,8 +70,7 @@ export class AssignTaskComponent implements OnInit {
             } else {
               this.Employees = data1.result;
             }
-            // console.log("hello ", this.Employees)
-            // for controlling the style
+
             this.size = this.Employees;
           }
         });
@@ -77,7 +83,7 @@ export class AssignTaskComponent implements OnInit {
     let URL = `${API.domain + API.endPoint.assignTask}`;
 
     let param = {
-      service_Id: this.data.source,
+      service_Id: this.data.id,
       employee_Id: employee,
       status: 'Assigned',
     };
@@ -96,5 +102,46 @@ export class AssignTaskComponent implements OnInit {
           this.closeActivityAtDialog.emit(null);
         }
       });
+  }
+
+  async searchUser() {
+    if (this.searchString != '') {
+      try {
+        clearTimeout(this.timer);
+        this.isLoading = true;
+        this.searched = true;
+        this.Employees = [];
+        this.fetchAllEmployee();
+      } catch (error) {
+        this.isLoading = false;
+        this.Employees = [];
+      }
+    } else {
+      this.Employees = [];
+      this.fetchAllEmployee();
+    }
+    // this.dateResult = null;
+  }
+
+  // this.dateResult = null;
+  async searchUserWhileTyping() {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(async () => {
+      if (this.searchString != '') {
+        try {
+          this.isLoading = true;
+          this.searched = true;
+          this.Employees = [];
+          this.fetchAllEmployee();
+        } catch (error) {
+          this.isLoading = false;
+          this.Employees = [];
+        }
+      } else {
+        this.Employees = [];
+        this.fetchAllEmployee();
+      }
+    }, 2000);
+    // this.dateResult = null;
   }
 }

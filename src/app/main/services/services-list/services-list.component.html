@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
   <div class="container__Service">
     <div class="header">
       <h1>List Of Services</h1>
@@ -65,4 +65,118 @@
   id="pagination"
   (pageChange)="Page = $event"
 ></pagination-controls>
+</div> -->
+
+<div class="container__serviceList">
+  <div class="container__serviceList__header">
+    <div class="container__serviceList__header__title">List Of Services</div>
+    <div class="searchBox">
+      <div style="position: relative">
+        <input
+          class="container__serviceList__header__searchBar"
+          type="text"
+          placeholder="Search by name"
+          [(ngModel)]="searchString"
+          (keyup.enter)="searchUser()"
+          (keydown)="searchUserWhileTyping()"
+        />
+
+        <img
+          class="searchIcon"
+          src="../../../../../assets/svgIcons/searchIcon.svg"
+          alt=""
+          srcset=""
+        />
+      </div>
+      <div style="margin-left: 2rem">
+        <button
+          class="container__serviceList__header__addService"
+          routerLink="/main/services/add-services"
+        >
+          + Add Services
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="container__serviceList__list">
+    <div class="container__serviceList__list__box">
+      <div class="container__serviceList__list__box__header">
+        <div class="listTitle listTitle-1">Sr No.</div>
+        <div class="listTitle listTitle-2">Service</div>
+        <div class="listTitle listTitle-3">Charges(Ex.GST)</div>
+        <div class="listTitle listTitle-4">Created Date</div>
+        <div class="listTitle listTitle-5">Status</div>
+        <div class="listTitle listTitle-6">Action</div>
+        <div class="listTitle listTitle-7"></div>
+      </div>
+      <div
+        class="container__serviceList__list__box__content"
+        *ngIf="!isLoading"
+      >
+        <div *ngIf="services.length == 0" class="noData" style="height: 100%">
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="services.length != 0">
+          <div
+            class="container__serviceList__list__box__listItem"
+            *ngFor="
+              let info of services
+                | paginate
+                  : {
+                      id: 'pagination',
+                      itemsPerPage: 50,
+                      currentPage: Page
+                    };
+              let i = index
+            "
+          >
+            <div class="listItem listItem-1">{{ i + 1 }}</div>
+            <div class="listItem listItem-2">{{ info.name }}</div>
+            <div class="listItem listItem-3">{{ info.price["normal"] }}</div>
+            <div class="listItem listItem-4">{{ info.createdAt | date }}</div>
+            <div class="listItem listItem-5">
+              <mat-slide-toggle
+                #toggle
+                [checked]="info.isDeleted == false || isDeleted"
+                style="justify-self: center; align-self: center; color: green"
+                #value
+                (change)="onchange(value, info)"
+              ></mat-slide-toggle>
+            </div>
+            <div class="listItem listItem-6" (click)="goToDetails(info._id)">
+              Details
+            </div>
+
+            <div class="listItem listItem-7" (click)="changeStatus(info)">
+              <img
+                src="../../../../assets/svgIcons/trash.svg"
+                alt=""
+                style="cursor: pointer"
+                srcset=""
+              />
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__serviceList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+
+  <div class="container__serviceList__pagination">
+    <pagination-controls
+      style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+      id="pagination"
+    ></pagination-controls>
+  </div>
 </div>

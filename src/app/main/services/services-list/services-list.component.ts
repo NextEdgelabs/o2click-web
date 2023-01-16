@@ -6,6 +6,7 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ResponseConfirmationComponent } from '../../work-order/response-confirmation/response-confirmation.component';
 import { SettingMainModule } from '../../setting/setting-main/setting-main.module';
 import { HttpHeaders } from '@angular/common/http';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-services-list',
@@ -26,7 +27,8 @@ export class ServicesListComponent implements OnInit {
   constructor(
     private service: AppService,
     private route: Router,
-    private matDialog: MatDialog
+    private matDialog: MatDialog,
+    private toastrService: ToastrService
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
@@ -66,9 +68,8 @@ export class ServicesListComponent implements OnInit {
       console.log(err);
     }
   }
-  goToDetails(service: any) {
-    this.service.setServiceDetailsData(service);
-    this.route.navigate(['/main/services/services-details']);
+  goToDetails(id: any) {
+    this.route.navigate(['/main/services/services-details', { id: id }]);
   }
 
   // onSearch(event: any) {
@@ -199,22 +200,33 @@ export class ServicesListComponent implements OnInit {
                 .postMethodWithToken(param, URL, httpHeaders)
                 .then((data: any) => {
                   if (data['success']) {
-                    this.activeServices = [];
-                    this.services.forEach((element: { _id: any }) => {
-                      if (element['_id'] != data.result._id) {
-                        this.activeServices.push(element);
-                        this.services = this.activeServices;
-                      }
-                    });
+                    this.showSuccessToaster(
+                      'Service deleted successfully',
+                      'Success'
+                    );
+                    this.fetchService();
                   }
                 });
             } catch (err) {
               this.isLoading = false;
+              this.showWarningToaster('Unable to deleted service', 'Warning');
               console.log(err);
             }
           }
         }
       }
     );
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
 }

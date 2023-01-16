@@ -12,10 +12,11 @@ import { DropDownItem } from '../../1component/dropdown/dropdown.component';
 })
 export class EmployeesListComponent implements OnInit {
   Employees: any = [];
-  Page =1;
+  Page = 1;
+  searchString: any = '';
   isLoading: Boolean = false;
   userDetail: any;
-  value :any;
+  value: any;
 
   dropDownItem: Array<DropDownItem> = [
     {
@@ -53,7 +54,7 @@ export class EmployeesListComponent implements OnInit {
   ngOnInit(): void {
     this.fetchEmployee(this.value);
   }
-  fetchEmployee(value:any){
+  fetchEmployee(value: any) {
     this.isLoading = true;
     try {
       let URL = '';
@@ -61,12 +62,14 @@ export class EmployeesListComponent implements OnInit {
       if (this.userDetail['role'] == 'Admin') {
         param = {
           managers: true,
-          value: this.value
+          value: this.value,
+          searchString: this.searchString,
         };
       } else {
         param = {
           managers: false,
-          value: this.value
+          value: this.value,
+          searchString: this.searchString,
         };
       }
       URL = `${API.domain + API.endPoint.fetchAllEmployees}`;
@@ -88,8 +91,8 @@ export class EmployeesListComponent implements OnInit {
     }
   }
 
-  goToDetails(data: any) {
-    this.route.navigate(['main/employees/employees-details', { id: data._id }]);
+  goToDetails(id: any) {
+    this.route.navigate(['main/employees/employees-details', { id: id }]);
   }
   callBackHandler(event: any) {
     //console.log(event);
@@ -100,7 +103,7 @@ export class EmployeesListComponent implements OnInit {
         break;
       case 'Assign Task < 3':
         this.value = 'lessThen3';
-        console.log(this.value)
+        console.log(this.value);
         this.fetchEmployee(this.value);
         break;
       case 'Assign Task > 3':

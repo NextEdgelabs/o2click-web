@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
   <div class="container__Service">
     <div class="header">
       <h1>Banner</h1>
@@ -95,4 +95,108 @@
     id="pagination"
     (pageChange)="Page = $event"
   ></pagination-controls>
+</div> -->
+
+<div class="container__bannerList">
+  <div class="container__bannerList__header">
+    <div class="container__bannerList__header__title">Banner</div>
+    <div class="searchBox">
+      <div style="position: relative">
+        <input
+          class="container__bannerList__header__searchBar"
+          type="text"
+          placeholder="Search by name"
+          [(ngModel)]="searchString"
+          (keyup.enter)="searchUser()"
+          (keydown)="searchUserWhileTyping()"
+        />
+
+        <img
+          class="searchIcon"
+          src="../../../../../assets/svgIcons/searchIcon.svg"
+          alt=""
+          srcset=""
+        />
+      </div>
+      <div style="margin-left: 2rem">
+        <button
+          class="container__bannerList__header__addBanner"
+          routerLink="/main/banner/add-banner"
+        >
+          + Add Banners
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="container__bannerList__list">
+    <div class="container__bannerList__list__box">
+      <div class="container__bannerList__list__box__header">
+        <div class="listTitle listTitle-1">Sr No.</div>
+        <div class="listTitle listTitle-2">Link</div>
+        <div class="listTitle listTitle-3">Path</div>
+        <div class="listTitle listTitle-4">Status</div>
+        <div class="listTitle listTitle-5">Details</div>
+      </div>
+      <div class="container__bannerList__list__box__content" *ngIf="!isLoading">
+        <div *ngIf="banners.length == 0" class="noData" style="height: 100%">
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="banners.length != 0">
+          <div
+            class="container__bannerList__list__box__listItem"
+            *ngFor="
+              let info of banners
+                | paginate
+                  : {
+                      id: 'pagination',
+                      itemsPerPage: 50,
+                      currentPage: Page
+                    };
+              let i = index
+            "
+          >
+            <div class="listItem listItem-1">{{ i + 1 }}</div>
+            <div class="listItem listItem-2">
+              {{ info.link ? info.link : "-" }}
+            </div>
+            <div class="listItem listItem-3">
+              {{ info.path ? info.path : "-" }}
+            </div>
+            <div class="listItem listItem-4">
+              <mat-slide-toggle
+                #toggle
+                [checked]="info.isDeleted == false"
+                style="justify-self: center; align-self: center; color: green"
+                #value
+                (change)="onchange(value, info)"
+              ></mat-slide-toggle>
+            </div>
+
+            <div class="listItem listItem-5" (click)="goToDetails(info)">
+              Details
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__bannerList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+
+  <div class="container__bannerList__pagination">
+    <pagination-controls
+      style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+      id="pagination"
+    ></pagination-controls>
+  </div>
 </div>

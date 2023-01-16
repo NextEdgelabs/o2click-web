@@ -1,8 +1,8 @@
 
 
 export const API = {
-  // domain: 'http://localhost:7200', //DEV
-  domain: 'https://api.o2click.in', //Prod
+   domain: 'http://localhost:7200', //DEV
+  //domain: 'https://api.o2click.in', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -38,6 +38,7 @@ export const API = {
     //fetch All Employees
     fetchAllEmployees: '/api/adminEmployee/fetchAllEmployee',
     fetchEmployee: '/api/adminEmployee/fetchEmployee',
+    fetchUserWithId: '/api/adminUsers/fetchUserWithId',
 
     //Assigning task to employee
     assignTask: '/api/adminEmployee/assignTask',
@@ -62,6 +63,7 @@ export const API = {
 
     //fetch All Services
     fetchAllServices: '/api/adminOurService/fetchAllServices',
+    fetchServiceWithId: '/api/adminOurService/fetchServiceWithId',
 
     //add services
     addService: '/api/adminOurService/AddServices',

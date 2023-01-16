@@ -47,8 +47,8 @@
 
         <!-- buttons shows after on clicking on update Banner or Add Banner  -->
 
-        <button type="submit" class="btn-1" *ngIf="isUpdateClicked && !isLoading" (click)="updateBanner()">update</button>
-        <button type="submit" class="btn-1" *ngIf="isUpdateClicked && isLoading" (click)="updateBanner()">
+        <button type="submit" class="btn-1" *ngIf="isUpdateClicked && !isEditBannerLoading" (click)="updateBanner()">update</button>
+        <button type="submit" class="btn-1" *ngIf="isEditBannerLoading" (click)="updateBanner()">
             <mat-progress-spinner mode="indeterminate" diameter="20" style="margin:0 auto;">
             </mat-progress-spinner>
         </button>

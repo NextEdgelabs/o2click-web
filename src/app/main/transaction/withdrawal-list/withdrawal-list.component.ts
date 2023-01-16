@@ -10,7 +10,9 @@ import { AppService } from 'src/app/app.service';
   styleUrls: ['./withdrawal-list.component.scss']
 })
 export class WithdrawalListComponent implements OnInit {
-  transactionDetails:any=[]
+  transactionDetails:any=[];
+  isLoading:boolean =false;
+  Page= 1;
   userDetails: any;
   constructor(private route: Router,private service: AppService) { 
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
