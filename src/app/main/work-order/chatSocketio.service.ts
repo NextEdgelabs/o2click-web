@@ -26,7 +26,7 @@ export interface MessageInfo {
 //   providedIn: 'root'
 // })
 @Injectable()
-export class SocketioService {
+export class ChatSocketioService {
   socket: any;
   workOrderId: any;
   chatRoomId: any;

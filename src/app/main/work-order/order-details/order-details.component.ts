@@ -13,7 +13,7 @@ import { EditMessageDialogComponent } from '../../inbox/edit-message-dialog/edit
 import { AnyCatcher } from 'rxjs/internal/AnyCatcher';
 import { formatDate } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
-import { SocketioService } from '../chatSocketio.service';
+import { ChatSocketioService } from '../chatSocketio.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { AudioRecorderComponent } from '../../inbox/audio-recorder/audio-recorder.component';
 
@@ -60,10 +60,9 @@ export class OrderDetailsComponent implements OnInit {
   maxStartDate: any;
   constructor(
     private service: AppService,
-    public socketService: SocketioService, 
     private route: Router,
     private matDialog: MatDialog, private toastrService: ToastrService,private domSanitizer: DomSanitizer,
-    public sockerService: SocketioService,
+    public chatSockerService: ChatSocketioService,
     private _Activatedroute: ActivatedRoute
   ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
@@ -81,7 +80,7 @@ export class OrderDetailsComponent implements OnInit {
     } else {
       this.isChatBoxOpen = false;
     }
-    this.sockerService.workOrderId = this.workOrderId;
+    this.chatSockerService.workOrderId = this.workOrderId;
     this.getDetails();
   }
   sanitize(url: string) {
@@ -101,9 +100,9 @@ export class OrderDetailsComponent implements OnInit {
   OpenChatBox() {
     this.isChatBoxOpen = true;
     if (this.isChatBoxOpen) {
-      this.sockerService.workOrderId = this.workOrderId;
-      this.sockerService.chatRoomId = this.workOrderId;
-      this.sockerService.fetchMessageOfOrderChat();
+      this.chatSockerService.workOrderId = this.workOrderId;
+      this.chatSockerService.chatRoomId = this.workOrderId;
+      this.chatSockerService.fetchMessageOfOrderChat();
     }
     // this.fetchMessageOfOrderChat();
     this.defaultView = false;

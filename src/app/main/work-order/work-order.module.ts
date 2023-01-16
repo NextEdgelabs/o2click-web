@@ -11,7 +11,7 @@ import { ResponseConfirmationComponent } from './response-confirmation/response-
 import { ResponseUploadFileComponent } from './response-upload-file/response-upload-file.component';
 import { ApprovalConfirmationComponent } from './approval-confirmation/approval-confirmation.component';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { SocketioService } from './chatSocketio.service';
+import { ChatSocketioService } from './chatSocketio.service';
 
 @NgModule({
     declarations: [
@@ -31,6 +31,6 @@ import { SocketioService } from './chatSocketio.service';
         NgxPaginationModule
     ],
 
-    providers: [SocketioService],
+    providers: [ChatSocketioService],
 })
 export class WorkOrderModule { }

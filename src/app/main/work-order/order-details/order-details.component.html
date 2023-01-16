@@ -425,15 +425,15 @@
     </div>
 
     <!-- Chat Box -->
-    <div *ngIf="socketService.isMessageLoading">
+    <div *ngIf="chatSockerService.isMessageLoading">
       <mat-progress-spinner mode="indeterminate" diameter="20" style="margin: 0 auto">
       </mat-progress-spinner>
     </div>
     <div class="container__chatBoxRight__chat-box" #content [scrollTop]="content.scrollHeight"
-      *ngIf="!socketService.isMessageLoading">
+      *ngIf="!chatSockerService.isMessageLoading">
       <div class="chat-div">
         <!-- *ngIf="listOfMessage$ | async as listOfMessage" -->
-        <div class="message" *ngFor="let message of this.socketService.listOfMessage;let i=index" [ngStyle]="{
+        <div class="message" *ngFor="let message of this.chatSockerService.listOfMessage;let i=index" [ngStyle]="{
             'background-color':
               message.sender === userDetail['userId'] ? '#677AF3' : '#ffff',
             color:
