@@ -11,7 +11,7 @@ import { ResponseConfirmationComponent } from './response-confirmation/response-
 import { ResponseUploadFileComponent } from './response-upload-file/response-upload-file.component';
 import { ApprovalConfirmationComponent } from './approval-confirmation/approval-confirmation.component';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { SocketioService } from './socketio.service';
+import { SocketioService } from './chatSocketio.service';
 
 @NgModule({
     declarations: [

@@ -7,14 +7,13 @@ import { AssignTaskComponent } from '../assign-task/assign-task.component';
 import { ResponseUploadFileComponent } from '../response-upload-file/response-upload-file.component';
 import { HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { MessageInfo, MessageService } from '../message.service';
 import { ApprovalConfirmationComponent } from '../approval-confirmation/approval-confirmation.component';
 import { MediaDialogComponent } from '../../inbox/media-dialog/media-dialog.component';
 import { EditMessageDialogComponent } from '../../inbox/edit-message-dialog/edit-message-dialog.component';
 import { AnyCatcher } from 'rxjs/internal/AnyCatcher';
 import { formatDate } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
-import { SocketioService } from '../socketio.service';
+import { SocketioService } from '../chatSocketio.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { AudioRecorderComponent } from '../../inbox/audio-recorder/audio-recorder.component';
 
@@ -64,7 +63,6 @@ export class OrderDetailsComponent implements OnInit {
     public socketService: SocketioService, 
     private route: Router,
     private matDialog: MatDialog, private toastrService: ToastrService,private domSanitizer: DomSanitizer,
-    public ms: MessageService,
     public sockerService: SocketioService,
     private _Activatedroute: ActivatedRoute
   ) {
@@ -83,10 +81,8 @@ export class OrderDetailsComponent implements OnInit {
     } else {
       this.isChatBoxOpen = false;
     }
-    this.ms.workOrderId = this.workOrderId;
-    // this.ms.getMessageInitially();
+    this.sockerService.workOrderId = this.workOrderId;
     this.getDetails();
-    // this.fetchAssignedEmployee()
   }
   sanitize(url: string) {
     return this.domSanitizer.bypassSecurityTrustUrl(url);
@@ -274,16 +270,7 @@ export class OrderDetailsComponent implements OnInit {
       console.log(err);
     }
   }
-
-  fetchMessageOfOrderChat() {
-    try {
-      this.listOfMessage$ = this.ms.getAllMessages();
-      this.isLoading = false;
-    } catch (err) {
-      this.isLoading = false;
-      console.log(err);
-    }
-  }
+  
   handleKeyDownEvent(e: any) {
     if (e.key == 'Enter' && !e.shiftKey) {
       // prevent default behavior

@@ -74,7 +74,6 @@ import { IconComponent } from './1component/icon/icon.component';
 import { InputGroupComponent } from './1component/input-group/input-group.component';
 import { PieChartComponent } from './1component/pie-chart/pie-chart.component';
 import { TagComponent } from './1component/tag/tag.component';
-import { MessageService } from './work-order/message.service';
 import { NotificationComponent } from './notification/notification.component';
 import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/exprees-service-model.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
@@ -143,7 +142,7 @@ import { QuillConfigModule } from 'ngx-quill/config';
           },
         })    
     ],
-    providers: [MessageService],
+    providers: [],
     exports: [
         MatTabsModule,DropdownComponent,
         A11yModule,
