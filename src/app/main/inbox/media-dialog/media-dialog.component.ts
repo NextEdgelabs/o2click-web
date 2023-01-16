@@ -56,7 +56,7 @@ export class MediaDialogComponent implements OnInit {
     var reader = new FileReader();
     reader.onload = (event1: any) => {
       this.defaultFileContent = event1.target.result
-      console.log(this.defaultFileContent);
+      // console.log(this.defaultFileContent);
     }
     reader.readAsDataURL(this.selectedFileContent1st);
 

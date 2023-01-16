@@ -60,6 +60,7 @@ export class AudioRecorderComponent implements OnInit {
     return this.domSanitizer.bypassSecurityTrustUrl(url);
   }
   initiateRecording() {
+    this.url=null;
     this.recording = true;
     let mediaConstraints = {
       video: false,
@@ -94,7 +95,7 @@ export class AudioRecorderComponent implements OnInit {
   async sendMessage() {
     this.isMessageSendLoading = true;
 
-    if (this.caption == '') {
+    if (this.recording) {
       return false;
     }
     let contentType = 'Audio';

@@ -13,6 +13,13 @@
             Stop Recording
         </div>
     </div>
+    <div *ngIf="recording" style="display: flex;align-items: center;justify-content: center;">
+        <img style="height: 4em;margin-right: 10px;" src="../../../../assets/img/cound.jpg" alt="">
+        <img style="height: 4em;" src="../../../../assets/img/sound.gif" alt="">
+        <img style="height: 4em;" src="../../../../assets/img/sound.gif" alt="">
+        <img style="height: 4em;" src="../../../../assets/img/sound.gif" alt="">
+        <img style="height: 4em;" src="../../../../assets/img/sound.gif" alt="">
+    </div>
     <div *ngIf="url!=null && url!=undefined" style="margin-top: 2em;">
         <audio controls>
             <source [src]="sanitize(url)" type="audio/wav">
