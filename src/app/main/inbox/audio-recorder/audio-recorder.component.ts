@@ -4,6 +4,7 @@ import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 import * as RecordRTC from 'recordrtc';
 import { DomSanitizer } from '@angular/platform-browser';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-audio-recorder',
@@ -38,7 +39,7 @@ export class AudioRecorderComponent implements OnInit {
   blob: any;
   error: any;
   constructor(
-    public dialogRef: MatDialogRef<AudioRecorderComponent>, private domSanitizer: DomSanitizer,
+    public dialogRef: MatDialogRef<AudioRecorderComponent>, private domSanitizer: DomSanitizer, private toastrService: ToastrService,
     public service: AppService,
     public appService: AppService,
 
@@ -60,7 +61,7 @@ export class AudioRecorderComponent implements OnInit {
     return this.domSanitizer.bypassSecurityTrustUrl(url);
   }
   initiateRecording() {
-    this.url=null;
+    this.url = null;
     this.recording = true;
     let mediaConstraints = {
       video: false,
@@ -137,19 +138,40 @@ export class AudioRecorderComponent implements OnInit {
                 this.caption = '';
               } else {
                 this.isMessageSendLoading = false;
+                this.showWarningToaster('Unable to send message.', 'Warning');
               }
             });
           }
         })
         .catch((error) => {
           this.isMessageSendLoading = false;
+          this.showWarningToaster('Unable to send message.', 'Warning');
           console.log('error', error);
         });
 
       return;
     } catch (error) {
       this.isMessageSendLoading = false;
+      this.showWarningToaster('Unable to send message.', 'Warning');
     }
     return;
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
+  showErrorToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.error(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
   }
 }

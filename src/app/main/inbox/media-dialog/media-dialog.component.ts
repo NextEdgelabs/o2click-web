@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { ToastrService } from 'ngx-toastr';
 import { AppService } from 'src/app/app.service';
 import { API } from '../../../api'
 
@@ -28,7 +29,7 @@ export class MediaDialogComponent implements OnInit {
   defaultFileContent: any;
 
   constructor(
-    public dialogRef: MatDialogRef<MediaDialogComponent>,
+    public dialogRef: MatDialogRef<MediaDialogComponent>,private toastrService: ToastrService,
     public service: AppService,
     public appService: AppService,
 
@@ -117,21 +118,41 @@ export class MediaDialogComponent implements OnInit {
                 this.caption = '';
               } else {
                 this.isMessageSendLoading = false;
+                this.showWarningToaster('Unable to send message.', 'Warning');
               }
             });
           }
         })
         .catch((error) => {
+          this.showWarningToaster('Unable to send message.', 'Warning');
           this.isMessageSendLoading = false;
           console.log('error', error);
         });
 
       return;
     } catch (error) {
+      this.showWarningToaster('Unable to send message.', 'Warning');
       this.isMessageSendLoading = false;
     }
     return;
   }
-
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
+  showErrorToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.error(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
 
 }

@@ -1,0 +1,82 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { io } from 'socket.io-client';
+import { API } from 'src/app/api';
+import { AppService } from 'src/app/app.service';
+import { environment } from 'src/environments/environment';
+
+@Injectable()
+export class NotificationSocketioService {
+  socket: any;
+  data: any;
+
+  isNotificationLoading: boolean = true;
+
+  listOfNotifications: any = [];
+  userDetails: any;
+  constructor(private http: HttpClient, public as: AppService) {
+    this.socket = io(environment.SOCKET_ENDPOINT, {
+      forceNew: true,
+      transports: ["websocket"],
+    });
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+  }
+  ngOnInit(): void {
+  }
+  async fetchNotification() {
+    this.isNotificationLoading = true;
+    this.listOfNotifications = [];
+    try {
+      let URL = `${API.domain + API.endPoint.fetchNotification}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      await this.as.postMethodWithToken({}, URL, httpHeaders).then((data: any) => {
+        if (data['success']) {
+          this.listOfNotifications = data['result'];
+          if (data['result'].length == 0) {
+            this.data = false;
+          } else {
+            this.data = true;
+          }
+        }
+        this.setupSocketConnection();
+        this.isNotificationLoading = false;
+      });
+    } catch (error) {
+      this.listOfNotifications = [];
+      this.isNotificationLoading = false;
+    }
+  }
+
+  sortDateFunction(a: any, b: any) {
+    var dateA = new Date(a.updatedAt).getTime();
+    var dateB = new Date(b.updatedAt).getTime();
+    return dateA < dateB ? 1 : -1;
+  };
+
+  setupSocketConnection() {
+    this.socket.on('new-admin-notification', (message: any) => {
+      let isExist = false;
+      let index = -1;
+      this.listOfNotifications.forEach((messageEntry: any, i: number) => {
+        if (messageEntry['_id'] == message[0]['_id']) {
+          isExist = true;
+          index = i;
+        }
+      });
+      if (isExist) {
+        this.listOfNotifications[index] = message[0];
+      } else {
+        this.listOfNotifications.push(message[0]);
+      }
+
+    });
+
+  }
+  disconnect() {
+    if (this.socket) {
+      this.socket.disconnect();
+    }
+  }
+}

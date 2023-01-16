@@ -1,10 +1,7 @@
 <div class="notificationContainer">
   <div style="margin-bottom: 0.5rem; padding: 1rem">
-    <div
-      mat-dialog-title
-      class="display-flex align-items-center justify-content-space-between"
-    >
-      <h2 class="m-0">Notification ( {{ notifications.length }} )</h2>
+    <div mat-dialog-title class="display-flex align-items-center justify-content-space-between">
+      <h2 class="m-0">Notification ( {{ notificationService.listOfNotifications.length }} )</h2>
       <!-- <div class="display-flex align-items-center" >
         <img
           src="../../../../assets/svgIcons/close.svg"
@@ -18,12 +15,8 @@
     <div style="border-bottom: solid 1px gray; margin: 1rem 0px 1rem 0px"></div>
   </div>
   <div class="list">
-    <div
-      class="container"
-      [ngStyle]="{ display: data ? '' : 'none' }"
-      *ngFor="let info of notifications"
-      (click)="redirect(info)"
-    >
+    <div class="container" [ngStyle]="{ display: notificationService.data ? '' : 'none' }" *ngFor="let info of notificationService.listOfNotifications"
+      (click)="redirect(info)">
       <div class="card">
         <div class="cardItem">
           <img src="../../../assets/img/avatar-1.jpg" alt="" srcset="" />
@@ -35,7 +28,7 @@
         <div class="time">1 minute ago</div>
       </div>
     </div>
-    <div [ngStyle]="{ display: data ? 'none' : '' }" class="noData">
+    <div [ngStyle]="{ display: notificationService.data ? 'none' : '' }" class="noData">
       You don’t have any other notification.
     </div>
   </div>

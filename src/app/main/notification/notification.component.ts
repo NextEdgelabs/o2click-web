@@ -1,9 +1,10 @@
 import { HttpHeaders } from '@angular/common/http';
-import { Component, EventEmitter, Inject, OnInit, Output,Input } from '@angular/core';
+import { Component, EventEmitter, Inject, OnInit, Output, Input } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
+import { NotificationSocketioService } from '../notificationSocketio.service';
 
 @Component({
   selector: 'app-notification',
@@ -12,21 +13,20 @@ import { AppService } from 'src/app/app.service';
 })
 export class NotificationComponent implements OnInit {
   @Output() closeDropDwn: EventEmitter<any> = new EventEmitter();
-  data:any
   isLoading: Boolean = false;
   userDetails: any;
   tabStatus = '';
-  employee:any;
-  notifications: any = [];
+  employee: any;
+  listOfNotifications: any = [];
   constructor(
-    private service: AppService,
+    private service: AppService, public notificationService: NotificationSocketioService,
     private route: Router
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
   ngOnInit(): void {
-    this.fetchNotification(event);
+    this.notificationService.fetchNotification();
 
   }
   close() {
@@ -35,55 +35,44 @@ export class NotificationComponent implements OnInit {
   }
   Onchange(event: any) {
     this.tabStatus = event.tab['textLabel'];
-    this.fetchNotification(event);
+    // this.fetchNotification(event);
   }
 
-  fetchNotification(event: any) {
-    this.isLoading = true;
-    try {
-      let URL = '';
-      // if (this.tabStatus == '') {
-      //   var type: any = 'employee'
+  // fetchNotification(event: any) {
+  //   this.isLoading = true;
+  //   try {
+  //     let URL = '';
+  //     URL = `${API.domain + API.endPoint.fetchNotification}`;
+  //     const httpHeaders = new HttpHeaders({
+  //       Authorization: `Bearer ${this.userDetails['accessToken']}`,
+  //     });
+  //     this.service
+  //       .postMethodWithToken({}, URL, httpHeaders)
+  //       .then((data: any) => {
+  //         console.log(data);
+  //         if (data['success']) {
+  //           this.isLoading = false;
+  //           this.listOfNotifications = data['result'];
+  //           if (data['result'].length == 0) {
+  //             this.data = false;
+  //           } else {
+  //             this.data = true;
+  //           }
+  //         }
+  //       });
+  //   } catch (err) {
+  //     this.isLoading = false;
+  //     console.log(err);
+  //   }
+  // }
 
-      // } else {
-      //   var type: any = event.tab['textLabel'];
-      // }
-      // console.log(this.tabStatus)
-      
-      // let param = {
-      //   type: type
-      // }
-
-      URL = `${API.domain + API.endPoint.fetchNotification}`;
-      const httpHeaders = new HttpHeaders({
-        Authorization: `Bearer ${this.userDetails['accessToken']}`,
-      });
-      this.service
-        .postMethodWithToken({}, URL, httpHeaders)
-        .then((data: any) => {
-          console.log(data);
-          if (data['success']) {
-            this.isLoading = false;
-            this.notifications = data['result'];
-            if(data['result'].length == 0){
-              this.data = false;
-            }else{
-              this.data =true;
-            }
-          }
-        });
-    } catch (err) {
-      this.isLoading = false;
-      console.log(err);
-    }
-  }
-  
-  redirect(info:any){
+  redirect(info: any) {
     this.isLoading = true;
     try {
       let URL = '';
       let param = {
-        id: info.featureId
+        id: info.featureId,
+        notificationId: info._id
       };
 
       URL = `${API.domain + API.endPoint.redirectToNotification}`;
@@ -97,18 +86,42 @@ export class NotificationComponent implements OnInit {
           if (data['result']['order'].length != 0) {
             this.isLoading = false;
             this.closeDropDwn.emit(true);
+            this.service.sidebarOptions.forEach((option: any) => {
+              if (option != null && option != undefined) {
+                if (option['title'] == 'Work Orders') {
+                  option['isSelected'] = true;
+                } else {
+                  option['isSelected'] = false;
+                }
+              }
+            });
             this.route.navigate(['/main/workorders/order-details', { id: data['result']['order'][0]._id }]);
-            
           }
-          if(data['result']['transaction'].length != 0 ){
-            this.isLoading = false; this.closeDropDwn.emit(true);console.log(this.closeDropDwn.emit(true))
+          if (data['result']['transaction'].length != 0) {
+            this.isLoading = false; this.closeDropDwn.emit(true); console.log(this.closeDropDwn.emit(true))
             this.route.navigate(['main/transaction/transaction-details', { id: data['result']['transaction'][0]._id }]);
-            // this.close();
+            this.service.sidebarOptions.forEach((option: any) => {
+              if (option != null && option != undefined) {
+                if (option['title'] == 'Transaction') {
+                  option['isSelected'] = true;
+                } else {
+                  option['isSelected'] = false;
+                }
+              }
+            });
           }
-          if(data['result']['message'].length != 0 ){
-            this.isLoading = false; this.closeDropDwn.emit(true);console.log(this.closeDropDwn.emit(true))
-            this.route.navigate(['/main/workorders/order-details', { id: data['result']['message'][0].workOrder, chatView: true}]);
-            
+          if (data['result']['message'].length != 0) {
+            this.isLoading = false; this.closeDropDwn.emit(true); console.log(this.closeDropDwn.emit(true))
+            this.route.navigate(['/main/workorders/order-details', { id: data['result']['message'][0].workOrder, chatView: true }]);
+            this.service.sidebarOptions.forEach((option: any) => {
+              if (option != null && option != undefined) {
+                if (option['title'] == 'Work Orders') {
+                  option['isSelected'] = true;
+                } else {
+                  option['isSelected'] = false;
+                }
+              }
+            });
           }
         });
     } catch (err) {

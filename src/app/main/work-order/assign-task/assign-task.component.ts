@@ -12,7 +12,8 @@ import { HttpHeaders } from '@angular/common/http';
   styleUrls: ['./assign-task.component.scss'],
 })
 export class AssignTaskComponent implements OnInit {
-  Employees: any = [];
+  listOfEmployee: any = [];
+  listOfEmployeeToDisplay: any = [];
   searchString: any = '';
   isLoading: Boolean = false;
   timer: any;
@@ -45,7 +46,7 @@ export class AssignTaskComponent implements OnInit {
   fetchAllEmployee() {
     try {
       let URL = '';
-      this.Employees = [];
+      this.listOfEmployee = [];
       let param = {
         searchString: this.searchString,
       };
@@ -64,14 +65,15 @@ export class AssignTaskComponent implements OnInit {
             ) {
               data1.result.forEach((emp: any) => {
                 if (emp['_id'] != this.data['employeeId']) {
-                  this.Employees.push(emp);
+                  this.listOfEmployee.push(emp);
                 }
               });
             } else {
-              this.Employees = data1.result;
+              this.listOfEmployee = data1.result;
             }
 
-            this.size = this.Employees;
+            this.size = this.listOfEmployee;
+            this.listOfEmployeeToDisplay = this.listOfEmployee;
           }
         });
     } catch (err) {
@@ -95,7 +97,8 @@ export class AssignTaskComponent implements OnInit {
       .postMethodWithToken(param, URL, httpHeaders)
       .then((data: any) => {
         if (data['success']) {
-          this.Employees = data.result;
+          this.listOfEmployee = data.result;
+          this.listOfEmployeeToDisplay = this.listOfEmployee;
           this.dialogRef.close();
           this.closeActivityAtDialog.emit({ result: data.result });
         } else {
@@ -103,27 +106,56 @@ export class AssignTaskComponent implements OnInit {
         }
       });
   }
-
-  async searchUser() {
+  async searchUser(event: any) {
+    // console.log(event.target.value);
+    this.searchString = event.target.value;
+    let tempList: any = [];
+    this.listOfEmployeeToDisplay = [...this.listOfEmployee];
+    if (this.searchString != '') {
+      this.listOfEmployeeToDisplay.forEach((transa: any) => {
+        if (
+          String(transa['fullName'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['empAddress'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['assignedCount'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['phone'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['email'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase())
+        ) {
+          tempList.push(transa);
+        }
+      });
+      this.listOfEmployeeToDisplay = [...tempList];
+    } else {
+      this.listOfEmployeeToDisplay = [...this.listOfEmployee];
+    }
+  }
+  async searchUser1() {
     if (this.searchString != '') {
       try {
         clearTimeout(this.timer);
         this.isLoading = true;
         this.searched = true;
-        this.Employees = [];
+        this.listOfEmployee = [];
         this.fetchAllEmployee();
       } catch (error) {
         this.isLoading = false;
-        this.Employees = [];
+        this.listOfEmployee = [];
       }
     } else {
-      this.Employees = [];
+      this.listOfEmployee = [];
       this.fetchAllEmployee();
     }
-    // this.dateResult = null;
   }
 
-  // this.dateResult = null;
   async searchUserWhileTyping() {
     clearTimeout(this.timer);
     this.timer = setTimeout(async () => {
@@ -131,14 +163,14 @@ export class AssignTaskComponent implements OnInit {
         try {
           this.isLoading = true;
           this.searched = true;
-          this.Employees = [];
+          this.listOfEmployee = [];
           this.fetchAllEmployee();
         } catch (error) {
           this.isLoading = false;
-          this.Employees = [];
+          this.listOfEmployee = [];
         }
       } else {
-        this.Employees = [];
+        this.listOfEmployee = [];
         this.fetchAllEmployee();
       }
     }, 2000);

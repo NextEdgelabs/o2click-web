@@ -1,16 +1,17 @@
 <div class="container">
     <div class="container__Employee">
         <div class="list">
-            <div class="header" >
-                <h1>Employee ({{Employees.length}})</h1>
-                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="11.129" cy="11.129" r="8.12903" stroke="#84858E" stroke-width="1.5"/>
-                    <path d="M16.9355 16.9354L20.5 20.4999" stroke="#84858E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                <input type="text" placeholder="Search" [(ngModel)]="searchString"
-                (keyup.enter)="searchUser()"
-                (keydown)="searchUserWhileTyping()">
-                
+            <div class="header">
+                <h1>Employee ({{listOfEmployeeToDisplay.length}})</h1>
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11.129" cy="11.129" r="8.12903" stroke="#84858E" stroke-width="1.5" />
+                    <path d="M16.9355 16.9354L20.5 20.4999" stroke="#84858E" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <input type="text" placeholder="Search" [(ngModel)]="searchString" (input)="searchUser($event)">
+                <!-- (keyup.enter)="searchUser()"
+                (keydown)="searchUserWhileTyping()" -->
             </div>
             <div class="list__heading">
                 <div class="list__heading-1 align">Sr No.</div>
@@ -20,15 +21,15 @@
                 <div class="list__heading-5 align">Location</div>
                 <div class="list__heading-6 align">Action</div>
             </div>
-            <div class="listItem" [ngStyle]="{'height':size.length <=4  ? 'unset' : '44vh'}">
-            <div class="list__item" *ngFor="let employee of Employees">
-                <div class="align">1</div>
-                <div class="align">{{employee.fullName}}</div>
-                <div class="align">{{employee.phone}}</div>
-                <div class="align list__item-4">1</div>
-                <div>{{employee.addresses}}</div>
-                <button class="align btn"  (click)="AssignEmployee(employee._id)" >Assign</button>
-            </div>
+            <div class="listItem" [ngStyle]="{'max-height':size.length <=4  ? 'unset' : '50vh'}">
+                <div class="list__item" *ngFor="let employee of listOfEmployeeToDisplay">
+                    <div class="align">1</div>
+                    <div class="align">{{employee.fullName}}</div>
+                    <div class="align">{{employee.phone}}</div>
+                    <div class="align list__item-4">{{employee.assignedCount}}</div>
+                    <div>{{employee.addresses}}</div>
+                    <button class="align btn" (click)="AssignEmployee(employee._id)">Assign</button>
+                </div>
             </div>
         </div>
 

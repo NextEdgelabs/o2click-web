@@ -81,7 +81,7 @@
 
                 display: grid;
                 position: relative;
-                height: 44vh;
+                // height: 44vh;
                 overflow: auto;
                 grid-template-columns: repeat(7, 1fr);
             }
@@ -170,7 +170,7 @@
 
 }
 
-:host  ::ng-deep .cdk-overlay-pane {
+:host ::ng-deep .cdk-overlay-pane {
     position: absolute !important;
     pointer-events: auto;
     box-sizing: border-box;

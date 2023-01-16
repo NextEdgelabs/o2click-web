@@ -78,6 +78,7 @@ import { NotificationComponent } from './notification/notification.component';
 import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/exprees-service-model.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { QuillConfigModule } from 'ngx-quill/config';
+import { NotificationSocketioService } from './notificationSocketio.service';
 
 
 
@@ -142,7 +143,7 @@ import { QuillConfigModule } from 'ngx-quill/config';
           },
         })    
     ],
-    providers: [],
+    providers: [NotificationSocketioService],
     exports: [
         MatTabsModule,DropdownComponent,
         A11yModule,
