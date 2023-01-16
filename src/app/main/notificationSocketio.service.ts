@@ -56,19 +56,19 @@ export class NotificationSocketioService {
   };
 
   setupSocketConnection() {
-    this.socket.on('new-admin-notification', (message: any) => {
+    this.socket.on('new-admin-notification', (notification: any) => {
       let isExist = false;
       let index = -1;
-      this.listOfNotifications.forEach((messageEntry: any, i: number) => {
-        if (messageEntry['_id'] == message[0]['_id']) {
+      this.listOfNotifications.forEach((notificationEntry: any, i: number) => {
+        if (notificationEntry['_id'] == notification['_id']) {
           isExist = true;
           index = i;
         }
       });
       if (isExist) {
-        this.listOfNotifications[index] = message[0];
+        this.listOfNotifications[index] = notification;
       } else {
-        this.listOfNotifications.push(message[0]);
+        this.listOfNotifications.push(notification);
       }
 
     });
