@@ -12,6 +12,8 @@ import { ApprovalConfirmationComponent } from '../approval-confirmation/approval
 import { MediaDialogComponent } from '../../inbox/media-dialog/media-dialog.component';
 import { EditMessageDialogComponent } from '../../inbox/edit-message-dialog/edit-message-dialog.component';
 import { AnyCatcher } from 'rxjs/internal/AnyCatcher';
+import { formatDate } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-order-details',
@@ -53,10 +55,11 @@ export class OrderDetailsComponent implements OnInit {
   formdata = new FormData();
 
   userDetail: any;
+  maxStartDate: any;
   constructor(
     private service: AppService,
     private route: Router,
-    private matDialog: MatDialog,
+    private matDialog: MatDialog, private toastrService: ToastrService,
     public ms: MessageService,
     private _Activatedroute: ActivatedRoute
   ) {
@@ -159,6 +162,10 @@ export class OrderDetailsComponent implements OnInit {
     this.route.navigate(['main/employees/employees-details', { id: id }]);
   }
 
+  goToUserDetails(id: any) {
+    this.route.navigate(['main/users/users-details', { id: id }]);
+  }
+
   reassignEmployee(id: any) {
     const dialogConfigAssgin = new MatDialogConfig();
     dialogConfigAssgin.data = { id: id };
@@ -219,9 +226,8 @@ export class OrderDetailsComponent implements OnInit {
     this.isLoading = true;
     try {
       let URL = '';
-      URL = `${
-        API.domain + API.endPoint.fetchDetailsWithId + `/${this.workOrderId}`
-      }`;
+      URL = `${API.domain + API.endPoint.fetchDetailsWithId + `/${this.workOrderId}`
+        }`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
@@ -230,6 +236,11 @@ export class OrderDetailsComponent implements OnInit {
           this.workDetails = data.result;
           this.documents = this.workDetails.documents;
           this.audio = this.workDetails.audioNotes;
+          this.maxStartDate = this.workDetails.customerDueDate != null && this.workDetails.customerDueDate != undefined ? this.maxStartDate = formatDate(
+            new Date(this.workDetails.customerDueDate),
+            'yyyy-MM-dd',
+            'en-US'
+          ) : new Date();
           for (const key in this.workDetails.customer['addresses']['0']) {
             this.address =
               this.workDetails.customer['addresses']['0']['residence'] +
@@ -514,9 +525,17 @@ export class OrderDetailsComponent implements OnInit {
             this.workDetails.employeeDueDate =
               data['result']['employeeDueDate'];
             console.log(data);
+            this.showSuccessToaster(
+              'Employee Due Date updated successfully.',
+              'Success'
+            );
           }
         });
     } catch (err) {
+      this.showWarningToaster(
+        'Unable to update employee due date.Please try again',
+        'Alert'
+      );
       console.log(err);
     }
   }
@@ -574,8 +593,16 @@ export class OrderDetailsComponent implements OnInit {
           if (data['success']) {
             console.log(data);
           }
+          this.showSuccessToaster(
+            'Message Deleted successfully.',
+            'Success'
+          );
         });
     } catch (err) {
+      this.showWarningToaster(
+        'Unable to delete message.Please try again',
+        'Alert'
+      );
       console.log(err);
     }
   }
@@ -624,5 +651,23 @@ export class OrderDetailsComponent implements OnInit {
     audio.src = `${file}`;
     audio.load();
     audio.play();
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
+  showErrorToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.error(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
   }
 }

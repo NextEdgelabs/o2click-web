@@ -50,7 +50,7 @@ export class AppService {
     {
       title: 'Work Orders',
       svgUrl: '../assets/svgIcons/workorder.svg',
-      route: '/main/workOrders',
+      route: '/main/workorders',
       isSelected: false,
     },
     // {
@@ -150,7 +150,9 @@ export class AppService {
                     var side = this.sidebarOptions.filter(
                       (sidebar: any) => sidebar['title'] == access
                     );
-                    list.push(side[0]);
+                    if (side.length > 0) {
+                      list.push(side[0]);
+                    }
                   });
                   this.sidebarOptions = [...list];
                   // this.gotoComponent(this.sidebarOptions [0]['title']);

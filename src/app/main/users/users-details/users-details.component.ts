@@ -28,7 +28,7 @@ export class UsersDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.userId = this.ActivedRoute.snapshot.paramMap.get('id');
     this.getDetails();
-    this.getData();
+    
   }
   getDetails() {
     this.isLoading = true;
@@ -43,12 +43,12 @@ export class UsersDetailsComponent implements OnInit {
       this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
           this.userDetails = data.result;
-          this.isLoading = false;
         }
+        this.getData();
         
       });
     } catch (err) {
-      this.isLoading = false;
+      this.getData();
       console.log(err);
     }
   }

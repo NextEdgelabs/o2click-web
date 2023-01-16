@@ -6,8 +6,8 @@
   padding: 3rem; //10 px = 1 rem  15px = 1rem
   row-gap: 1rem;
   height: 96vh;
-*
-  &__header {
+
+  * &__header {
     grid-column: 1/-1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -20,6 +20,7 @@
       line-height: 48px;
       color: #313131;
     }
+
     &__searchBar {
       height: 4rem;
       width: 35rem;
@@ -34,18 +35,21 @@
       color: #84858e;
       position: relative;
     }
+
     .searchIcon {
       position: absolute;
       top: 10px;
       left: 8px;
       width: 2rem;
     }
+
     @media only screen and (min-width: 112.5em) {
       .searchIcon {
         top: 14px;
       }
     }
   }
+
   &__list {
     grid-column: 1/-1;
     display: grid;
@@ -67,16 +71,19 @@
         padding-right: 25px;
         align-items: center;
       }
+
       &__content {
         // height: calc(100% - 3.5rem);
         height: calc(100vh - 25rem);
         overflow: auto;
       }
+
       @media only screen and (min-width: 112.5em) {
         &__content {
           height: calc(100vh - 24rem);
         }
       }
+
       &__listItem {
         display: flex;
         justify-content: space-between;
@@ -100,32 +107,40 @@
   font-size: 1.4rem;
   line-height: 30px;
   text-align: start;
+
   &-1 {
     width: 5rem;
     text-align: center !important;
   }
+
   &-2 {
     width: 18rem;
   }
+
   &-3 {
     width: 12rem;
   }
+
   &-4 {
     width: 12rem;
     text-align: center !important;
   }
+
   &-5 {
     width: 12rem;
     text-align: center !important;
   }
+
   &-6 {
     width: 22rem;
   }
+
   &-7 {
     width: 8rem;
     text-align: center !important;
   }
 }
+
 .listItem {
   font-weight: 400;
   font-size: 1.4rem;
@@ -143,17 +158,21 @@
     width: 5rem;
     text-align: center !important;
   }
+
   &-2 {
     width: 18rem;
     font-weight: 500;
   }
+
   &-3 {
     width: 12rem;
   }
+
   &-4 {
     width: 12rem;
     text-align: center !important;
   }
+
   &-5 {
     width: 12rem;
     text-align: center !important;
@@ -162,6 +181,7 @@
   &-6 {
     width: 22rem;
   }
+
   &-7 {
     width: 8rem;
     text-align: center !important;
@@ -179,9 +199,11 @@
   justify-content: end;
   grid-column: 2/-1;
 }
+
 ::ng-deep .ngx-pagination {
   margin-bottom: unset !important;
 }
+
 ::ng-deep .ngx-pagination .current {
   background-color: #fa7c59 !important;
   color: white;

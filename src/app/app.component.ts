@@ -1,6 +1,6 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { API } from './api';
 import { AppService } from './app.service';
 
@@ -16,6 +16,7 @@ export class AppComponent {
   isGetEmpLastLoginTimeLoading: boolean = true;
   paramOnUrl: any;
   routeName: any;
+  urlData: any;
   constructor(private router: Router, public as: AppService, private routes: ActivatedRoute,) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
     this.routes.queryParamMap.subscribe((params) => {
@@ -26,6 +27,15 @@ export class AppComponent {
     console.log(window.location.href.split('/'));
     this.routeName = window.location.href.split('/')[3];
     console.log(this.routeName);
+
+
+    this.router.events.subscribe((ev) => {
+      if (ev instanceof NavigationEnd) { /* Your code goes here on every router change */
+        // console.log(ev);
+        this.urlData = ev.url.split('/');
+      }
+    });
+    this.as.setSideBarState(window.location.href.split('/'));
     // this.as.setSideBarState(window.location.href.split('/'));
   }
 
@@ -46,6 +56,7 @@ export class AppComponent {
   }
   async fetchEmployeelastLoginTime(phone: any) {
     this.isGetEmpLastLoginTimeLoading = true;
+    let urlPath = window.location.href.split('/');
     try {
       let param = {
         mobileNo: phone,
@@ -59,9 +70,9 @@ export class AppComponent {
           this.lastActiveTime = data.result['lastActiveTime'];
           console.log(new Date(this.lastActiveTime).getHours() + "<" + new Date().getHours())
           if (new Date(this.lastActiveTime).getHours() < new Date().getHours()) {
-            this.router.navigate(['/main/dashboard', { expressView: true }]);
+            this.router.navigate(['/' + urlPath[3] + '/' + urlPath[4], { expressView: true }]);
           } else {
-            this.router.navigate(['/main/dashboard']);
+            this.router.navigate(['/' + urlPath[3] + '/' + urlPath[4]]);
           }
           this.isGetEmpLastLoginTimeLoading = false;
 
