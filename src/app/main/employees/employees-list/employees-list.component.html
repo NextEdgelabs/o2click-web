@@ -57,9 +57,26 @@
 <div class="container__employeeList">
   <div class="container__employeeList__header">
     <div class="container__employeeList__header__title">
-      Employee ({{ Employees.length }})
+      Employee ({{ listOfEmployee.length }})
     </div>
     <div class="searchBox">
+      <div style="display: grid; grid-template-columns: repeat(10, 1fr)">
+        <input
+          class="container__employeeList__header__searchBar"
+          type="text"
+          placeholder="Search by name"
+          [(ngModel)]="searchString"
+          (input)="searchUser($event)"
+        />
+
+
+        <img
+          class="searchIcon"
+          src="../../../../../assets/svgIcons/searchIcon.svg"
+          alt=""
+          srcset=""
+        />
+      </div>
       <div style="margin-left: 2rem">
         <button
           class="container__employeeList__header__addEmployee"
@@ -109,14 +126,14 @@
         class="container__employeeList__list__box__content"
         *ngIf="!isLoading"
       >
-        <div *ngIf="Employees.length == 0" class="noData" style="height: 100%">
+        <div *ngIf="listOfEmployeesToDisplay.length == 0" class="noData" style="height: 100%">
           No Data Available To Show !
         </div>
-        <ng-container *ngIf="Employees.length != 0">
+        <ng-container *ngIf="listOfEmployeesToDisplay.length != 0">
           <div
             class="container__employeeList__list__box__listItem"
             *ngFor="
-              let info of Employees
+              let info of listOfEmployeesToDisplay
                 | paginate
                   : {
                       id: 'pagination',

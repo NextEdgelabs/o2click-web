@@ -11,7 +11,8 @@ import { DropDownItem } from '../../1component/dropdown/dropdown.component';
   styleUrls: ['./employees-list.component.scss'],
 })
 export class EmployeesListComponent implements OnInit {
-  Employees: any = [];
+  listOfEmployee: any = [];
+  listOfEmployeesToDisplay: any = [];
   Page = 1;
   searchString: any = '';
   isLoading: Boolean = false;
@@ -81,13 +82,46 @@ export class EmployeesListComponent implements OnInit {
         .then((data: any) => {
           if (data['success']) {
             console.log(data);
-            this.Employees = data.result;
+            this.listOfEmployee = data.result;
             this.isLoading = false;
+            this.listOfEmployeesToDisplay = this.listOfEmployee;
           }
         });
     } catch (err) {
       this.isLoading = false;
       console.log(err);
+    }
+  }
+
+  async searchUser(event: any) {
+    this.searchString = event.target.value;
+    let tempList: any = [];
+    this.listOfEmployeesToDisplay = [...this.listOfEmployee];
+    if (this.searchString != '') {
+      this.listOfEmployeesToDisplay.forEach((transa: any) => {
+        if (
+          String(transa['fullName'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['phone'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['completedCount'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['assignedCount'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['overdueCount'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase())
+        ) {
+          tempList.push(transa);
+        }
+      });
+      this.listOfEmployeesToDisplay = [...tempList];
+    } else {
+      this.listOfEmployeesToDisplay = [...this.listOfEmployee];
     }
   }
 
