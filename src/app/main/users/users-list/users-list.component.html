@@ -89,17 +89,16 @@
 <div class="container__userList">
   <div class="container__userList__header">
     <div class="container__userList__header__title">
-      Users ({{ users.length }})
+      Users ({{ listOfUsers.length }})
     </div>
     <div class="searchBox">
-      <div style="position: relative">
+      <div style="display: grid; grid-template-columns: repeat(10, 1fr)">
         <input
           class="container__userList__header__searchBar"
           type="text"
           placeholder="Search by name"
           [(ngModel)]="searchString"
-          (keyup.enter)="searchUser()"
-          (keydown)="searchUserWhileTyping()"
+          (input)="searchUser($event)"
         />
 
         <img
@@ -123,14 +122,14 @@
         <div class="listTitle listTitle-7">Action</div>
       </div>
       <div class="container__userList__list__box__content" *ngIf="!isLoading">
-        <div *ngIf="users.length == 0" class="noData" style="height: 100%">
+        <div *ngIf="listOfUsersToDisplay.length == 0" class="noData" style="height: 100%">
           No Data Available To Show !
         </div>
-        <ng-container *ngIf="users.length != 0">
+        <ng-container *ngIf="listOfUsersToDisplay.length != 0">
           <div
             class="container__userList__list__box__listItem"
             *ngFor="
-              let info of users
+              let info of listOfUsersToDisplay
                 | paginate
                   : {
                       id: 'pagination',

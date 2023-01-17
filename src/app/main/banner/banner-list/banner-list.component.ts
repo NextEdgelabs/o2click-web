@@ -12,7 +12,8 @@ import { HttpHeaders } from '@angular/common/http';
 export class BannerListComponent implements OnInit {
   isLoading: Boolean = false;
   Page = 1;
-  banners: any = [];
+  listOfBanners: any = [];
+  listOfBannerToDisplay: any = [];
   timer: any;
   searchString: String = '';
   userDetails: any;
@@ -40,8 +41,9 @@ export class BannerListComponent implements OnInit {
           console.log(data);
           if (data['success']) {
             this.isLoading = false;
-            this.banners = data.result;
-            this.banners.reverse();
+            this.listOfBanners = data.result;
+            this.listOfBanners.reverse();
+            this.listOfBannerToDisplay = this.listOfBanners;
           }
         });
     } catch (err) {
@@ -50,42 +52,27 @@ export class BannerListComponent implements OnInit {
     }
   }
 
-  async searchUser() {
+  async searchUser(event: any) {
+    this.searchString = event.target.value;
+    let tempList: any = [];
+    this.listOfBannerToDisplay = [...this.listOfBanners];
     if (this.searchString != '') {
-      try {
-        clearTimeout(this.timer);
-        this.isLoading = true;
-        this.banners = [];
-        this.fetchBanners();
-      } catch (error) {
-        this.isLoading = false;
-        this.banners = [];
-      }
-    } else {
-      this.banners = [];
-      this.fetchBanners();
-    }
-    // this.dateResult = null;
-  }
-
-  // this.dateResult = null;
-  async searchUserWhileTyping() {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(async () => {
-      if (this.searchString != '') {
-        try {
-          this.isLoading = true;
-          this.banners = [];
-          this.fetchBanners();
-        } catch (error) {
-          this.isLoading = false;
-          this.banners = [];
+      this.listOfBannerToDisplay.forEach((transa: any) => {
+        if (
+          String(transa['path'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+            String(transa["link"])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase())
+        ) {
+          tempList.push(transa);
         }
-      } else {
-        this.banners = [];
-        this.fetchBanners();
-      }
-    }, 2000);
+      });
+      this.listOfBannerToDisplay = [...tempList];
+    } else {
+      this.listOfBannerToDisplay = [...this.listOfBanners];
+    }
   }
 
   onchange(value: any, info: any) {

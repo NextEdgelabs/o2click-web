@@ -103,6 +103,8 @@ export class ConfigurationComponent implements OnInit {
   }
   cancel() {
     this.isUpdateClicked = false;
+    this.fetchConfig();
+    this.fetchEmployeeCut();
   }
 
   onSubmit(form: NgForm) {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 import { API } from '../../../api';
@@ -10,6 +10,7 @@ import { HttpHeaders } from '@angular/common/http';
   selector: 'app-assign-task',
   templateUrl: './assign-task.component.html',
   styleUrls: ['./assign-task.component.scss'],
+  encapsulation: ViewEncapsulation.Emulated
 })
 export class AssignTaskComponent implements OnInit {
   listOfEmployee: any = [];
@@ -106,6 +107,7 @@ export class AssignTaskComponent implements OnInit {
         }
       });
   }
+
   async searchUser(event: any) {
     // console.log(event.target.value);
     this.searchString = event.target.value;
@@ -138,6 +140,7 @@ export class AssignTaskComponent implements OnInit {
       this.listOfEmployeeToDisplay = [...this.listOfEmployee];
     }
   }
+
   async searchUser1() {
     if (this.searchString != '') {
       try {

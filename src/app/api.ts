@@ -2,7 +2,7 @@
 
 export const API = {
    domain: 'http://localhost:7200', //DEV
-  //domain: 'https://api.o2click.in', //Prod
+  // domain: 'https://api.o2click.in', //Prod
 
   endPoint: {
     //TEMPLATES

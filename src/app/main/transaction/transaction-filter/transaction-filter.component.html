@@ -1,206 +1,209 @@
-<div>
-  <div
-    mat-dialog-title
-    class="display-flex align-items-center justify-content-space-between"
-  >
-    <h2 class="m-0">Filter details</h2>
-    <div class="display-flex align-items-center">
-      <img
-        src="../../../../assets/svgIcons/close.svg"
-        (click)="close()"
-        style="height: 1em; cursor: pointer"
-        alt=""
-        srcset=""
-      />
+<div style="padding:2rem;">
+  <div>
+    <div
+      mat-dialog-title
+      class="display-flex align-items-center justify-content-space-between"
+    >
+      <h3 class="m-0">Filter details</h3>
+      <div class="display-flex align-items-center">
+        <img
+          src="../../../../assets/svgIcons/close.svg"
+          (click)="close()"
+          style="height: 1em; cursor: pointer"
+          alt=""
+          srcset=""
+        />
+      </div>
     </div>
+    <div style="border-bottom: solid 1px gray; margin: 1rem 0px 1rem 0px"></div>
   </div>
-  <div style="border-bottom: solid 1px gray; margin: 1rem 0px 1rem 0px"></div>
-</div>
-
-<div class="container">
-  <form class="container__form" (ngSubmit)="onSubmit(f)" #f="ngForm">
-    <div class="mb-3 container__form-1">
-      <label style="font-size: 12px" for="exampleInputEMail">From / To:</label>
-      <mat-select
-        *ngIf="filterData != undefined"
-        [ngModel]="filterData.fromOrTo"
-        class="form-control"
-        ngModel
-        name="fromOrTo"
-        id="row"
-      >
-        <mat-option value="User">User</mat-option>
-        <mat-option value="Employee">Employee</mat-option>
-      </mat-select>
-      <mat-select
-        *ngIf="filterData == undefined"
-        class="form-control"
-        ngModel
-        name="fromOrTo"
-        id="row"
-      >
-        <mat-option value="User">User</mat-option>
-        <mat-option value="Employee">Employee</mat-option>
-      </mat-select>
-    </div>
-
-    <div class="mb-3 container__form-2">
-      <label style="font-size: 12px" for="exampleInputEMail"
-        >Transaction Status:</label
-      >
-      <mat-select
-        *ngIf="filterData != undefined"
-        [ngModel]="filterData.TransactionStatus"
-        class="form-control"
-        ngModel
-        name="TransactionStatus"
-        id="row"
-      >
-        <mat-option value="Success">Success</mat-option>
-        <mat-option value="Pending">Pending</mat-option>
-        <mat-option value="Failed">Failed</mat-option>
-      </mat-select>
-      <mat-select
-        *ngIf="filterData == undefined"
-        class="form-control"
-        ngModel
-        name="TransactionStatus"
-        id="row"
-      >
-        <mat-option value="Success">Success</mat-option>
-        <mat-option value="Pending">Pending</mat-option>
-        <mat-option value="Failed">Failed</mat-option>
-      </mat-select>
-    </div>
-
-    <div class="mb-3 container__form-3">
-      <label style="font-size: 12px" for="exampleInputEMail">
-        Amount Status:</label
-      >
-      <mat-select
-        class="form-control"
-        ngModel
-        name="amountStatus"
-        id="row"
-        *ngIf="filterData != undefined"
-        [ngModel]="filterData.amountStatus"
-      >
-        <mat-option value="Credit">Credited</mat-option>
-        <mat-option value="Debit">Debited</mat-option>
-      </mat-select>
-      <mat-select
-        *ngIf="filterData == undefined"
-        class="form-control"
-        ngModel
-        name="amountStatus"
-        id="row"
-      >
-        <mat-option value="Credit">Credited</mat-option>
-        <mat-option value="Debit">Debited</mat-option>
-      </mat-select>
-    </div>
-
-    <div class="mb-3 container__form-4">
-      <label style="font-size: 12px" for="exampleInputEMail">Services</label>
-      <mat-select
-        class="form-control"
-        ngModel
-        name="service"
-        required
-        *ngIf="filterData != undefined"
-        [ngModel]="filterData.service"
-      >
-        <mat-option
-          value="{{ service._id }}"
-          *ngFor="let service of services"
-          >{{ service.name }}</mat-option
-        >
-      </mat-select>
-      <mat-select
-        *ngIf="filterData == undefined"
-        class="form-control"
-        ngModel
-        name="service"
-        required
-      >
-        <mat-option
-          value="{{ service._id }}"
-          *ngFor="let service of services"
-          >{{ service.name }}</mat-option
-        >
-      </mat-select>
-    </div>
-    
-    <div class="mb-3 container__form-5">
-      <label style="font-size: 12px" for="exampleInputEMail">
-        Amount Range:</label
-      >
-      <mat-select
-        *ngIf="filterData != undefined"
-        [ngModel]="filterData.amountRange"
-        class="form-control"
-        ngModel
-        name="amountRange"
-        id="row"
-      >
-        <mat-option value="lessThan400">Less than ₹ 400</mat-option>
-        <mat-option value="400-1000">₹ 400 - ₹ 1000</mat-option>
-        <mat-option value="1000-1200">₹ 1000 - ₹ 1200</mat-option>
-        <mat-option value="moreThan1200">More than ₹ 1200</mat-option>
-      </mat-select>
-      <mat-select
-        *ngIf="filterData == undefined"
-        class="form-control"
-        ngModel
-        name="amountRange"
-        id="row"
-      >
-        <mat-option value="lessThan400">Less than ₹ 400</mat-option>
-        <mat-option value="400-1000">₹ 400 - ₹ 1000</mat-option>
-        <mat-option value="1000-1200">₹ 1000 - ₹ 1200</mat-option>
-        <mat-option value="moreThan1200">More than ₹ 1200</mat-option>
-      </mat-select>
-    </div>
-
-    <div class="mb-3 container__form-6">
-      <mat-checkbox
-        class="example-margin"
-        ngModel
-        name="today"
-        [color]="task.color"
-        style="padding: 0 1.4rem"
-        >Today</mat-checkbox
-      >
-      <mat-form-field appearance="fill">
-        <mat-label>Choose a date</mat-label>
-        <input
+  
+  <div class="container">
+    <form class="container__form" (ngSubmit)="onSubmit(f)" #f="ngForm">
+      <div class="mb-3 container__form-1">
+        <label style="font-size: 12px" for="exampleInputEMail">From / To:</label>
+        <mat-select
           *ngIf="filterData != undefined"
-          matInput
-          [matDatepicker]="picker"
+          [ngModel]="filterData.fromOrTo"
+          class="form-control"
           ngModel
-          name="date"
-          [ngModel]="filterData.date"
-        />
-        <input
+          name="fromOrTo"
+          id="row"
+        >
+          <mat-option value="User">User</mat-option>
+          <mat-option value="Employee">Employee</mat-option>
+        </mat-select>
+        <mat-select
           *ngIf="filterData == undefined"
-          matInput
-          [matDatepicker]="picker"
+          class="form-control"
           ngModel
-          name="date"
-        />
-        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker [touchUi]="true" #picker></mat-datepicker>
-      </mat-form-field>
-    </div>
-    <div class="container__form--btns">
-      <button
-        type="submit"
-        class="container__form--btn-1"
-        (click)="clearFilter()"
-      >
-        clear
-      </button>
-      <button type="submit" class="container__form--btn-2">Apply</button>
-    </div>
-  </form>
+          name="fromOrTo"
+          id="row"
+        >
+          <mat-option value="User">User</mat-option>
+          <mat-option value="Employee">Employee</mat-option>
+        </mat-select>
+      </div>
+  
+      <div class="mb-3 container__form-2">
+        <label style="font-size: 12px" for="exampleInputEMail"
+          >Transaction Status:</label
+        >
+        <mat-select
+          *ngIf="filterData != undefined"
+          [ngModel]="filterData.TransactionStatus"
+          class="form-control"
+          ngModel
+          name="TransactionStatus"
+          id="row"
+        >
+          <mat-option value="Success">Success</mat-option>
+          <mat-option value="Pending">Pending</mat-option>
+          <mat-option value="Failed">Failed</mat-option>
+        </mat-select>
+        <mat-select
+          *ngIf="filterData == undefined"
+          class="form-control"
+          ngModel
+          name="TransactionStatus"
+          id="row"
+        >
+          <mat-option value="Success">Success</mat-option>
+          <mat-option value="Pending">Pending</mat-option>
+          <mat-option value="Failed">Failed</mat-option>
+        </mat-select>
+      </div>
+  
+      <div class="mb-3 container__form-3">
+        <label style="font-size: 12px" for="exampleInputEMail">
+          Amount Status:</label
+        >
+        <mat-select
+          class="form-control"
+          ngModel
+          name="amountStatus"
+          id="row"
+          *ngIf="filterData != undefined"
+          [ngModel]="filterData.amountStatus"
+        >
+          <mat-option value="Credit">Credited</mat-option>
+          <mat-option value="Debit">Debited</mat-option>
+        </mat-select>
+        <mat-select
+          *ngIf="filterData == undefined"
+          class="form-control"
+          ngModel
+          name="amountStatus"
+          id="row"
+        >
+          <mat-option value="Credit">Credited</mat-option>
+          <mat-option value="Debit">Debited</mat-option>
+        </mat-select>
+      </div>
+  
+      <div class="mb-3 container__form-4">
+        <label style="font-size: 12px" for="exampleInputEMail">Services</label>
+        <mat-select
+          class="form-control"
+          ngModel
+          name="service"
+          required
+          *ngIf="filterData != undefined"
+          [ngModel]="filterData.service"
+        >
+          <mat-option
+            value="{{ service._id }}"
+            *ngFor="let service of services"
+            >{{ service.name }}</mat-option
+          >
+        </mat-select>
+        <mat-select
+          *ngIf="filterData == undefined"
+          class="form-control"
+          ngModel
+          name="service"
+          required
+        >
+          <mat-option
+            value="{{ service._id }}"
+            *ngFor="let service of services"
+            >{{ service.name }}</mat-option
+          >
+        </mat-select>
+      </div>
+      
+      <div class="mb-3 container__form-5">
+        <label style="font-size: 12px" for="exampleInputEMail">
+          Amount Range:</label
+        >
+        <mat-select
+          *ngIf="filterData != undefined"
+          [ngModel]="filterData.amountRange"
+          class="form-control"
+          ngModel
+          name="amountRange"
+          id="row"
+        >
+          <mat-option value="lessThan400">Less than ₹ 400</mat-option>
+          <mat-option value="400-1000">₹ 400 - ₹ 1000</mat-option>
+          <mat-option value="1000-1200">₹ 1000 - ₹ 1200</mat-option>
+          <mat-option value="moreThan1200">More than ₹ 1200</mat-option>
+        </mat-select>
+        <mat-select
+          *ngIf="filterData == undefined"
+          class="form-control"
+          ngModel
+          name="amountRange"
+          id="row"
+        >
+          <mat-option value="lessThan400">Less than ₹ 400</mat-option>
+          <mat-option value="400-1000">₹ 400 - ₹ 1000</mat-option>
+          <mat-option value="1000-1200">₹ 1000 - ₹ 1200</mat-option>
+          <mat-option value="moreThan1200">More than ₹ 1200</mat-option>
+        </mat-select>
+      </div>
+  
+      <div class="mb-3 container__form-6">
+        <mat-checkbox
+          class="example-margin"
+          ngModel
+          name="today"
+          [color]="task.color"
+          style="padding: 0 1.4rem"
+          >Today</mat-checkbox
+        >
+        <mat-form-field appearance="fill">
+          <mat-label>Choose a date</mat-label>
+          <input
+            *ngIf="filterData != undefined"
+            matInput
+            [matDatepicker]="picker"
+            ngModel
+            name="date"
+            [ngModel]="filterData.date"
+          />
+          <input
+            *ngIf="filterData == undefined"
+            matInput
+            [matDatepicker]="picker"
+            ngModel
+            name="date"
+          />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker [touchUi]="true" #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="container__form--btns">
+        <button
+          type="submit"
+          class="container__form--btn-1"
+          (click)="clearFilter()"
+        >
+          clear
+        </button>
+        <button type="submit" class="container__form--btn-2">Apply</button>
+      </div>
+    </form>
+  </div>
+  
 </div>

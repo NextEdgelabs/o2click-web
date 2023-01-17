@@ -35,6 +35,7 @@ export class SettingCashbackComponent implements OnInit {
   }
   cancel() {
     this.isEditClicked = false;
+    this.fetchCashBackDetails();
   }
 
   fetchCashBackDetails() {

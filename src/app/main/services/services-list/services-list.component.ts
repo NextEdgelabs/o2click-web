@@ -15,7 +15,8 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class ServicesListComponent implements OnInit {
   Page = 1;
-  services: any = [];
+  listOfServices: any = [];
+  listOfServiecsToDisplay: any = [];
   searchString: any = '';
   activeServices: any = [];
   isLoading: Boolean = false;
@@ -55,12 +56,13 @@ export class ServicesListComponent implements OnInit {
             data['result'].forEach(
               (element: { isDeletedCompletely: boolean }) => {
                 if (element.isDeletedCompletely == false) {
-                  this.services.push(element);
+                  this.listOfServices.push(element);
                 }
               }
             );
-            this.services.reverse();
+            this.listOfServices.reverse();
             this.isLoading = false;
+            this.listOfServiecsToDisplay = this.listOfServices;
           }
         });
     } catch (err) {
@@ -72,61 +74,30 @@ export class ServicesListComponent implements OnInit {
     this.route.navigate(['/main/services/services-details', { id: id }]);
   }
 
-  // onSearch(event: any) {
-  //   this.searchTxt = event;
-  //   console.log(event.length)
-  //   if(event.length>1){
-  //    this.services=[];
-  //       this.fetchService();
-  //   }
-  // // }
-  // emptySearchString(event: any) {
-  //   if (event.value == '') {
-  //     this.services = [];
-  //     this.fetchService();
-  //     // this.searched = false;
-  //   }
-  // }
-
-  async searchUser() {
+  async searchUser(event: any) {
+    this.searchString = event.target.value;
+    let tempList: any = [];
+    this.listOfServiecsToDisplay = [...this.listOfServices];
     if (this.searchString != '') {
-      try {
-        clearTimeout(this.timer);
-        this.isLoading = true;
-        this.searched = true;
-        this.services = [];
-        this.fetchService();
-      } catch (error) {
-        this.isLoading = false;
-        this.services = [];
-      }
-    } else {
-      this.services = [];
-      this.fetchService();
-    }
-    // this.dateResult = null;
-  }
-
-  // this.dateResult = null;
-  async searchUserWhileTyping() {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(async () => {
-      if (this.searchString != '') {
-        try {
-          this.isLoading = true;
-          this.searched = true;
-          this.services = [];
-          this.fetchService();
-        } catch (error) {
-          this.isLoading = false;
-          this.services = [];
+      this.listOfServiecsToDisplay.forEach((transa: any) => {
+        if (
+          String(transa['name'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa.price["normal"])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+            String(transa["createdAt"])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase())
+        ) {
+          tempList.push(transa);
         }
-      } else {
-        this.services = [];
-        this.fetchService();
-      }
-    }, 2000);
-    // this.dateResult = null;
+      });
+      this.listOfServiecsToDisplay = [...tempList];
+    } else {
+      this.listOfServiecsToDisplay = [...this.listOfServices];
+    }
   }
 
   onchange(value: any, service: any) {

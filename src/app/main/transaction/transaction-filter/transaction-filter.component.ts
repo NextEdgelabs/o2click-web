@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { NgForm } from '@angular/forms';
 import { AppService } from 'src/app/app.service';
@@ -9,6 +9,7 @@ import { API } from 'src/app/api';
   selector: 'app-transaction-filter',
   templateUrl: './transaction-filter.component.html',
   styleUrls: ['./transaction-filter.component.scss'],
+  encapsulation: ViewEncapsulation.Emulated
 })
 export class TransactionFilterComponent implements OnInit {
   isLoading: Boolean = false;

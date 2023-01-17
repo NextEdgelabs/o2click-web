@@ -8,14 +8,7 @@
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
         >Minimum orders No.</label
       >
-      <div
-        *ngIf="!isEditClicked"
-        autofocus="false"
-        type="text"
-        class="form-control"
-        required
-        style="padding: 0.8rem"
-      >
+      <div *ngIf="!isEditClicked" class="form-control" style="padding: 0.8rem">
         {{ info.orderCount }}
       </div>
       <input
@@ -24,7 +17,7 @@
         ngModel
         name="orderCount"
         autofocus="false"
-        type="text"
+        type="number"
         class="form-control"
         required
       />
@@ -33,20 +26,14 @@
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
         >Within Months</label
       >
-      <div
-        *ngIf="!isEditClicked"
-        autofocus="false"
-        type="text"
-        class="form-control"
-        required
-      >
+      <div *ngIf="!isEditClicked" class="form-control">
         {{ info.withinMonths }}
       </div>
       <input
         *ngIf="isEditClicked"
         ngModel
         name="withinMonths"
-        type="text"
+        type="number"
         [(ngModel)]="info.withinMonths"
         class="form-control"
         required
@@ -57,14 +44,7 @@
         >Cashback Amount (Per Order)</label
       >
       <br />
-      <div
-        *ngIf="!isEditClicked"
-        autofocus="false"
-        type="text"
-        class="form-control"
-        required
-        style="padding: 0.8rem"
-      >
+      <div *ngIf="!isEditClicked" class="form-control" style="padding: 0.8rem">
         <span *ngIf="!checked && !isEditClicked">(₹)</span>
         {{ CashbackPerOrder }}
         <span *ngIf="checked && !isEditClicked">(%)</span>
@@ -89,7 +69,7 @@
           ><br />
 
           <input
-            style="margin-left: auto"
+            style="margin-left: auto; height: 3rem !important"
             type="radio"
             #radio
             [checked]="!checked"
@@ -100,7 +80,7 @@
         </div>
         <input
           [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
-          type="text"
+          type="number"
           class="cashbackField"
           ngModel
           name="cashbackAmount"
@@ -127,7 +107,7 @@
           ><br />
           <input
             #radio
-            style="margin-left: auto"
+            style="margin-left: auto; height: 3rem !important"
             type="radio"
             [checked]="checked"
             id="percent"
@@ -137,7 +117,7 @@
         </div>
         <input
           [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
-          type="text"
+          type="number"
           class="cashbackField"
           ngModel
           name="cashbackPercent"

@@ -309,7 +309,7 @@
 }
 
 .searchBox {
-  display: flex;
+  display: grid;
   align-items: center;
   justify-content: end;
   grid-column: 2/-1;

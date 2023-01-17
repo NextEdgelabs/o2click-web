@@ -101,14 +101,13 @@
   <div class="container__bannerList__header">
     <div class="container__bannerList__header__title">Banner</div>
     <div class="searchBox">
-      <div style="position: relative">
+      <div style="display: grid; grid-template-columns: repeat(10, 1fr)">
         <input
           class="container__bannerList__header__searchBar"
           type="text"
           placeholder="Search by name"
           [(ngModel)]="searchString"
-          (keyup.enter)="searchUser()"
-          (keydown)="searchUserWhileTyping()"
+          (input)="searchUser($event)"
         />
 
         <img
@@ -138,14 +137,14 @@
         <div class="listTitle listTitle-5">Details</div>
       </div>
       <div class="container__bannerList__list__box__content" *ngIf="!isLoading">
-        <div *ngIf="banners.length == 0" class="noData" style="height: 100%">
+        <div *ngIf="listOfBannerToDisplay.length == 0" class="noData" style="height: 100%">
           No Data Available To Show !
         </div>
-        <ng-container *ngIf="banners.length != 0">
+        <ng-container *ngIf="listOfBannerToDisplay.length != 0">
           <div
             class="container__bannerList__list__box__listItem"
             *ngFor="
-              let info of banners
+              let info of listOfBannerToDisplay
                 | paginate
                   : {
                       id: 'pagination',

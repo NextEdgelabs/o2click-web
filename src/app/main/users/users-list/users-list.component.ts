@@ -10,7 +10,8 @@ import { HttpHeaders } from '@angular/common/http';
   styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
-  users: any = [];
+  listOfUsers: any = [];
+  listOfUsersToDisplay: any = [];
   data: any;
   isLoading: boolean = false;
   Page = 1;
@@ -41,13 +42,15 @@ export class UsersListComponent implements OnInit {
         .postMethodWithToken(param, URL, httpHeaders)
         .then((res: any) => {
           if (res['success']) {
-            this.users = res.result;
+            this.listOfUsers = res.result;
             this.isLoading = false;
             if (res['result'].length == 0) {
               this.data = false;
             } else {
               this.data = true;
             }
+
+            this.listOfUsersToDisplay = this.listOfUsers;
           }
         });
     } catch (err) {
@@ -56,42 +59,27 @@ export class UsersListComponent implements OnInit {
     }
   }
 
-  async searchUser() {
+  async searchUser(event: any) {
+    this.searchString = event.target.value;
+    let tempList: any = [];
+    this.listOfUsersToDisplay = [...this.listOfUsers];
     if (this.searchString != '') {
-      try {
-        clearTimeout(this.timer);
-        this.isLoading = true;
-        this.users = [];
-        this.getdata();
-      } catch (error) {
-        this.isLoading = false;
-        this.users = [];
-      }
-    } else {
-      this.users = [];
-      this.getdata();
-    }
-    // this.dateResult = null;
-  }
-
-  // this.dateResult = null;
-  async searchUserWhileTyping() {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(async () => {
-      if (this.searchString != '') {
-        try {
-          this.isLoading = true;
-          this.users = [];
-          this.getdata();
-        } catch (error) {
-          this.isLoading = false;
-          this.users = [];
+      this.listOfUsersToDisplay.forEach((transa: any) => {
+        if (
+          String(transa['fullName'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) ||
+          String(transa['phone'])
+            .toLowerCase()
+            .includes(String(this.searchString).toLowerCase()) 
+        ) {
+          tempList.push(transa);
         }
-      } else {
-        this.users = [];
-        this.getdata();
-      }
-    }, 2000);
+      });
+      this.listOfUsersToDisplay = [...tempList];
+    } else {
+      this.listOfUsersToDisplay = [...this.listOfUsers];
+    }
   }
 
   goTODetails(id: any) {

@@ -71,15 +71,15 @@
   <div class="container__serviceList__header">
     <div class="container__serviceList__header__title">List Of Services</div>
     <div class="searchBox">
-      <div style="position: relative">
+      <div style="display: grid; grid-template-columns: repeat(10, 1fr)">
         <input
           class="container__serviceList__header__searchBar"
           type="text"
           placeholder="Search by name"
           [(ngModel)]="searchString"
-          (keyup.enter)="searchUser()"
-          (keydown)="searchUserWhileTyping()"
+          (input)="searchUser($event)"
         />
+
 
         <img
           class="searchIcon"
@@ -113,14 +113,14 @@
         class="container__serviceList__list__box__content"
         *ngIf="!isLoading"
       >
-        <div *ngIf="services.length == 0" class="noData" style="height: 100%">
+        <div *ngIf="listOfServiecsToDisplay.length == 0" class="noData" style="height: 100%">
           No Data Available To Show !
         </div>
-        <ng-container *ngIf="services.length != 0">
+        <ng-container *ngIf="listOfServiecsToDisplay.length != 0">
           <div
             class="container__serviceList__list__box__listItem"
             *ngFor="
-              let info of services
+              let info of listOfServiecsToDisplay
                 | paginate
                   : {
                       id: 'pagination',

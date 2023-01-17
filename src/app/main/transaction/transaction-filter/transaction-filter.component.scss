@@ -85,4 +85,10 @@
     }
   }
 
+
+}
+
+::ng-deep .mat-dialog-container {
+  padding: unset !important;
+  overflow: unset !important;
 }

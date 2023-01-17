@@ -233,12 +233,14 @@
       padding: 0 3.5rem;
       outline: none;
       color: #84858e;
-      position: relative;
+      grid-column: 1/-1;
+      grid-row: 1;
     }
     .searchIcon {
-      position: absolute;
-      top: 10px;
-      left: 8px;
+      grid-column: 1/2;
+      grid-row: 1;
+      justify-self: center;
+      align-self: center;
       width: 2rem;
     }
     @media only screen and (min-width: 112.5em) {

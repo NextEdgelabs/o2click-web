@@ -12,6 +12,7 @@ import { ResponseUploadFileComponent } from './response-upload-file/response-upl
 import { ApprovalConfirmationComponent } from './approval-confirmation/approval-confirmation.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ChatSocketioService } from './chatSocketio.service';
+import { PastServicesDetailsComponent } from './past-services-details/past-services-details.component';
 
 @NgModule({
     declarations: [

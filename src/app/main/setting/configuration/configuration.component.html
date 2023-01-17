@@ -22,7 +22,7 @@
       </div>
       <input
         *ngIf="isUpdateClicked"
-        type="email"
+        type="text"
         class="form-control"
         ngModel
         name="id"
@@ -43,7 +43,7 @@
       </div>
       <input
         *ngIf="isUpdateClicked"
-        type="email"
+        type="number"
         class="form-control"
         ngModel
         name="gst"
@@ -94,7 +94,7 @@
           ><br />
 
           <input
-            style="margin-left: auto"
+            style="margin-left: auto; height: 3rem !important"
             type="radio"
             #radio
             [checked]="!checked"
@@ -104,8 +104,9 @@
           />
         </div>
         <input
+          style="height: 3rem !important"
           [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
-          type="text"
+          type="number"
           class="cashbackField"
           ngModel
           name="cashbackAmount"
@@ -131,7 +132,7 @@
           ><br />
           <input
             #radio
-            style="margin-left: auto"
+            style="margin-left: auto; height: 3rem !important"
             type="radio"
             [checked]="checked"
             id="percent"
@@ -141,7 +142,7 @@
         </div>
         <input
           [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
-          type="text"
+          type="number"
           class="cashbackField"
           ngModel
           name="cashbackPercent"

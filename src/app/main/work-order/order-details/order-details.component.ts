@@ -16,6 +16,7 @@ import { ToastrService } from 'ngx-toastr';
 import { ChatSocketioService } from '../chatSocketio.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { AudioRecorderComponent } from '../../inbox/audio-recorder/audio-recorder.component';
+import { PastServicesDetailsComponent } from '../past-services-details/past-services-details.component';
 
 @Component({
   selector: 'app-order-details',
@@ -140,6 +141,33 @@ export class OrderDetailsComponent implements OnInit {
           this.workDetails = res['result'];
           // this.workDetails.employee = res['result']['employee'];
           // this.workDetails.employeeServiceStatus = res['result']['employee'];
+        }
+      }
+    );
+  }
+
+  pastService() {
+    const dialogPastService = new MatDialogConfig();
+    dialogPastService.data = { id: this.workOrderId };
+    dialogPastService.panelClass = 'custom-dialog-container';
+    dialogPastService.width = '60vw';
+    dialogPastService.height = '68vh'
+    // dialogPastService.height = '35rem';
+    let dialogRef = this.matDialog.open(
+      PastServicesDetailsComponent,
+      dialogPastService
+    );
+    dialogRef.updatePosition(dialogPastService.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+        
         }
       }
     );
