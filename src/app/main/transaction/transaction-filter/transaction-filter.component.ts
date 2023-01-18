@@ -4,6 +4,7 @@ import { NgForm } from '@angular/forms';
 import { AppService } from 'src/app/app.service';
 import { HttpHeaders } from '@angular/common/http';
 import { API } from 'src/app/api';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-transaction-filter',
@@ -13,6 +14,7 @@ import { API } from 'src/app/api';
 })
 export class TransactionFilterComponent implements OnInit {
   isLoading: Boolean = false;
+  isApplyFilterLoading: Boolean = false;
   userDetails: any;
   services: any = [];
   filterData:any = {}
@@ -26,6 +28,7 @@ export class TransactionFilterComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<TransactionFilterComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private toastrService: ToastrService,
     private service: AppService
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
@@ -92,7 +95,7 @@ export class TransactionFilterComponent implements OnInit {
   }
 
   onSubmit(form: NgForm) {
-    this.isLoading = true;
+    this.isApplyFilterLoading = true;
     try {
       let URL = '';
       let param = {
@@ -113,19 +116,34 @@ export class TransactionFilterComponent implements OnInit {
         .then((res: any) => {
           if (res['success']) {
             this.transactionDetails = res['result'];
-            this.isLoading = false;
+            this.isApplyFilterLoading = false;
             res['result'].forEach((element: { [x: string]: string }) => {
               this.transactionID = element['_id'].substring(17);
               element['transactionID'] = this.transactionID;
               //console.log(element)
             });
+            this.showSuccessToaster('Filtered transaction successfully', 'Success');
             this.dialogRef.close();
             this.closeActivityAtDialog.emit({transactionDetails:this.transactionDetails,param:param});
           }
         });
     } catch (err) {
-      this.isLoading = false;
+      this.isApplyFilterLoading = false;
+      this.showWarningToaster('Unable to filter transaction', 'Warning');
       console.log(err);
     }
+  }
+
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
 }

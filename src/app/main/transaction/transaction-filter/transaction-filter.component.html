@@ -1,4 +1,4 @@
-<div style="padding:2rem;">
+<div style="padding: 2rem">
   <div>
     <div
       mat-dialog-title
@@ -17,11 +17,13 @@
     </div>
     <div style="border-bottom: solid 1px gray; margin: 1rem 0px 1rem 0px"></div>
   </div>
-  
+
   <div class="container">
     <form class="container__form" (ngSubmit)="onSubmit(f)" #f="ngForm">
       <div class="mb-3 container__form-1">
-        <label style="font-size: 12px" for="exampleInputEMail">From / To:</label>
+        <label style="font-size: 12px" for="exampleInputEMail"
+          >From / To:</label
+        >
         <mat-select
           *ngIf="filterData != undefined"
           [ngModel]="filterData.fromOrTo"
@@ -44,7 +46,7 @@
           <mat-option value="Employee">Employee</mat-option>
         </mat-select>
       </div>
-  
+
       <div class="mb-3 container__form-2">
         <label style="font-size: 12px" for="exampleInputEMail"
           >Transaction Status:</label
@@ -73,7 +75,7 @@
           <mat-option value="Failed">Failed</mat-option>
         </mat-select>
       </div>
-  
+
       <div class="mb-3 container__form-3">
         <label style="font-size: 12px" for="exampleInputEMail">
           Amount Status:</label
@@ -100,7 +102,7 @@
           <mat-option value="Debit">Debited</mat-option>
         </mat-select>
       </div>
-  
+
       <div class="mb-3 container__form-4">
         <label style="font-size: 12px" for="exampleInputEMail">Services</label>
         <mat-select
@@ -109,7 +111,7 @@
           name="service"
           required
           *ngIf="filterData != undefined"
-          [ngModel]="filterData.service"
+          [ngModel]="filterData.service_id"
         >
           <mat-option
             value="{{ service._id }}"
@@ -131,7 +133,7 @@
           >
         </mat-select>
       </div>
-      
+
       <div class="mb-3 container__form-5">
         <label style="font-size: 12px" for="exampleInputEMail">
           Amount Range:</label
@@ -162,7 +164,7 @@
           <mat-option value="moreThan1200">More than ₹ 1200</mat-option>
         </mat-select>
       </div>
-  
+
       <div class="mb-3 container__form-6">
         <mat-checkbox
           class="example-margin"
@@ -189,7 +191,10 @@
             ngModel
             name="date"
           />
-          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
           <mat-datepicker [touchUi]="true" #picker></mat-datepicker>
         </mat-form-field>
       </div>
@@ -201,9 +206,20 @@
         >
           clear
         </button>
-        <button type="submit" class="container__form--btn-2">Apply</button>
+        <button type="submit" *ngIf="!isApplyFilterLoading" class="container__form--btn-2">Apply</button>
+        <div
+          class="container__form--btn-2"
+          style="display: flex; align-items: center"
+          *ngIf="isApplyFilterLoading"
+        >
+          <mat-progress-spinner
+            mode="indeterminate"
+            diameter="20"
+            style="margin: 0 auto"
+          >
+          </mat-progress-spinner>
+        </div>
       </div>
     </form>
   </div>
-  
 </div>
