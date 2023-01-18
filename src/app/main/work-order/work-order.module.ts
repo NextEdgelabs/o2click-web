@@ -22,6 +22,7 @@ import { PastServicesDetailsComponent } from './past-services-details/past-servi
         ResponseConfirmationComponent,
         ResponseUploadFileComponent,
         ApprovalConfirmationComponent,
+        PastServicesDetailsComponent
     ],
     imports: [
         CommonModule,

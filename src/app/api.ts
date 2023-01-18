@@ -25,6 +25,9 @@ export const API = {
     //fetch work order
     fetchWorkOrders: '/api/adminService/fetchWorkOrders',
 
+    //fetch past service
+    fetchPastServices: '/api/adminService/fetchPastServices',
+
     // fetch Chat APIs
     createNewMessage: '/api/chat/createNewMessage',
     fetchMessageOfOrderChat: '/api/chat/fetchMessageOfOrderChat',

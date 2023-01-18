@@ -146,9 +146,9 @@ export class OrderDetailsComponent implements OnInit {
     );
   }
 
-  pastService() {
+  pastService(id:any) {
     const dialogPastService = new MatDialogConfig();
-    dialogPastService.data = { id: this.workOrderId };
+    dialogPastService.data = { id: id };
     dialogPastService.panelClass = 'custom-dialog-container';
     dialogPastService.width = '60vw';
     dialogPastService.height = '68vh'

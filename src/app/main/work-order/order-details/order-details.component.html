@@ -211,7 +211,7 @@
     <div *ngIf="workDetails.employeeServiceStatus != 'Completed'" class="container__right-7">
       <p>Past Service</p>
 
-      <button class="btn-details" style="cursor:pointer" (click)="pastService()">View</button>
+      <button class="btn-details" style="cursor:pointer" (click)="pastService(workDetails.customer._id)">View</button>
     </div>
 
     <div class="container__right-8" *ngIf="workDetails.employeeServiceStatus == 'Pending'">

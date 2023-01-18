@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
   <div class="container__Service">
     <div class="list">
       <div class="header">
@@ -10,17 +10,78 @@
         <div class="list__heading-3 align">Department</div>
         <div class="list__heading-4 align">Assigned Person</div>
         <div class="list__heading-5 align">Work Status</div>
-        <div class="list__heading-6 align"></div>
+        <div class="list__heading-6 align">Action</div>
       </div>
       <div class="listItem">
-        <div class="list__item" *ngFor="let employee of listOfPastService">
+        <div class="list__item" *ngFor="let info of listOfPastService">
           <div class="align">1</div>
+          <div class="align">{{info['service']['name']}}</div>
           <div class="align"></div>
-          <div class="align"></div>
-          <div class="align list__item-4"></div>
+          <div class="align list__item-4">{{info['employee']['fullName']}}</div>
           <div></div>
           <button class="align btn">Details</button>
         </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="container__transactionList">
+  <div class="container__transactionList__header">
+    <div class="container__transactionList__header__title">Past Services</div>
+  </div>
+  <div class="container__transactionList__list">
+    <div class="container__transactionList__list__box">
+      <div class="container__transactionList__list__box__header">
+        <div class="listTitle listTitle-1">Sr. No.</div>
+        <div class="listTitle listTitle-2">Service</div>
+        <div class="listTitle listTitle-3">Department</div>
+        <div class="listTitle listTitle-4">Assigned Person</div>
+        <div class="listTitle listTitle-5">Work Status</div>
+        <div class="listTitle listTitle-6"></div>
+      </div>
+      <div
+        class="container__transactionList__list__box__content"
+        *ngIf="!isLoading"
+      >
+        <div
+          *ngIf="listOfPastService.length == 0"
+          class="noData"
+          style="height: 100%"
+        >
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="listOfPastService.length != 0">
+          <div
+            class="container__transactionList__list__box__listItem"
+            *ngFor="let info of listOfPastService; let i = index"
+          >
+            <div class="listItem listItem-1">{{ i +1  }}</div>
+            <div class="listItem listItem-2">
+              {{info['service']['name']}}
+            </div>
+            <div class="listItem listItem-3">-</div>
+            <div class="listItem listItem-4">
+              {{info['employee']? info['employee']['fullName'] : 'Not Assigned'}}
+            </div>
+            <div class="listItem listItem-5">{{info.customerServiceStatus}}</div>
+            <div class="listItem listItem-6" (click)="goToDetails(info._id)">
+              Details
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__transactionList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
       </div>
     </div>
   </div>
