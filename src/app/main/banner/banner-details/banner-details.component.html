@@ -3,7 +3,8 @@
     <div class="container__box">
 
         <img  *ngIf="!isButtonClicked && !isLoading" [src]="banner.imageUrl" alt="" srcset="" style=" grid-column: 1/-1; width: 100% ">
-        <mat-spinner *ngIf="isLoading" class="matSpinner"></mat-spinner>
+        <mat-progress-spinner *ngIf="isLoading" class="matSpinner" mode="indeterminate" diameter="30" style="margin:0 auto;">
+        </mat-progress-spinner>
 
          <!-- upload Banner field  -->
         <input type="file" name="" id="upload" style="display: none;" (change)="selectFile($event)">
