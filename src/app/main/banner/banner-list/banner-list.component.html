@@ -162,13 +162,15 @@
               {{ info.path ? info.path : "-" }}
             </div>
             <div class="listItem listItem-4">
-              <mat-slide-toggle
+              <!-- <mat-slide-toggle
                 #toggle
                 [checked]="info.isDeleted == false"
                 style="justify-self: center; align-self: center; color: green"
                 #value
                 (change)="onchange(value, info)"
-              ></mat-slide-toggle>
+              ></mat-slide-toggle> -->
+              <img class="toggle" *ngIf="info.isDeleted == true" (click)="changeToActive(info['_id'])" src="../../../../assets/svgIcons/emptyToggle1.svg" alt="" srcset="">
+              <img class="toggle" *ngIf="info.isDeleted == false"(click)="changeToInActive(info['_id'])" src="../../../../assets/svgIcons/filledToggle.svg" alt="" srcset="">
             </div>
 
             <div class="listItem listItem-5" (click)="goToDetails(info)">

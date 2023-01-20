@@ -46,6 +46,10 @@ html {
   }
 }
 
+button{
+  outline: unset;
+}
+
 .noData {
   width: 100%;
   display: flex;

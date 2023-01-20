@@ -35,6 +35,8 @@ export class ExpreesServiceModelComponent implements OnInit {
     this.closeActivityAtDialog.emit(null);
   }
   view(){
+    this.service.sidebarOptions[1]['isSelected'] = true;
+    this.service.sidebarOptions[0]['isSelected'] = false;
     this.route.navigate(['/main/workorders']);
     this.dialogRef.close();
     this.closeActivityAtDialog.emit(null);

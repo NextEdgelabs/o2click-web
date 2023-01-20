@@ -13,6 +13,7 @@
   }
   &__btn {
     display: flex;
+    
     justify-content: center;
     padding: 3rem;
   }
@@ -50,10 +51,14 @@
 .btn-1 {
   background-color: #fa7c59;
   color: white;
+  cursor: pointer;
+  outline: unset;
 }
 .btn-2 {
   background-color: rgb(40, 32, 32);
   color: #fa7c59;
+  outline: unset;
+  cursor: pointer;
   background: #ffffff;
   /* button */
 
