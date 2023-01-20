@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { ToastrService } from 'ngx-toastr';
 import { io } from 'socket.io-client';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
@@ -14,7 +15,7 @@ export class NotificationSocketioService {
 
   listOfNotifications: any = [];
   userDetails: any;
-  constructor(private http: HttpClient, public as: AppService) {
+  constructor(private http: HttpClient, private toastrService: ToastrService, public as: AppService) {
     this.socket = io(environment.SOCKET_ENDPOINT, {
       forceNew: true,
       transports: ["websocket"],
@@ -68,6 +69,18 @@ export class NotificationSocketioService {
       if (isExist) {
         this.listOfNotifications[index] = notification;
       } else {
+        if (notification['type'] == 'Message') {
+          this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Message');
+        }
+        // if (notification['type'] == 'Signup') {
+        //   this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Signup');
+        // }
+        if (notification['type'] == 'Order') {
+          this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Order');
+        }
+        // if (notification['type'] == 'Transaction') {
+        //   this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Transaction');
+        // }
         this.listOfNotifications.push(notification);
       }
 
@@ -78,5 +91,23 @@ export class NotificationSocketioService {
     if (this.socket) {
       this.socket.disconnect();
     }
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
+  }
+  showErrorToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.error(message, title, {
+      titleClass: "titleClass",
+      messageClass: "messageClass"
+    },);
   }
 }
