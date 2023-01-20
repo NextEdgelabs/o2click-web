@@ -135,13 +135,15 @@
             <div class="listItem listItem-3">{{ info.price["normal"] }}</div>
             <div class="listItem listItem-4">{{ info.createdAt | date }}</div>
             <div class="listItem listItem-5">
-              <mat-slide-toggle
+              <!-- <mat-slide-toggle
                 #toggle
                 [checked]="info.isDeleted == false || isDeleted"
                 style="justify-self: center; align-self: center; color: green"
                 #value
                 (change)="onchange(value, info)"
-              ></mat-slide-toggle>
+              ></mat-slide-toggle> -->
+              <img class="toggle" *ngIf="info.isDeleted == true" (click)="changeToActive(info['_id'])" src="../../../../assets/svgIcons/emptyToggle1.svg" alt="" srcset="">
+              <img class="toggle" *ngIf="info.isDeleted == false"(click)="changeToInActive(info['_id'])" src="../../../../assets/svgIcons/filledToggle.svg" alt="" srcset="">
             </div>
             <div class="listItem listItem-6" (click)="goToDetails(info._id)">
               Details

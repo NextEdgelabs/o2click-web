@@ -38,6 +38,25 @@ export class ServicesListComponent implements OnInit {
     this.fetchService();
   }
 
+  changeToActive(id: any) {
+    var status = false;
+    this.listOfServices.forEach((element: any) => {
+      if (element['_id'] == id) {
+        element['isDeleted'] = false;
+      }
+    });
+    this.onchange(status, id);
+  }
+  changeToInActive(id: any) {
+    var status = true;
+    this.listOfServices.forEach((element: any) => {
+      if (element['_id'] == id) {
+        element['isDeleted'] = true;
+      }
+    });
+    this.onchange(status, id);
+  }
+
   fetchService() {
     this.isLoading = true;
     try {
@@ -84,10 +103,10 @@ export class ServicesListComponent implements OnInit {
           String(transa['name'])
             .toLowerCase()
             .includes(String(this.searchString).toLowerCase()) ||
-          String(transa.price["normal"])
+          String(transa.price['normal'])
             .toLowerCase()
             .includes(String(this.searchString).toLowerCase()) ||
-            String(transa["createdAt"])
+          String(transa['createdAt'])
             .toLowerCase()
             .includes(String(this.searchString).toLowerCase())
         ) {
@@ -100,22 +119,14 @@ export class ServicesListComponent implements OnInit {
     }
   }
 
-  onchange(value: any, service: any) {
-    let status, isDeletedCompletely: any;
-    if (value._checked == false) {
-      status = true;
-    } else {
-      status = false;
-    }
-    console.log(value);
-    let param = {
-      status: status,
-      isDeletedCompletely: false,
-      id: service._id,
-    };
+  onchange(status: any, id: any) {
     try {
       let URL = '';
-
+      let param = {
+        status: status,
+        isDeletedCompletely: false,
+        id: id,
+      };
       URL = `${API.domain + API.endPoint.setServiceStatus}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
@@ -124,9 +135,19 @@ export class ServicesListComponent implements OnInit {
         .postMethodWithToken(param, URL, httpHeaders)
         .then((data: any) => {
           if (data['success']) {
+            this.showSuccessToaster(
+              'Service status changed successfully',
+              'Success'
+            );
+          } else {
+            this.showWarningToaster(
+              'Unable to change service status',
+              'Warning'
+            );
           }
         });
     } catch (err) {
+      this.showWarningToaster('Unable to change service status', 'Warning');
       console.log(err);
     }
   }
