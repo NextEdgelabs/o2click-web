@@ -113,7 +113,7 @@ export class AddEmployeesComponent implements OnInit {
     formdata.set('empAddress', form.value.empAddress);
     formdata.set('employeeType', form.value.employeeType);
     formdata.set('accessControlList', JSON.stringify(rights));
-    formdata.set('fullName', form.value.fullName);
+    formdata.set('accountHolderName', form.value.accountHolderName);
     formdata.set('accountNumber', form.value.accountNumber);
     formdata.set('bankName', form.value.bankName);
     formdata.set('IFSCCode', form.value.IFSCCode);

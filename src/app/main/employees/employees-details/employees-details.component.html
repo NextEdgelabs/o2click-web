@@ -1,86 +1,112 @@
 <div class="container">
-    <div class="container__left">
-        <div class="user">
-            <!-- [src]="workDetails.customer.avatar" -->
-            <img *ngIf="employeeDetails.imageUrl" class="user__img" [src]="employeeDetails.imageUrl" alt="" sizes="" srcset="">
-            <img *ngIf="!employeeDetails.imageUrl" class="user__img" src="../../../../assets//img//user.jpeg" alt="" sizes="" srcset="">
-            <div class="user__name">{{employeeDetails.fullName}}</div>
-        </div>
-        <div class="line"></div>
-        <div class="Number">
-            <p class="para1">Employee Id :</p>
-            <p class="para2">{{employeeDetails._id}}</p>
-        </div>
-        <div class="Number">
-            <p class="para1">Employee Type :</p>
-            <p class="para2">{{employeeDetails.employeeType}}</p>
-        </div>
-        <div class="Number">
-            <p class="para1">Email _id :</p>
-            <p class="para2">{{employeeDetails.email}}</p>
-        </div>
-        <div class="Number">
-            <p class="para1">Mobile No. :</p>
-            <p class="para2">{{employeeDetails.phone}}</p>
-        </div>
-        <div class="address">
-            <p style="justify-self: start; align-self: flex-start;" class="para1">Address :</p>
-            <p style="justify-self: start; align-self: flex-start;" class="para2">{{employeeDetails.empAddress}}
-            </p>
-        </div>
-
-        <button class="btn" (click)="goToEditDetails()">
-            <p class="btn-item" style="margin-bottom: unset;">Edit Employee Details</p><img class="btn-item"
-                style="width: 2rem ; filter: brightness(0) invert(1);" src="../../../../assets/svgIcons/edit.svg" alt=""
-                srcset="">
-        </button>
+  <div class="container__left">
+    <div class="user">
+      <!-- [src]="workDetails.customer.avatar" -->
+      <img
+        *ngIf="employeeDetails.imageUrl"
+        class="user__img"
+        [src]="employeeDetails.imageUrl"
+        alt=""
+        sizes=""
+        srcset=""
+      />
+      <img
+        *ngIf="!employeeDetails.imageUrl"
+        class="user__img"
+        src="../../../../assets//img//user.jpeg"
+        alt=""
+        sizes=""
+        srcset=""
+      />
+      <div class="user__name">{{ employeeDetails.fullName }}</div>
     </div>
-    <div class="container__right">
-        <div class="container__right-1">
-            <h2>Assigned Task</h2>
-
-            <div class="container__right-1-header">
-                <div class="typo">Sr No.</div>
-                <div class="typo"  style="grid-column: 2/4;">Customer</div>
-                <div class="typo">Due Date</div>
-                <div class="typo"style="grid-column: 5/-1;">Status</div>
-            </div>            
-            <div class="list">
-                <div class="listItem" *ngFor="let info of workOrder;  let i = index">
-                    <div class="typo2">{{i + 1}}</div>
-                    <div class="typo2" style="grid-column: 2/4;">{{info.customer.fullName}}</div>
-                    <div class="typo2">{{info.customerDueDate | date}}</div>
-                    <div class="typo2"style="grid-column: 5/-1;">{{info.customerServiceStatus}}</div>
-                    <div class="line"></div>
-                </div>
-            </div>
-        </div>
-        <div class="container__right-2">
-            <h2>Bank Details</h2>
-            <div class="Number">
-                <p class="para1">Account Holder Name</p>
-                <p class="para2">{{employeeDetails.fullName}}</p>
-            </div>
-            <div class="Number">
-                <p class="para1">Account Number</p>
-                <p class="para2">{{employeeDetails.accountNumber}}</p>
-            </div>
-            <div class="Number">
-                <p class="para1">Bank Name</p>
-                <p class="para2">{{employeeDetails.bankName}}</p>
-            </div>
-            <div class="Number">
-                <p class="para1"> Bank IFSC Code</p>
-                <p class="para2">{{employeeDetails.IFSCCode}}</p>
-            </div>
-            <div class="Number">
-                <p class="para1">Upi Id</p>
-                <p class="para2">{{employeeDetails.upiId}}</p>
-            </div>
-            <div class="Number" style=" background-color: #F8F9FD;">
-                <p class="para1">Employee Report</p>
-                <button class="align btn">Details</button>
-            </div>
-        </div>
+    <div class="line"></div>
+    <div class="Number">
+      <p class="para1">Employee Id :</p>
+      <p class="para2">{{ employeeDetails._id }}</p>
     </div>
+    <div class="Number">
+      <p class="para1">Employee Type :</p>
+      <p class="para2">{{ employeeDetails.employeeType }}</p>
+    </div>
+    <div class="Number">
+      <p class="para1">Email _id :</p>
+      <p class="para2">{{ employeeDetails.email }}</p>
+    </div>
+    <div class="Number">
+      <p class="para1">Mobile No. :</p>
+      <p class="para2">{{ employeeDetails.phone }}</p>
+    </div>
+    <div class="address">
+      <p style="justify-self: start; align-self: flex-start" class="para1">
+        Address :
+      </p>
+      <p style="justify-self: start; align-self: flex-start" class="para2">
+        {{ employeeDetails.empAddress }}
+      </p>
+    </div>
+
+    <button class="btn" (click)="goToEditDetails()">
+      <p class="btn-item" style="margin-bottom: unset">Edit Employee Details</p>
+      <img
+        class="btn-item"
+        style="width: 2rem; filter: brightness(0) invert(1)"
+        src="../../../../assets/svgIcons/edit.svg"
+        alt=""
+        srcset=""
+      />
+    </button>
+  </div>
+  <div class="container__right">
+    <div class="container__right-1">
+      <h2>Assigned Task</h2>
+
+      <div class="container__right-1-header">
+        <div class="typo">Sr No.</div>
+        <div class="typo" style="grid-column: 2/4">Customer</div>
+        <div class="typo">Due Date</div>
+        <div class="typo" style="grid-column: 5/-1">Status</div>
+      </div>
+      <div class="list">
+        <div class="listItem" *ngFor="let info of workOrder; let i = index">
+          <div class="typo2">{{ i + 1 }}</div>
+          <div class="typo2" style="grid-column: 2/4">
+            {{ info.customer.fullName }}
+          </div>
+          <div class="typo2">{{ info.customerDueDate | date }}</div>
+          <div class="typo2" style="grid-column: 5/-1">
+            {{ info.customerServiceStatus }}
+          </div>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+    <div class="container__right-2">
+      <h2>Bank Details</h2>
+      <div class="Number">
+        <p class="para1">Account Holder Name</p>
+        <p class="para2">{{ employeeDetails.accountHolderName }}</p>
+      </div>
+      <div class="Number">
+        <p class="para1">Account Number</p>
+        <p class="para2">{{ employeeDetails.accountNumber }}</p>
+      </div>
+      <div class="Number">
+        <p class="para1">Bank Name</p>
+        <p class="para2">{{ employeeDetails.bankName }}</p>
+      </div>
+      <div class="Number">
+        <p class="para1">Bank IFSC Code</p>
+        <p class="para2">{{ employeeDetails.IFSCCode }}</p>
+      </div>
+      <div class="Number">
+        <p class="para1">Upi Id</p>
+        <p class="para2">{{ employeeDetails.upiId }}</p>
+      </div>
+      <div class="Number" style="background-color: #f8f9fd">
+        <p class="para1">Employee Report</p>
+        <button class="align btn">Details</button>
+      </div>
+    </div>
+  </div>
 </div>
