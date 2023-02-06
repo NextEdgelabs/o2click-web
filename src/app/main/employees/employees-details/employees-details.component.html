@@ -2,7 +2,7 @@
     <div class="container__left">
         <div class="user">
             <!-- [src]="workDetails.customer.avatar" -->
-            <img class="user__img" src="../../../../assets/img/avatar-1.jpg" alt="" sizes="" srcset="">
+            <img class="user__img" [src]="employeeDetails.imageUrl" alt="" sizes="" srcset="">
             <div class="user__name">{{employeeDetails.fullName}}</div>
         </div>
         <div class="line"></div>
@@ -45,8 +45,8 @@
                 <div class="typo"style="grid-column: 5/-1;">Status</div>
             </div>            
             <div class="list">
-                <div class="listItem" *ngFor="let info of workOrder">
-                    <div class="typo2">1</div>
+                <div class="listItem" *ngFor="let info of workOrder;  let i = index">
+                    <div class="typo2">{{i + 1}}</div>
                     <div class="typo2" style="grid-column: 2/4;">{{info.customer.fullName}}</div>
                     <div class="typo2">{{info.customerDueDate | date}}</div>
                     <div class="typo2"style="grid-column: 5/-1;">{{info.customerServiceStatus}}</div>

@@ -164,7 +164,7 @@
                 grid-template-columns: repeat(6, 1fr);
                 padding: 1rem;
                 overflow: scroll;
-                height: 31vh;
+                height: 25vh;
 
                 .listItem {
                     grid-column: 1/-1;
@@ -240,6 +240,7 @@
                 border-radius: .8rem;
                 color: white;
                 border: none;
+                cursor: pointer;
                 width: 10.3rem;
                 height: 3.8rem;
             }
