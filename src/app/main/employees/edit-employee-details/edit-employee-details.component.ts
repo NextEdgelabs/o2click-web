@@ -181,7 +181,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
     });
     var formdata = new FormData();
     formdata.set('id',  this.employeeId )
-    formdata.set('fileContent', this.selectedFileContent1st);
+    formdata.set('fileContent', this.defaultFileContent != null?  this.selectedFileContent1st : this.employeeDetails['imageUrl']);
     formdata.set('fullName', form.value.fullName);
     formdata.set('email', form.value.email);
     formdata.set('phone', form.value.phone);

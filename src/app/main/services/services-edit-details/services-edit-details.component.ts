@@ -18,14 +18,14 @@ export class ServicesEditDetailsComponent implements OnInit {
   selectedFileContentExtension: any = null;
   defaultFileContent: any;
   isLoading: boolean = false;
-  isEditServiceLoading:boolean = false;
-  userDetails:any;
+  isEditServiceLoading: boolean = false;
+  userDetails: any;
   serviceId: any;
   constructor(
     private service: AppService,
     private route: Router,
     private toastrService: ToastrService,
-    private ActivatedRoute : ActivatedRoute
+    private ActivatedRoute: ActivatedRoute
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
@@ -56,7 +56,6 @@ export class ServicesEditDetailsComponent implements OnInit {
       console.log(err);
     }
   }
-
 
   selectFile(event: any) {
     // this.selectedFileContent = event.target.files;
@@ -104,7 +103,12 @@ export class ServicesEditDetailsComponent implements OnInit {
     console.log(data);
     var formdata = new FormData();
 
-    formdata.set('fileContent', this.selectedFileContent1st);
+    formdata.set(
+      'fileContent',
+      this.defaultFileContent != null
+        ? this.selectedFileContent1st
+        : this.services['imageUrl']
+    );
     formdata.set('name', data.name);
     formdata.set('description', data.description);
     formdata.set('createdAt', data.createdAt);
@@ -130,7 +134,10 @@ export class ServicesEditDetailsComponent implements OnInit {
             data.then((res) => {
               if (res['success']) {
                 this.isEditServiceLoading = false;
-                this.showSuccessToaster('Service edited successfully', 'Success');
+                this.showSuccessToaster(
+                  'Service edited successfully',
+                  'Success'
+                );
                 this.route.navigate(['main/services']);
               } else {
                 this.isEditServiceLoading = false;
@@ -153,22 +160,22 @@ export class ServicesEditDetailsComponent implements OnInit {
   }
 
   showErrorToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.error(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+    this.toastrService.error(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
-    this.toastrService.success(message, title,{
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
 
   showWarningToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.warning(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
     });
   }
 }

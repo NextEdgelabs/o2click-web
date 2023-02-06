@@ -2,7 +2,8 @@
     <div class="container__left">
         <div class="user">
             <!-- [src]="workDetails.customer.avatar" -->
-            <img class="user__img" [src]="employeeDetails.imageUrl" alt="" sizes="" srcset="">
+            <img *ngIf="employeeDetails.imageUrl" class="user__img" [src]="employeeDetails.imageUrl" alt="" sizes="" srcset="">
+            <img *ngIf="!employeeDetails.imageUrl" class="user__img" src="../../../../assets//img//user.jpeg" alt="" sizes="" srcset="">
             <div class="user__name">{{employeeDetails.fullName}}</div>
         </div>
         <div class="line"></div>
