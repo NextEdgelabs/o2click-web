@@ -68,17 +68,22 @@
         <div class="typo" style="grid-column: 5/-1">Status</div>
       </div>
       <div class="list">
-        <div class="listItem" *ngFor="let info of workOrder; let i = index">
-          <div class="typo2">{{ i + 1 }}</div>
-          <div class="typo2" style="grid-column: 2/4">
-            {{ info.customer.fullName }}
-          </div>
-          <div class="typo2">{{ info.customerDueDate | date }}</div>
-          <div class="typo2" style="grid-column: 5/-1">
-            {{ info.customerServiceStatus }}
-          </div>
-          <div class="line"></div>
+        <div *ngIf="workOrder.length == 0" class="noData" style="height: 100%">
+          No Data Available To Show !
         </div>
+        <ng-container *ngIf="workOrder.length != 0">
+          <div class="listItem" *ngFor="let info of workOrder; let i = index">
+            <div class="typo2">{{ i + 1 }}</div>
+            <div class="typo2" style="grid-column: 2/4">
+              {{ info.customer.fullName }}
+            </div>
+            <div class="typo2">{{ info.customerDueDate | date }}</div>
+            <div class="typo2" style="grid-column: 5/-1">
+              {{ info.customerServiceStatus }}
+            </div>
+            <div class="line"></div>
+          </div>
+        </ng-container>
       </div>
     </div>
     <div class="container__right-2">

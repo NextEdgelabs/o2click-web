@@ -7,6 +7,7 @@ import { ResponseConfirmationComponent } from '../../work-order/response-confirm
 import { SettingMainModule } from '../../setting/setting-main/setting-main.module';
 import { HttpHeaders } from '@angular/common/http';
 import { ToastrService } from 'ngx-toastr';
+import { DeleteServiceComponent } from '../delete-service/delete-service.component';
 
 @Component({
   selector: 'app-services-list',
@@ -72,6 +73,7 @@ export class ServicesListComponent implements OnInit {
         .postMethodWithToken(param, URL, httpHeaders)
         .then((data: any) => {
           if (data['success']) {
+            this.listOfServices = []
             data['result'].forEach(
               (element: { isDeletedCompletely: boolean }) => {
                 if (element.isDeletedCompletely == false) {
@@ -161,7 +163,7 @@ export class ServicesListComponent implements OnInit {
     dialogConfig.maxWidth = '60vw';
     dialogConfig.maxHeight = '22rem';
     let dialogRef = this.matDialog.open(
-      ResponseConfirmationComponent,
+      DeleteServiceComponent,
       dialogConfig
     );
     dialogRef.updatePosition(dialogConfig.position);

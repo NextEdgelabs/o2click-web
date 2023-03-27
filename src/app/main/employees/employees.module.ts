@@ -7,9 +7,10 @@ import { MainModule } from '../main.module';
 import { EmployeesListComponent } from './employees-list/employees-list.component';
 import { AddEmployeesComponent } from './add-employees/add-employees.component';
 import {MatFormFieldModule} from '@angular/material/form-field';
-import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { EmployeesDetailsComponent } from './employees-details/employees-details.component';
 import { EditEmployeeDetailsComponent } from './edit-employee-details/edit-employee-details.component';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { DeleteEmployeeComponent } from './delete-employee/delete-employee.component';
 
 @NgModule({
     declarations: [
@@ -17,6 +18,7 @@ import { EditEmployeeDetailsComponent } from './edit-employee-details/edit-emplo
         AddEmployeesComponent,
         EmployeesDetailsComponent,
         EditEmployeeDetailsComponent,
+        DeleteEmployeeComponent,
     ],
     imports: [
         CommonModule,
@@ -25,7 +27,7 @@ import { EditEmployeeDetailsComponent } from './edit-employee-details/edit-emplo
         NgxPaginationModule,
         MainModule,
         MatFormFieldModule,
-        NgMultiSelectDropDownModule
+        NgMultiSelectDropDownModule.forRoot()
     ],
 
     providers: [],

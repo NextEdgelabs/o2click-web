@@ -72,7 +72,9 @@ export class MediaDialogComponent implements OnInit {
     let contentType = 'Image';
     if (this.selectedFileContentExtension == 'mp3') {
       contentType = 'Audio';
-    } else if (this.selectedFileContentExtension == "doc" ||
+    } else if(this.selectedFileContentExtension == 'mp4'){
+      contentType = 'Video';
+    }else if (this.selectedFileContentExtension == "doc" ||
       this.selectedFileContentExtension == "pdf" ||
       this.selectedFileContentExtension == "docx" ||
       this.selectedFileContentExtension == "csv" ||

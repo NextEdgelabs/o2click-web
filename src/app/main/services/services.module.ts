@@ -9,13 +9,15 @@ import { AddServicesComponent } from './add-services/add-services.component';
 import { ServicesDetailsComponent } from './services-details/services-details.component';
 import { ServicesEditDetailsComponent } from './services-edit-details/services-edit-details.component';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { DeleteServiceComponent } from './delete-service/delete-service.component';
 
 @NgModule({
     declarations: [
     ServicesListComponent,
     AddServicesComponent,
     ServicesDetailsComponent,
-    ServicesEditDetailsComponent
+    ServicesEditDetailsComponent,
+    DeleteServiceComponent
   ],
     imports: [
         CommonModule,

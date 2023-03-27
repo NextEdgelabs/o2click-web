@@ -585,42 +585,54 @@
       [scrollTop]="content.scrollHeight"
       *ngIf="!chatSockerService.isMessageLoading"
     >
-      <div class="chat-div">
+      <div class="chat-div" style="
+      align-self: center;">
         <!-- *ngIf="listOfMessage$ | async as listOfMessage" -->
         <div
-          class="message"
-          *ngFor="
-            let message of this.chatSockerService.listOfMessage;
-            let i = index
-          "
-          [ngStyle]="{
-            'background-color':
-              message.sender === userDetail['userId'] ? '#677AF3' : '#ffff',
-            color:
-              message.sender === userDetail['userId'] ? '#ffff' : '#3E3E3E',
-            'justify-self':
-              message.sender === userDetail['userId'] ? 'end' : 'start',
-            'border-radius':
-              message.sender === userDetail['userId']
-                ? '12px 12px 0px 12px'
-                : '12px 12px 12px 0px',
-            width: message.content['type'] === 'Text' ? '29rem' : '29rem',
-            height:
-              message.content['type'] === 'Text'
-                ? '8rem'
-                : message.content['type'] != 'Audio'
-                ? '21rem'
-                : '14.5rem',
-            border: message['isDeleted'] == true ? '1px solid red' : ''
-          }"
+          *ngIf="this.chatSockerService.listOfMessage.length == 0"
+          class="noData"
+          style="height: 100%"
         >
-          <!-- 'width':message.content['type'] === 'Text' || message.content['type'] === 'audio'  ? '29rem' : '19rem' , 'height':message.content['type'] === 'text' || message.content['type'] === 'audio'  ? '7rem' : '19rem' -->
+          No Message Available To Show !
+        </div>
+        <ng-container *ngIf="this.chatSockerService.listOfMessage.length != 0">
+          <div
+            class="message"
+            *ngFor="
+              let message of this.chatSockerService.listOfMessage;
+              let i = index
+            "
+            [ngStyle]="{
+              'background-color':
+                message.sender === userDetail['userId'] ? '#677AF3' : '#ffff',
+              color:
+                message.sender === userDetail['userId'] ? '#ffff' : '#3E3E3E',
+              'justify-self':
+                message.sender === userDetail['userId'] ? 'end' : 'start',
+              'border-radius':
+                message.sender === userDetail['userId']
+                  ? '12px 12px 0px 12px'
+                  : '12px 12px 12px 0px',
+              width: message.content['type'] === 'Text' ? '29rem' : '29rem',
+              height:
+                message.content['type'] === 'Text'
+                  ? '8rem'
+                  : message.content['type'] != 'Audio'
+                  ? '21rem'
+                  : '14.5rem',
+              border: message['isDeleted'] == true ? '1px solid red' : ''
+            }"
+          >
+            <!-- 'width':message.content['type'] === 'Text' || message.content['type'] === 'audio'  ? '29rem' : '19rem' , 'height':message.content['type'] === 'text' || message.content['type'] === 'audio'  ? '7rem' : '19rem' -->
 
-          <p *ngIf="message.content['type'] == 'Text'" class="message-content">
-            {{ message.content["text"] }}
-          </p>
+            <p
+              *ngIf="message.content['type'] == 'Text'"
+              class="message-content"
+            >
+              {{ message.content["text"] }}
+            </p>
 
-          <!-- <img *ngIf="
+            <!-- <img *ngIf="
               message.content['type'] == 'Audio' && message.sender == '234'
             " class="message-content" src="../../../../assets/svgIcons/audio.svg" alt="" srcset="" />
 
@@ -630,243 +642,286 @@
               message.sender == userDetail['userId']
             " class="message-content" src="../../../../assets/svgIcons/senderAudio.svg" alt="" srcset="" /> -->
 
-          <div
-            *ngIf="message.content['type'] == 'Image'"
-            class="message-content"
-            style="position: relative"
-          >
-            <img
-              class="image-content"
-              [src]="message.content.url"
-              alt=""
-              srcset=""
-            />
-            <p
-              *ngIf="
-                message.content['text'] != null &&
-                message.content['text'] != undefined &&
-                message.content['text'] != ''
-              "
-              style="
-                grid-column: 1/5;
-                align-self: center;
-                font-size: 1.2rem;
-                font-weight: 400;
-              "
-            >
-              {{ message.content["text"] }}
-            </p>
-            <label
-              class="img-download"
-              (click)="downloadImage(message.content.url)"
-              *ngIf="message.content['type'] != 'Audio'"
-            >
-              <mat-icon class="matIcon" style="font-size: 14px"
-                >download</mat-icon
-              >
-            </label>
-          </div>
-
-          <div
-            *ngIf="
-              message.content['type'] == 'Document' ||
-              message.content['type'] == 'Audio'
-            "
-            class="message-content"
-            style="position: relative"
-          >
-            <!-- <img class="image-content" [src]="message.content.url" alt="" srcset=""> -->
             <div
-              class="media-div"
-              *ngIf="getFileExtension(message.content.url) == 'pdf'"
-            >
-              <img
-                class="image-content"
-                src="../../../../assets/wa-img/pdf.png"
-                alt=""
-                srcset=""
-                style="height: 15rem; background: none"
-              />
-            </div>
-            <div
-              class="media-div"
-              *ngIf="
-                getFileExtension(message.content.url) == 'doc' ||
-                getFileExtension(message.content.url) == 'docx'
-              "
-            >
-              <img
-                class="image-content"
-                src="../../../../assets/wa-img/doc.png"
-                alt=""
-                srcset=""
-                style="height: 5em; background: none"
-              />
-            </div>
-            <div
-              class="media-div"
-              *ngIf="
-                getFileExtension(message.content.url) == 'csv' ||
-                getFileExtension(message.content.url) == 'xls' ||
-                getFileExtension(message.content.url) == 'ods' ||
-                getFileExtension(message.content.url) == 'xlsx'
-              "
-            >
-              <img
-                class="image-content"
-                src="../../../../assets/wa-img/sheets.png"
-                alt=""
-                srcset=""
-                style="height: 15rem; background: none"
-              />
-            </div>
-            <div
-              class="media-div"
-              *ngIf="
-                getFileExtension(message.content.url) == 'jpeg' ||
-                getFileExtension(message.content.url) == 'png' ||
-                getFileExtension(message.content.url) == 'jpg'
-              "
+              *ngIf="message.content['type'] == 'Image'"
+              class="message-content"
+              style="position: relative"
             >
               <img
                 class="image-content"
                 [src]="message.content.url"
                 alt=""
                 srcset=""
-                style="height: 15rem"
               />
-            </div>
-            <div
-              class="media-div"
-              *ngIf="
-                getFileExtension(message.content.url) == 'mp3' ||
-                getFileExtension(message.content.url) == 'wav'
-              "
-            >
-              <!-- <img class="image-content" src="../../../../assets/wa-img/audio.png" alt="" srcset=""
-                style="height: 15rem" /> -->
-              <audio controls style="width: 21em">
-                <source
-                  [src]="sanitize(message.content.url)"
-                  type="audio/wav"
-                />
-              </audio>
-            </div>
-            <div
-              class="media-div"
-              *ngIf="getFileExtension(message.content.url) == 'mp4'"
-            >
-              <img
-                class="image-content"
-                src="../../../../assets/wa-img/video.png"
-                alt=""
-                srcset=""
-                style="height: 15rem; background: none"
-              />
-            </div>
-            <div
-              class="media-div"
-              *ngIf="getFileExtension(message.content.url) == 'txt'"
-            >
-              <img
-                class="image-content"
-                src="./../../../assets/wa-img/txt.png"
-                alt=""
-                srcset=""
-                style="height: 15rem; background: none"
-              />
-            </div>
-            <p
-              *ngIf="
-                message.content['text'] != null &&
-                message.content['text'] != undefined &&
-                message.content['text'] != ''
-              "
-              style="
-                grid-column: 1/5;
-                align-self: center;
-                font-size: 1.2rem;
-                font-weight: 400;
-              "
-            >
-              {{ message.content["text"] }}
-            </p>
-            <label
-              class="img-download"
-              (click)="downloadImage(message.content.url)"
-              *ngIf="message.content['type'] != 'Audio'"
-            >
-              <mat-icon class="matIcon" style="font-size: 14px"
-                >download</mat-icon
+              <p
+                *ngIf="
+                  message.content['text'] != null &&
+                  message.content['text'] != undefined &&
+                  message.content['text'] != ''
+                "
+                style="
+                  grid-column: 1/5;
+                  align-self: center;
+                  font-size: 1.2rem;
+                  font-weight: 400;
+                "
               >
-            </label>
-          </div>
+                {{ message.content["text"] }}
+              </p>
+              <label
+                class="img-download"
+                (click)="downloadImage(message.content.url)"
+                *ngIf="message.content['type'] != 'Audio'"
+              >
+                <mat-icon class="matIcon" style="font-size: 14px"
+                  >download</mat-icon
+                >
+              </label>
+            </div>
 
-          <p
-            class="time"
-            [ngStyle]="{
-              'grid-column':
-                message.content['type'] === 'Image' ? '2/-1' : '1/-1',
-              'grid-row': message.content['type'] === 'Image' ? '3' : ''
-            }"
-          >
-            {{ message.createdAt | date : "shortTime" }}
-            <img
-              class="tick"
-              src="../../../../assets/svgIcons/twotick.svg"
-              alt=""
-              srcset=""
-            />
-          </p>
-          <div
-            class="message__approvebtn"
-            *ngIf="
-              message.isApproved === false &&
-              message.sentBy !== 'Customer' &&
-              message['isDeleted'] != true
-            "
-            (click)="openApprovalDialog(message)"
-          >
-            <img
-              src="../../../../assets/svgIcons/approve.svg"
-              alt=""
-              srcset=""
-            />
-          </div>
-          <div
-            class="message__editbtn"
-            [ngStyle]="{
-              'justify-self': message.isApproved === true ? 'start' : 'end'
-            }"
-            *ngIf="
-              message.sentBy !== 'Customer' &&
-              message.sentBy == 'Employee' &&
-              message['isDeleted'] != true
-            "
-            (click)="openEditDialog(message)"
-          >
-            <img src="../../../../assets/svgIcons/edit.svg" alt="" srcset="" />
-          </div>
+            <div
+              *ngIf="message.content['type'] == 'Video'"
+              class="message-content"
+              style="position: relative"
+            >
+              <video class="image-content" controls>
+                <source [src]="message.content.url" type="video/mp4" />
+              </video>
+              <p
+                *ngIf="
+                  message.content['text'] != null &&
+                  message.content['text'] != undefined &&
+                  message.content['text'] != ''
+                "
+                style="
+                  grid-column: 1/5;
+                  align-self: center;
+                  font-size: 1.2rem;
+                  font-weight: 400;
+                "
+              >
+                {{ message.content["text"] }}
+              </p>
+              <label
+                class="img-download"
+                (click)="downloadImage(message.content.url)"
+                *ngIf="message.content['type'] != 'Audio'"
+              >
+                <mat-icon class="matIcon" style="font-size: 14px"
+                  >download</mat-icon
+                >
+              </label>
+            </div>
 
-          <div
-            class="message__trashbtn"
-            [ngStyle]="{
-              'grid-column': message.isApproved === true ? '1/2' : '2/3',
-              'justify-self': message.isApproved === true ? 'end' : 'center'
-            }"
-            *ngIf="
-              message.sentBy !== 'Customer' &&
-              message.sentBy == 'Employee' &&
-              message['isDeleted'] != true
-            "
-            (click)="deletedMessage(message)"
-          >
-            <img src="../../../../assets/svgIcons/trash.svg" alt="" srcset="" />
+            <div
+              *ngIf="
+                message.content['type'] == 'Document' ||
+                message.content['type'] == 'Audio'
+              "
+              class="message-content"
+              style="position: relative"
+            >
+              <!-- <img class="image-content" [src]="message.content.url" alt="" srcset=""> -->
+              <div
+                class="media-div"
+                *ngIf="getFileExtension(message.content.url) == 'pdf'"
+              >
+                <img
+                  class="image-content"
+                  src="../../../../assets/wa-img/pdf.png"
+                  alt=""
+                  srcset=""
+                  style="height: 15rem; background: none"
+                />
+              </div>
+              <div
+                class="media-div"
+                *ngIf="
+                  getFileExtension(message.content.url) == 'doc' ||
+                  getFileExtension(message.content.url) == 'docx'
+                "
+              >
+                <img
+                  class="image-content"
+                  src="../../../../assets/wa-img/doc.png"
+                  alt=""
+                  srcset=""
+                  style="height: 5em; background: none"
+                />
+              </div>
+              <div
+                class="media-div"
+                *ngIf="
+                  getFileExtension(message.content.url) == 'csv' ||
+                  getFileExtension(message.content.url) == 'xls' ||
+                  getFileExtension(message.content.url) == 'ods' ||
+                  getFileExtension(message.content.url) == 'xlsx'
+                "
+              >
+                <img
+                  class="image-content"
+                  src="../../../../assets/wa-img/sheets.png"
+                  alt=""
+                  srcset=""
+                  style="height: 15rem; background: none"
+                />
+              </div>
+              <div
+                class="media-div"
+                *ngIf="
+                  getFileExtension(message.content.url) == 'jpeg' ||
+                  getFileExtension(message.content.url) == 'png' ||
+                  getFileExtension(message.content.url) == 'jpg'
+                "
+              >
+                <img
+                  class="image-content"
+                  [src]="message.content.url"
+                  alt=""
+                  srcset=""
+                  style="height: 15rem"
+                />
+              </div>
+              <div
+                class="media-div"
+                *ngIf="
+                  getFileExtension(message.content.url) == 'mp3' ||
+                  getFileExtension(message.content.url) == 'wav'
+                "
+              >
+                <!-- <img class="image-content" src="../../../../assets/wa-img/audio.png" alt="" srcset=""
+                style="height: 15rem" /> -->
+                <audio controls style="width: 21em">
+                  <source
+                    [src]="sanitize(message.content.url)"
+                    type="audio/wav"
+                  />
+                </audio>
+              </div>
+              <div
+                class="media-div"
+                *ngIf="getFileExtension(message.content.url) == 'mp4'"
+              >
+                <img
+                  class="image-content"
+                  src="../../../../assets/wa-img/video.png"
+                  alt=""
+                  srcset=""
+                  style="height: 15rem; background: none"
+                />
+              </div>
+              <div
+                class="media-div"
+                *ngIf="getFileExtension(message.content.url) == 'txt'"
+              >
+                <img
+                  class="image-content"
+                  src="./../../../assets/wa-img/txt.png"
+                  alt=""
+                  srcset=""
+                  style="height: 15rem; background: none"
+                />
+              </div>
+              <p
+                *ngIf="
+                  message.content['text'] != null &&
+                  message.content['text'] != undefined &&
+                  message.content['text'] != ''
+                "
+                style="
+                  grid-column: 1/5;
+                  align-self: center;
+                  font-size: 1.2rem;
+                  font-weight: 400;
+                "
+              >
+                {{ message.content["text"] }}
+              </p>
+              <label
+                class="img-download"
+                (click)="downloadImage(message.content.url)"
+                *ngIf="message.content['type'] != 'Audio'"
+              >
+                <mat-icon class="matIcon" style="font-size: 14px"
+                  >download</mat-icon
+                >
+              </label>
+            </div>
+
+            <p
+              class="time"
+              [ngStyle]="{
+                'grid-column':
+                  message.content['type'] === 'Image' ? '2/-1' : '1/-1',
+                'grid-row': message.content['type'] === 'Image' ? '3' : ''
+              }"
+            >
+              {{ message.createdAt | date : "shortTime" }}
+              <img
+                class="tick"
+                src="../../../../assets/svgIcons/twotick.svg"
+                alt=""
+                srcset=""
+              />
+            </p>
+            <div
+              class="message__approvebtn"
+              *ngIf="
+                message.isApproved === false &&
+                message.sentBy !== 'Customer' &&
+                message['isDeleted'] != true
+              "
+              (click)="openApprovalDialog(message)"
+            >
+              <img
+                src="../../../../assets/svgIcons/approve.svg"
+                alt=""
+                srcset=""
+              />
+            </div>
+            <div
+              class="message__editbtn"
+              [ngStyle]="{
+                'justify-self': message.isApproved === true ? 'start' : 'end'
+              }"
+              *ngIf="
+                message.sentBy !== 'Customer' &&
+                message.sentBy == 'Employee' &&
+                message['isDeleted'] != true
+              "
+              (click)="openEditDialog(message)"
+            >
+              <img
+                src="../../../../assets/svgIcons/edit.svg"
+                alt=""
+                srcset=""
+              />
+            </div>
+
+            <div
+              class="message__trashbtn"
+              [ngStyle]="{
+                'grid-column': message.isApproved === true ? '1/2' : '2/3',
+                'justify-self': message.isApproved === true ? 'end' : 'center'
+              }"
+              *ngIf="
+                message.sentBy !== 'Customer' &&
+                message.sentBy == 'Employee' &&
+                message['isDeleted'] != true
+              "
+              (click)="deletedMessage(message)"
+            >
+              <img
+                src="../../../../assets/svgIcons/trash.svg"
+                alt=""
+                srcset=""
+              />
+            </div>
+            <p style="grid-column: 3/-1; justify-self: end">
+              sent by {{ message.sentBy }}
+            </p>
           </div>
-          <p style="grid-column: 3/-1; justify-self: end">
-            sent by {{ message.sentBy }}
-          </p>
-        </div>
+        </ng-container>
       </div>
       <div></div>
     </div>

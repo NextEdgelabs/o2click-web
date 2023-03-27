@@ -4,6 +4,9 @@ import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
 import { HttpHeaders } from '@angular/common/http';
 import { DropDownItem } from '../../1component/dropdown/dropdown.component';
+import { ToastrService } from 'ngx-toastr';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { DeleteEmployeeComponent } from '../delete-employee/delete-employee.component';
 
 @Component({
   selector: 'app-employees-list',
@@ -39,6 +42,12 @@ export class EmployeesListComponent implements OnInit {
       suffixText: '',
       defaultSelected: false,
     },
+    {
+      label: 'Clear Filter',
+      value: 'Clear Filter',
+      suffixText: '',
+      defaultSelected: false,
+    },
   ];
   dropDownStyle: any = {
     width: '200px',
@@ -48,7 +57,12 @@ export class EmployeesListComponent implements OnInit {
     color: '#00000',
   };
 
-  constructor(private service: AppService, private route: Router) {
+  constructor(
+    private service: AppService,
+    private matDialog: MatDialog,
+    private toastrService: ToastrService,
+    private route: Router
+  ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -91,6 +105,114 @@ export class EmployeesListComponent implements OnInit {
       this.isLoading = false;
       console.log(err);
     }
+  }
+
+  changeToActive(id: any) {
+    var status = false;
+    this.listOfEmployee.forEach((element: any) => {
+      if (element['_id'] == id) {
+        element['isDeleted'] = false;
+      }
+    });
+    this.onchange(status, id);
+  }
+  changeToInActive(id: any) {
+    var status = true;
+    this.listOfEmployee.forEach((element: any) => {
+      if (element['_id'] == id) {
+        element['isDeleted'] = true;
+      }
+    });
+    this.onchange(status, id);
+  }
+
+  onchange(status: any, id: any) {
+    try {
+      let URL = '';
+      let param = {
+        status: status,
+        id: id,
+      };
+      URL = `${API.domain + API.endPoint.changeEmployeeStatus}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success']) {
+            this.showSuccessToaster(
+              'Employee status changed successfully',
+              'Success'
+            );
+          } else {
+            this.showWarningToaster(
+              'Unable to change employee status',
+              'Warning'
+            );
+          }
+        });
+    } catch (err) {
+      this.showWarningToaster('Unable to change employee status', 'Warning');
+      console.log(err);
+    }
+  }
+
+  deleteEmployee(id: any) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = {};
+    console.log(dialogConfig.data);
+    dialogConfig.panelClass = 'custom-dialog-container';
+    dialogConfig.width = '66.8rem';
+    dialogConfig.maxWidth = '60vw';
+    dialogConfig.maxHeight = '22rem';
+    let dialogRef = this.matDialog.open(DeleteEmployeeComponent, dialogConfig);
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          if (res['yes']) {
+            this.isLoading = true;
+            try {
+              let URL = '';
+
+              URL = `${API.domain + API.endPoint.deleteEmployee + `/${id}`}`;
+              const httpHeaders = new HttpHeaders({
+                Authorization: `Bearer ${this.userDetail['accessToken']}`,
+              });
+              this.service
+                .getMethodWithToken(URL, httpHeaders)
+                .then((data: any) => {
+                  if (data['success']) {
+                    this.isLoading = false;
+                    this.showSuccessToaster(
+                      'Employee deleted successfully',
+                      'Success'
+                    );
+                    this.fetchEmployee(this.value);
+                  } else {
+                    this.isLoading = false;
+                    this.showWarningToaster(
+                      'Unable to deleted employee',
+                      'Warning'
+                    );
+                  }
+                });
+            } catch (err) {
+              this.isLoading = false;
+              this.showWarningToaster('Unable to deleted service', 'Warning');
+              console.log(err);
+            }
+          }
+        }
+      }
+    );
   }
 
   async searchUser(event: any) {
@@ -145,8 +267,26 @@ export class EmployeesListComponent implements OnInit {
         this.fetchEmployee(this.value);
         break;
 
+      case 'Clear Filter':
+        this.value = 'clearFilter';
+        this.fetchEmployee(this.value);
+        break;
+
       default:
         break;
     }
+  }
+
+  showSuccessToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.success(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
+  }
+  showWarningToaster(message: string | undefined, title: string | undefined) {
+    this.toastrService.warning(message, title, {
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
 }

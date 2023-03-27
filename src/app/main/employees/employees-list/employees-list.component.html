@@ -69,7 +69,6 @@
           (input)="searchUser($event)"
         />
 
-
         <img
           class="searchIcon"
           src="../../../../../assets/svgIcons/searchIcon.svg"
@@ -120,13 +119,19 @@
         <div class="listTitle listTitle-4">Completed</div>
         <div class="listTitle listTitle-5">Assigned</div>
         <div class="listTitle listTitle-6">Overdue</div>
-        <div class="listTitle listTitle-7"></div>
+        <div class="listTitle listTitle-7">Status</div>
+        <div class="listTitle listTitle-8">Action</div>
+        <div class="listTitle listTitle-9"></div>
       </div>
       <div
         class="container__employeeList__list__box__content"
         *ngIf="!isLoading"
       >
-        <div *ngIf="listOfEmployeesToDisplay.length == 0" class="noData" style="height: 100%">
+        <div
+          *ngIf="listOfEmployeesToDisplay.length == 0"
+          class="noData"
+          style="height: 100%"
+        >
           No Data Available To Show !
         </div>
         <ng-container *ngIf="listOfEmployeesToDisplay.length != 0">
@@ -149,9 +154,36 @@
             <div class="listItem listItem-4">{{ info.completedCount }}</div>
             <div class="listItem listItem-5">{{ info.assignedCount }}</div>
             <div class="listItem listItem-6">{{ info.overdueCount }}</div>
+            <div class="listTitle listTitle-7">
+              <img
+                class="toggle"
+                *ngIf="info.isDeleted == true"
+                (click)="changeToActive(info['_id'])"
+                src="../../../../assets/svgIcons/emptyToggle1.svg"
+                alt=""
+                srcset=""
+              />
+              <img
+                class="toggle"
+                *ngIf="info.isDeleted == false"
+                (click)="changeToInActive(info['_id'])"
+                src="../../../../assets/svgIcons/filledToggle.svg"
+                alt=""
+                srcset=""
+              />
+            </div>
 
-            <div class="listItem listItem-7" (click)="goToDetails(info._id)">
+            <div class="listItem listItem-8" (click)="goToDetails(info._id)">
               Details
+            </div>
+            <div class="listTitle listTitle-9">
+              <img
+               (click)="deleteEmployee(info['_id'])"
+                src="../../../../assets/svgIcons/trash.svg"
+                alt=""
+                style="cursor: pointer"
+                srcset=""
+              />
             </div>
           </div>
         </ng-container>
