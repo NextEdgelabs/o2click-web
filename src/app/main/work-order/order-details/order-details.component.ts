@@ -62,7 +62,9 @@ export class OrderDetailsComponent implements OnInit {
   constructor(
     private service: AppService,
     private route: Router,
-    private matDialog: MatDialog, private toastrService: ToastrService,private domSanitizer: DomSanitizer,
+    private matDialog: MatDialog,
+    private toastrService: ToastrService,
+    private domSanitizer: DomSanitizer,
     public chatSockerService: ChatSocketioService,
     private _Activatedroute: ActivatedRoute
   ) {
@@ -75,6 +77,9 @@ export class OrderDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.workOrderId = this._Activatedroute.snapshot.paramMap.get('id');
     this.chatView = this._Activatedroute.snapshot.paramMap.get('chatView');
+    this.chatSockerService.workOrderId = this.workOrderId;
+    this.chatSockerService.chatRoomId = this.workOrderId;
+    this.chatSockerService.fetchNewMessageCount();
     if (this.chatView) {
       // this.isChatBoxOpen = true;
       this.OpenChatBox();
@@ -121,7 +126,7 @@ export class OrderDetailsComponent implements OnInit {
     console.log(dialogConfigAssgin.data);
     dialogConfigAssgin.panelClass = 'custom-dialog-container';
     dialogConfigAssgin.width = '60vw';
-    dialogConfigAssgin.height = '68vh'
+    dialogConfigAssgin.height = '68vh';
     // dialogConfigAssgin.height = '35rem';
     let dialogRef = this.matDialog.open(
       AssignTaskComponent,
@@ -146,12 +151,12 @@ export class OrderDetailsComponent implements OnInit {
     );
   }
 
-  pastService(id:any) {
+  pastService(id: any) {
     const dialogPastService = new MatDialogConfig();
     dialogPastService.data = { id: id };
     dialogPastService.panelClass = 'custom-dialog-container';
     dialogPastService.width = '60vw';
-    dialogPastService.height = '68vh'
+    dialogPastService.height = '68vh';
     // dialogPastService.height = '35rem';
     let dialogRef = this.matDialog.open(
       PastServicesDetailsComponent,
@@ -167,7 +172,6 @@ export class OrderDetailsComponent implements OnInit {
         if (res == null) {
           return;
         } else {
-        
         }
       }
     );
@@ -185,7 +189,7 @@ export class OrderDetailsComponent implements OnInit {
     const dialogConfigAssgin = new MatDialogConfig();
     dialogConfigAssgin.data = { id: id };
     dialogConfigAssgin.width = '60vw';
-    dialogConfigAssgin.height = '68vh'
+    dialogConfigAssgin.height = '68vh';
     // dialogConfigAssgin.maxHeight = '20rem';
     dialogConfigAssgin.panelClass = 'custom-dialog-container';
     let dialogRefedit = this.matDialog.open(
@@ -241,8 +245,9 @@ export class OrderDetailsComponent implements OnInit {
     this.isLoading = true;
     try {
       let URL = '';
-      URL = `${API.domain + API.endPoint.fetchDetailsWithId + `/${this.workOrderId}`
-        }`;
+      URL = `${
+        API.domain + API.endPoint.fetchDetailsWithId + `/${this.workOrderId}`
+      }`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
@@ -251,11 +256,15 @@ export class OrderDetailsComponent implements OnInit {
           this.workDetails = data.result;
           this.documents = this.workDetails.documents;
           this.audio = this.workDetails.audioNotes;
-          this.maxStartDate = this.workDetails.customerDueDate != null && this.workDetails.customerDueDate != undefined ? this.maxStartDate = formatDate(
-            new Date(this.workDetails.customerDueDate),
-            'yyyy-MM-dd',
-            'en-US'
-          ) : new Date();
+          this.maxStartDate =
+            this.workDetails.customerDueDate != null &&
+            this.workDetails.customerDueDate != undefined
+              ? (this.maxStartDate = formatDate(
+                  new Date(this.workDetails.customerDueDate),
+                  'yyyy-MM-dd',
+                  'en-US'
+                ))
+              : new Date();
           for (const key in this.workDetails.customer['addresses']['0']) {
             this.address =
               this.workDetails.customer['addresses']['0']['residence'] +
@@ -297,7 +306,7 @@ export class OrderDetailsComponent implements OnInit {
       console.log(err);
     }
   }
-  
+
   handleKeyDownEvent(e: any) {
     if (e.key == 'Enter' && !e.shiftKey) {
       // prevent default behavior
@@ -615,10 +624,7 @@ export class OrderDetailsComponent implements OnInit {
           if (data['success']) {
             console.log(data);
           }
-          this.showSuccessToaster(
-            'Message Deleted successfully.',
-            'Success'
-          );
+          this.showSuccessToaster('Message Deleted successfully.', 'Success');
         });
     } catch (err) {
       this.showWarningToaster(
@@ -676,25 +682,20 @@ export class OrderDetailsComponent implements OnInit {
   }
   showWarningToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.warning(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.success(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
   showErrorToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.error(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
-
-
-
-  
-
 }

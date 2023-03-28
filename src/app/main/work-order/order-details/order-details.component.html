@@ -52,13 +52,20 @@
           {{ workDetails.employeeServiceStatus }}
         </p>
       </div>
-      <div class="row1-item2" style="cursor: pointer">
+      <div class="row1-item2" style="cursor: pointer; position: relative">
         <img
           src="../../../../assets/svgIcons/messageIcon.svg"
           (click)="OpenChatBox()"
           alt=""
           srcset=""
         />
+        <div class="messageCount">
+          {{
+            this.chatSockerService.newMessageCount
+              ? this.chatSockerService.newMessageCount
+              : 0
+          }}
+        </div>
       </div>
       <button
         *ngIf="workDetails.employeeServiceStatus == 'Pending'"
@@ -585,8 +592,7 @@
       [scrollTop]="content.scrollHeight"
       *ngIf="!chatSockerService.isMessageLoading"
     >
-      <div class="chat-div" style="
-      align-self: center;">
+      <div class="chat-div" style="align-self: center">
         <!-- *ngIf="listOfMessage$ | async as listOfMessage" -->
         <div
           *ngIf="this.chatSockerService.listOfMessage.length == 0"

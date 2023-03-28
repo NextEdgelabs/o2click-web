@@ -61,6 +61,9 @@ export const API = {
     // delete employee
     deleteEmployee: '/api/adminEmployee/deleteEmployee',
 
+    // fetch new message count
+    fetchNewMessageCount: '/api/chat/fetchNewMessageCount',
+
     //employee details updation
     updateEmployeeDetails: '/api/adminEmployee/updateEmployeeDetails',
 

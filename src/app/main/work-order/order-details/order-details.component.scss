@@ -370,6 +370,7 @@
       background-color: #f8f9fd;
       border-radius: 8px;
       padding: 0.5rem;
+
       p {
         grid-column: 1/7;
         justify-self: start;
@@ -537,6 +538,7 @@
       width: 10.3rem;
       height: 3.8rem;
     }
+
     .document {
       grid-column: 1/-1;
       display: grid;
@@ -861,6 +863,7 @@
   // left: 69rem !important;
   transform: translate(-50%, -50%);
 }
+
 // ::ng-deep .mat-calendar-table-header{
 //     color: white;
 // }
@@ -874,6 +877,7 @@
 p {
   margin-bottom: unset;
 }
+
 ::ng-deep .mat-slider.mat-accent .mat-slider-track-fill {
   background-color: #fa7c59;
 }
@@ -881,31 +885,54 @@ p {
 ::ng-deep .mat-slider.mat-accent .mat-slider-thumb {
   background-color: #fa7c59;
 }
+
 audio::-webkit-media-controls-panel {
   background-color: white !important;
 }
+
 audio::-webkit-media-controls-play-button {
   order: 1;
   background-color: #fa7c59;
   border-radius: 20px;
 }
+
 // audio::-webkit-media-controls-timeline{
 //   pointer-events: none;
 // }
-audio::-webkit-media-controls
-  input[pseudo="-webkit-media-controls-timeline" i]::-webkit-slider-thumb {
+audio::-webkit-media-controls input[pseudo="-webkit-media-controls-timeline"i]::-webkit-slider-thumb {
   opacity: 1 !important;
   width: 12px;
   height: 12px;
   margin-top: -4px;
   transition: opacity 0.3s ease 0s;
 }
-input[pseudo="-webkit-media-controls-timeline" i]::-webkit-slider-thumb {
+
+input[pseudo="-webkit-media-controls-timeline"i]::-webkit-slider-thumb {
   background-color: #fa7c59;
 }
-input[pseudo="-webkit-media-controls-timeline" i]::-internal-track-segment-highlight-after {
+
+input[pseudo="-webkit-media-controls-timeline"i]::-internal-track-segment-highlight-after {
   background: #d6d6d6 !important;
 }
-input[type="range" i]::-webkit-slider-container {
+
+input[type="range"i]::-webkit-slider-container {
   -webkit-user-modify: read-write !important;
+}
+
+.messageCount {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #fa7c59;
+  background: #ff5959;
+  /* padding: 5px; */
+  border-radius: 3rem;
+  font-size: 1.2rem;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 500;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
