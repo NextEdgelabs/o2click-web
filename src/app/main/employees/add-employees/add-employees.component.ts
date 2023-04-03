@@ -16,7 +16,8 @@ export class AddEmployeesComponent implements OnInit {
   isManager: Boolean = false;
   services: any = [];
   isAddEmployeeLoading: boolean = false;
-
+  listOfServices: any = [];
+  selectedServicesList:any;
   lngDropdownSettings: IDropdownSettings = {
     singleSelection: false,
     idField: 'name',
@@ -26,6 +27,17 @@ export class AddEmployeesComponent implements OnInit {
     itemsShowLimit: 3,
     allowSearchFilter: true,
   };
+
+  dropdownSettings: any = {
+    singleSelection: false,
+    idField: '_id',
+    textField: 'name',
+    selectAllText: 'Select All',
+    unSelectAllText: 'UnSelect All',
+    itemsShowLimit: 2,
+    allowSearchFilter: true,
+  };
+
 
   listOfRights: any = [
     { name: 'Dashboard' },
@@ -84,7 +96,7 @@ export class AddEmployeesComponent implements OnInit {
       });
       this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
-          this.services = data.result;
+          this.listOfServices = data.result;
         }
       });
     } catch (err) {
@@ -104,6 +116,13 @@ export class AddEmployeesComponent implements OnInit {
     this.selectedRights.forEach((acl: any) => {
       rights.push(acl.name);
     });
+
+    var service: any = [];
+    console.log(this.selectedServicesList);
+    this.selectedServicesList.forEach((acl: any) => {
+      service.push(acl._id);
+    });
+
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
@@ -120,7 +139,7 @@ export class AddEmployeesComponent implements OnInit {
     formdata.set('upiId', form.value.upiId);
 
     if (form.value.employeeType == 'Manager') {
-      formdata.set('service', form.value.service);
+      formdata.set('service', JSON.stringify(service));
     }
 
     var requestOptions: RequestInit = {

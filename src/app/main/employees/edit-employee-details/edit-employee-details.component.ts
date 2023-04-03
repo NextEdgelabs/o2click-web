@@ -14,8 +14,9 @@ import { AppService } from 'src/app/app.service';
 })
 export class EditEmployeeDetailsComponent implements OnInit {
   isManager: Boolean = false;
-  isEditEmployeeLoading:boolean = false;
-  services: any = [];
+  isEditEmployeeLoading: boolean = false;
+  listOfServices: any = [];
+  selectedServicesList: any = [];
   employeeId: any;
   employeeDetails: any = [];
   isLoading: Boolean = true;
@@ -27,6 +28,15 @@ export class EditEmployeeDetailsComponent implements OnInit {
   lngDropdownSettings: IDropdownSettings = {
     singleSelection: false,
     idField: 'name',
+    textField: 'name',
+    selectAllText: 'Select All',
+    unSelectAllText: 'UnSelect All',
+    itemsShowLimit: 2,
+    allowSearchFilter: true,
+  };
+  dropdownSettings: any = {
+    singleSelection: false,
+    idField: '_id',
     textField: 'name',
     selectAllText: 'Select All',
     unSelectAllText: 'UnSelect All',
@@ -91,7 +101,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
-      this.service.getMethodWithToken(URL,httpHeaders).then((data: any) => {
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
           this.employeeDetails = data.result;
           if (this.employeeDetails.employeeType == 'Manager') {
@@ -102,10 +112,9 @@ export class EditEmployeeDetailsComponent implements OnInit {
               if (right['name'] == acl) {
                 this.selectedRights.push(right);
               }
-        
             });
           });
-          console.log(this.selectedRights)
+          console.log(this.selectedRights);
         }
         this.getSerivcesData();
       });
@@ -131,14 +140,22 @@ export class EditEmployeeDetailsComponent implements OnInit {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
-      this.service.getMethodWithToken(URL,httpHeaders).then((data: any) => {
+      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
-          this.services = data.result;
+          this.listOfServices = data.result;
+          this.listOfServices.forEach((service: any) => {
+            this.employeeDetails.service.forEach((element: any) => {
+              if (service['_id'] == element['_id']) {
+                this.selectedServicesList.push(service);
+              }
+            });
+            console.log(this.selectedServicesList)
+          });
         }
         this.isLoading = false;
       });
     } catch (err) {
-      this.services = [];
+      this.listOfServices = [];
       this.isLoading = false;
       console.log(err);
     }
@@ -168,7 +185,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
 
   // }
   onSubmit(form: NgForm) {
-    this.isEditEmployeeLoading = true
+    this.isEditEmployeeLoading = true;
     if (form.form.invalid) {
       this.isEditEmployeeLoading = false;
       return;
@@ -179,9 +196,18 @@ export class EditEmployeeDetailsComponent implements OnInit {
     this.selectedRights.forEach((acl: any) => {
       rights.push(acl.name);
     });
+    var service: any = [];
+    this.selectedServicesList.forEach((acl: any) => {
+      service.push(acl._id);
+    });
     var formdata = new FormData();
-    formdata.set('id',  this.employeeId )
-    formdata.set('fileContent', this.defaultFileContent != null?  this.selectedFileContent1st : this.employeeDetails['imageUrl']);
+    formdata.set('id', this.employeeId);
+    formdata.set(
+      'fileContent',
+      this.defaultFileContent != null
+        ? this.selectedFileContent1st
+        : this.employeeDetails['imageUrl']
+    );
     formdata.set('fullName', form.value.fullName);
     formdata.set('email', form.value.email);
     formdata.set('phone', form.value.phone);
@@ -193,9 +219,9 @@ export class EditEmployeeDetailsComponent implements OnInit {
     formdata.set('accountNumber', form.value.accountNumber);
     formdata.set('IFSCCode', form.value.IFSCCode);
     formdata.set('upiId', form.value.upiId);
-    
-    if(form.value.employeeType == "Manager"){
-      formdata.set('service', form.value.service);
+
+    if (form.value.employeeType == 'Manager') {
+      formdata.set('service', JSON.stringify(service));
     }
 
     var requestOptions: RequestInit = {
