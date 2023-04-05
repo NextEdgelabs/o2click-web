@@ -106,6 +106,7 @@ export class AudioRecorderComponent implements OnInit {
     }
     let content: any = {
       type: contentType,
+      docName:`${new Date().getTime()}.wav`,
       text: this.caption
     };
 

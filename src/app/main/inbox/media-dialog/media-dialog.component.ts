@@ -29,7 +29,7 @@ export class MediaDialogComponent implements OnInit {
   defaultFileContent: any;
 
   constructor(
-    public dialogRef: MatDialogRef<MediaDialogComponent>,private toastrService: ToastrService,
+    public dialogRef: MatDialogRef<MediaDialogComponent>, private toastrService: ToastrService,
     public service: AppService,
     public appService: AppService,
 
@@ -72,9 +72,9 @@ export class MediaDialogComponent implements OnInit {
     let contentType = 'Image';
     if (this.selectedFileContentExtension == 'mp3') {
       contentType = 'Audio';
-    } else if(this.selectedFileContentExtension == 'mp4'){
+    } else if (this.selectedFileContentExtension == 'mp4') {
       contentType = 'Video';
-    }else if (this.selectedFileContentExtension == "doc" ||
+    } else if (this.selectedFileContentExtension == "doc" ||
       this.selectedFileContentExtension == "pdf" ||
       this.selectedFileContentExtension == "docx" ||
       this.selectedFileContentExtension == "csv" ||
@@ -88,6 +88,7 @@ export class MediaDialogComponent implements OnInit {
     }
     let content: any = {
       type: contentType,
+      docName: this.selectedFileContentName ?? '',
       text: this.caption
     };
 
