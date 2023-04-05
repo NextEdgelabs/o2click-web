@@ -115,6 +115,7 @@
       <div class="container__employeeList__list__box__header">
         <div class="listTitle listTitle-1">Sr No.</div>
         <div class="listTitle listTitle-2">Name</div>
+        <div class="listTitle listTitle-2">Employee Type</div>
         <div class="listTitle listTitle-3">Phone</div>
         <div class="listTitle listTitle-4">Completed</div>
         <div class="listTitle listTitle-5">Assigned</div>
@@ -150,6 +151,7 @@
           >
             <div class="listItem listItem-1">{{ i + 1 }}</div>
             <div class="listItem listItem-2">{{ info.fullName }}</div>
+            <div class="listItem listItem-2" style="text-align: center;">{{ info.employeeType }}</div>
             <div class="listItem listItem-3">{{ info.phone }}</div>
             <div class="listItem listItem-4">{{ info.completedCount }}</div>
             <div class="listItem listItem-5">{{ info.assignedCount }}</div>

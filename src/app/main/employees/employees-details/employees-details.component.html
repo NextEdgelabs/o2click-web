@@ -25,12 +25,12 @@
       <p class="para1">Employee Id :</p>
       <p class="para2">{{ employeeDetails._id }}</p>
     </div>
-    <div class="Number">
+    <!-- <div class="Number">
       <p class="para1">Employee Type :</p>
       <p class="para2">{{ employeeDetails.employeeType }}</p>
-    </div>
+    </div> -->
     <div class="Number">
-      <p class="para1">Email _id :</p>
+      <p class="para1">Email:</p>
       <p class="para2">{{ employeeDetails.email }}</p>
     </div>
     <div class="Number">
@@ -44,6 +44,18 @@
       <p style="justify-self: start; align-self: flex-start" class="para2">
         {{ employeeDetails.empAddress }}
       </p>
+    </div>
+
+    <div class="serviceBox" *ngIf="employeeDetails.employeeType == 'Manager'">
+      <div class="serviceBox__title">Service Department:</div>
+      <div>
+        <div
+          class="serviceBox__name"
+          *ngFor="let info of employeeDetails['service']; let i = index"
+        >
+          {{ i + 1 }}. {{ info.name }}
+        </div>
+      </div>
     </div>
 
     <button class="btn" (click)="goToEditDetails()">
