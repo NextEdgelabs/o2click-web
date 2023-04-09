@@ -129,7 +129,10 @@ export class LoginPageComponent implements OnInit {
             );
             // this.service.sidebarOptions[0]['route'];
 
-            this.route.navigate([this.service.sidebarOptions[0]['route'],{ expressView: true }]);
+            // this.route.navigate([this.service.sidebarOptions[0]['route'],{ expressView: true }]);
+
+            this.service.setSideBarState('/main/dashboard'.split('/'));
+
             // this.route.navigate(['/main/dashboard']);
             this.showSuccessToaster('Logged in successfully.', 'Success');
           } else {
