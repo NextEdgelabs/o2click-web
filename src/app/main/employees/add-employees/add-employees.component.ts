@@ -17,7 +17,7 @@ export class AddEmployeesComponent implements OnInit {
   services: any = [];
   isAddEmployeeLoading: boolean = false;
   listOfServices: any = [];
-  selectedServicesList:any;
+  selectedServicesList: any;
   lngDropdownSettings: IDropdownSettings = {
     singleSelection: false,
     idField: 'name',
@@ -117,11 +117,13 @@ export class AddEmployeesComponent implements OnInit {
       rights.push(acl.name);
     });
 
-    var service: any = [];
-    console.log(this.selectedServicesList);
-    this.selectedServicesList.forEach((acl: any) => {
-      service.push(acl._id);
-    });
+    if (form.value.employeeType == 'Manager') {
+      var service: any = [];
+      console.log(this.selectedServicesList);
+      this.selectedServicesList.forEach((acl: any) => {
+        service.push(acl._id);
+      });
+    }
 
     var formdata = new FormData();
 
