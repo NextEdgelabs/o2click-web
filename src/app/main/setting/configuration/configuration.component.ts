@@ -1,9 +1,15 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { NgForm } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { AppService } from 'src/app/app.service';
 import { API } from '../../../api';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  NgForm,
+  Validators,
+} from '@angular/forms';
 
 @Component({
   selector: 'app-configuration',
@@ -20,15 +26,24 @@ export class ConfigurationComponent implements OnInit {
   value: any;
   employeeCutId: any;
   // employeeCut: any = [];
+  editConfiguration: FormGroup;
   information: any = [];
   isUpdateClicked: Boolean = false;
   // updateNotClicked: Boolean = true;
   userDetails: any;
   employeeCutInfo: any;
+  submitted: boolean = false;
   constructor(
     private service: AppService,
+    private formBuilder: FormBuilder,
     private toastrService: ToastrService
   ) {
+    this.editConfiguration = this.formBuilder.group({
+      id: new FormControl(null, [Validators.required]),
+      gst: new FormControl('', [Validators.required]),
+      cashbackPercent: new FormControl('', [Validators.required]),
+      cashbackAmount: new FormControl('', [Validators.required]),
+    });
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -36,6 +51,10 @@ export class ConfigurationComponent implements OnInit {
     this.fetchConfig();
     this.fetchEmployeeCut();
   }
+  get f() {
+    return this.editConfiguration.controls;
+  }
+
   fetchConfig() {
     this.isLoading = true;
     try {
@@ -51,6 +70,9 @@ export class ConfigurationComponent implements OnInit {
           this.information.forEach((element: { [x: string]: string }) => {
             if (element['type'] == 'Razorpay') {
               this.razorpay = element;
+              this.editConfiguration
+                .get('id')
+                ?.setValue(this.razorpay['value']);
             }
             // else if(element['type'] == 'EmployeeCut'){
             //   this.employeeCut.push(element);
@@ -59,6 +81,7 @@ export class ConfigurationComponent implements OnInit {
             // }
             else {
               this.tax = element;
+              this.editConfiguration.get('gst')?.setValue(this.tax['value']);
             }
           });
           console.log(this.tax);
@@ -86,6 +109,12 @@ export class ConfigurationComponent implements OnInit {
       this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
           this.employeeCutInfo = data['result'][0];
+          this.editConfiguration
+            .get('cashbackPercent')
+            ?.setValue(this.employeeCutInfo.value.cut);
+          this.editConfiguration
+            .get('cashbackAmount')
+            ?.setValue(this.employeeCutInfo.value.cut);
           this.employeeCutId = data['result'][0]['_id'];
           console.log(this.employeeCutInfo);
           this.isLoading = false;
@@ -107,27 +136,38 @@ export class ConfigurationComponent implements OnInit {
     this.fetchEmployeeCut();
   }
 
-  onSubmit(form: NgForm) {
+  onSubmit() {
     this.isEditConfigLoading = true;
+    this.submitted = true;
+    if (this.editConfiguration.invalid) {
+      this.isEditConfigLoading = false;
+      return;
+    }
     var isPercent, cut;
-    console.log(form.value);
+    // console.log(form.value);
     if (this.value == null) {
       isPercent = this.employeeCutInfo.value.isPercent;
 
-      if (form.value.cashbackAmount != this.employeeCutInfo.value.cut) {
-        cut = form.value.cashbackAmount;
-      } else if (form.value.cashbackPercent != this.employeeCutInfo.value.cut) {
-        cut = form.value.cashbackPercent;
+      if (
+        this.editConfiguration.get('cashbackAmount')?.value !=
+        this.employeeCutInfo.value.cut
+      ) {
+        cut = this.editConfiguration.get('cashbackAmount')?.value;
+      } else if (
+        this.editConfiguration.get('cashbackPercent')?.value !=
+        this.employeeCutInfo.value.cut
+      ) {
+        cut = this.editConfiguration.get('cashbackPercent')?.value;
       } else {
         cut = this.employeeCutInfo.value.cut;
       }
     } else if (this.value != null) {
       if (this.value == 'amount') {
         isPercent = false;
-        cut = form.value.cashbackAmount;
+        cut = this.editConfiguration.get('cashbackAmount')?.value;
       } else {
         isPercent = true;
-        cut = form.value.cashbackPercent;
+        cut = this.editConfiguration.get('cashbackPercent')?.value;
       }
     }
 
@@ -136,8 +176,8 @@ export class ConfigurationComponent implements OnInit {
       let param = {
         razorpay_id: this.razorpay['_id'],
         tax_id: this.tax['_id'],
-        tax: parseInt(form.value.gst),
-        id: form.value.id,
+        tax: parseInt(this.editConfiguration.get('gst')?.value),
+        id: this.editConfiguration.get('id')?.value,
         employeeCut_id: this.employeeCutId,
         // employeeCut: parseInt(form.value.cut),
         employeeCut: parseInt(cut),

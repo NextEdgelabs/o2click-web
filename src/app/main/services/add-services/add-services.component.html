@@ -5,54 +5,67 @@
   <form class="container__AddServiceform" (ngSubmit)="onSubmit(f)" #f="ngForm">
     <div
       class="mb-3 container__AddServiceform-0"
-      style="display: flex; grid-column: 1/-1; justify-self: center"
+      style="
+        display: flex;
+        flex-direction: column;
+        grid-column: 1/-1;
+        justify-self: start;
+      "
     >
-      <img
-        class="img"
-        *ngIf="defaultFileContent"
-        [src]="defaultFileContent"
-        alt=""
-        srcset=""
-      />
-      <img
-        class="img"
-        *ngIf="!defaultFileContent"
-        src="../../../../assets/img/upload.png"
-        alt=""
-        srcset=""
-      />
-
       <label
-        style="
-          font-size: 1.3rem;
-          display: flex;
-          align-items: center;
-          width: 14rem;
-          justify-content: center;
-          color: hsl(0, 0%, 37%);
-        "
-        for="upload"
+        class="label"
+        style="font-size: 1.3rem; color: #5e5e5e"
+        for="exampleInputEMail"
+        >Add Photo</label
       >
+      <div style="display: flex; gap: 2rem;margin: 0.8rem 0;">
         <img
-          class="uploadImg"
-          src="../../../../assets/svgIcons/uploadButton.svg"
+          class="img"
+          *ngIf="defaultFileContent"
+          [src]="defaultFileContent"
           alt=""
           srcset=""
         />
-      </label>
+        <img
+          class="img"
+          *ngIf="!defaultFileContent"
+          src="../../../../assets/svgIcons/addService.svg"
+          alt=""
+          srcset=""
+        />
 
-      <input
-        for="upload"
-        id="upload"
-        type="file"
-        accept="image/*"
-        style="display: none"
-        class="form-control"
-        (change)="selectFile($event)"
-        ngModel
-        name="image"
-        required
-      />
+        <label
+          style="
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            width: 14rem;
+            justify-content: center;
+            color: hsl(0, 0%, 37%);
+          "
+          for="upload"
+        >
+          <img
+            class="uploadImg"
+            src="../../../../assets/svgIcons/uploadButton.svg"
+            alt=""
+            srcset=""
+          />
+        </label>
+
+        <input
+          for="upload"
+          id="upload"
+          type="file"
+          accept="image/*"
+          style="display: none"
+          class="form-control"
+          (change)="selectFile($event)"
+          ngModel
+          name="image"
+          required
+        />
+      </div>
     </div>
     <div class="mb-3 container__AddServiceform-1">
       <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
@@ -110,7 +123,7 @@
     </div>
     <div class="align">
       <button
-        [ngClass]="f.form.invalid? 'fade' : 'light'"
+        [ngClass]="f.form.invalid ? 'fade' : 'light'"
         *ngIf="!isAddServiceLoading"
         type="submit"
         class="container__AddServiceform--btn-1"

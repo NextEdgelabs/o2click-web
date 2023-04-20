@@ -1,4 +1,139 @@
-<div class="container">
+<!-- <div class="container">
+  <div class="container__Employee">
+    <div class="header">
+      <h1>Employee ({{ Employees.length }})</h1>
+      <button class="btn" routerLink="/main/employees/add-employees">
+        Add Employee
+      </button>
+      
+      <app-dropdown (callBackFunction)="callBackHandler($event)" dropDownType="Menu"
+      [dropDownItem]="dropDownItem" dropDownLabel="Select Item" [dropDownStyle]="dropDownStyle"
+      [suffixStyle]="suffixStyle" style="display: grid; align-self:center;justify-self: center">
+      <img toggleContent src="../../../../assets/svgIcons/filterIcon.svg" alt="" srcset="" style="align-self: center; grid-column: 8/9; height: 4rem; width: 4rem">
+    </app-dropdown>
+    </div>
+    <div class="field-name">
+      <div class="field-name-1 align">Sr No.</div>
+      <div class="field-name-2 align">Name</div>
+      <div class="field-name-3 align">Number</div>
+      <div class="field-name-4 align">Completed</div>
+      <div class="field-name-5 align">Assigned</div>
+      <div class="field-name-6 align">Overdue</div>
+    </div>
+    <div *ngIf="!isLoading" class="listItem">
+      <div
+        class="field__items"
+        *ngFor="let employee of Employees | paginate
+        : { id: 'pagination', itemsPerPage: 10, currentPage: Page }; let i = index"
+      >
+        <div class="align">{{ i + 1 }}</div>
+        <div class="align">{{ employee.fullName }}</div>
+        <div class="align">{{ employee.phone }}</div>
+        <div class="align field__items-4">{{ employee.completedCount }}</div>
+        <div class="align">{{ employee.assignedCount }}</div>
+        <div class="align">{{ employee.overdueCount }}</div>
+        <button class="align btn" (click)="goToDetails(employee)">
+          Details
+        </button>
+      </div>
+    </div>
+    <div *ngIf="isLoading" class="listItem" style="justify-content: center">
+      <mat-progress-spinner
+        mode="indeterminate"
+        diameter="40"
+        style="margin: 0 auto"
+        class="spinner"
+      >
+      </mat-progress-spinner>
+    </div>
+  </div>
+   <pagination-controls
+    style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+    id="pagination"
+    (pageChange)="Page = $event"
+  ></pagination-controls>
+</div> -->
+
+<div class="container__employeeList">
+  <div class="container__employeeList__header">
+    <div class="container__employeeList__header__title">
+      Employee ({{ listOfEmployee.length }})
+    </div>
+    <div class="searchBox">
+      <div style="display: grid; grid-template-columns: repeat(10, 1fr)">
+        <input
+          class="container__employeeList__header__searchBar"
+          type="text"
+          placeholder="Search by name"
+          [(ngModel)]="searchString"
+          (input)="searchUser($event)"
+        />
+
+        <img
+          class="searchIcon"
+          src="../../../../../assets/svgIcons/searchIcon.svg"
+          alt=""
+          srcset=""
+        />
+      </div>
+    </div>
+  </div>
+  <div class="container__employeeList__list">
+    <div class="container__employeeList__list__box">
+      <div class="container__employeeList__list__box__header">
+        <div class="listTitle listTitle-1">Sr No.</div>
+        <div class="listTitle listTitle-2">Employee</div>
+        <div class="listTitle listTitle-3">Phone</div>
+        <div class="listTitle listTitle-4">Assign Task</div>
+        <div class="listTitle listTitle-5">Location</div>
+        <div class="listTitle listTitle-6">Action</div>
+      </div>
+      <div
+        class="container__employeeList__list__box__content"
+        *ngIf="!isLoading"
+      >
+        <div
+          *ngIf="listOfEmployeeToDisplay.length == 0"
+          class="noData"
+          style="height: 100%"
+        >
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="listOfEmployeeToDisplay.length != 0">
+          <div
+            class="container__employeeList__list__box__listItem"
+            *ngFor="let info of listOfEmployeeToDisplay; let i = index"
+          >
+            <div class="listItem listItem-1">{{ i + 1 }}</div>
+            <div class="listItem listItem-2">{{ info.fullName }}</div>
+            <div class="listItem listItem-3" style="text-align: center">
+              +91 {{ info.phone }}
+            </div>
+            <div class="listItem listItem-4">{{ info.assignedCount }}</div>
+            <div class="listItem listItem-5">{{ info.empAddress }}</div>
+            <div class="listItem listItem-6" (click)="AssignEmployee(info._id)">
+              Assign
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__employeeList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="container">
     <div class="container__Employee">
         <div class="list">
             <div class="header">
@@ -15,7 +150,7 @@
                 <div class="list__heading-1 align">Sr No.</div>
                 <div class="list__heading-2 align">Employee</div>
                 <div class="list__heading-3 align">Number</div>
-                <div class="list__heading-4 align">Assign Task</div>
+                <div class="list__heading-4 align"></div>
                 <div class="list__heading-5 align">Location</div>
                 <div class="list__heading-6 align">Action</div>
             </div>
@@ -32,4 +167,4 @@
         </div>
 
     </div>
-</div>
+</div> -->

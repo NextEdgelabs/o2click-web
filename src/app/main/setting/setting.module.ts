@@ -27,6 +27,7 @@ import { SettingCashbackComponent } from './setting-cashback/setting-cashback.co
     RouterModule,
     SettingRoutingModule,
     MainModule,
+    ReactiveFormsModule,
   ],
 
   providers: [],

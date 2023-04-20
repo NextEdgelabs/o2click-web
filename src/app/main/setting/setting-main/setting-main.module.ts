@@ -1,9 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
-
-
 import { NgxPaginationModule } from 'ngx-pagination';
 import { SettingPasswordComponent } from '../setting-password/setting-password.component';
 import { SettingProfileComponent } from '../setting-profile/setting-profile.component';
@@ -29,6 +26,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
         MatSlideToggleModule,
         NgxPaginationModule,
         RouterModule,
+        ReactiveFormsModule,
         SettingMainRoutingModule,
         MatProgressSpinnerModule
     ],

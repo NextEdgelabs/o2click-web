@@ -1,5 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { NgForm } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  NgForm,
+  Validators,
+} from '@angular/forms';
 import { API } from '../../../api';
 import { AppService } from 'src/app/app.service';
 import { Router } from '@angular/router';
@@ -15,9 +21,11 @@ import { HttpHeaders } from '@angular/common/http';
 export class AddEmployeesComponent implements OnInit {
   isManager: Boolean = false;
   services: any = [];
+  addEmployee: FormGroup;
   isAddEmployeeLoading: boolean = false;
   listOfServices: any = [];
-  selectedServicesList:any;
+  selectedServicesList: any;
+  submitted: boolean = false;
   lngDropdownSettings: IDropdownSettings = {
     singleSelection: false,
     idField: 'name',
@@ -37,7 +45,6 @@ export class AddEmployeesComponent implements OnInit {
     itemsShowLimit: 2,
     allowSearchFilter: true,
   };
-
 
   listOfRights: any = [
     { name: 'Dashboard' },
@@ -60,10 +67,29 @@ export class AddEmployeesComponent implements OnInit {
   defaultFileContent: any;
 
   constructor(
+    private formBuilder: FormBuilder,
     private service: AppService,
     private route: Router,
     private toastrService: ToastrService
   ) {
+    this.addEmployee = this.formBuilder.group({
+      fullName: new FormControl(null, [Validators.required]),
+      email: new FormControl('', [Validators.required]),
+      phone: new FormControl('', [
+        Validators.required,
+
+        Validators.maxLength(10),
+        Validators.pattern('^[0-9]*$'),
+      ]),
+      empAddress: new FormControl('', [Validators.required]),
+      employeeType: new FormControl('', [Validators.required]),
+      accountHolderName: new FormControl('', [Validators.required]),
+      accountNumber: new FormControl('', [Validators.required]),
+      bankName: new FormControl('', [Validators.required]),
+      IFSCCode: new FormControl('', [Validators.required]),
+      upiId: new FormControl('', [Validators.required]),
+    });
+
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -86,6 +112,9 @@ export class AddEmployeesComponent implements OnInit {
     };
     reader.readAsDataURL(this.selectedFileContent1st);
   }
+  get f() {
+    return this.addEmployee.controls;
+  }
 
   getSerivcesData() {
     try {
@@ -105,40 +134,44 @@ export class AddEmployeesComponent implements OnInit {
     }
   }
 
-  onSubmit(form: NgForm) {
+  onSubmit() {
     this.isAddEmployeeLoading = true;
-    if (form.form.invalid) {
+    this.submitted = true;
+    if (this.addEmployee.invalid) {
       this.isAddEmployeeLoading = false;
       return;
     }
+
     var rights: any = [];
-
-    this.selectedRights.forEach((acl: any) => {
-      rights.push(acl.name);
-    });
-
     var service: any = [];
-    console.log(this.selectedServicesList);
-    this.selectedServicesList.forEach((acl: any) => {
-      service.push(acl._id);
-    });
+    if (this.addEmployee.get('employeeType')?.value == 'Manager') {
+      this.selectedRights.forEach((acl: any) => {
+        rights.push(acl.name);
+      });
+      this.selectedServicesList.forEach((acl: any) => {
+        service.push(acl._id);
+      });
+    }
 
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
-    formdata.set('fullName', form.value.fullName);
-    formdata.set('email', form.value.email);
-    formdata.set('phone', form.value.phone);
-    formdata.set('empAddress', form.value.empAddress);
-    formdata.set('employeeType', form.value.employeeType);
+    formdata.set('fullName', this.addEmployee.get('fullName')?.value);
+    formdata.set('email', this.addEmployee.get('email')?.value);
+    formdata.set('phone', this.addEmployee.get('phone')?.value);
+    formdata.set('empAddress', this.addEmployee.get('empAddress')?.value);
+    formdata.set('employeeType', this.addEmployee.get('employeeType')?.value);
     formdata.set('accessControlList', JSON.stringify(rights));
-    formdata.set('accountHolderName', form.value.accountHolderName);
-    formdata.set('accountNumber', form.value.accountNumber);
-    formdata.set('bankName', form.value.bankName);
-    formdata.set('IFSCCode', form.value.IFSCCode);
-    formdata.set('upiId', form.value.upiId);
+    formdata.set(
+      'accountHolderName',
+      this.addEmployee.get('accountHolderName')?.value
+    );
+    formdata.set('accountNumber', this.addEmployee.get('accountNumber')?.value);
+    formdata.set('bankName', this.addEmployee.get('bankName')?.value);
+    formdata.set('IFSCCode', this.addEmployee.get('IFSCCode')?.value);
+    formdata.set('upiId', this.addEmployee.get('upiId')?.value);
 
-    if (form.value.employeeType == 'Manager') {
+    if (this.addEmployee.get('employeeType')?.value == 'Manager') {
       formdata.set('service', JSON.stringify(service));
     }
 
@@ -158,7 +191,7 @@ export class AddEmployeesComponent implements OnInit {
             let data = result.json();
             data.then((res) => {
               if (res['success']) {
-                form.reset();
+                // form.reset();
                 this.isAddEmployeeLoading = false;
                 this.showSuccessToaster(
                   'Employee added successfully',
@@ -167,7 +200,7 @@ export class AddEmployeesComponent implements OnInit {
                 this.route.navigate(['/main/employees']);
               } else {
                 this.isAddEmployeeLoading = false;
-                this.showWarningToaster('Unable to add employee', 'Warning');
+                this.showWarningToaster(res['message'], 'Warning');
               }
             });
           }

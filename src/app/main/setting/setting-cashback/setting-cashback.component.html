@@ -3,7 +3,7 @@
   <p style="font-size: 1.2rem">
     You can manage Discounts and cashbacks from here
   </p>
-  <form class="box__form" #f="ngForm">
+  <form class="box__form" (ngSubmit)="onSubmit()" [formGroup]="editCashback">
     <div class="mb-3 box__form-1">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
         >Minimum orders No.</label
@@ -13,14 +13,17 @@
       </div>
       <input
         *ngIf="isEditClicked"
-        [(ngModel)]="info.orderCount"
-        ngModel
-        name="orderCount"
+        formControlName="orderCount"
         autofocus="false"
         type="number"
         class="form-control"
         required
       />
+      <div class="error" *ngIf="submitted && f['orderCount'].errors">
+        <div *ngIf="f['orderCount'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 box__form-2">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
@@ -31,13 +34,16 @@
       </div>
       <input
         *ngIf="isEditClicked"
-        ngModel
-        name="withinMonths"
+        formControlName="withinMonths"
         type="number"
-        [(ngModel)]="info.withinMonths"
         class="form-control"
         required
       />
+      <div class="error" *ngIf="submitted && f['withinMonths'].errors">
+        <div *ngIf="f['withinMonths'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 box__form-3">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
@@ -56,7 +62,7 @@
         *ngIf="isEditClicked"
         class="form-control"
         [ngStyle]="{
-          height: radio.checked ? '6.5rem' : '3.6rem',
+          height: radio.checked ? '8.5rem' : '3.6rem',
           'align-items': radio.checked ? 'start' : 'center',
           'justify-content': radio.checked ? 'space-between' : '',
           'flex-direction': radio.checked ? 'column' : '',
@@ -82,10 +88,17 @@
           [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
           type="number"
           class="cashbackField"
-          ngModel
-          name="cashbackAmount"
-          [ngModel]="CashbackPerOrder"
+          formControlName="cashbackAmount"
         />
+        <div
+          [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
+          class="error"
+          *ngIf="submitted && f['cashbackAmount'].errors"
+        >
+          <div style="font-weight: 500" *ngIf="f['cashbackAmount'].errors['required']">
+            This field is required
+          </div>
+        </div>
       </div>
 
       <!-- radio type input field two  -->
@@ -94,7 +107,7 @@
         *ngIf="isEditClicked"
         class="form-control"
         [ngStyle]="{
-          height: radio.checked ? '6.5rem' : '3.6rem',
+          height: radio.checked ? '8.5rem' : '3.6rem',
           'align-items': radio.checked ? 'start' : 'center',
           'justify-content': radio.checked ? 'space-between' : '',
           'flex-direction': radio.checked ? 'column' : '',
@@ -119,10 +132,17 @@
           [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
           type="number"
           class="cashbackField"
-          ngModel
-          name="cashbackPercent"
-          [ngModel]="CashbackPerOrder"
+          formControlName="cashbackPercent"
         />
+        <div
+          [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
+          class="error"
+          *ngIf="submitted && f['cashbackPercent'].errors"
+        >
+          <div style="font-weight: 500" *ngIf="f['cashbackPercent'].errors['required']">
+            This field is required
+          </div>
+        </div>
       </div>
     </div>
 
@@ -140,7 +160,6 @@
         *ngIf="isEditClicked && !isEditCashBackLoading"
         type="submit"
         class="box__form--btn-1"
-        (click)="onApply(f)"
       >
         apply
       </button>

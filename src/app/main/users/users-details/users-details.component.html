@@ -1,12 +1,23 @@
 <div *ngIf="isLoading" class="container">
-  <mat-progress-spinner mode="indeterminate" diameter="40" style="margin: 0 auto" class="spinner">
+  <mat-progress-spinner
+    mode="indeterminate"
+    diameter="40"
+    style="margin: 0 auto"
+    class="spinner"
+  >
   </mat-progress-spinner>
 </div>
 
 <div *ngIf="!isLoading" class="container">
   <div class="container__UserDetails__left">
     <div class="user">
-      <img class="user__img" src="../../../../assets/img/avatar-1.jpg" alt="" sizes="" srcset="" />
+      <img
+        class="user__img"
+        src="../../../../assets/img/avatar-1.jpg"
+        alt=""
+        sizes=""
+        srcset=""
+      />
       <div class="user__name">{{ userDetails.fullName }}</div>
     </div>
     <div class="line"></div>
@@ -18,13 +29,21 @@
       <p style="justify-self: start; align-self: flex-start" class="para1">
         Address :
       </p>
-      <p *ngIf="userDetails.addresses != ''" style="justify-self: start; align-self: flex-start" class="para2">
+      <p
+        *ngIf="userDetails.addresses != ''"
+        style="justify-self: start; align-self: flex-start"
+        class="para2"
+      >
         {{ userDetails.addresses[0].residence }}
         {{ userDetails.addresses[0].landmark }} <br />
         {{ userDetails.addresses[0].city }} {{ userDetails.addresses[0].state
         }}{{ userDetails.addresses[0].pincode }}
       </p>
-      <p *ngIf="userDetails.addresses == ''" style="justify-self: start; align-self: flex-start" class="para2">
+      <p
+        *ngIf="userDetails.addresses == ''"
+        style="justify-self: start; align-self: flex-start"
+        class="para2"
+      >
         -
       </p>
     </div>
@@ -33,14 +52,19 @@
   <div class="container__UserDetails__right">
     <div class="container__UserDetails__right-1">
       <h3>Description</h3>
-      <p>{{ PendingService['length'] != 0 ? PendingService[0].query : "N/A" }}</p>
+      <p>
+        {{ PendingService["length"] != 0 ? PendingService[0].query : "N/A" }}
+      </p>
     </div>
     <div class="container__UserDetails__right-2">
       <p class="para1">Payment</p>
       <p class="para2">Due Date</p>
       <div class="btn btn-1">
-         {{ PendingService['length'] != 0 ? '₹'+ PendingService[0].cashAmount
-        : "N/A" }}
+        {{
+          PendingService["length"] != 0
+            ? "₹" + PendingService[0].cashAmount
+            : "N/A"
+        }}
       </div>
       <div class="btn btn-2" *ngIf="PendingService['length'] != 0">
         {{ PendingService[0].customerDueDate | date }}
@@ -50,17 +74,48 @@
     <div class="container__UserDetails__right-3">
       <h3>Instruction</h3>
       <div class="search">
-        {{ PendingService['length'] != 0 ? (PendingService[0].instructions==''?'NA':PendingService[0].instructions) :
-        "N/A" }}
+        {{
+          PendingService["length"] != 0
+            ? PendingService[0].instructions == ""
+              ? "NA"
+              : PendingService[0].instructions
+            : "N/A"
+        }}
       </div>
     </div>
     <div class="container__UserDetails__right-4">
       <p class="para1">Document</p>
       <p class="para2">Audio Notes</p>
-      <button class="btn btn-1">{{ PendingService['length'] != 0 ? (PendingService[0].documents==''?'NA':'View Document') :
-        "N/A" }}</button>
-      <button class="btn btn-2">{{ PendingService['length'] != 0 ? (PendingService[0].audioNotes==''?'NA':'Listen Audio Note') :
-        "N/A" }}</button>
+      <button style="cursor: pointer;"  class="btn btn-1" (click)="openDoc(PendingService[0].documents,'document')">
+        <img
+          style="align-self: center; position: unset; margin-right: 1rem"
+          src="../../../../assets/svgIcons/orderDetailsDoc.svg"
+          alt=""
+          srcset=""
+        />
+        {{
+          PendingService["length"] != 0
+            ? PendingService[0].documents == ""
+              ? "NA"
+              : "View Document"
+            : "N/A"
+        }}
+      </button>
+      <button style="cursor: pointer;"  class="btn btn-2" (click)="openDoc(PendingService[0].documents,'audio')">
+        <img
+          style="align-self: center; position: unset; margin-right: 1rem"
+          src="../../../../assets/svgIcons/orderDetailsMic.svg"
+          alt=""
+          srcset=""
+        />
+        {{
+          PendingService["length"] != 0
+            ? PendingService[0].audioNotes == ""
+              ? "NA"
+              : "Listen Audio Note"
+            : "N/A"
+        }}
+      </button>
     </div>
   </div>
   <div class="container__User">
@@ -87,15 +142,18 @@
             <div class="align list__items-4">
               {{ user.employee?.phone ? user.employee?.phone : "-" }}
             </div>
-            <div class="align list__items-5">{{'₹ '+ user.cashAmount
-              }}</div>
+            <div class="align list__items-5">{{ "₹ " + user.cashAmount }}</div>
             <div class="align list__items-6">
               {{ user.customerServiceStatus }}
             </div>
           </div>
         </ng-container>
 
-        <div class="noData" style="height: 34vh" *ngIf="userServiceDetails.length == 0">
+        <div
+          class="noData"
+          style="height: 34vh"
+          *ngIf="userServiceDetails.length == 0"
+        >
           No Data Available To Show !
         </div>
       </div>

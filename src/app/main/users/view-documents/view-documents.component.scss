@@ -1,0 +1,76 @@
+.viewBox {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: min-content repeat(7, min-content);
+  row-gap: unset;
+  padding: 0rem;
+  margin: 2rem;
+  row-gap: 1rem;
+}
+
+.back {
+  grid-row: 1 / span 1;
+  grid-column: 1 / span 8;
+  display: grid;
+  grid-template-columns: min-content;
+  height: 5rem;
+  column-gap: 1.5rem;
+  border-bottom: 1px solid #d9d9d9;
+  //   margin: 2rem;
+
+  img {
+    grid-row: 1;
+    align-self: center;
+    cursor: pointer;
+  }
+
+  p {
+    grid-row: 1;
+    align-self: center;
+    color: #3e3e3e;
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+}
+
+.documentBtn {
+  grid-column: 7/-1;
+  justify-self: center;
+  background-color: #3f4567;
+  border-radius: 0.8rem;
+  align-items: center;
+  color: wh-ite;
+  border: none;
+  width: 10.3rem;
+  height: 3.8rem;
+}
+
+
+.document {
+  padding: 1rem 0;
+  grid-column: 1/-1;
+  display: grid;
+  border-bottom: 1px solid #d9d9d9;
+  grid-template-columns: repeat(8, 1fr);
+  //   padding: 0.6rem;
+  //   margin: 0 1rem;
+  grid-template-rows: min-content;
+}
+
+
+::ng-deep .mat-dialog-container {
+  padding: unset !important;
+  height: unset !important;
+}
+
+.documentBtn {
+  grid-column: 7/-1;
+  justify-self: center;
+  background-color: #3f4567;
+  border-radius: 0.8rem;
+  align-items: center;
+  color: white;
+  border: none;
+  width: 10.3rem;
+  height: 3.8rem;
+}

@@ -65,7 +65,13 @@
       name="image"
       required
     />
-    <button class="btn btn--2" *ngIf="!isImageRemoveLoading" (click)="removeProfileImage()">Remove</button>
+    <button
+      class="btn btn--2"
+      *ngIf="!isImageRemoveLoading"
+      (click)="removeProfileImage()"
+    >
+      Remove
+    </button>
     <div
       class="btn btn--2"
       style="display: flex; align-items: center"
@@ -81,7 +87,7 @@
   </div>
   <div class="box__line"></div>
 
-  <form class="box__form" (ngSubmit)="onSubmit(f)" #f="ngForm">
+  <form class="box__form" (ngSubmit)="onSubmit()" [formGroup]="editProfile">
     <div class="mb-3 box__form-1">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
         >Your full name</label
@@ -94,11 +100,14 @@
         autofocus="false"
         type="text"
         class="form-control"
-        ngModel
-        name="fullName"
+        formControlName="fullName"
         required
-        [ngModel]="employee['fullName']"
       />
+      <div class="error" *ngIf="submitted && f['fullName'].errors">
+        <div *ngIf="f['fullName'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 box__form-2">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
@@ -111,11 +120,14 @@
         *ngIf="isEditClicked"
         type="email"
         class="form-control"
-        ngModel
-        name="email"
+        formControlName="email"
         required
-        [ngModel]="employee['email']"
       />
+      <div class="error" *ngIf="submitted && f['email'].errors">
+        <div *ngIf="f['email'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 box__form-3">
       <label style="font-size: 1.3rem; color: #3e3e3e" for="exampleInputEMail"
@@ -126,14 +138,17 @@
       </div>
       <textarea
         *ngIf="isEditClicked"
-        style="height: 7.5rem !important"
+        style="height: 4.5rem !important"
         type="text"
         class="form-control"
-        ngModel
-        name="address"
+        formControlName="address"
         required
-        [ngModel]="employee['empAddress']"
       ></textarea>
+      <div class="error" *ngIf="submitted && f['address'].errors">
+        <div *ngIf="f['address'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="align">
       <button

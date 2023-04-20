@@ -10,12 +10,14 @@ import { UsersRoutingModule } from './users-routing.module';
 import { NgxPaginationModule } from 'ngx-pagination';
 
 import { UsersDetailsComponent } from './users-details/users-details.component';
+import { ViewDocumentsComponent } from './view-documents/view-documents.component';
 
 
 @NgModule({
     declarations: [
         UsersListComponent,
-        UsersDetailsComponent
+        UsersDetailsComponent,
+        ViewDocumentsComponent
   ],
     imports: [
         CommonModule,

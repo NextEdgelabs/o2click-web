@@ -3,6 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
 import { API } from '../../../api';
+import { ViewDocumentsComponent } from '../view-documents/view-documents.component';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-users-details',
@@ -12,13 +14,14 @@ import { API } from '../../../api';
 export class UsersDetailsComponent implements OnInit {
   isLoading: boolean = true;
   userDetails: any;
-  userServiceDetails: any= [];
+  userServiceDetails: any = [];
   PendingService: any = [];
   userId: any;
   userDetail: any;
   newArr: any;
   constructor(
     private service: AppService,
+    private matDialog: MatDialog,
     private ActivedRoute: ActivatedRoute,
     private route: Router
   ) {
@@ -28,15 +31,12 @@ export class UsersDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.userId = this.ActivedRoute.snapshot.paramMap.get('id');
     this.getDetails();
-    
   }
   getDetails() {
     this.isLoading = true;
     try {
       let URL = '';
-      URL = `${
-        API.domain + API.endPoint.fetchUserWithId + `/${this.userId}`
-      }`;
+      URL = `${API.domain + API.endPoint.fetchUserWithId + `/${this.userId}`}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
@@ -45,7 +45,6 @@ export class UsersDetailsComponent implements OnInit {
           this.userDetails = data.result;
         }
         this.getData();
-        
       });
     } catch (err) {
       this.getData();
@@ -86,5 +85,28 @@ export class UsersDetailsComponent implements OnInit {
       console.log(err);
       this.isLoading = false;
     }
+  }
+
+  openDoc(doc: any, type: any) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = { doc, type };
+    console.log(dialogConfig.data);
+    dialogConfig.panelClass = 'custom-dialog-container';
+    dialogConfig.width = '50rem';
+    dialogConfig.height = '50rem';
+    let dialogRef = this.matDialog.open(ViewDocumentsComponent, dialogConfig);
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+        }
+      }
+    );
   }
 }

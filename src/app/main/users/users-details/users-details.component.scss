@@ -195,7 +195,7 @@
         border: none;
         // height: 3.8rem;
         font-size: 1.3rem;
-        padding: 1.3rem 4rem;
+        padding: 1rem;
         font-weight: 500;
       }
     }
@@ -238,7 +238,9 @@
 
       .btn {
         border: none;
-        padding: 1.5rem 5rem;
+        padding: 1.5rem 1rem;
+        display: flex;
+        align-items: center;
         border-radius: 5px;
         // height: 3.8rem;
         background-color: #f8f9fd;

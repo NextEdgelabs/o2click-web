@@ -5,6 +5,8 @@
 .box {
   grid-column: 1/-1;
   display: grid;
+  height: 57vh;
+  overflow: auto;
   grid-template-rows: min-content 5rem min-content;
 
   &__heading {
@@ -138,4 +140,10 @@
       }
     }
   }
+}
+
+
+.error {
+  color: red;
+  font-size: 1.2rem;
 }

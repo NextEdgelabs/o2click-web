@@ -23,6 +23,7 @@ import { DeleteEmployeeComponent } from './delete-employee/delete-employee.compo
     imports: [
         CommonModule,
         FormsModule,
+        ReactiveFormsModule,
         EmployessRoutingModule,
         NgxPaginationModule,
         MainModule,

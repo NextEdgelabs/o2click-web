@@ -1,10 +1,16 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  NgForm,
+  Validators,
+} from '@angular/forms';
 
 @Component({
   selector: 'app-setting-profile',
@@ -13,10 +19,12 @@ import { AppService } from 'src/app/app.service';
 })
 export class SettingProfileComponent implements OnInit {
   userDetails: any;
+  editProfile: FormGroup;
   isChangeImageLoading: boolean = false;
   isImageRemoveLoading: boolean = false;
   isEditClicked: boolean = false;
   isLoading: boolean = false;
+  submitted: boolean = false;
   isEditProfileLoading: boolean = false;
   employee: any = [];
   selectedFileContent: any = [];
@@ -27,8 +35,14 @@ export class SettingProfileComponent implements OnInit {
   constructor(
     private service: AppService,
     private toastrService: ToastrService,
-    private route: Router
+    private route: Router,
+    private formBuilder: FormBuilder
   ) {
+    this.editProfile = this.formBuilder.group({
+      fullName: new FormControl(null, [Validators.required]),
+      email: new FormControl('', [Validators.required]),
+      address: new FormControl('', [Validators.required]),
+    });
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
@@ -160,6 +174,9 @@ export class SettingProfileComponent implements OnInit {
           if (data['success']) {
             this.employee = data['result'];
             this.isLoading = false;
+            this.editProfile.get('fullName')?.setValue(this.employee.fullName);
+            this.editProfile.get('email')?.setValue(this.employee.email);
+            this.editProfile.get('address')?.setValue(this.employee.empAddress);
           }
         });
     } catch (err) {
@@ -167,16 +184,23 @@ export class SettingProfileComponent implements OnInit {
       console.log(err);
     }
   }
-
-  onSubmit(form: NgForm) {
+  get f() {
+    return this.editProfile.controls;
+  }
+  onSubmit() {
     this.isEditProfileLoading = true;
+    this.submitted = true;
+    if (this.editProfile.invalid) {
+      this.isEditProfileLoading = false;
+      return;
+    }
     try {
       let URL = '';
       let param = {
         id: this.employee['_id'],
-        name: form.value.fullName,
-        address: form.value.address,
-        email: form.value.email,
+        name: this.editProfile.get('fullName')?.value,
+        address: this.editProfile.get('address')?.value,
+        email: this.editProfile.get('email')?.value,
       };
       URL = `${API.domain + API.endPoint.updateProfileDetails}`;
       const httpHeaders = new HttpHeaders({

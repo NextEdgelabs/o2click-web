@@ -82,6 +82,7 @@ import { NotificationSocketioService } from './notificationSocketio.service';
 
 
 
+
 @NgModule({
     declarations: [
         MainComponent, HeaderComponent, DashboardComponent, WorkOrderComponent, InboxComponent, EmployeesComponent, UsersComponent, ServicesComponent, SettingComponent, HelpComponent, TransactionComponent, BannerComponent,PrivacyPolicyComponent,
@@ -108,6 +109,7 @@ import { NotificationSocketioService } from './notificationSocketio.service';
         NotificationComponent,
         ExpreesServiceModelComponent,
         PrivacyPolicyComponent,
+        
     ],
     imports: [
         CommonModule,

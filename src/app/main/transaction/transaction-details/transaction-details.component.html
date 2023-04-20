@@ -40,10 +40,11 @@
     </div>
     <div class="mb-3 container__AddServiceform-4">
       <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
-        >User</label
+        >Type</label
       >
-      <div class="form-control">
-        <p style="padding: 1rem">{{ transaction.customer.fullName }}</p>
+      <div class="form-control" style="justify-content:space-between">
+        <p style="padding: 1rem">User-{{ transaction.customer.fullName }}</p>
+        <button class="viewBtn" (click)="goToUser(transaction.customer._id)">View</button>
       </div>
     </div>
     <div class="mb-3 container__AddServiceform-5">

@@ -1,0 +1,65 @@
+<div *ngIf="docView" class="viewBox">
+  <div class="back" style="display:flex">
+    <p >Document</p>
+  </div>
+  <div
+    *ngIf="documents.length == 0"
+    style="grid-column: 1/-1; justify-self: center"
+  >
+    <h3>No Doucments !</h3>
+  </div>
+  <div *ngIf="documents.length != 0" style="grid-column: 1/-1">
+    <div class="document" *ngFor="let doc of documents; let i = index">
+      <img
+        style="justify-self: center; align-self: center"
+        src="../../../../assets/svgIcons/orderDetailsDoc.svg"
+        alt=""
+        srcset=""
+      />
+      <h3 style="align-self: center; font-size: 1.3rem; grid-column: 2/5">
+        Document x {{ i + 1 }}
+      </h3>
+      <button style="cursor: pointer;"class="documentBtn" (click)="view(doc['fileUrl'])">View</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="audioView" class="viewBox">
+  <div class="back" style="display:flex">
+    <p>Audio Files</p>
+  </div>
+  <div
+    *ngIf="audios.length == 0"
+    style="grid-column: 1/-1; justify-self: center"
+  >
+    <h4>No Audio Notes !</h4>
+  </div>
+  <div *ngIf="audios.length != 0" style="grid-column: 1/-1">
+    <div class="document" *ngFor="let doc of audios; let i = index">
+      <img
+        style="justify-self: center; align-self: center"
+        src="../../../../assets/svgIcons/orderDetailsMic.svg"
+        alt=""
+        srcset=""
+      />
+      <h4 style="align-self: center;font-size: 1.3rem;  grid-column: 2/5">
+        Audio Note {{ i + 1 }}
+      </h4>
+      <!-- <mat-slider style="grid-column: 6/8" aria-label="unit(s)"></mat-slider> -->
+      <audio style="grid-column: 7/-1; justify-self: end" controls>
+        <source [src]="doc.fileUrl" type="" />
+      </audio>
+      <!-- <button
+          (click)="playAudio(doc.fileUrl)"
+          style="background: transparent; border: none; grid-column: 8/-1"
+        >
+          <img
+            style="justify-self: center; align-self: center"
+            src="../../../../assets/svgIcons/audioIcon.svg"
+            alt=""
+            srcset=""
+          />
+        </button> -->
+    </div>
+  </div>
+</div>

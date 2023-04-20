@@ -1,6 +1,6 @@
 import { HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 
@@ -15,7 +15,8 @@ export class TransactionDetailsComponent implements OnInit {
   userDetails: any;
   constructor(
     private _ActivatedRoute: ActivatedRoute,
-    private service: AppService
+    private service: AppService,
+    private route: Router
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
@@ -23,6 +24,10 @@ export class TransactionDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.transactionID = this._ActivatedRoute.snapshot.paramMap.get('id');
     this.fetchTransactionDetailsWithId();
+  }
+
+  goToUser(id: any) {
+    this.route.navigate(['/main/users/users-details', { id: id }]);
   }
 
   fetchTransactionDetailsWithId() {

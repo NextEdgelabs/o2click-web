@@ -2,10 +2,14 @@
   <h1 style="grid-column: 1/-1; color: #3e3e3e; font-size: 1.8rem">
     Edit Employee Details
   </h1>
-  <form class="container__form" (ngSubmit)="onSubmit(f)" #f="ngForm">
+  <form
+    class="container__form"
+    (ngSubmit)="onSubmit()"
+    [formGroup]="addEmployee"
+  >
     <div
       class="mb-3 container__AddServiceform-0"
-      style="display: flex; grid-column: 1/-1;justify-self: center;"
+      style="display: flex; grid-column: 1/-1; justify-self: center"
     >
       <img
         class="img"
@@ -71,10 +75,14 @@
         autofocus="false"
         type="text"
         class="form-control"
-        [ngModel]="employeeDetails.fullName"
-        name="fullName"
+        formControlName="fullName"
         required
       />
+      <div class="error" *ngIf="submitted && f['fullName'].errors">
+        <div *ngIf="f['fullName'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 container__form-2">
       <label
@@ -86,10 +94,12 @@
       <input
         type="email"
         class="form-control"
-        [(ngModel)]="employeeDetails.email"
-        name="email"
+        formControlName="email"
         required
       />
+      <div class="error" *ngIf="submitted && f['email'].errors">
+        <div *ngIf="f['email'].errors['required']">This field is required</div>
+      </div>
     </div>
     <div class="mb-3 container__form-3">
       <label
@@ -102,10 +112,12 @@
         type="text"
         maxlength="10"
         class="form-control"
-        [(ngModel)]="employeeDetails.phone"
-        name="phone"
+        formControlName="phone"
         required
       />
+      <div class="error" *ngIf="submitted && f['phone'].errors">
+        <div *ngIf="f['phone'].errors['required']">This field is required</div>
+      </div>
     </div>
     <div class="mb-3 container__form-4">
       <label
@@ -118,10 +130,14 @@
         style="height: 8rem; font-size: 1.5rem; padding: 1rem"
         type="text"
         class="form-control"
-        [(ngModel)]="employeeDetails.empAddress"
-        name="empAddress"
+        formControlName="empAddress"
         required
       ></textarea>
+      <div class="error" *ngIf="submitted && f['empAddress'].errors">
+        <div *ngIf="f['empAddress'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 container__form-5">
       <label
@@ -133,13 +149,10 @@
       <mat-form-field class="form-control" style="height: 4.6rem">
         <mat-select
           #data
-          ngModel
-          
-          name="employeeType"
-          (valueChange)="selected(data.value)"
+          formControlName="employeeType"
           value="Select Role"
+          (valueChange)="selected(data.value)"
           required
-          [(ngModel)]="employeeDetails.employeeType"
         >
           <mat-option value="Select Role" [disabled]="true"
             >Select Role</mat-option
@@ -151,6 +164,11 @@
           >
         </mat-select>
       </mat-form-field>
+      <div class="error" *ngIf="submitted && f['employeeType'].errors">
+        <div *ngIf="f['employeeType'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 container__form-12" *ngIf="isManager && !isLoading">
       <label
@@ -159,14 +177,14 @@
           font-size: 1.3rem;
           color: #5e5e5e;
           font-weight: 500;
-          
+
           margin-bottom: 1em;
         "
         class="required"
         >Select Access List</label
       >
       <ng-multiselect-dropdown
-      style="width: 100%;height: 4.6rem"
+        style="width: 100%; height: 4.6rem"
         class="form-control"
         placeholder="Select Access List"
         [ngModelOptions]="{ standalone: true }"
@@ -182,13 +200,12 @@
         *ngIf="isManager"
         style="font-size: 1.3rem; color: #5e5e5e; font-weight: 500"
         class="required"
-        
         for="exampleInputEMail"
         >Add Service type</label
       >
       <ng-multiselect-dropdown
-      *ngIf="isManager"
-        style="width: 100%;height: 4.6rem"
+        *ngIf="isManager"
+        style="width: 100%; height: 4.6rem"
         class="form-control"
         [placeholder]="'Select services'"
         [ngModelOptions]="{ standalone: true }"
@@ -226,11 +243,14 @@
       <input
         type="text"
         class="form-control"
-        [ngModel]="employeeDetails.accountHolderName"
-        ngModel
-        name="accountHolderName"
+        formControlName="accountHolderName"
         required
       />
+      <div class="error" *ngIf="submitted && f['accountHolderName'].errors">
+        <div *ngIf="f['accountHolderName'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 container__form-8">
       <label
@@ -243,11 +263,14 @@
         type="text"
         maxlength="12"
         class="form-control"
-        ngModel
-        name="accountNumber"
+        formControlName="accountNumber"
         required
-        [(ngModel)]="employeeDetails.accountNumber"
       />
+      <div class="error" *ngIf="submitted && f['accountNumber'].errors">
+        <div *ngIf="f['accountNumber'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 container__form-9">
       <label
@@ -259,11 +282,14 @@
       <input
         type="text"
         class="form-control"
-        ngModel
-        name="bankName"
+        formControlName="bankName"
         required
-        [(ngModel)]="employeeDetails.bankName"
       />
+      <div class="error" *ngIf="submitted && f['bankName'].errors">
+        <div *ngIf="f['bankName'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 container__form-10">
       <label
@@ -275,11 +301,14 @@
       <input
         type="text"
         class="form-control"
-        ngModel
-        name="IFSCCode"
+        formControlName="IFSCCode"
         required
-        [(ngModel)]="employeeDetails.IFSCCode"
       />
+      <div class="error" *ngIf="submitted && f['IFSCCode'].errors">
+        <div *ngIf="f['IFSCCode'].errors['required']">
+          This field is required
+        </div>
+      </div>
     </div>
     <div class="mb-3 container__form-11">
       <label
@@ -291,15 +320,15 @@
       <input
         type="text"
         class="form-control"
-        ngModel
-        name="upiId"
+        formControlName="upiId"
         required
-        [(ngModel)]="employeeDetails.upiId"
       />
+      <div class="error" *ngIf="submitted && f['upiId'].errors">
+        <div *ngIf="f['upiId'].errors['required']">This field is required</div>
+      </div>
     </div>
     <div class="align">
       <button
-        [ngClass]="f.form.invalid ? 'fade' : 'light'"
         type="submit"
         *ngIf="!isEditEmployeeLoading"
         class="container__form--btn-1"
