@@ -145,17 +145,21 @@ export class AppService {
               this.userInfo = data['result'];
               var list: any = [];
               if (this.userInfo != null) {
-                if (this.userInfo['accessControlList'].length > 0) {
-                  this.userInfo['accessControlList'].forEach((access: any) => {
-                    var side = this.sidebarOptions.filter(
-                      (sidebar: any) => sidebar['title'] == access
-                    );
-                    if (side.length > 0) {
-                      list.push(side[0]);
-                    }
-                  });
-                  this.sidebarOptions = [...list];
-                  // this.gotoComponent(this.sidebarOptions [0]['title']);
+
+                if (this.userInfo['employeeType'] != 'Admin') {
+
+                  if (this.userInfo['accessControlList'].length > 0) {
+                    this.userInfo['accessControlList'].forEach((access: any) => {
+                      var side = this.sidebarOptions.filter(
+                        (sidebar: any) => sidebar['title'] == access
+                      );
+                      if (side.length > 0) {
+                        list.push(side[0]);
+                      }
+                    });
+                    this.sidebarOptions = [...list];
+                    // this.gotoComponent(this.sidebarOptions [0]['title']);
+                  }
                 }
                 return true;
               } else {
