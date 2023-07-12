@@ -25,10 +25,10 @@
       <p class="para1">Employee Id :</p>
       <p class="para2">{{ employeeDetails._id }}</p>
     </div>
-    <!-- <div class="Number">
+    <div class="Number">
       <p class="para1">Employee Type :</p>
       <p class="para2">{{ employeeDetails.employeeType }}</p>
-    </div> -->
+    </div>
     <div class="Number">
       <p class="para1">Email:</p>
       <p class="para2">{{ employeeDetails.email }}</p>
@@ -45,6 +45,7 @@
         {{ employeeDetails.empAddress }}
       </p>
     </div>
+
 
     <div class="serviceBox" *ngIf="employeeDetails.employeeType == 'Manager'">
       <div class="serviceBox__title">Service Department:</div>

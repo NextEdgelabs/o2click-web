@@ -30,6 +30,7 @@
           class="form-control"
           ngModel
           name="fromOrTo"
+          (valueChange)="change($event)"
           id="row"
         >
           <mat-option value="User">User</mat-option>
@@ -45,6 +46,12 @@
           <mat-option value="User">User</mat-option>
           <mat-option value="Employee">Employee</mat-option>
         </mat-select>
+        <span
+          class="clear"
+          (click)="clearSingleFilter('fromTo', f)"
+          *ngIf="f.value.fromOrTo"
+          >Clear</span
+        >
       </div>
 
       <div class="mb-3 container__form-2">
@@ -74,6 +81,13 @@
           <mat-option value="Pending">Pending</mat-option>
           <mat-option value="Failed">Failed</mat-option>
         </mat-select>
+        <!-- <span *ngIf="filterData. != undefined">Clear</span> -->
+        <span
+          class="clear"
+          (click)="clearSingleFilter('transactionStatus', f)"
+          *ngIf="f.value.TransactionStatus"
+          >Clear</span
+        >
       </div>
 
       <div class="mb-3 container__form-3">
@@ -101,6 +115,13 @@
           <mat-option value="Credit">Credited</mat-option>
           <mat-option value="Debit">Debited</mat-option>
         </mat-select>
+        <!-- <span *ngIf="filterData.amountStatus != undefined">Clear</span> -->
+        <span
+          class="clear"
+          (click)="clearSingleFilter('amountStatus', f)"
+          *ngIf="f.value.amountStatus"
+          >Clear</span
+        >
       </div>
 
       <div class="mb-3 container__form-4">
@@ -132,6 +153,13 @@
             >{{ service.name }}</mat-option
           >
         </mat-select>
+        <!-- <span *ngIf="filterData.service_id != undefined">Clear</span> -->
+        <span
+          class="clear"
+          (click)="clearSingleFilter('service', f)"
+          *ngIf="f.value.service_id"
+          >Clear</span
+        >
       </div>
 
       <div class="mb-3 container__form-5">
@@ -163,6 +191,14 @@
           <mat-option value="1000-1200">₹ 1000 - ₹ 1200</mat-option>
           <mat-option value="moreThan1200">More than ₹ 1200</mat-option>
         </mat-select>
+        <!-- <span *ngIf="filterData.amountRange != undefined">Clear</span> -->
+        <span
+          class="clear"
+          (click)="clearSingleFilter('amountRange', f)"
+          style="top: 28%"
+          *ngIf="f.value.amountRange"
+          >Clear</span
+        >
       </div>
 
       <div class="mb-3 container__form-6">
@@ -174,6 +210,7 @@
           style="padding: 0 1.4rem"
           >Today</mat-checkbox
         >
+
         <mat-form-field appearance="fill">
           <mat-label>Choose a date</mat-label>
           <input
@@ -197,6 +234,8 @@
           ></mat-datepicker-toggle>
           <mat-datepicker [touchUi]="true" #picker></mat-datepicker>
         </mat-form-field>
+
+        <span class="clear" (click)="clearSingleFilter('date', f)" *ngIf="f.value.date">Clear</span>
       </div>
       <div class="container__form--btns">
         <button
@@ -206,7 +245,7 @@
         >
           clear
         </button>
-        <button type="submit" *ngIf="!isApplyFilterLoading" class="container__form--btn-2">Apply</button>
+        <span class="clear" *ngIf="f.value.amountRange">Clear</span>
         <div
           class="container__form--btn-2"
           style="display: flex; align-items: center"

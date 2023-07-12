@@ -27,7 +27,7 @@ export class NotificationComponent implements OnInit {
 
   ngOnInit(): void {
     this.notificationService.fetchNotification();
-
+    
   }
   close() {
     this.closeDropDwn.emit(true);

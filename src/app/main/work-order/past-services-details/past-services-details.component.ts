@@ -58,5 +58,7 @@ export class PastServicesDetailsComponent implements OnInit {
 
   goToDetails(id: any) {
     this.route.navigate(['/main/workorders/order-details', { id: id }]);
+    this.closeActivityAtDialog.emit({ });
+    this.dialogRef.close();
   }
 }

@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Inject, OnInit, Output, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  OnInit,
+  Output,
+  ViewEncapsulation,
+} from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { NgForm } from '@angular/forms';
 import { AppService } from 'src/app/app.service';
@@ -10,14 +17,14 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-transaction-filter',
   templateUrl: './transaction-filter.component.html',
   styleUrls: ['./transaction-filter.component.scss'],
-  encapsulation: ViewEncapsulation.Emulated
+  encapsulation: ViewEncapsulation.Emulated,
 })
 export class TransactionFilterComponent implements OnInit {
   isLoading: Boolean = false;
   isApplyFilterLoading: Boolean = false;
   userDetails: any;
   services: any = [];
-  filterData:any = {}
+  filterData: any = {};
   transactionDetails = [];
   transactionID: any;
   task: any = {
@@ -36,11 +43,41 @@ export class TransactionFilterComponent implements OnInit {
 
   ngOnInit(): void {
     this.getSerivcesData();
-    this.filterData = this.data.filterObject
-    console.log(this.filterData)
+    this.filterData = this.data.filterObject;
+    console.log(this.filterData);
   }
 
-  clearFilter(){
+  change(event: any) {
+    console.log(event);
+  }
+
+  clearSingleFilter(item: any, form: any) {
+    switch (item) {
+      case 'fromTo':
+        form.value.fromOrTo = '';
+        break;
+      case 'TransactionStatus':
+        form.value.TransactionStatus = '';
+        break;
+      case 'amountStatus':
+        form.value.amountStatus = null;
+        break;
+      case 'service':
+        form.value.service = null;
+        break;
+      case 'amountRange':
+        form.value.amountRange = null;
+        break;
+      case 'date':
+        form.value.date = null;
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  clearFilter() {
     this.filterData = {};
     this.isLoading = true;
     try {
@@ -62,7 +99,10 @@ export class TransactionFilterComponent implements OnInit {
               //console.log(element)
             });
             this.dialogRef.close();
-            this.closeActivityAtDialog.emit({transactionDetails:this.transactionDetails,param:param});
+            this.closeActivityAtDialog.emit({
+              transactionDetails: this.transactionDetails,
+              param: param,
+            });
           }
         });
     } catch (err) {
@@ -105,7 +145,7 @@ export class TransactionFilterComponent implements OnInit {
         service_id: form.value.service,
         amountRange: form.value.amountRange,
         today: form.value.today,
-        date:form.value.date
+        date: form.value.date,
       };
       URL = `${API.domain + API.endPoint.fetchAllTransaction}`;
       const httpHeaders = new HttpHeaders({
@@ -122,9 +162,15 @@ export class TransactionFilterComponent implements OnInit {
               element['transactionID'] = this.transactionID;
               //console.log(element)
             });
-            this.showSuccessToaster('Filtered transaction successfully', 'Success');
+            this.showSuccessToaster(
+              'Filtered transaction successfully',
+              'Success'
+            );
             this.dialogRef.close();
-            this.closeActivityAtDialog.emit({transactionDetails:this.transactionDetails,param:param});
+            this.closeActivityAtDialog.emit({
+              transactionDetails: this.transactionDetails,
+              param: param,
+            });
           }
         });
     } catch (err) {

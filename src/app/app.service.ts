@@ -72,7 +72,7 @@ export class AppService {
       isSelected: false,
     },
     {
-      title: 'Users',
+      title: 'Customers',
       svgUrl: '../assets/svgIcons/usericon.svg',
       route: '/main/users',
       isSelected: false,
@@ -239,7 +239,7 @@ export class AppService {
       case 'Employees':
         this.router.navigate(['/main/employees']);
         break;
-      case 'Users':
+      case 'Customers':
         this.router.navigate(['/main/users']);
         break;
 

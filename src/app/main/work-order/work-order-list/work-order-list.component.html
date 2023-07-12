@@ -701,6 +701,86 @@
           </div>
         </div>
       </mat-tab>
+
+      <!-- Cancelled workorders list -->
+      <mat-tab label="Cancelled">
+        <div class="container__workOrderList">
+          <div class="container__workOrderList__list">
+            <div class="container__workOrderList__list__box">
+              <div class="container__workOrderList__list__box__header">
+                <div class="listTitle listTitle-1">Sr No.</div>
+                <div class="listTitle listTitle-2">Name</div>
+                <div class="listTitle listTitle-3">Phone</div>
+                <div class="listTitle listTitle-4">Request</div>
+                <div class="listTitle listTitle-5"></div>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                *ngIf="!isLoading"
+              >
+                <div
+                  *ngIf="workOrders.length == 0"
+                  class="noData"
+                  style="height: 100%"
+                >
+                  No Data Available To Show !
+                </div>
+                <ng-container *ngIf="workOrders.length != 0">
+                  <div
+                    class="container__workOrderList__list__box__listItem"
+                    *ngFor="
+                      let info of workOrders
+                        | paginate
+                          : {
+                              id: 'pagination',
+                              itemsPerPage: 50,
+                              currentPage: Page
+                            };
+                      let i = index
+                    "
+                  >
+                    <div class="listItem listItem-1">
+                      {{ i + 1 }}
+                    </div>
+                    <div class="listItem listItem-2">
+                      {{ info.customer.fullName }}
+                    </div>
+                    <div class="listItem listItem-3">
+                      {{ info.customer.phone }}
+                    </div>
+                    <div class="listItem listItem-4">{{ info.query }}</div>
+                    <div
+                      class="listItem listItem-5"
+                      (click)="goToDetails(info)"
+                    >
+                      Details
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div
+                class="container__workOrderList__list__box__content"
+                style="display: flex; align-items: center"
+                *ngIf="isLoading"
+              >
+                <mat-progress-spinner
+                  mode="indeterminate"
+                  diameter="30"
+                  style="margin: 0 auto"
+                >
+                </mat-progress-spinner>
+              </div>
+            </div>
+          </div>
+
+          <div class="container__workOrderList__pagination">
+            <pagination-controls
+              style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+              id="pagination"
+            ></pagination-controls>
+          </div>
+        </div>
+      </mat-tab>
     </mat-tab-group>
   </div>
 </div>

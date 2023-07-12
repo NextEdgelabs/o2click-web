@@ -5,32 +5,76 @@
         <app-left-sidebar (closeSideForm)="_toggleOpened()"></app-left-sidebar>
     </ng-sidebar> -->
 <div ng-sidebar-content>
-  <div class="display-flex" style="position: sticky; top: 0;">
+  <div class="display-flex" style="position: sticky; top: 0">
     <div class="Header main-content">
       <div class="header-wrap">
         <div class="menu-field">
-
           <div class="user">
-            <app-dropdown (callBackFunction)="callBackHandler($event)" dropDownType="Customize"
-              [closeDropDown]="closeDropDown" [dropDownItem]="dropDownItem" dropDownLabel="Select Item"
-              [dropDownStyle]="dropDownStyle" [suffixStyle]="suffixStyle">
-              <div customizeToggleContent1 class="display-flex align-items-center" style="cursor: pointer">
-                <img src="../../../assets/svgIcons/notification.svg" style="height: 4em" alt="" srcset="" />
+            <app-dropdown
+              (callBackFunction)="callBackHandler($event)"
+              dropDownType="Customize"
+              [closeDropDown]="closeDropDown"
+              [dropDownItem]="dropDownItem"
+              dropDownLabel="Select Item"
+              [dropDownStyle]="dropDownStyle"
+              [suffixStyle]="suffixStyle"
+            >
+              <div
+                customizeToggleContent1
+                class="display-flex align-items-center"
+                style="cursor: pointer"
+              >
+                <img
+                  src="../../../assets/svgIcons/notification.svg"
+                  style="height: 4em; cursor: pointer"
+                  alt=""
+                  srcset=""
+                />
+                <div class="messageCount">
+                  {{
+                    notificationService.listOfNotifications.length
+                      ? notificationService.listOfNotifications.length
+                      : 0
+                  }}
+                </div>
               </div>
-              <app-notification mainContent (closeDropDwn)="closeDropDwnHandler($event)"></app-notification>
+              <app-notification
+                mainContent
+                (closeDropDwn)="closeDropDwnHandler($event)"
+              ></app-notification>
             </app-dropdown>
 
-            <app-dropdown (callBackFunction)="callBackHandler($event)" dropDownType="Menu" [dropDownItem]="dropDownItem"
-              dropDownLabel="Select Item" [dropDownStyle]="dropDownStyle" [suffixStyle]="suffixStyle">
-              <div toggleContent class="display-flex align-items-center" style="cursor: pointer">
-                <img class="user__img" src="../../../assets/img/avatar-1.jpg" style="margin-right: 10px" alt="" sizes=""
-                  srcset="" />
+            <app-dropdown
+              (callBackFunction)="callBackHandler($event)"
+              dropDownType="Menu"
+              [dropDownItem]="dropDownItem"
+              dropDownLabel="Select Item"
+              [dropDownStyle]="dropDownStyle"
+              [suffixStyle]="suffixStyle"
+            >
+              <div
+                toggleContent
+                class="display-flex align-items-center"
+                style="cursor: pointer"
+              >
+                <img
+                  class="user__img"
+                  src="../../../assets/img/avatar-1.jpg"
+                  style="margin-right: 10px"
+                  alt=""
+                  sizes=""
+                  srcset=""
+                />
                 <div class="user__info">
                   <h2 class="user__info-name">{{ userDetail["fullName"] }}</h2>
                   <p class="user__info-role">{{ userDetail["role"] }}</p>
                 </div>
-                <img src="../../../assets/img/next.png" style="height: 15px; width: 15px; margin-left: 10px" alt=""
-                  srcset="" />
+                <img
+                  src="../../../assets/img/next.png"
+                  style="height: 15px; width: 15px; margin-left: 10px"
+                  alt=""
+                  srcset=""
+                />
               </div>
             </app-dropdown>
           </div>
@@ -38,29 +82,41 @@
       </div>
     </div>
     <div class="sidebar">
-      <div class="display-flex align-items-center justify-content-start m-3" style="
+      <div
+        class="display-flex align-items-center justify-content-start m-3"
+        style="
           height: 9vh;
           color: #fa7c59;
           font-size: 1.5rem;
           font-weight: 500;
           align-items: center;
-    justify-content: center;
-        ">
-        <img style="height:  4rem;" src="../../../assets/logo/logo.png" alt="">
-        <span style="
-    font-size: 15px;
-    margin-left: 10px;
-">CLICK</span>
+          justify-content: center;
+        "
+      >
+        <img style="height: 4rem" src="../../../assets/logo/logo.png" alt="" />
+        <span style="font-size: 15px; margin-left: 10px">CLICK</span>
       </div>
       <div class="components">
         <div class="child" *ngFor="let data of this.appService.sidebarOptions">
-          <div *ngIf="data != null && data != undefined" [ngClass]="{
+          <div
+            *ngIf="data != null && data != undefined"
+            [ngClass]="{
               selected: data['isSelected'],
               unselected: !data['isSelected']
-            }">
-            <div class="div-style" [routerLink]="data['route']" (click)="this.appService.gotoComponent(data['title'])">
-              <img style="height: 1.5em" [src]="data['svgUrl']" class="img" alt="" srcset="" /><span>{{ data["title"]
-                }}</span>
+            }"
+          >
+            <div
+              class="div-style"
+              [routerLink]="data['route']"
+              (click)="this.appService.gotoComponent(data['title'])"
+            >
+              <img
+                style="height: 1.5em"
+                [src]="data['svgUrl']"
+                class="img"
+                alt=""
+                srcset=""
+              /><span>{{ data["title"] }}</span>
             </div>
           </div>
         </div>
