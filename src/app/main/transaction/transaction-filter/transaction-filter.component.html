@@ -84,7 +84,7 @@
         <!-- <span *ngIf="filterData. != undefined">Clear</span> -->
         <span
           class="clear"
-          (click)="clearSingleFilter('transactionStatus', f)"
+          (click)="clearSingleFilter('TransactionStatus', f)"
           *ngIf="f.value.TransactionStatus"
           >Clear</span
         >
@@ -157,7 +157,7 @@
         <span
           class="clear"
           (click)="clearSingleFilter('service', f)"
-          *ngIf="f.value.service_id"
+          *ngIf="f.value.service"
           >Clear</span
         >
       </div>
@@ -235,17 +235,28 @@
           <mat-datepicker [touchUi]="true" #picker></mat-datepicker>
         </mat-form-field>
 
-        <span class="clear" (click)="clearSingleFilter('date', f)" *ngIf="f.value.date">Clear</span>
+        <span
+          class="clear"
+          (click)="clearSingleFilter('date', f)"
+          *ngIf="f.value.date"
+          >Clear</span
+        >
       </div>
       <div class="container__form--btns">
         <button
-          type="submit"
+          type="button"
           class="container__form--btn-1"
           (click)="clearFilter()"
         >
           clear
         </button>
-        <span class="clear" *ngIf="f.value.amountRange">Clear</span>
+        <button
+          *ngIf="!isApplyFilterLoading"
+          type="submit"
+          class="container__form--btn-2"
+        >
+          Apply
+        </button>
         <div
           class="container__form--btn-2"
           style="display: flex; align-items: center"

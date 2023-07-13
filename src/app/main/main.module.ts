@@ -5,7 +5,7 @@ import { MainRoutingModule } from './main-routing.module'
 import { MainComponent } from './main.component';
 import { ChartsModule } from 'ng2-charts';
 
-
+// import {MatDatepickerModule} from '@angular/material/datepicker';
 import { HeaderComponent } from './header/header.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { WorkOrderComponent } from './work-order/work-order.component';
@@ -82,7 +82,6 @@ import { NotificationSocketioService } from './notificationSocketio.service';
 
 
 
-
 @NgModule({
     declarations: [
         MainComponent, HeaderComponent, DashboardComponent, WorkOrderComponent, InboxComponent, EmployeesComponent, UsersComponent, ServicesComponent, SettingComponent, HelpComponent, TransactionComponent, BannerComponent,PrivacyPolicyComponent,
@@ -114,7 +113,11 @@ import { NotificationSocketioService } from './notificationSocketio.service';
     imports: [
         CommonModule,
         FormsModule,
+        MatDatepickerModule,
         ReactiveFormsModule,
+        MatDatepickerModule,
+        MatSelectModule,
+        MatNativeDateModule,
         MainRoutingModule,
         MatTabsModule,
         ChartsModule,

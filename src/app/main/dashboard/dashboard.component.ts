@@ -28,7 +28,14 @@ export class DashboardComponent implements OnInit {
   userDetail: any;
   revenue: any;
   debit: any;
-
+  
+  index: any = 1;
+  startDate: any;
+  endDate: any;
+  searched: boolean = false;
+  timer: any;
+  searchString: any = '';
+  
   taskChartMax: any = 0;
   credit: any;
   modelView: any;
@@ -169,12 +176,15 @@ export class DashboardComponent implements OnInit {
     this.isLoading = true;
     try {
       let URL = '';
-
+      let param = {
+        startDate: this.startDate,
+        endDate: this.endDate,
+      }
       URL = `${API.domain + API.endPoint.fetchDashboardData}`;
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
-      this.service.getMethodWithToken(URL, httpHeaders).then((data: any) => {
+      this.service.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
         this.data = data.result;
         data.result.revenue.forEach((element: any) => {
           if (element._id == 'Debit') {
@@ -189,6 +199,39 @@ export class DashboardComponent implements OnInit {
     } catch (err) {
       console.log(err);
     }
+  }
+
+  async dateChanged(type: string, event: any) {
+    this.searched = false;
+    this.searchString = '';
+    clearTimeout(this.timer);
+    if (type == 'start' && event.value != null) {
+      this.startDate = new Date(event.value);
+    } else if (type == 'end' && event.value != null) {
+      this.endDate = new Date(event.value);
+    }
+
+    if (this.startDate != null && this.endDate != null) {
+      this.getData();
+    }
+  }
+
+  setDateNull() {
+    this.startDate = null;
+    this.endDate = null;
+    this.searched = false;
+    clearTimeout(this.timer);
+    this.searchString = '';
+  }
+  clearDateRange() {
+    if (this.endDate != null && this.startDate != null) {
+      this.endDate = null;
+      this.startDate = null;
+      this.getData();
+    }
+    this.searched = false;
+    clearTimeout(this.timer);
+    this.searchString = '';
   }
 
   // expressServiceCount() {

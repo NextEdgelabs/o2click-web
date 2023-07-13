@@ -54,22 +54,22 @@ export class TransactionFilterComponent implements OnInit {
   clearSingleFilter(item: any, form: any) {
     switch (item) {
       case 'fromTo':
-        form.value.fromOrTo = '';
+        form.controls.fromOrTo.reset()
         break;
       case 'TransactionStatus':
-        form.value.TransactionStatus = '';
+        form.controls.TransactionStatus.reset()
         break;
       case 'amountStatus':
-        form.value.amountStatus = null;
+        form.controls.amountStatus.reset();
         break;
       case 'service':
-        form.value.service = null;
+        form.controls.service.reset();
         break;
       case 'amountRange':
-        form.value.amountRange = null;
+        form.controls.amountRange.reset();
         break;
       case 'date':
-        form.value.date = null;
+        form.controls.date.reset();
         break;
 
       default:
