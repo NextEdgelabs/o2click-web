@@ -14,6 +14,7 @@ import { HttpHeaders } from '@angular/common/http';
 export class BannerDetailsComponent implements OnInit {
   isButtonClicked: Boolean = false;
   isupdatevisible: Boolean = true;
+  radioValue: any;
   isLoading: Boolean = false;
   isEditBannerLoading: Boolean = false;
   path: any;
@@ -93,6 +94,12 @@ export class BannerDetailsComponent implements OnInit {
             this.banner = data.result;
             this.isLoading = false;
             this.link = data.result['link'];
+            if (this.banner.link != undefined && this.banner.link != null) {
+              this.radioValue = 'externalLink';
+            }
+            if (this.banner.path != undefined && this.banner.path != null) {
+              this.radioValue = 'path';
+            }
           }
         });
     } catch (err) {
@@ -130,6 +137,10 @@ export class BannerDetailsComponent implements OnInit {
   selected(data: any) {
     this.path = data;
   }
+
+  handleClick(event: any) {
+    this.radioValue = event.target.value;
+  }
   updateBanner() {
     this.isEditBannerLoading = true;
     var formdata = new FormData();
@@ -140,8 +151,18 @@ export class BannerDetailsComponent implements OnInit {
         ? this.selectedFileContent1st
         : this.banner['imageUrl']
     );
-    formdata.set('link', this.link ? this.link : '');
-    formdata.set('path', this.path ? this.path : this.banner['path']);
+    if (this.radioValue == 'path') {
+      formdata.set('path', this.path ? this.path : this.banner['path']);
+    }else{
+      formdata.set('path', "");
+    }
+    if (this.radioValue == 'externalLink') {
+      formdata.set('link', this.link ? this.link : '');
+    }else{
+      formdata.set('link', "");
+    }
+    // formdata.set('link', this.link ? this.link : '');
+    // formdata.set('path', this.path ? this.path : this.banner['path']);
     formdata.set('id', this.bannerId);
 
     var requestOptions: RequestInit = {

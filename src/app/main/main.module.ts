@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MainRoutingModule } from './main-routing.module'
+import { MainRoutingModule } from './main-routing.module';
 import { MainComponent } from './main.component';
 import { ChartsModule } from 'ng2-charts';
 
@@ -79,121 +79,141 @@ import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { QuillConfigModule } from 'ngx-quill/config';
 import { NotificationSocketioService } from './notificationSocketio.service';
-
-
+import { FileNameDialogComponent } from './report-individual/file-name-dialog/file-name-dialog.component';
+import { GenerateIndividualReportComponent } from './report-individual/generate-individual-report/generate-individual-report.component';
+import { ListIndividualReportComponent } from './report-individual/list-individual-report/list-individual-report.component';
+import { NgxPaginationModule } from 'ngx-pagination';
+// import { FaqComponent } from './faq/faq.component';
 
 @NgModule({
-    declarations: [
-        MainComponent, HeaderComponent, DashboardComponent, WorkOrderComponent, InboxComponent, EmployeesComponent, UsersComponent, ServicesComponent, SettingComponent, HelpComponent, TransactionComponent, BannerComponent,PrivacyPolicyComponent,
-        //  UI Component Library
+  declarations: [
+    MainComponent,
+    HeaderComponent,
+    DashboardComponent,
+    WorkOrderComponent,
+    InboxComponent,
+    EmployeesComponent,
+    UsersComponent,
+    ServicesComponent,
+    SettingComponent,
+    
+    HelpComponent,
+    TransactionComponent,
+    BannerComponent,
+    PrivacyPolicyComponent,
+    //  UI Component Library
+    ListIndividualReportComponent,
+    GenerateIndividualReportComponent,
+    FileNameDialogComponent,
+    // AlertComponent,
+    AvatarComponent,
 
-        // AlertComponent,
-        AvatarComponent,
-        
-        BadgeComponent,
-        TagComponent,
-        ButtonComponent,
-        ButtonGroupComponent,
-        FormGroupComponent,
-        InputGroupComponent,
-        FormChecksComponent,
-        AuthFormComponent,
-        DropdownComponent,
-        IconComponent,
-        CardComponent,
-        BasicTableComponent,
-        DataTableComponent,
-        PieChartComponent,
-        BarChartComponent,
-        NotificationComponent,
-        ExpreesServiceModelComponent,
-        PrivacyPolicyComponent,
-        
-    ],
-    imports: [
-        CommonModule,
-        FormsModule,
-        MatDatepickerModule,
-        ReactiveFormsModule,
-        MatDatepickerModule,
-        MatSelectModule,
-        MatNativeDateModule,
-        MainRoutingModule,
-        MatTabsModule,
-        ChartsModule,
-        QuillConfigModule.forRoot({
-          modules: {
-            syntax: false,
-            toolbar: [
-              ['bold', 'italic', 'underline', 'strike'], // toggled buttons
-              ['blockquote', 'code-block'],
-    
-              [{ header: 1 }, { header: 2 }], // custom button values
-              [{ list: 'ordered' }, { list: 'bullet' }],
-              [{ script: 'sub' }, { script: 'super' }], // superscript/subscript
-              [{ indent: '-1' }, { indent: '+1' }], // outdent/indent
-              [{ direction: 'rtl' }], // text direction
-    
-              [{ size: ['small', false, 'large', 'huge'] }], // custom dropdown
-              [{ header: [1, 2, 3, 4, 5, 6, false] }],
-    
-              [{ color: [] }, { background: [] }], // dropdown with defaults from theme
-              [{ font: [] }],
-              [{ align: [] }],
-    
-              ['clean'], // remove formatting button
-    
-              ['link'],
-            ],
-          },
-        })    
-    ],
-    providers: [NotificationSocketioService],
-    exports: [
-        MatTabsModule,DropdownComponent,
-        A11yModule,
-        CdkStepperModule,
-        CdkTableModule,
-        
-        CdkTreeModule,
-        DragDropModule,
-        MatAutocompleteModule,
-        MatBadgeModule,
-        MatBottomSheetModule,
-        MatButtonModule,
-        MatButtonToggleModule,
-        MatCardModule,
-        MatCheckboxModule,
-        MatChipsModule,
-        MatStepperModule,
-        MatDatepickerModule,
-        MatDialogModule,
-        MatDividerModule,
-        MatExpansionModule,
-        MatGridListModule,
-        MatIconModule,
-        MatInputModule,
-        MatListModule,
-        MatMenuModule,
-        MatNativeDateModule,
-        MatPaginatorModule,
-        MatProgressBarModule,
-        MatProgressSpinnerModule,
-        MatRadioModule,
-        MatRippleModule,
-        MatSelectModule,
-        MatSidenavModule,
-        MatSliderModule,
-        MatSlideToggleModule,
-        MatSnackBarModule,
-        MatSortModule,
-        MatTableModule,
-        MatTabsModule,
-        MatToolbarModule,
-        MatTooltipModule,
-        MatTreeModule,
-        PortalModule,
-        ScrollingModule,
-    ]
+    BadgeComponent,
+    TagComponent,
+    ButtonComponent,
+    ButtonGroupComponent,
+    FormGroupComponent,
+    InputGroupComponent,
+    FormChecksComponent,
+    AuthFormComponent,
+    DropdownComponent,
+    IconComponent,
+    CardComponent,
+    BasicTableComponent,
+    DataTableComponent,
+    PieChartComponent,
+    BarChartComponent,
+    NotificationComponent,
+    ExpreesServiceModelComponent,
+    PrivacyPolicyComponent,
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatDatepickerModule,
+    ReactiveFormsModule,
+    MatDatepickerModule,
+    MatProgressSpinnerModule,
+    MatSelectModule,
+    MatNativeDateModule,
+    NgxPaginationModule,
+    MainRoutingModule,
+    MatTabsModule,
+    ChartsModule,
+    QuillConfigModule.forRoot({
+      modules: {
+        syntax: false,
+        toolbar: [
+          ['bold', 'italic', 'underline', 'strike'], // toggled buttons
+          ['blockquote', 'code-block'],
+
+          [{ header: 1 }, { header: 2 }], // custom button values
+          [{ list: 'ordered' }, { list: 'bullet' }],
+          [{ script: 'sub' }, { script: 'super' }], // superscript/subscript
+          [{ indent: '-1' }, { indent: '+1' }], // outdent/indent
+          [{ direction: 'rtl' }], // text direction
+
+          [{ size: ['small', false, 'large', 'huge'] }], // custom dropdown
+          [{ header: [1, 2, 3, 4, 5, 6, false] }],
+
+          [{ color: [] }, { background: [] }], // dropdown with defaults from theme
+          [{ font: [] }],
+          [{ align: [] }],
+
+          ['clean'], // remove formatting button
+
+          ['link'],
+        ],
+      },
+    }),
+  ],
+  providers: [NotificationSocketioService],
+  exports: [
+    MatTabsModule,
+    DropdownComponent,
+    A11yModule,
+    CdkStepperModule,
+    CdkTableModule,
+
+    CdkTreeModule,
+    DragDropModule,
+    MatAutocompleteModule,
+    MatBadgeModule,
+    MatBottomSheetModule,
+    MatButtonModule,
+    MatButtonToggleModule,
+    MatCardModule,
+    MatCheckboxModule,
+    MatChipsModule,
+    MatStepperModule,
+    MatDatepickerModule,
+    MatDialogModule,
+    MatDividerModule,
+    MatExpansionModule,
+    MatGridListModule,
+    MatIconModule,
+    MatInputModule,
+    MatListModule,
+    MatMenuModule,
+    MatNativeDateModule,
+    MatPaginatorModule,
+    MatProgressBarModule,
+    MatProgressSpinnerModule,
+    MatRadioModule,
+    MatRippleModule,
+    MatSelectModule,
+    MatSidenavModule,
+    MatSliderModule,
+    MatSlideToggleModule,
+    MatSnackBarModule,
+    MatSortModule,
+    MatTableModule,
+    MatTabsModule,
+    MatToolbarModule,
+    MatTooltipModule,
+    MatTreeModule,
+    PortalModule,
+    ScrollingModule,
+  ],
 })
-export class MainModule { }
+export class MainModule {}

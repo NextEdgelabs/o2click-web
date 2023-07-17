@@ -74,8 +74,12 @@ export class AddBannerComponent implements OnInit {
     var formdata = new FormData();
 
     formdata.set('fileContent', this.selectedFileContent1st);
-    formdata.set('link', this.link);
-    formdata.set('path', this.path);
+    if (f.value.externalLinkOrPath == 'externalLink') {
+      formdata.set('link', this.link);
+    }
+    if (f.value.externalLinkOrPath == 'path') {
+      formdata.set('path', this.path);
+    }
 
     var requestOptions: RequestInit = {
       method: 'POST',

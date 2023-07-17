@@ -4,6 +4,7 @@ import { AddEmployeesComponent } from './add-employees/add-employees.component';
 import { EditEmployeeDetailsComponent } from './edit-employee-details/edit-employee-details.component';
 import { EmployeesDetailsComponent } from './employees-details/employees-details.component';
 import { EmployeesListComponent } from './employees-list/employees-list.component';
+import { ListIndividualReportComponent } from '../report-individual/list-individual-report/list-individual-report.component';
 
 
 
@@ -26,6 +27,10 @@ const routes: Routes = [
   {
     path:'edit-employees-details',
     component:EditEmployeeDetailsComponent
+  },
+  {
+    path:'report',
+    component:ListIndividualReportComponent
   },
   { path: '', pathMatch: 'full', redirectTo: 'main/employees' },
 ];

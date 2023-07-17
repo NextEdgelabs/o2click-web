@@ -776,39 +776,6 @@
     }
   }
 
-  :host ::ng-deep .mat-ink-bar {
-    top: 0 !important;
-    background-color: #fa7c59;
-    width: 7rem !important;
-    margin-left: 5rem !important;
-    height: 0.5rem;
-    border-radius: 5px;
-  }
-
-  :host ::ng-deep .mat-tab-label-content {
-    color: #5e5e5e;
-    font-weight: 400;
-    font-size: 2rem;
-  }
-
-  :host ::ng-deep .mat-form-field-appearance-legacy .mat-form-field-underline {
-    background-color: unset !important;
-  }
-
-  :host ::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
-    background-color: unset !important;
-  }
-
-  :host ::ng-deep .mat-form-field-infix {
-    padding: unset !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  :host ::ng-deep .mat-select {
-    width: unset !important;
-  }
 
   // :host ::ng-deep .mat-select-value-text{
   //     display: none;
@@ -935,4 +902,40 @@ input[type="range"i]::-webkit-slider-container {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+
+
+:host ::ng-deep .mat-ink-bar {
+  top: 0 !important;
+  background-color: #fa7c59;
+  width: 7rem !important;
+  margin-left: 5rem !important;
+  height: 0.5rem;
+  border-radius: 5px;
+}
+
+:host ::ng-deep .mat-tab-label-content {
+  color: #5e5e5e;
+  font-weight: 400;
+  font-size: 2rem;
+}
+
+:host ::ng-deep .mat-form-field-appearance-legacy .mat-form-field-underline {
+  background-color: unset !important;
+}
+
+:host ::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: unset !important;
+}
+
+:host ::ng-deep .mat-form-field-infix {
+  padding: unset !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+:host ::ng-deep .mat-select {
+  width: unset !important;
 }

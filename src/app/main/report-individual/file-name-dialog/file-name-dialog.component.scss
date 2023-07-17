@@ -1,0 +1,103 @@
+.cancel-btn {
+  border-radius: 5px;
+  outline-style: none;
+  border: 0.513249px solid #ed9a5a;
+  color: #ed9a5a;
+  background: transparent;
+  font-size: 1.28rem;
+  padding: 6px;
+  width: 5em;
+  margin-top: 0.5em;
+  cursor: pointer;
+  margin-bottom: 1em;
+  margin-right: 1em;
+}
+
+.ok-btn-disabled {
+  border-radius: 5px;
+  outline-style: none;
+  color: white;
+  border: none;
+  background-color: #253c864d;
+  font-size: 1.28rem;
+  padding: 8px;
+  width: 7rem;
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+  cursor: no-drop;
+  margin-right: 1em;
+}
+
+.ok-btn-enabled {
+  border-radius: 5px;
+  outline-style: none;
+  cursor: pointer;
+  color: white;
+  border: none;
+  background-color: #ed9a5a;
+  font-size: 1.28rem;
+  padding: 8px;
+  width: 7rem;
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+  margin-right: 1em;
+}
+
+.center-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  background-color: #96969670;
+  width: 100%;
+}
+
+.label {
+  text-align: left;
+  letter-spacing: 0px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #3e404d;
+  opacity: 1;
+  display: block;
+  // margin-bottom: 0.7rem;
+  // margin-top: 1em;
+}
+
+.required:after {
+  content: " *";
+  color: red;
+  font-size: 14px;
+}
+
+.input-style {
+  width: 100%;
+  background: #ffffff 0% 0% no-repeat padding-box;
+  border: 1px solid hsl(0, 0%, 90%);
+  border-radius: 5px;
+  outline: unset;
+  opacity: 1;
+  height: 4rem;
+  padding-left: 0.8rem;
+  display: inline-block;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  padding-right: 0.8rem;
+}
+
+:host ::ng-deep .mat-progress-spinner circle,
+.mat-spinner circle {
+  stroke: white;
+}
+
+// :host ::ng-deep .mat-dialog-container {
+//   padding: 24px !important;
+// }
+
+::ng-deep .mat-dialog-container {
+  padding: unset !important;
+  overflow: unset !important;
+  background: #FFFFFF;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}

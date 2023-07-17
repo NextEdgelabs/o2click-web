@@ -77,42 +77,89 @@ export class NotificationSocketioService {
         this.listOfNotifications[index] = notification;
       } else {
         if (notification['type'] == 'Message') {
-          // let messageToast = this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Message');
-          let messageToast = this.toastrService.success(
-            `${notification['senderName']} ${notification['body']}.`,
-            'New Message',
-            {
-              titleClass: 'titleClass',
-              messageClass: 'messageClass',
-            }
-          );
-          messageToast.onTap.subscribe((action: any) =>
-            this.redirect(notification)
-          );
+          if (this.userDetails.role == 'Admin') {
+            let messageToast = this.toastrService.success(
+              `${notification['senderName']} ${notification['body']}.`,
+              'New Message',
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            messageToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
         }
-        // if (notification['type'] == 'Signup') {
-        //   this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Signup');
-        // }
+
         if (notification['type'] == 'Order') {
-          // this.showSuccessToaster(
-          //   `${notification['senderName']} ${notification['body']}.`,
-          //   'New Order'
-          // );
-          let orderToast = this.toastrService.success(
-            `${notification['senderName']} ${notification['body']}.`,
-            notification['title'],
-            {
-              titleClass: 'titleClass',
-              messageClass: 'messageClass',
-            }
-          );
-          orderToast.onTap.subscribe((action: any) =>
-            this.redirect(notification)
-          );
+          if (this.userDetails.role == 'Admin') {
+            let orderToast = this.toastrService.success(
+              `${notification['senderName']} ${notification['body']}.`,
+              notification['title'],
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            orderToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
         }
-        // if (notification['type'] == 'Transaction') {
-        //   this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Transaction');
-        // }
+        this.listOfNotifications.push(notification);
+      }
+    });
+    this.socket.on('new-manager-notification', (notification: any) => {
+      let isExist = false;
+      let index = -1;
+      this.listOfNotifications.forEach((notificationEntry: any, i: number) => {
+        if (notificationEntry['_id'] == notification['_id']) {
+          isExist = true;
+          index = i;
+        }
+      });
+      if (isExist) {
+        this.listOfNotifications[index] = notification;
+      } else {
+        if (notification['type'] == 'Message') {
+          if (
+            notification.manager == this.userDetails['userId'] &&
+            this.userDetails.role == 'Manager'
+          ) {
+            let messageToast = this.toastrService.success(
+              `${notification['senderName']} ${notification['body']}.`,
+              'New Message',
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            messageToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
+        }
+
+        if (notification['type'] == 'Order') {
+          if (
+            notification.manager == this.userDetails['userId'] &&
+            this.userDetails.role == 'Manager'
+          ) {
+            let orderToast = this.toastrService.success(
+              `${notification['senderName']} ${notification['body']}.`,
+              notification['title'],
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            orderToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
+        }
+
         this.listOfNotifications.push(notification);
       }
     });

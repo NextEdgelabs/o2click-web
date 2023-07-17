@@ -7,6 +7,7 @@ import { DropDownItem } from '../../1component/dropdown/dropdown.component';
 import { ToastrService } from 'ngx-toastr';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { DeleteEmployeeComponent } from '../delete-employee/delete-employee.component';
+import { FileNameDialogComponent } from '../../report-individual/file-name-dialog/file-name-dialog.component';
 
 @Component({
   selector: 'app-employees-list',
@@ -20,6 +21,7 @@ export class EmployeesListComponent implements OnInit {
   searchString: any = '';
   isLoading: Boolean = false;
   userDetail: any;
+  isGenerateReportLoading: boolean = false;
   value: any;
 
   dropDownItem: Array<DropDownItem> = [
@@ -69,6 +71,13 @@ export class EmployeesListComponent implements OnInit {
   ngOnInit(): void {
     this.fetchEmployee(this.value);
   }
+
+  gotoReport() {
+    this.route.navigate(['/main/employees/report'], {
+      queryParams: { type: 'employee' },
+    });
+  }
+
   fetchEmployee(value: any) {
     this.isLoading = true;
     try {
@@ -124,6 +133,75 @@ export class EmployeesListComponent implements OnInit {
       }
     });
     this.onchange(status, id);
+  }
+
+  downloadReport() {
+    const dialog = new MatDialogConfig();
+    dialog.data = {};
+    dialog.panelClass = 'custom-dialog-container';
+    dialog.width = '40em';
+    dialog.maxWidth = '45em';
+    dialog.height = 'fit-content';
+    dialog.maxHeight = '40vh';
+    let dialogRef = this.matDialog.open(FileNameDialogComponent, dialog);
+    dialogRef.updatePosition(dialog.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          if (
+            res['fileName'] != null &&
+            res['fileName'] != undefined &&
+            res['fileName'] != ''
+          ) {
+            this.generateReport(res['fileName']);
+          }
+        }
+      }
+    );
+  }
+  generateReport(fileName: string) {
+    this.isGenerateReportLoading = true;
+    try {
+      let URL = '';
+      let param = {
+        fileName: fileName,
+        value: this.value,
+        searchedString: this.searchString,
+      };
+      URL = `${API.domain + API.endPoint.generateEmployeeReport}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success']) {
+            this.showSuccessToaster(
+              'Report is being generated.It will reflect under report section within few minutes',
+              'Please Wait'
+            );
+          } else {
+            this.showWarningToaster(
+              'Unable to generate report. Try again',
+              'Warning'
+            );
+          }
+          this.isGenerateReportLoading = false;
+        });
+    } catch (err) {
+      this.isGenerateReportLoading = false;
+      this.showWarningToaster(
+        'Unable to generate report. Try again',
+        'Warning'
+      );
+      console.log(err);
+    }
   }
 
   onchange(status: any, id: any) {

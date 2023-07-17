@@ -85,7 +85,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
       empAddress: new FormControl('', [Validators.required]),
       employeeType: new FormControl('', [Validators.required]),
       accountHolderName: new FormControl('', [Validators.required]),
-      accountNumber: new FormControl('', [Validators.required]),
+      accountNumber: new FormControl(null, [Validators.required]),
       bankName: new FormControl('', [Validators.required]),
       IFSCCode: new FormControl('', [Validators.required]),
       upiId: new FormControl('', [Validators.required]),
@@ -238,6 +238,7 @@ export class EditEmployeeDetailsComponent implements OnInit {
   // }
   onSubmit() {
     this.isEditEmployeeLoading = true;
+    console.log(this.addEmployee);
     this.submitted = true;
     if (this.addEmployee.invalid) {
       this.isEditEmployeeLoading = false;

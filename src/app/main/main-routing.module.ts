@@ -12,107 +12,128 @@ import { SettingComponent } from './setting/setting.component';
 import { TransactionComponent } from './transaction/transaction.component';
 import { UsersComponent } from './users/users.component';
 import { WorkOrderComponent } from './work-order/work-order.component';
-
+import { FaqComponent } from './faq/faq.component';
 
 const routes: Routes = [
   {
     path: 'dashboard',
-    component: DashboardComponent
+    component: DashboardComponent,
   },
- {
+  {
     path: 'workorders',
     component: WorkOrderComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./work-order/work-order.module').then(m => m.WorkOrderModule)
+        loadChildren: () =>
+          import('./work-order/work-order.module').then(
+            (m) => m.WorkOrderModule
+          ),
       },
     ],
   },
   {
-    path:'inbox',
-    component:InboxComponent,
+    path: 'inbox',
+    component: InboxComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./inbox/inbox.module').then(m => m.InboxModule)
+        loadChildren: () =>
+          import('./inbox/inbox.module').then((m) => m.InboxModule),
       },
     ],
   },
   {
-    path:'services',
-    component:ServicesComponent,
+    path: 'services',
+    component: ServicesComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./services/services.module').then(m => m.ServicesModule)
+        loadChildren: () =>
+          import('./services/services.module').then((m) => m.ServicesModule),
       },
     ],
   },
   {
-    path:'help',
-    component:HelpComponent
+    path: 'help',
+    component: HelpComponent,
   },
   {
-    path:'settings',
-    component:SettingComponent,
+    path: 'settings',
+    component: SettingComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./setting/setting.module').then(m => m.SettingModule)
+        loadChildren: () =>
+          import('./setting/setting.module').then((m) => m.SettingModule),
       },
     ],
   },
   {
-    path:'users',
-    component:UsersComponent,
+    path: 'users',
+    component: UsersComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./users/users.module').then(m => m.UsersModule)
+        loadChildren: () =>
+          import('./users/users.module').then((m) => m.UsersModule),
       },
     ],
   },
   {
-    path:'employees',
-    component:EmployeesComponent,
+    path: 'employees',
+    component: EmployeesComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./employees/employees.module').then(m => m.EmployeesModule)
+        loadChildren: () =>
+          import('./employees/employees.module').then((m) => m.EmployeesModule),
       },
     ],
   },
 
   {
-    path:'transaction',
-    component:TransactionComponent,
+    path: 'transaction',
+    component: TransactionComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./transaction/transaction.module').then(m => m.TransactionModule)
+        loadChildren: () =>
+          import('./transaction/transaction.module').then(
+            (m) => m.TransactionModule
+          ),
       },
     ],
   },
   {
-    path:'banner',
-    component:BannerComponent,
+    path: 'banner',
+    component: BannerComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('./banner/banner.module').then(m => m.BannerModule)
+        loadChildren: () =>
+          import('./banner/banner.module').then((m) => m.BannerModule),
       },
     ],
   },
   {
-    path:'privacy-policy',
-    component:PrivacyPolicyComponent,
-  }
- 
+    path: 'faq',
+    component: FaqComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./faq/faq.module').then((m) => m.FaqModule),
+      },
+    ],
+  },
+  {
+    path: 'privacy-policy',
+    component: PrivacyPolicyComponent,
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class MainRoutingModule { }
+export class MainRoutingModule {}

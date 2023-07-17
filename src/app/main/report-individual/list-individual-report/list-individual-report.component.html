@@ -1,0 +1,126 @@
+<div class="container__reportList">
+  <div class="container__reportList__header">
+    <div class="container__reportList__header__title">Report List</div>
+    <div class="searchBox">
+      <div style="position: relative; width: 35rem; text-align: end">
+        <input
+          class="container__reportList__header__searchBar"
+          type="text"
+          placeholder="Search by file name"
+          [(ngModel)]="searchString"
+          (input)="searchReport($event)"
+        />
+        <img
+          class="searchIcon"
+          src="../../../../../assets/svgIcons/searchIcon.svg"
+          alt=""
+          srcset=""
+        />
+      </div>
+
+      <div style="margin-left: 1rem">
+        <button
+          class="container__reportList__header__addBtn"
+          (click)="generateReport()"
+        >
+          + Generate Report
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="container__reportList__list">
+    <div class="container__reportList__list__box">
+      <div class="container__reportList__list__box__header">
+        <div class="listTitle listTitle-1">Sr No.</div>
+        <div class="listTitle listTitle-2">file Name</div>
+        <div class="listTitle listTitle-3">Type</div>
+        <div class="listTitle listTitle-4">Date</div>
+        <div class="listTitle listTitle-5">Time Taken to Generate</div>
+        <div class="listTitle listTitle-6">Status</div>
+        <div class="listTitle listTitle-7">Action</div>
+      </div>
+      <div class="container__reportList__list__box__content" *ngIf="!isLoading">
+        <div
+          *ngIf="listOfReportToDisplay.length == 0"
+          class="noData"
+          style="height: 100%"
+        >
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="listOfReportToDisplay.length != 0">
+          <div
+            class="container__reportList__list__box__listItem"
+            *ngFor="
+              let info of listOfReportToDisplay
+                | paginate
+                  : {
+                      id: 'pagination',
+                      itemsPerPage: count,
+                      currentPage: Page
+                    };
+              let i = index
+            "
+          >
+            <div class="listItem listItem-1">{{ i + 1 }}</div>
+            <div class="listItem listItem-2">
+              {{ info.fileName }}
+            </div>
+            <div class="listItem listItem-3">{{ info.type }}</div>
+            <div class="listItem listItem-4">{{ info.createdAt | date }}</div>
+            <div class="listItem listItem-5">
+              {{
+                info.status == "GENERATING"
+                  ? info.status
+                  : getTimeDifference(info.startedAt, info.endedAt).toFixed(2) +
+                    " sec"
+              }}
+            </div>
+            <div class="listItem listItem-6">{{ info.status }}</div>
+            <div class="listItem listItem-7">
+              <span *ngIf="info.status == 'FAILED'">NA</span>
+              <span *ngIf="info.status == 'GENERATING'">Waiting</span>
+              <img
+                *ngIf="info.status == 'SUCCESS'"
+                (click)="downloadReportXl(info)"
+                src="../../../../../assets/svgIcons/reportIcon.svg"
+                style="height: 2rem; cursor: pointer"
+              />
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__reportList__list__box__content"
+        *ngIf="isLoading"
+        style="display: flex; align-items: center"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+
+  <div
+    *ngIf="isLoadingExtraData"
+    class="text-right"
+    style="font-size: medium; margin: 1em"
+  >
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="20"
+      style="margin: 0 auto"
+    >
+    </mat-progress-spinner>
+  </div>
+  <div *ngIf="!isLoadingExtraData" class="container__reportList__pagination">
+    <pagination-controls
+      style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+      id="pagination"
+      (pageChange)="pageChanged($event)"
+    ></pagination-controls>
+  </div>
+</div>

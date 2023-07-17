@@ -98,7 +98,7 @@ export class AppService {
     // {
     //   title: 'Help',
     //   svgUrl: '../assets/svgIcons/helpicon.svg',
-    //   route: '/main/settings',
+    //   route: '/main/faq',
     //   isSelected: false,
     // },
     // {
@@ -145,18 +145,18 @@ export class AppService {
               this.userInfo = data['result'];
               var list: any = [];
               if (this.userInfo != null) {
-
                 if (this.userInfo['employeeType'] != 'Admin') {
-
                   if (this.userInfo['accessControlList'].length > 0) {
-                    this.userInfo['accessControlList'].forEach((access: any) => {
-                      var side = this.sidebarOptions.filter(
-                        (sidebar: any) => sidebar['title'] == access
-                      );
-                      if (side.length > 0) {
-                        list.push(side[0]);
+                    this.userInfo['accessControlList'].forEach(
+                      (access: any) => {
+                        var side = this.sidebarOptions.filter(
+                          (sidebar: any) => sidebar['title'] == access
+                        );
+                        if (side.length > 0) {
+                          list.push(side[0]);
+                        }
                       }
-                    });
+                    );
                     this.sidebarOptions = [...list];
                     // this.gotoComponent(this.sidebarOptions [0]['title']);
                   }
@@ -252,6 +252,9 @@ export class AppService {
       case 'Settings':
         this.router.navigate(['/main/settings']);
         break;
+      // case 'Help':
+      //   this.router.navigate(['/main/faq']);
+      //   break;
       // case 'Privacy Policy':
       //   this.router.navigate(['/main/privacy-policy']);
       //   break;
