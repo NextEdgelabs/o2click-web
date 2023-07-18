@@ -1,72 +1,64 @@
-.container__privacyPolicy {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: min-content repeat(1, 1fr);
-  height: calc(100vh - 22px);
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
 
-  background-color: #f5f5f5;
-  padding: 2.5rem 2rem;
-  overflow: auto;
-  padding-bottom: 6rem;
+.main-container {
+  height: 92vh;
+  padding-top: 2em;
+  padding-left: 3em;
+  padding-right: 3em;
+}
 
-  &__header {
-    background-image: url("https://printent.co.in/assets/img/inner-banner/11.jpg");
-    grid-column: 1/-1;
-    background-position: center center;
-    background-size: cover;
-    height: 28rem;
-    position: relative;
-  }
-  &__main {
-    grid-column: 1/-1;
-    background: white;
-    color: #000000;
-    font-size: 16px;
-    line-height: 1.8;
-    padding-top: 8rem;
-    padding-left: 8rem;
-    padding-right: 8rem;
-    height: 100%;
-  }
+.center-loading {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.heading::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  right: 0;
-  background-color: #2d3652;
-  opacity: 0.7;
-}
-h2 {
-  font-size: 3.2rem;
-  color: #fff;
+
+.about-us-heading {
+  font-size: x-large;
   font-weight: 500;
-  opacity: 1;
-  background-color: transparent;
-  position: absolute;
-  left: 6rem;
-  top: 10rem;
+  padding-bottom: 1em;
+  // padding-left: 1em;
 }
-p {
-  font-size: 1.8rem;
-  color: #fff;
-  font-weight: 500;
-  opacity: 1;
-  background-color: transparent;
-  position: absolute;
-  top: 15rem;
-  left: 6rem;
+
+.content-editor {
+  // height: 70% !important;
+  overflow: scroll;
 }
-span {
-  font-size: 1.8rem;
-  color: #ff743c;
+
+:host ::ng-deep .ql-editor {
+  height: 33em;
 }
-h3 {
-    margin-bottom: 3rem;
+
+.save-btn {
+  width: 6em;
+  /* height: 40px; */
+  // margin-right: 3%;
+  color: white;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: #1a86ae;
+  border: thick;
+  font-size: medium;
+  -webkit-box-shadow: 0px 3px 5px 0px rgb(167 167 167 / 75%);
+  -moz-box-shadow: 0px 3px 5px 0px rgb(167 167 167 / 75%);
+  box-shadow: 0px 3px 5px 0px rgb(167 167 167 / 75%);
 }
-.content{
-      font-weight: 500;
+
+.cancel-btn {
+  width: 6em;
+  /* height: 40px; */
+  margin-right: 3%;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: rgb(187, 187, 187);
+  border: thick;
+  font-size: medium;
+  -webkit-box-shadow: 0px 3px 5px 0px rgb(167 167 167 / 75%);
+  -moz-box-shadow: 0px 3px 5px 0px rgb(167 167 167 / 75%);
+  box-shadow: 0px 3px 5px 0px rgb(167 167 167 / 75%);
 }

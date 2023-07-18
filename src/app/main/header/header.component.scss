@@ -12,7 +12,7 @@
 .main-content {
   margin-left: 210px;
   width: calc(100% - 210px);
-  
+
   // width: 100%;
   // background-color: rgb(234, 234, 234) !important;
 }
@@ -327,24 +327,24 @@
 }
 
 // ----Sidebar class
-::ng-deep aside {
+:host ::ng-deep aside {
   background-color: #fff;
   box-shadow: 0 0 2.5em rgba(85, 85, 85, 0.5);
   width: 20vw;
 }
 
-::ng-deep .ng-sidebar__content {
+:host ::ng-deep .ng-sidebar__content {
   overflow: hidden !important;
 }
 
-// ::ng-deep .cdk-global-overlay-wrapper  {
+// :host ::ng-deep .cdk-global-overlay-wrapper  {
 //   top: 7rem !important;
 //   left: 78rem !important;
 //   justify-content: unset!important;
 //   align-items: unset!important;
 // }
 
-// ::ng-deep .custom-Notification-container .cdk-overlay-pane {
+// :host ::ng-deep .custom-Notification-container .cdk-overlay-pane {
 //   top: 7rem !important;
 //   left: 78rem !important;
 // }
@@ -356,4 +356,20 @@
 //   }
 // }
 
-
+.messageCount {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  background-color: #fa7c59;
+  background: #ff5959;
+  /* padding: 5px; */
+  border-radius: 3rem;
+  font-size: 1.2rem;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 500;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

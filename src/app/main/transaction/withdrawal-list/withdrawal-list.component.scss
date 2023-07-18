@@ -138,7 +138,7 @@
 //     padding: 0px !important;
 //   }
 
-//   ::ng-deep .mat-ink-bar {
+//   :host ::ng-deep .mat-ink-bar {
 //     top: 0 !important;
 //     background-color: #fa7c59;
 //     width: 7rem !important;
@@ -147,7 +147,7 @@
 //     border-radius: 5px;
 //   }
 
-//   ::ng-deep .mat-tab-label-content {
+//   :host ::ng-deep .mat-tab-label-content {
 //    color: #5e5e5e;
 //     font-weight: 400;
 //     font-size: 2rem;
@@ -314,10 +314,10 @@
   justify-content: end;
   grid-column: 2/-1;
 }
-::ng-deep .ngx-pagination {
+:host ::ng-deep .ngx-pagination {
   margin-bottom: unset !important;
 }
-::ng-deep .ngx-pagination .current {
+:host ::ng-deep .ngx-pagination .current {
   background-color: #fa7c59 !important;
   color: white;
   border-radius: 4px;

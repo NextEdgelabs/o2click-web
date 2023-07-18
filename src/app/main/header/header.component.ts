@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
 import { DropDownItem } from '../1component/dropdown/dropdown.component';
 import { NotificationComponent } from '../notification/notification.component';
+import { NotificationSocketioService } from '../notificationSocketio.service';
 
 @Component({
   selector: 'app-header',
@@ -51,7 +52,8 @@ export class HeaderComponent implements OnInit {
     public routes: ActivatedRoute,
     private router: Router,
     public appService: AppService,
-    private matDialog: MatDialog
+    private matDialog: MatDialog,
+    public notificationService: NotificationSocketioService,
   ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
 

@@ -72,7 +72,7 @@ export class AppService {
       isSelected: false,
     },
     {
-      title: 'Users',
+      title: 'Customers',
       svgUrl: '../assets/svgIcons/usericon.svg',
       route: '/main/users',
       isSelected: false,
@@ -95,18 +95,18 @@ export class AppService {
       route: '/main/settings',
       isSelected: false,
     },
-    // {
-    //   title: 'Help',
-    //   svgUrl: '../assets/svgIcons/helpicon.svg',
-    //   route: '/main/settings',
-    //   isSelected: false,
-    // },
-    // {
-    //   title: 'Privacy Policy',
-    //   svgUrl: '../assets/svgIcons/home.svg',
-    //   route: '/main/privacyPolicy',
-    //   isSelected: false,
-    // },
+    {
+      title: 'Help',
+      svgUrl: '../assets/svgIcons/helpicon.svg',
+      route: '/main/faq',
+      isSelected: false,
+    },
+    {
+      title: 'Privacy Policy',
+      svgUrl: '../assets/svgIcons/home.svg',
+      route: '/main/privacyPolicy',
+      isSelected: false,
+    },
     // {
     //   title: 'Logout',
     //   svgUrl: '../assets/svgIcons/logout.svg',
@@ -145,18 +145,18 @@ export class AppService {
               this.userInfo = data['result'];
               var list: any = [];
               if (this.userInfo != null) {
-
                 if (this.userInfo['employeeType'] != 'Admin') {
-
                   if (this.userInfo['accessControlList'].length > 0) {
-                    this.userInfo['accessControlList'].forEach((access: any) => {
-                      var side = this.sidebarOptions.filter(
-                        (sidebar: any) => sidebar['title'] == access
-                      );
-                      if (side.length > 0) {
-                        list.push(side[0]);
+                    this.userInfo['accessControlList'].forEach(
+                      (access: any) => {
+                        var side = this.sidebarOptions.filter(
+                          (sidebar: any) => sidebar['title'] == access
+                        );
+                        if (side.length > 0) {
+                          list.push(side[0]);
+                        }
                       }
-                    });
+                    );
                     this.sidebarOptions = [...list];
                     // this.gotoComponent(this.sidebarOptions [0]['title']);
                   }
@@ -239,7 +239,7 @@ export class AppService {
       case 'Employees':
         this.router.navigate(['/main/employees']);
         break;
-      case 'Users':
+      case 'Customers':
         this.router.navigate(['/main/users']);
         break;
 
@@ -252,9 +252,12 @@ export class AppService {
       case 'Settings':
         this.router.navigate(['/main/settings']);
         break;
-      // case 'Privacy Policy':
-      //   this.router.navigate(['/main/privacy-policy']);
-      //   break;
+      case 'Help':
+        this.router.navigate(['/main/faq']);
+        break;
+      case 'Privacy Policy':
+        this.router.navigate(['/main/privacy-policy']);
+        break;
       case 'Logout':
         localStorage.removeItem('O2-click-WEB');
         this.router.navigate(['/auth/login']);

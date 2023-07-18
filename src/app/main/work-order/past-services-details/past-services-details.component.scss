@@ -187,10 +187,10 @@
     justify-content: end;
     grid-column: 2/-1;
   }
-  ::ng-deep .ngx-pagination {
+  :host ::ng-deep .ngx-pagination {
     margin-bottom: unset !important;
   }
-  ::ng-deep .ngx-pagination .current {
+  :host ::ng-deep .ngx-pagination .current {
     background-color: #fa7c59 !important;
     color: white;
     border-radius: 4px;

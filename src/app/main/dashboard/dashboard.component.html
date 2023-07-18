@@ -1,4 +1,47 @@
 <div class="container">
+  <div
+    style="
+      grid-column: 1/-1;
+      grid-row: 1;
+      justify-self: end;
+      /* margin-bottom: 1.5rem; */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-left: 1rem;
+    "
+  >
+    <mat-form-field
+      appearance="outline"
+      style="
+        height: 4rem;
+        background: #ffffff;
+        border: 1px solid #fa7c59;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+        border-radius: 4px;
+      "
+    >
+      <mat-label>Select Date range</mat-label>
+      <mat-date-range-input [rangePicker]="picker">
+        <input
+          matStartDate
+          placeholder="Start date"
+          [value]="startDate"
+          (dateChange)="dateChanged('start', $event)"
+        />
+        <input
+          matEndDate
+          placeholder="End date"
+          [value]="endDate"
+          (dateChange)="dateChanged('end', $event)"
+        />
+      </mat-date-range-input>
+      <mat-datepicker-toggle matSuffix [for]="picker"> </mat-datepicker-toggle>
+      <mat-date-range-picker #picker></mat-date-range-picker>
+    </mat-form-field>
+
+    <div (click)="clearDateRange()" class="clear">Clear</div>
+  </div>
   <div class="container__top">
     <div class="container__top__content">
       <h1 class="container__top__content--heading">Site Statistics</h1>
@@ -7,7 +50,7 @@
         <h3>{{ data["workorders"] ? data["workorders"] : 0 }}</h3>
       </div>
       <div class="container__top__content__box box-2">
-        <h4>Total User</h4>
+        <h4>Total Customers</h4>
         <h3>{{ data["users"] ? data["users"] : 0 }}</h3>
       </div>
       <div class="container__top__content__box box-3">
@@ -16,7 +59,7 @@
       </div>
       <div class="container__top__content__box box-4">
         <h4>Total Revenue</h4>
-        <h3>₹ {{ this.revenue ? this.revenue : 0 }}</h3>
+        <h3>₹ {{ this.revenue ? this.revenue.toFixed(2) : 0 }}</h3>
       </div>
     </div>
   </div>

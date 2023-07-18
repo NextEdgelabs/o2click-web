@@ -1,0 +1,36 @@
+<div class="container__addNewField">
+  <div class="container__addNewField__header">{{ faqId? 'Edit' : 'Add'}} Faq</div>
+  <form class="fields" (ngSubmit)="onSubmit()" [formGroup]="addEditFaq">
+    <!-- <form class="fields"> -->
+    <div class="field">
+      <label class="label required">Question</label>
+      <input
+        type="text"
+        class="input"
+        formControlName="question"
+        placeholder="Enter question"
+      />
+      <div class="error" *ngIf="submitted && f['question'].errors">
+        <div *ngIf="f['question'].errors['required']">
+          This field is required
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label class="label required">Answer</label>
+      <input
+        type="text"
+        class="input"
+        formControlName="answer"
+        placeholder="Enter answer"
+      />
+      <div class="error" *ngIf="submitted && f['answer'].errors">
+        <div *ngIf="f['answer'].errors['required']">This field is required</div>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: end; margin-bottom: 1rem">
+      <button class="btn btn-1" type="button">Cancel</button>
+      <button class="btn btn-2" type="submit">Save</button>
+    </div>
+  </form>
+</div>

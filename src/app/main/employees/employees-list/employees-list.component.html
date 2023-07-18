@@ -108,6 +108,30 @@
           "
         />
       </app-dropdown>
+
+      <div
+        style="margin-left: 1rem; cursor: pointer"
+        (click)="downloadReport()"
+      >
+        <img
+          src="../../../../../assets/img/download-circular-button.png"
+          style="height: 3rem"
+        />
+      </div>
+      <div style="margin-left: 1rem">
+        <button
+          style="
+            border: 1px solid #fa7c59;
+            background-color: white;
+            width: 8rem;
+            color: #fa7c59;
+          "
+          class="container__employeeList__header__addEmployee"
+          (click)="gotoReport()"
+        >
+          Report
+        </button>
+      </div>
     </div>
   </div>
   <div class="container__employeeList__list">
@@ -151,7 +175,9 @@
           >
             <div class="listItem listItem-1">{{ i + 1 }}</div>
             <div class="listItem listItem-2">{{ info.fullName }}</div>
-            <div class="listItem listItem-2" style="text-align: center;">{{ info.employeeType }}</div>
+            <div class="listItem listItem-2" style="text-align: center">
+              {{ info.employeeType }}
+            </div>
             <div class="listItem listItem-3">{{ info.phone }}</div>
             <div class="listItem listItem-4">{{ info.completedCount }}</div>
             <div class="listItem listItem-5">{{ info.assignedCount }}</div>
@@ -180,7 +206,7 @@
             </div>
             <div class="listTitle listTitle-9">
               <img
-               (click)="deleteEmployee(info['_id'])"
+                (click)="deleteEmployee(info['_id'])"
                 src="../../../../assets/svgIcons/trash.svg"
                 alt=""
                 style="cursor: pointer"

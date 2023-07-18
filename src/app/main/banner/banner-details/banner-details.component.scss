@@ -104,7 +104,7 @@
     }
 }
 
-::ng-deep .carousel-indicators{
+:host ::ng-deep .carousel-indicators{
     position: absolute;
     right: 0;
     bottom: 0;
@@ -119,7 +119,7 @@
     margin-left: 15%;
     list-style: none;
 }
-::ng-deep .carousel-indicators [data-bs-target]{
+:host ::ng-deep .carousel-indicators [data-bs-target]{
     box-sizing: content-box;
     flex: 0 1 auto;
     width: 20px;
@@ -140,19 +140,30 @@
     opacity: .5;
     transition: opacity .6s ease;
 }
-::ng-deep .carousel-indicators .active{
+:host ::ng-deep .carousel-indicators .active{
     background-color:  #FE744E!important;
     width: 34px!important;
 }
-::ng-deep .mat-form-field-appearance-legacy .mat-form-field-underline {
+:host ::ng-deep .mat-form-field-appearance-legacy .mat-form-field-underline {
     background-color: unset!important;
   }
-  ::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple  {
+  :host ::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple  {
     background-color: unset!important;
   }
-  ::ng-deep .mat-form-field-infix{
+  :host ::ng-deep .mat-form-field-infix{
     padding: unset!important;
   }
-  ::ng-deep .multiselect-dropdown .dropdown-btn .selected-item{
+  :host ::ng-deep .multiselect-dropdown .dropdown-btn .selected-item{
     max-width: 12rem !important;    
+  }
+
+  .radioBtns{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    grid-column: 1/-1;
+    justify-self: start;
+    font-size: 1.3rem;
+    color: #0d0c0c;
+    font-weight: 500;
   }

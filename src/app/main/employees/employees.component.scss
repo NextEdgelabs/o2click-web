@@ -148,7 +148,7 @@
     }
 
 
-    ::ng-deep .mat-ink-bar {
+    :host ::ng-deep .mat-ink-bar {
         top: 0 !important;
         background-color: #FA7C59;
         width: 7rem !important;
@@ -157,7 +157,7 @@
         border-radius: 5px;
     }
 
-    ::ng-deep .mat-tab-label-content {
+    :host ::ng-deep .mat-tab-label-content {
         color: #5E5E5E;
         font-weight: 400;
         font-size: 2rem;

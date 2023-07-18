@@ -1,0 +1,35 @@
+<div style="padding:24px">
+    <h1 mat-dialog-title style="font-weight: 500;">{{data['type']}} Report</h1>
+
+    <div>
+        <form name="generateReportForm" [formGroup]="generateReportForm">
+
+
+
+            <label for="type" class="label required">File Name</label>
+            <input type="text" placeholder="Enter File Name" id="fileName" formControlName="fileName"
+                class="input-style">
+
+
+        </form>
+    </div>
+    <div mat-dialog-actions>
+        <button class="cancel-btn" (click)="isLoading?null:close()">Cancel</button>
+
+        <button *ngIf="isLoading"
+            [ngClass]="{'ok-btn-disabled':generateReportForm.invalid ,'ok-btn-enabled':generateReportForm.valid }"
+            [disabled]="generateReportForm.invalid ">
+            <mat-progress-spinner mode="indeterminate" diameter="20" style="margin:0 auto;">
+            </mat-progress-spinner>
+        </button>
+
+        <button *ngIf="!isLoading && (data['type'] == 'Services')"
+            [ngClass]="{'ok-btn-disabled':generateReportForm.invalid || generateReportForm.get('status')!.value=='Select Status', 'ok-btn-enabled':generateReportForm.valid  && generateReportForm.get('status')!.value!='Select Status'}"
+            [disabled]="generateReportForm.invalid || generateReportForm.get('status')!.value=='Select Status' "
+            (click)=" generateReport()">Generate</button>
+        <button *ngIf="!isLoading && (data['type'] != 'Services')"
+            [ngClass]="{'ok-btn-disabled':generateReportForm.invalid ,'ok-btn-enabled':generateReportForm.valid }"
+            [disabled]="generateReportForm.invalid " (click)=" generateReport()">Generate</button>
+
+    </div>
+</div>

@@ -1,35 +1,41 @@
 .container {
-
   &__form {
     display: grid;
     grid-template-columns: repeat(10, 1fr);
     grid-gap: 20px;
+    
 
     &-1 {
       grid-column: 1/6;
+      position: relative;
     }
 
     &-2 {
       grid-column: 6/-1;
+      position: relative;
     }
 
     &-3 {
       grid-row: 2;
       grid-column: 1/6;
+      position: relative;
     }
 
     &-4 {
       grid-row: 2;
       grid-column: 6/-1;
+      position: relative;
     }
     &-5 {
       grid-row: 3;
       grid-column: 1/6;
+      position: relative;
     }
     &-6 {
       grid-row: 3;
       align-self: end;
       grid-column: 6/-1;
+      position: relative;
     }
 
     .form-control {
@@ -68,27 +74,38 @@
         cursor: pointer;
         outline-style: none;
       }
-      &-2{
-
-      border: none;
-      color: white;
-      background-color: #fa7c59;
-      padding: 10px;
-      margin-right: 20px;
-      font-size: 15px;
-      width: 10em;
-      border-radius: 5px;
-      cursor: pointer;
-      outline-style: none;
-
-    }
+      &-2 {
+        border: none;
+        color: white;
+        background-color: #fa7c59;
+        padding: 10px;
+        margin-right: 20px;
+        font-size: 15px;
+        width: 10em;
+        border-radius: 5px;
+        cursor: pointer;
+        outline-style: none;
+      }
     }
   }
-
-
 }
 
 ::ng-deep .mat-dialog-container {
   padding: unset !important;
   overflow: unset !important;
+}
+
+.clear {
+  position: absolute;
+  top: 39%;
+  width: 6rem;
+  right: 3px;
+  display: flex;
+  color: white;
+  background-color: #fa7c59;
+  border-radius: 1rem;
+  height: 2.5rem;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
 }

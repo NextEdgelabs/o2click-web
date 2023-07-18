@@ -31,6 +31,7 @@ const routes: Routes = [
     path: 'privacy-policy',
     component: PrivacyPolicyComponent,
   },
+  // { path: 'faq', loadChildren: () => import('./faq/faq.module').then(m => m.FaqModule) },
   // { path: '', pathMatch: 'full', redirectTo: '/auth/login' },
   { path: '**', redirectTo: '/auth/login' },
 ];

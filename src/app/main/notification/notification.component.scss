@@ -65,7 +65,7 @@ p {
   display: grid;
 }
 
-::ng-deep .mat-ink-bar {
+:host ::ng-deep .mat-ink-bar {
   background-color: #fa7c59 !important;
   // width: 7rem !important;
   // margin-left: 5rem !important;

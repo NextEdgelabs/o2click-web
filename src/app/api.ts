@@ -1,8 +1,6 @@
-
-
 export const API = {
-  // domain: 'http://localhost:7200', //DEV
-  domain: 'https://api.o2click.in', //Prod
+  domain: 'http://localhost:7200', //DEV
+  // domain: 'https://api.o2click.in', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -35,7 +33,7 @@ export const API = {
     editMessage: '/api/chat/editMessage',
     deleteMessage: '/api/chat/deleteMessage',
 
-    // fetch site stats in workorder 
+    // fetch site stats in workorder
     fetchSiteStats: '/api/adminService/fetchSiteStats',
 
     //fetch All Employees
@@ -124,7 +122,8 @@ export const API = {
     fetchAllTransaction: '/api/adminTransaction/fetchAllTransaction',
 
     //fetch transaction details with respect to id
-    fetchTransactionDetailsWithId: '/api/adminTransaction/fetchTransactionDetailsWithId',
+    fetchTransactionDetailsWithId:
+      '/api/adminTransaction/fetchTransactionDetailsWithId',
 
     //setting status of service is active or not
     setServiceStatus: '/api/adminOurService/setServiceStatus',
@@ -144,7 +143,7 @@ export const API = {
     //fetch banners with id
     fetchBannerWithId: '/api/adminBanner/fetchBannerWithId',
 
-    // update status of banner 
+    // update status of banner
     updateBannerStatus: '/api/adminBanner/setBannerStatus',
 
     // fetch dashboard data
@@ -165,7 +164,7 @@ export const API = {
     // fetch services for add employee module
     fetchServiceforEmployee: '/api/adminEmployee/fetchAllServices',
 
-    //fetch employee notification 
+    //fetch employee notification
     fetchNotification: '/api/adminNotification/fetchNotification',
 
     //redirect to notification
@@ -176,13 +175,13 @@ export const API = {
     //fetch EmployeeCut information
     fetchEmployeeCutInfo: '/api/adminConfig/fetchEmployeeCutInfo',
 
-    //fetching login user details 
+    //fetching login user details
     fetchLoginUser: '/api/adminEmployee/fetchLoginUser',
 
-    // change login in user profile image 
+    // change login in user profile image
     changeProfileImage: '/api/adminEmployee/changeProfileImage',
 
-    // remove profile image 
+    // remove profile image
     removeProfileImage: '/api/adminEmployee/removeProfileImage',
 
     //update logged in user profile details
@@ -191,11 +190,26 @@ export const API = {
     //fetch chart data in dashboard section
     fetchRevenueData: '/api/adminDashboard/fetchRevenueData',
 
-    //fetch task data 
+    //fetch task data
     fetchTaskData: '/api/adminDashboard/fetchTaskData',
 
-    //fetch privacy policy 
-    fetchPrivacyPolicy: '/api/adminConfig/fetchPrivacyPolicy'
-  }
+    //fetch privacy policy
+    fetchPrivacyPolicy: '/api/adminConfig/fetchPrivacyPolicy',
+    updateInfo: '/api/adminConfig/fetchPrivacyPolicy',
+    createInfo: '/api/adminConfig/createInfo',
 
+    // generate Employee Report
+    generateEmployeeReport: '/api/adminEmployee/generateEmployeeReport',
+
+    // Report
+    generateIndividualSectionReport:
+      '/api/report/generateIndividualSectionReport',
+    fetchAllReport: '/api/report/fetchAllReport',
+
+    //  Faq
+    addEditFaq: '/api/faq/addEditFaq',
+    fetchFaqById: '/api/faq/fetchFaqById',
+    fetchAllFaq: '/api/faq/fetchAllFaq',
+    deleteFaq: '/api/faq/deleteFaq',
+  },
 };

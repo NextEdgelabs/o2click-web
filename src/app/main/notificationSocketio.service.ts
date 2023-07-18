@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { io } from 'socket.io-client';
 import { API } from 'src/app/api';
@@ -15,15 +16,19 @@ export class NotificationSocketioService {
 
   listOfNotifications: any = [];
   userDetails: any;
-  constructor(private http: HttpClient, private toastrService: ToastrService, public as: AppService) {
+  constructor(
+    private http: HttpClient,
+    private route: Router,
+    private toastrService: ToastrService,
+    public as: AppService
+  ) {
     this.socket = io(environment.SOCKET_ENDPOINT, {
       forceNew: true,
-      transports: ["websocket"],
+      transports: ['websocket'],
     });
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
   async fetchNotification() {
     this.isNotificationLoading = true;
     this.listOfNotifications = [];
@@ -32,18 +37,20 @@ export class NotificationSocketioService {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
-      await this.as.postMethodWithToken({}, URL, httpHeaders).then((data: any) => {
-        if (data['success']) {
-          this.listOfNotifications = data['result'];
-          if (data['result'].length == 0) {
-            this.data = false;
-          } else {
-            this.data = true;
+      await this.as
+        .postMethodWithToken({}, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success']) {
+            this.listOfNotifications = data['result'];
+            if (data['result'].length == 0) {
+              this.data = false;
+            } else {
+              this.data = true;
+            }
           }
-        }
-        this.setupSocketConnection();
-        this.isNotificationLoading = false;
-      });
+          this.setupSocketConnection();
+          this.isNotificationLoading = false;
+        });
     } catch (error) {
       this.listOfNotifications = [];
       this.isNotificationLoading = false;
@@ -54,7 +61,7 @@ export class NotificationSocketioService {
     var dateA = new Date(a.updatedAt).getTime();
     var dateB = new Date(b.updatedAt).getTime();
     return dateA < dateB ? 1 : -1;
-  };
+  }
 
   setupSocketConnection() {
     this.socket.on('new-admin-notification', (notification: any) => {
@@ -70,44 +77,179 @@ export class NotificationSocketioService {
         this.listOfNotifications[index] = notification;
       } else {
         if (notification['type'] == 'Message') {
-          this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Message');
+          if (this.userDetails.role == 'Admin') {
+            let messageToast = this.toastrService.success(
+              `${notification['senderName']} ${notification['body']}.`,
+              'New Message',
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            messageToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
         }
-        // if (notification['type'] == 'Signup') {
-        //   this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Signup');
-        // }
+
         if (notification['type'] == 'Order') {
-          this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Order');
+          if (this.userDetails.role == 'Admin') {
+            let orderToast = this.toastrService.success(
+              `${notification['senderName']} ${notification['body']}.`,
+              notification['title'],
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            orderToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
         }
-        // if (notification['type'] == 'Transaction') {
-        //   this.showSuccessToaster(`${notification['senderName']} ${notification['body']}.`, 'New Transaction');
-        // }
         this.listOfNotifications.push(notification);
       }
-
     });
+    this.socket.on('new-manager-notification', (notification: any) => {
+      let isExist = false;
+      let index = -1;
+      this.listOfNotifications.forEach((notificationEntry: any, i: number) => {
+        if (notificationEntry['_id'] == notification['_id']) {
+          isExist = true;
+          index = i;
+        }
+      });
+      if (isExist) {
+        this.listOfNotifications[index] = notification;
+      } else {
+        if (notification['type'] == 'Message') {
+          if (
+            notification.manager == this.userDetails['userId'] &&
+            this.userDetails.role == 'Manager'
+          ) {
+            let messageToast = this.toastrService.success(
+              `${notification['senderName']} ${notification['body']}.`,
+              'New Message',
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            messageToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
+        }
 
+        if (notification['type'] == 'Order') {
+          if (
+            notification.manager == this.userDetails['userId'] &&
+            this.userDetails.role == 'Manager'
+          ) {
+            let orderToast = this.toastrService.success(
+              `${notification['senderName']} ${notification['body']}.`,
+              notification['title'],
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            orderToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
+        }
+
+        this.listOfNotifications.push(notification);
+      }
+    });
   }
   disconnect() {
     if (this.socket) {
       this.socket.disconnect();
     }
   }
+
+  redirect(info: any) {
+    try {
+      let URL = '';
+      let param = {
+        id: info.featureId,
+        notificationId: info._id,
+      };
+
+      URL = `${API.domain + API.endPoint.redirectToNotification}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.as.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
+        console.log(data);
+        if (data['result']['order'].length != 0) {
+          this.as.sidebarOptions.forEach((option: any) => {
+            if (option != null && option != undefined) {
+              if (option['title'] == 'Work Orders') {
+                option['isSelected'] = true;
+              } else {
+                option['isSelected'] = false;
+              }
+            }
+          });
+          this.route.navigate([
+            '/main/workorders/order-details',
+            { id: data['result']['order'][0]._id },
+          ]);
+        }
+        if (data['result']['transaction'].length != 0) {
+          this.route.navigate([
+            'main/transaction/transaction-details',
+            { id: data['result']['transaction'][0]._id },
+          ]);
+          this.as.sidebarOptions.forEach((option: any) => {
+            if (option != null && option != undefined) {
+              if (option['title'] == 'Transaction') {
+                option['isSelected'] = true;
+              } else {
+                option['isSelected'] = false;
+              }
+            }
+          });
+        }
+        if (data['result']['message'].length != 0) {
+          this.route.navigate([
+            '/main/workorders/order-details',
+            { id: data['result']['message'][0].workOrder, chatView: true },
+          ]);
+          this.as.sidebarOptions.forEach((option: any) => {
+            if (option != null && option != undefined) {
+              if (option['title'] == 'Work Orders') {
+                option['isSelected'] = true;
+              } else {
+                option['isSelected'] = false;
+              }
+            }
+          });
+        }
+      });
+    } catch (err) {
+      console.log(err);
+    }
+  }
   showWarningToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.warning(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.success(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
   showErrorToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.error(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
 }
