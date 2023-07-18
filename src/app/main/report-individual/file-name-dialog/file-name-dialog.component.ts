@@ -34,7 +34,7 @@ export class FileNameDialogComponent {
     public dialogRef: MatDialogRef<FileNameDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    this.userDetails = JSON.parse(localStorage.getItem('Carf-Admin')!);
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
 

@@ -22,7 +22,7 @@ import { DropDownItem } from '../1component/dropdown/dropdown.component';
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
-  isLoading: Boolean = false;
+  isLoading: boolean = true;
   gradient: any;
   data: any = [];
   userDetail: any;
