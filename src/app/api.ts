@@ -195,6 +195,8 @@ export const API = {
 
     //fetch privacy policy
     fetchPrivacyPolicy: '/api/adminConfig/fetchPrivacyPolicy',
+    updateInfo: '/api/adminConfig/fetchPrivacyPolicy',
+    createInfo: '/api/adminConfig/createInfo',
 
     // generate Employee Report
     generateEmployeeReport: '/api/adminEmployee/generateEmployeeReport',
@@ -203,5 +205,11 @@ export const API = {
     generateIndividualSectionReport:
       '/api/report/generateIndividualSectionReport',
     fetchAllReport: '/api/report/fetchAllReport',
+
+    //  Faq
+    addEditFaq: '/api/faq/addEditFaq',
+    fetchFaqById: '/api/faq/fetchFaqById',
+    fetchAllFaq: '/api/faq/fetchAllFaq',
+    deleteFaq: '/api/faq/deleteFaq',
   },
 };

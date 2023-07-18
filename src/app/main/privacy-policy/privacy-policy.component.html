@@ -1,11 +1,35 @@
-<div class="container__privacyPolicy">
-  <div class="container__privacyPolicy__header">
-    <div class="heading">
-      <h2>Privacy Policy</h2>
-      <p>Main > <span> Privacy Policy</span></p>
+<div class="main-container">
+  <div *ngIf="isLoading">
+    <div class="center-loading">
+      <mat-progress-spinner
+        mode="indeterminate"
+        diameter="40"
+        style="margin: 0 auto"
+      >
+      </mat-progress-spinner>
     </div>
   </div>
-  <div class="container__privacyPolicy__main">
-    <div [innerHTML]="htmlContent" class="content"></div>
+  <div *ngIf="!isLoading">
+    <div class="row about-us-heading">Privacy Policy</div>
+    <form [formGroup]="addEditPrivacyPolicyForm">
+      <!-- <quill-editor class="content-editor"></quill-editor> -->
+    </form>
+    <div style="display: flex; justify-content: flex-end; margin-top: 10px">
+      <button
+        class="save-btn"
+        (click)="isAddingData ? null : saveAboutUs()"
+        [disabled]="addEditPrivacyPolicyForm.invalid"
+      >
+        <div *ngIf="!isAddingData">Save</div>
+        <div *ngIf="isAddingData">
+          <mat-progress-spinner
+            mode="indeterminate"
+            diameter="18"
+            style="margin: 0 auto"
+          >
+          </mat-progress-spinner>
+        </div>
+      </button>
+    </div>
   </div>
 </div>

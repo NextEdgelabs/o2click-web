@@ -1,0 +1,111 @@
+.container__addNewField {
+  background: #ffffff;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  &__header {
+    background: #fa7c59;
+    height: 4.56rem;
+    color: #ffffff;
+    font-size: 1.28rem;
+    font-weight: 500;
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.label {
+  color: #515259;
+  font-size: 1.28rem;
+  font-weight: 500;
+}
+
+.input {
+  display: flex;
+  border: 1px solid #bfc0c8;
+  border-radius: 3px;
+  height: 4rem;
+  color: black;
+  font-size: 1.28rem;
+  font-weight: 500;
+  width: 100%;
+  align-items: center;
+  outline: unset;
+  padding-left: 1rem;
+}
+
+.btn-2 {
+  background: #fa7c59;
+  color: white;
+  border: 0.513249px solid #fa7c59;
+  margin-left: 1rem;
+}
+
+.btn-1 {
+  border: 0.513249px solid #fa7c59;
+  color: #fa7c59;
+  background-color: white;
+}
+
+.btn {
+  outline: unset;
+  cursor: pointer;
+  width: 9.36rem;
+  border-radius: 5px;
+  height: 3.6rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+::ng-deep .mat-dialog-container {
+  padding: unset !important;
+  overflow: unset !important;
+}
+
+.fields {
+  padding: 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  // height: 50.7rem;
+  overflow: auto;
+}
+
+.docBox {
+  background: #ffffff;
+  /* Color/Text/03 */
+  width: 48%;
+  height: 6rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  margin: 1.5rem 0;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.05);
+  border-radius: 2px;
+}
+
+.docName {
+  color: #1d1e22;
+  font-size: 1.28rem;
+  font-weight: 500;
+  word-break: break-word;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 18rem;
+}
+
+.docSize {
+  color: hsl(228, 8%, 12%);
+  font-size: 1.12rem;
+  font-weight: 500;
+}
+
+.error {
+  color: red;
+  font-size: 1.2rem;
+}

@@ -76,14 +76,15 @@ import { PieChartComponent } from './1component/pie-chart/pie-chart.component';
 import { TagComponent } from './1component/tag/tag.component';
 import { NotificationComponent } from './notification/notification.component';
 import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/exprees-service-model.component';
-import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { QuillConfigModule } from 'ngx-quill/config';
 import { NotificationSocketioService } from './notificationSocketio.service';
 import { FileNameDialogComponent } from './report-individual/file-name-dialog/file-name-dialog.component';
 import { GenerateIndividualReportComponent } from './report-individual/generate-individual-report/generate-individual-report.component';
 import { ListIndividualReportComponent } from './report-individual/list-individual-report/list-individual-report.component';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 // import { FaqComponent } from './faq/faq.component';
+
 
 @NgModule({
   declarations: [
@@ -100,7 +101,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
     HelpComponent,
     TransactionComponent,
     BannerComponent,
-    PrivacyPolicyComponent,
+    // PrivacyPolicyComponent,
     //  UI Component Library
     ListIndividualReportComponent,
     GenerateIndividualReportComponent,

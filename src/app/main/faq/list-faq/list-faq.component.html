@@ -1,105 +1,101 @@
-<!-- <div class="container__bannerList">
-    <div class="container__bannerList__header">
-      <div class="container__bannerList__header__title">Banner</div>
-      <div class="searchBox">
-        <div style="display: grid; grid-template-columns: repeat(10, 1fr)">
-          <input
-            class="container__bannerList__header__searchBar"
-            type="text"
-            placeholder="Search by name"
-            [(ngModel)]="searchString"
-            (input)="searchUser($event)"
-          />
-  
-          <img
-            class="searchIcon"
-            src="../../../../../assets/svgIcons/searchIcon.svg"
-            alt=""
-            srcset=""
-          />
-        </div>
-        <div style="margin-left: 2rem">
-          <button
-            class="container__bannerList__header__addBanner"
-            routerLink="/main/banner/add-banner"
-          >
-            + Add Banners
-          </button>
-        </div>
+<div class="container__faqList">
+  <div class="container__faqList__header">
+    <div class="container__faqList__header__title">Faq</div>
+    <div class="searchBox">
+      <div style="display: grid; grid-template-columns: repeat(10, 1fr)">
+        <input
+          class="container__faqList__header__searchBar"
+          type="text"
+          placeholder="Search"
+          [(ngModel)]="searchString"
+          (input)="searchFaq($event)"
+        />
+
+        <img
+          class="searchIcon"
+          src="../../../../../assets/svgIcons/searchIcon.svg"
+          alt=""
+          srcset=""
+        />
       </div>
-    </div>
-    <div class="container__bannerList__list">
-      <div class="container__bannerList__list__box">
-        <div class="container__bannerList__list__box__header">
-          <div class="listTitle listTitle-1">Sr No.</div>
-          <div class="listTitle listTitle-2">Link</div>
-          <div class="listTitle listTitle-3">Path</div>
-          <div class="listTitle listTitle-4">Status</div>
-          <div class="listTitle listTitle-5">Details</div>
-        </div>
-        <div class="container__bannerList__list__box__content" *ngIf="!isLoading">
-          <div *ngIf="listOfFaqToDisplay.length == 0" class="noData" style="height: 100%">
-            No Data Available To Show !
-          </div>
-          <ng-container *ngIf="listOfFaqToDisplay.length != 0">
-            <div
-              class="container__bannerList__list__box__listItem"
-              *ngFor="
-                let info of listOfFaqToDisplay
-                  | paginate
-                    : {
-                        id: 'pagination',
-                        itemsPerPage: 50,
-                        currentPage: Page
-                      };
-                let i = index
-              "
-            >
-              <div class="listItem listItem-1">{{ i + 1 }}</div>
-              <div class="listItem listItem-2">
-                {{ info.link ? info.link : "-" }}
-              </div>
-              <div class="listItem listItem-3">
-                {{ info.path ? info.path : "-" }}
-              </div>
-              <div class="listItem listItem-4">
-                <!-- <mat-slide-toggle
-                  #toggle
-                  [checked]="info.isDeleted == false"
-                  style="justify-self: center; align-self: center; color: green"
-                  #value
-                  (change)="onchange(value, info)"
-                ></mat-slide-toggle> 
-                <img class="toggle" *ngIf="info.isDeleted == true" (click)="changeToActive(info['_id'])" src="../../../../assets/svgIcons/emptyToggle1.svg" alt="" srcset="">
-                <img class="toggle" *ngIf="info.isDeleted == false"(click)="changeToInActive(info['_id'])" src="../../../../assets/svgIcons/filledToggle.svg" alt="" srcset="">
-              </div>
-  
-              <div class="listItem listItem-5" (click)="goToDetails(info)">
-                Details
-              </div>
-            </div>
-          </ng-container>
-        </div>
-        <div
-          class="container__bannerList__list__box__content"
-          style="display: flex; align-items: center"
-          *ngIf="isLoading"
+      <div style="margin-left: 2rem">
+        <button
+          (click)="addEditFaq('')"
+          class="container__faqList__header__addBanner"
         >
-          <mat-progress-spinner
-            mode="indeterminate"
-            diameter="30"
-            style="margin: 0 auto"
-          >
-          </mat-progress-spinner>
-        </div>
+          + Add Faqs
+        </button>
       </div>
-    </div>
-  
-    <div class="container__bannerList__pagination">
-      <pagination-controls
-        style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
-        id="pagination"
-      ></pagination-controls>
     </div>
   </div>
-   -->
+  <div class="container__faqList__list">
+    <div class="container__faqList__list__box">
+      <div class="container__faqList__list__box__header">
+        <div class="listTitle listTitle-1">Sr No.</div>
+        <div class="listTitle listTitle-2">Question</div>
+        <div class="listTitle listTitle-3">Answer</div>
+        <div class="listTitle listTitle-4">Action</div>
+      </div>
+      <div class="container__faqList__list__box__content" *ngIf="!isLoading">
+        <div
+          *ngIf="listOfFaqToDisplay.length == 0"
+          class="noData"
+          style="height: 100%"
+        >
+          No Data Available To Show !
+        </div>
+        <ng-container *ngIf="listOfFaqToDisplay.length != 0">
+          <div
+            class="container__faqList__list__box__listItem"
+            *ngFor="let info of listOfFaqToDisplay; let i = index"
+          >
+            <div class="listItem listItem-1">{{ i + 1 }}</div>
+            <div class="listItem listItem-2">
+              {{ info.question ? info.question : "-" }}
+            </div>
+            <div class="listItem listItem-3">
+              {{ info.answer ? info.answer : "-" }}
+            </div>
+            <div class="listItem listItem-4">
+              <img
+                style="width: 2rem"
+                (click)="addEditFaq(info['_id'])"
+                src="../../../../assets/svgIcons/edit.svg"
+                alt=""
+                style="cursor: pointer"
+                srcset=""
+              />
+              <img
+                (click)="delete(info['_id'])"
+                style="width: 2rem"
+                src="../../../../assets/svgIcons/trash.svg"
+                alt=""
+                style="cursor: pointer"
+                srcset=""
+              />
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="container__faqList__list__box__content"
+        style="display: flex; align-items: center"
+        *ngIf="isLoading"
+      >
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="30"
+          style="margin: 0 auto"
+        >
+        </mat-progress-spinner>
+      </div>
+    </div>
+  </div>
+
+  <div class="container__faqList__pagination">
+    <pagination-controls
+      style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
+      id="pagination"
+    ></pagination-controls>
+  </div>
+</div>
