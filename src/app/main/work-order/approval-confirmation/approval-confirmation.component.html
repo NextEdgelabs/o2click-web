@@ -1,6 +1,11 @@
-<div class="container">
-    <h1>Are you sure you want to approve the message?</h1>
-    <button type="button" class="btn" (click)="okhandler()">Yes, Continue</button>
-    <button type="button" class="btn2" (click)="close()">No</button>
-   
+<div class="container" *ngIf="this.data.source != 'Reject Work Order'">
+  <h1>Are you sure you want to approve the message?</h1>
+  <button type="button" class="btn" (click)="okhandler()">Yes, Continue</button>
+  <button type="button" class="btn2" (click)="close()">No</button>
+</div>
+
+<div class="container" *ngIf="this.data.source == 'Reject Work Order'">
+  <h1>Are you sure you want to reject this order?</h1>
+  <button type="button" class="btn" (click)="reject()">Yes, Continue</button>
+  <button type="button" class="btn2" (click)="close()">No</button>
 </div>

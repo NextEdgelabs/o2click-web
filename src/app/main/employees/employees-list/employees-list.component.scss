@@ -164,6 +164,9 @@
 
 .container__employeeList {
   display: grid;
+  position: absolute;
+  z-index: -1;
+  width: -webkit-fill-available;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(3, max-content);
   background-color: #f3f3f3;

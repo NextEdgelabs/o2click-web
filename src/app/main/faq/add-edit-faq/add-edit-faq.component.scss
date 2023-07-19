@@ -60,10 +60,6 @@
   font-weight: 600;
 }
 
-::ng-deep .mat-dialog-container {
-  padding: unset !important;
-  overflow: unset !important;
-}
 
 .fields {
   padding: 0 2.5rem;
@@ -108,4 +104,10 @@
 .error {
   color: red;
   font-size: 1.2rem;
+}
+
+
+::ng-deep .mat-dialog-container {
+  padding: unset !important;
+  overflow: unset !important;
 }

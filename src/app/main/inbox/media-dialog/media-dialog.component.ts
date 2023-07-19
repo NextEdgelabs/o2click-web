@@ -66,9 +66,9 @@ export class MediaDialogComponent implements OnInit {
   async sendMessage() {
     this.isMessageSendLoading = true;
 
-    if (this.caption == '') {
-      return false;
-    }
+    // if (this.caption == '') {
+    //   // return false;
+    // }
     let contentType = 'Image';
     if (this.selectedFileContentExtension == 'mp3') {
       contentType = 'Audio';

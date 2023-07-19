@@ -314,13 +314,27 @@
       </button>
     </div>
 
-    <div
-      class="container__right-8"
-      *ngIf="workDetails.employeeServiceStatus == 'Pending'"
-    >
-      <button class="btn" style="cursor: pointer" (click)="assignTask()">
-        Assign Task
-      </button>
+    <div style="display: flex; justify-content: end; gap:1rem">
+      <div
+        class="container__right-8"
+        *ngIf="workDetails.employeeServiceStatus != 'Cancelled'"
+      >
+        <button
+          class="btn"
+          style="cursor: pointer;background-color: #3f4567;"
+          (click)="rejectOrder(workDetails['_id'])"
+        >
+          Reject Order
+        </button>
+      </div>
+      <div
+        class="container__right-8"
+        *ngIf="workDetails.employeeServiceStatus == 'Pending'"
+      >
+        <button class="btn" style="cursor: pointer" (click)="assignTask()">
+          Assign Task
+        </button>
+      </div>
     </div>
   </div>
 

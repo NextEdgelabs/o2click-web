@@ -51,4 +51,9 @@ export class ApprovalConfirmationComponent implements OnInit {
       console.log(err);
     }
   }
+
+  reject() {
+    this.dialogRef.close();
+    this.closeActivityAtDialog.emit({ yes: true });
+  }
 }

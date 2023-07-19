@@ -23,6 +23,8 @@ export const API = {
     //fetch work order
     fetchWorkOrders: '/api/adminService/fetchWorkOrders',
 
+    rejectWorkOrder: '/api/adminService/rejectWorkOrder',
+
     //fetch past service
     fetchPastServices: '/api/adminService/fetchPastServices',
 

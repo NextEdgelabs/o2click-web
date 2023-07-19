@@ -101,12 +101,12 @@ export class AppService {
       route: '/main/faq',
       isSelected: false,
     },
-    {
-      title: 'Privacy Policy',
-      svgUrl: '../assets/svgIcons/home.svg',
-      route: '/main/privacyPolicy',
-      isSelected: false,
-    },
+    // {
+    //   title: 'Privacy Policy',
+    //   svgUrl: '../assets/svgIcons/home.svg',
+    //   route: '/main/privacyPolicy',
+    //   isSelected: false,
+    // },
     // {
     //   title: 'Logout',
     //   svgUrl: '../assets/svgIcons/logout.svg',

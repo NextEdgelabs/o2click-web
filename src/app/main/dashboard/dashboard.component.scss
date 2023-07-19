@@ -199,7 +199,7 @@
   .mat-form-field-type-mat-date-range-input
   .mat-form-field-infix {
   height: 4.3rem;
-  width: 16rem;
+  width: 19rem;
 }
 
 :host ::ng-deep .mat-form-field-infix {
@@ -233,7 +233,7 @@
 }
 
 :host ::ng-deep .mat-date-range-input-start-wrapper {
-  flex-grow: 0.5;
+  flex-grow: 0.7;
   position: relative;
   max-width: calc(50% - 4px);
 }

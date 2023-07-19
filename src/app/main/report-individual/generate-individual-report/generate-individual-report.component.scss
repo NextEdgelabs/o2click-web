@@ -93,3 +93,9 @@
 //     align-items: center;
 //     font-size: 12px;
 // }
+
+
+::ng-deep .mat-dialog-container {
+  padding: unset !important;
+  overflow: unset !important;
+}

@@ -12,7 +12,19 @@
   <div *ngIf="!isLoading">
     <div class="row about-us-heading">Privacy Policy</div>
     <form [formGroup]="addEditPrivacyPolicyForm">
-      <!-- <quill-editor class="content-editor"></quill-editor> -->
+      <quill-editor
+        style="
+          height: 15rem;
+          display: flex;
+          width: 100%;
+          flex-flow: column-reverse;
+          position: relative;
+        "
+        placeholder="Enter description"
+        name="header-text"
+        formControlName="contentText"
+      >
+      </quill-editor>
     </form>
     <div style="display: flex; justify-content: flex-end; margin-top: 10px">
       <button

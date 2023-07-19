@@ -103,6 +103,54 @@ export class OrderDetailsComponent implements OnInit {
     this.defaultView = false;
   }
 
+  rejectOrder(id: any) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = { source: 'Reject Work Order' };
+    console.log(dialogConfig.data);
+    dialogConfig.width = '66.8rem';
+    dialogConfig.maxWidth = '60vw';
+    dialogConfig.maxHeight = '22rem';
+    let dialogRef = this.matDialog.open(
+      ApprovalConfirmationComponent,
+      dialogConfig
+    );
+    dialogRef.updatePosition(dialogConfig.position);
+    dialogRef.afterClosed().subscribe((result: undefined) => {
+      if (result != undefined) {
+      }
+    });
+    dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+      async (res: null) => {
+        if (res == null) {
+          return;
+        } else {
+          if (res['yes']) {
+            try {
+              let URL = '';
+              let param = {
+                workOrderId: id,
+              };
+              URL = `${API.domain + API.endPoint.rejectWorkOrder}`;
+              const httpHeaders = new HttpHeaders({
+                Authorization: `Bearer ${this.userDetail['accessToken']}`,
+              });
+              this.service
+                .postMethodWithToken(param, URL, httpHeaders)
+                .then((data: any) => {
+                  console.log(data);
+                  if (data['success']) {
+                    this.getDetails();
+                  }
+                });
+            } catch (err) {
+              console.log(err);
+            }
+          }
+        }
+      }
+    );
+  }
+
   OpenChatBox() {
     this.isChatBoxOpen = true;
     if (this.isChatBoxOpen) {
