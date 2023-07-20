@@ -13,26 +13,29 @@ import { ApprovalConfirmationComponent } from './approval-confirmation/approval-
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ChatSocketioService } from './chatSocketio.service';
 import { PastServicesDetailsComponent } from './past-services-details/past-services-details.component';
+import { SelectWithdrawalAmountComponent } from './select-withdrawal-amount/select-withdrawal-amount.component';
 
 @NgModule({
-    declarations: [
-        WorkOrderListComponent,
-        OrderDetailsComponent,
-        AssignTaskComponent,
-        ResponseConfirmationComponent,
-        ResponseUploadFileComponent,
-        ApprovalConfirmationComponent,
-        PastServicesDetailsComponent
-    ],
-    imports: [
-        CommonModule,
-        FormsModule,
-        WorkOrderRoutingModule,
-        MainModule,
-        MatDialogModule,
-        NgxPaginationModule
-    ],
+  declarations: [
+    WorkOrderListComponent,
+    OrderDetailsComponent,
+    AssignTaskComponent,
+    ResponseConfirmationComponent,
+    ResponseUploadFileComponent,
+    ApprovalConfirmationComponent,
+    PastServicesDetailsComponent,
+    SelectWithdrawalAmountComponent,
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    WorkOrderRoutingModule,
+    MainModule,
+    MatDialogModule,
+    NgxPaginationModule,
+  ],
 
-    providers: [ChatSocketioService],
+  providers: [ChatSocketioService],
 })
-export class WorkOrderModule { }
+export class WorkOrderModule {}

@@ -1,4 +1,4 @@
-<div class="main-container">
+<div class="main-container" style="overflow: auto; padding-bottom: 3rem">
   <div *ngIf="isLoading">
     <div class="center-loading">
       <mat-progress-spinner
@@ -9,22 +9,10 @@
       </mat-progress-spinner>
     </div>
   </div>
-  <div *ngIf="!isLoading">
+  <div *ngIf="!isLoading" >
     <div class="row about-us-heading">Privacy Policy</div>
     <form [formGroup]="addEditPrivacyPolicyForm">
-      <quill-editor
-        style="
-          height: 15rem;
-          display: flex;
-          width: 100%;
-          flex-flow: column-reverse;
-          position: relative;
-        "
-        placeholder="Enter description"
-        name="header-text"
-        formControlName="contentText"
-      >
-      </quill-editor>
+      <quill-editor formControlName="contentText"> </quill-editor>
     </form>
     <div style="display: flex; justify-content: flex-end; margin-top: 10px">
       <button
@@ -43,5 +31,5 @@
         </div>
       </button>
     </div>
-  </div>
+  </div>*
 </div>

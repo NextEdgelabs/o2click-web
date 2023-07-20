@@ -83,6 +83,7 @@ import { GenerateIndividualReportComponent } from './report-individual/generate-
 import { ListIndividualReportComponent } from './report-individual/list-individual-report/list-individual-report.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { QuillModule } from 'ngx-quill';
 
 
 @NgModule({
@@ -140,6 +141,7 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
     MainRoutingModule,
     MatTabsModule,
     ChartsModule,
+    QuillModule.forRoot()
   ],
   providers: [NotificationSocketioService],
   exports: [

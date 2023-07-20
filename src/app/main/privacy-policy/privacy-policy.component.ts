@@ -52,6 +52,7 @@ export class PrivacyPolicyComponent implements OnInit {
           this.privacyPolicyDetails = data['result'];
           this.isLoading = false;
           console.log(this.addEditPrivacyPolicyForm);
+          console.log(this.privacyPolicyDetails);
         } else {
           this.addEditPrivacyPolicyForm.get('contentText')?.setValue('');
           this.isLoading = false;
@@ -65,8 +66,8 @@ export class PrivacyPolicyComponent implements OnInit {
     this.isAddingData = true;
     if (this.privacyPolicyDetails == null) {
       const param = {
-        state: 'PRIVACYPOLICY',
-        content: this.addEditPrivacyPolicyForm.get('contentText')?.value,
+        type: 'PrivacyPolicy',
+        value: this.addEditPrivacyPolicyForm.get('contentText')?.value,
       };
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
@@ -92,9 +93,10 @@ export class PrivacyPolicyComponent implements OnInit {
           this.isAddingData = false;
         });
     } else {
+      console.log(this.privacyPolicyDetails);
       const param = {
-        infoId: this.privacyPolicyDetails['_id'],
-        content: this.addEditPrivacyPolicyForm.get('contentText')?.value,
+        id: this.privacyPolicyDetails[0]['_id'],
+        value: this.addEditPrivacyPolicyForm.get('contentText')?.value,
       };
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
@@ -104,6 +106,7 @@ export class PrivacyPolicyComponent implements OnInit {
         .postMethodWithToken(param, URL, httpHeaders)
         .then((data: any) => {
           if (data['success']) {
+            this.isAddingData = false;
             this.addEditPrivacyPolicyForm
               .get('contentText')
               ?.setValue(data['result'][0]['value']);
@@ -111,13 +114,12 @@ export class PrivacyPolicyComponent implements OnInit {
             this.showSuccessToaster('Detail Updated Successfully', 'Success');
           } else {
             this.addEditPrivacyPolicyForm.get('contentText')?.setValue('');
-            this.isLoading = false;
+            this.isAddingData = false;
             this.showErrorToaster(
               'Error Occurred while editing details. Try again',
               'Error'
             );
           }
-          this.isAddingData = false;
         });
     }
   }

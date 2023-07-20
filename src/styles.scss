@@ -1,9 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
 
-// @import "assets/sass/main.scss";
+// // @import "assets/sass/main.scss";
 // @import '~bootstrap/dist/css/bootstrap.min.css';
-// @import '../node_modules/quill/dist/quill.core.css';
-// @import '../node_modules/quill/dist/quill.snow.css';
+@import '../node_modules/quill/dist/quill.core.css';
+@import '../node_modules/quill/dist/quill.snow.css';
 
 @import "./assets/css/row.css";
 @import "./assets/css/alignment.css";

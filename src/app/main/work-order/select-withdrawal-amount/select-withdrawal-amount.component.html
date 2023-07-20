@@ -1,0 +1,120 @@
+<form [formGroup]="withdrawalForm" class="container">
+  <div
+    style="
+      grid-column: 1/-1;
+      grid-row: 1/4;
+      height: 100%;
+      display: grid;
+      grid-template-rows: min-content;
+    "
+  >
+    <label style="font-size: 1.5rem; color: #0c0000" for="exampleInputEMail"
+      >Select withdrawal</label
+    >
+    <!-- background: white;
+      border: 1px solid #ffb682 !important;
+      border-radius: 5px;
+      -->
+    <!-- radio type input field one  -->
+    <div style="display: flex; gap: 1rem; align-items: center">
+      <label
+        for="amount"
+        [ngStyle]="{
+          border:
+            this.withdrawalForm.get('withdrawal')?.value == 100
+              ? '1px solid #ffb682'
+              : '1px solid #d3cdcd'
+        }"
+        style="
+          display: flex;
+          width: 50%;
+          align-items: center;
+          background: white;
+          height: 7rem;
+          padding: 0 2rem;
+          border-radius: 7px;
+        "
+        class="form-control"
+      >
+        <div style="display: flex; width: 100%; align-items: center">
+          <label style="font-size: 1.3rem; color: #3e3e3e" for="amount"
+            >100 % refund</label
+          ><br />
+
+          <input
+            style="margin-left: auto; height: 3rem !important"
+            type="radio"
+            #radio
+            id="amount"
+            value="100"
+            name="fav_language"
+            (click)="onChange($event)"
+          />
+        </div>
+
+        <!-- <div
+              [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
+              class="error"
+              *ngIf="submitted && f['cashbackAmount'].errors"
+            >
+              <div
+                style="font-weight: 500"
+                *ngIf="f['cashbackAmount'].errors['required']"
+              >
+                This field is required
+              </div>
+            </div> -->
+      </label>
+
+      <!-- radio type input field two  -->
+      <label
+        for="percent"
+        [ngStyle]="{
+          border:
+            this.withdrawalForm.get('withdrawal')?.value == 97
+              ? '1px solid #ffb682'
+              : '1px solid #d3cdcd'
+        }"
+        style="
+          display: flex;
+          width: 50%;
+          align-items: center;
+          background: white;
+          height: 7rem;
+          padding: 0 2rem;
+          border-radius: 7px;
+        "
+        class="form-control"
+      >
+        <div style="display: flex; width: 100%; align-items: center">
+          <label style="font-size: 1.3rem; color: #3e3e3e" for="percent"
+            >97 % refund</label
+          ><br />
+          <input
+            #radio
+            value="97"
+            style="margin-left: auto; height: 3rem !important"
+            type="radio"
+            id="percent"
+            name="fav_language"
+            (click)="onChange($event)"
+          />
+        </div>
+        <!-- <div
+              [ngStyle]="{ display: radio.checked ? 'block' : 'none' }"
+              class="error"
+              *ngIf="submitted && f['cashbackPercent'].errors"
+            >
+              <div
+                style="font-weight: 500"
+                *ngIf="f['cashbackPercent'].errors['required']"
+              >
+                This field is required
+              </div>
+            </div> -->
+      </label>
+    </div>
+  </div>
+  <button type="button" class="btn" (click)="okHandler()">Yes, Continue</button>
+  <button type="button" class="btn2" (click)="close()">No</button>
+</form>

@@ -197,7 +197,7 @@ export const API = {
 
     //fetch privacy policy
     fetchPrivacyPolicy: '/api/adminConfig/fetchPrivacyPolicy',
-    updateInfo: '/api/adminConfig/fetchPrivacyPolicy',
+    updateInfo: '/api/adminConfig/updateInfo',
     createInfo: '/api/adminConfig/createInfo',
 
     // generate Employee Report

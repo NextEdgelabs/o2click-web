@@ -17,6 +17,7 @@ import { ChatSocketioService } from '../chatSocketio.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { AudioRecorderComponent } from '../../inbox/audio-recorder/audio-recorder.component';
 import { PastServicesDetailsComponent } from '../past-services-details/past-services-details.component';
+import { SelectWithdrawalAmountComponent } from '../select-withdrawal-amount/select-withdrawal-amount.component';
 
 @Component({
   selector: 'app-order-details',
@@ -111,7 +112,7 @@ export class OrderDetailsComponent implements OnInit {
     dialogConfig.maxWidth = '60vw';
     dialogConfig.maxHeight = '22rem';
     let dialogRef = this.matDialog.open(
-      ApprovalConfirmationComponent,
+      SelectWithdrawalAmountComponent,
       dialogConfig
     );
     dialogRef.updatePosition(dialogConfig.position);
@@ -124,28 +125,76 @@ export class OrderDetailsComponent implements OnInit {
         if (res == null) {
           return;
         } else {
-          if (res['yes']) {
-            try {
-              let URL = '';
-              let param = {
-                workOrderId: id,
-              };
-              URL = `${API.domain + API.endPoint.rejectWorkOrder}`;
-              const httpHeaders = new HttpHeaders({
-                Authorization: `Bearer ${this.userDetail['accessToken']}`,
-              });
-              this.service
-                .postMethodWithToken(param, URL, httpHeaders)
-                .then((data: any) => {
-                  console.log(data);
-                  if (data['success']) {
-                    this.getDetails();
+          if (res['success']) {
+            const dialogConfig = new MatDialogConfig();
+            dialogConfig.data = { source: 'Reject Work Order' };
+            console.log(dialogConfig.data);
+            dialogConfig.width = '66.8rem';
+            dialogConfig.maxWidth = '60vw';
+            dialogConfig.maxHeight = '22rem';
+            let dialogRef = this.matDialog.open(
+              ApprovalConfirmationComponent,
+              dialogConfig
+            );
+            dialogRef.updatePosition(dialogConfig.position);
+            dialogRef.afterClosed().subscribe((result: undefined) => {
+              if (result != undefined) {
+              }
+            });
+            dialogRef.componentInstance.closeActivityAtDialog.subscribe(
+              async (response: null) => {
+                if (response == null) {
+                  return;
+                } else {
+                  if (response['yes']) {
+                    try {
+                      let URL = '';
+                      let param = {
+                        workOrderId: id,
+                        withdrawal: res['data'],
+                      };
+                      URL = `${API.domain + API.endPoint.rejectWorkOrder}`;
+                      const httpHeaders = new HttpHeaders({
+                        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+                      });
+                      this.service
+                        .postMethodWithToken(param, URL, httpHeaders)
+                        .then((data: any) => {
+                          console.log(data);
+                          if (data['success']) {
+                            this.getDetails();
+                          }
+                        });
+                    } catch (err) {
+                      console.log(err);
+                    }
                   }
-                });
-            } catch (err) {
-              console.log(err);
-            }
+                }
+              }
+            );
           }
+          // if (res['yes']) {
+          //   try {
+          //     let URL = '';
+          //     let param = {
+          //       workOrderId: id,
+          //     };
+          //     URL = `${API.domain + API.endPoint.rejectWorkOrder}`;
+          //     const httpHeaders = new HttpHeaders({
+          //       Authorization: `Bearer ${this.userDetail['accessToken']}`,
+          //     });
+          //     this.service
+          //       .postMethodWithToken(param, URL, httpHeaders)
+          //       .then((data: any) => {
+          //         console.log(data);
+          //         if (data['success']) {
+          //           this.getDetails();
+          //         }
+          //       });
+          //   } catch (err) {
+          //     console.log(err);
+          //   }
+          // }
         }
       }
     );

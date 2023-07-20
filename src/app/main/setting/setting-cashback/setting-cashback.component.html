@@ -57,7 +57,8 @@
       </div>
 
       <!-- radio type input field one  -->
-      <div
+      <label
+        for="amount"
         style="display: flex"
         *ngIf="isEditClicked"
         class="form-control"
@@ -95,14 +96,18 @@
           class="error"
           *ngIf="submitted && f['cashbackAmount'].errors"
         >
-          <div style="font-weight: 500" *ngIf="f['cashbackAmount'].errors['required']">
+          <div
+            style="font-weight: 500"
+            *ngIf="f['cashbackAmount'].errors['required']"
+          >
             This field is required
           </div>
         </div>
-      </div>
+      </label>
 
       <!-- radio type input field two  -->
-      <div
+      <label
+        for="percent"
         style="display: flex"
         *ngIf="isEditClicked"
         class="form-control"
@@ -139,11 +144,14 @@
           class="error"
           *ngIf="submitted && f['cashbackPercent'].errors"
         >
-          <div style="font-weight: 500" *ngIf="f['cashbackPercent'].errors['required']">
+          <div
+            style="font-weight: 500"
+            *ngIf="f['cashbackPercent'].errors['required']"
+          >
             This field is required
           </div>
         </div>
-      </div>
+      </label>
     </div>
 
     <!-- button -->

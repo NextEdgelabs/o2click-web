@@ -12,6 +12,7 @@
     "
   >
     <mat-form-field
+    (click)="picker.open()"
       appearance="outline"
       style="
         height: 4rem;
@@ -24,12 +25,16 @@
       <mat-label>Select Date range</mat-label>
       <mat-date-range-input [rangePicker]="picker">
         <input
+          disabled="true"
+          style="color: black"
           matStartDate
           placeholder="Start date"
           [value]="startDate"
           (dateChange)="dateChanged('start', $event)"
         />
         <input
+          disabled="true"
+          style="color: black"
           matEndDate
           placeholder="End date"
           [value]="endDate"
@@ -37,7 +42,7 @@
         />
       </mat-date-range-input>
       <mat-datepicker-toggle matSuffix [for]="picker"> </mat-datepicker-toggle>
-      <mat-date-range-picker #picker></mat-date-range-picker>
+      <mat-date-range-picker disabled="false" #picker></mat-date-range-picker>
     </mat-form-field>
 
     <div (click)="clearDateRange()" class="clear">Clear</div>
