@@ -56,7 +56,7 @@ export class ListIndividualReportComponent {
       forceNew: true,
       transports: ['websocket'],
     });
-    this.userDetails = JSON.parse(localStorage.getItem('Carf-Admin')!);
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
     this._activatedRoute.queryParamMap.subscribe((params) => {
       let allParam: any = { ...params.keys, ...params };
       this.reportType = allParam['params']['type'];

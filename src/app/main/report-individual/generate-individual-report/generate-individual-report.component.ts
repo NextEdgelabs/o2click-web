@@ -68,7 +68,7 @@ export class GenerateIndividualReportComponent {
     public dialogRef: MatDialogRef<GenerateIndividualReportComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    this.userDetails = JSON.parse(localStorage.getItem('Carf-Admin')!);
+    this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
 

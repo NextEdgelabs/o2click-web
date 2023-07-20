@@ -1,6 +1,5 @@
 <div class="container">
-  <div
-    style="
+  <div style="
       grid-column: 1/-1;
       grid-row: 1;
       justify-self: end;
@@ -20,8 +19,7 @@
         border: 1px solid #fa7c59;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
         border-radius: 4px;
-      "
-    >
+      ">
       <mat-label>Select Date range</mat-label>
       <mat-date-range-input [rangePicker]="picker">
         <input
@@ -47,7 +45,7 @@
 
     <div (click)="clearDateRange()" class="clear">Clear</div>
   </div>
-  <div class="container__top">
+  <div class="container__top"  *ngIf="!isLoading">
     <div class="container__top__content">
       <h1 class="container__top__content--heading">Site Statistics</h1>
       <div class="container__top__content__box box-1">
@@ -91,31 +89,21 @@
   </div>
   <div class="container__bottom">
     <div class="container__bottom__1">
-      <div
-        style="
+      <div style="
           display: flex;
           justify-content: space-between;
           padding: 0.5rem 2rem;
-        "
-      >
-        <h1
-          class="container__top__content--heading"
-          style="
+        ">
+        <h1 class="container__top__content--heading" style="
             margin-bottom: unset;
             margin-left: 2rem;
             display: flex;
             align-items: center;
-          "
-        >
+          ">
           Revenue
         </h1>
-        <select
-          name="date-period"
-          id="date-period"
-          class="select"
-          #numOfRevenueDays
-          (change)="myfunRevenue(numOfRevenueDays.value)"
-        >
+        <select name="date-period" id="date-period" class="select" #numOfRevenueDays
+          (change)="myfunRevenue(numOfRevenueDays.value)">
           <!-- <option disabled selected>Select Days</option> -->
           <option class="option-style" value="7">Last 7 days</option>
           <!-- [selected]="thisSlot()" -->
@@ -127,45 +115,26 @@
         </select>
       </div>
 
-      <canvas
-        class="chart"
-        #myCanvas
-        baseChart
-        [datasets]="revenueChartData"
-        [labels]="revenueLabels"
-        [options]="revenueChartOptions"
-        [colors]="chartColors"
-        [legend]="lineChartLegend"
-        chartType="line"
-      >
+      <canvas class="chart" #myCanvas baseChart [datasets]="revenueChartData" [labels]="revenueLabels"
+        [options]="revenueChartOptions" [colors]="chartColors" [legend]="lineChartLegend" chartType="line">
       </canvas>
     </div>
     <div class="container__bottom__2">
-      <div
-        style="
+      <div style="
           display: flex;
           justify-content: space-between;
           padding: 0.5rem 2rem;
-        "
-      >
-        <h1
-          class="container__top__content--heading"
-          style="
+        ">
+        <h1 class="container__top__content--heading" style="
             margin-bottom: unset;
             margin-left: 2rem;
             display: flex;
             align-items: center;
-          "
-        >
+          ">
           Task
         </h1>
-        <select
-          name="date-period"
-          id="date-period"
-          class="select"
-          #numOfTaskDays
-          (change)="myfunTask(numOfTaskDays.value)"
-        >
+        <select name="date-period" id="date-period" class="select" #numOfTaskDays
+          (change)="myfunTask(numOfTaskDays.value)">
           <option class="option-style" value="7">Last 7 days</option>
           <!-- [selected]="thisSlot()" -->
           <option class="option-style" value="15">Last 15 days</option>
@@ -176,17 +145,8 @@
         </select>
       </div>
 
-      <canvas
-        class="chart"
-        #myCanvas
-        baseChart
-        [datasets]="taskChartData"
-        [labels]="taskLabels"
-        [options]="taskChartOptions"
-        [colors]="chartColors"
-        [legend]="lineChartLegend"
-        chartType="line"
-      >
+      <canvas class="chart" #myCanvas baseChart [datasets]="taskChartData" [labels]="taskLabels"
+        [options]="taskChartOptions" [colors]="chartColors" [legend]="lineChartLegend" chartType="line">
       </canvas>
     </div>
   </div>
