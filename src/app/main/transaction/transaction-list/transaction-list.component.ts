@@ -55,20 +55,13 @@ export class TransactionListComponent implements OnInit {
         if (res == null) {
           return;
         } else {
-          this.listOfTransactionToDisplay = [];
-          this.filterObject = res['param'];
-          if (res['transactionDetails']['length'] == 0) {
-            this.data = false;
+          if (res['clear'] != null && res['clear'] != undefined) {
+            this.filterObject = null;
+            this.fetchTransaction();
           } else {
-            this.data = true;
+            this.filterObject = res['param'];
+            this.fetchTransaction();
           }
-          this.listOfTransaction = res['transactionDetails'];
-          console.log(this.listOfTransaction)
-          this.listOfTransaction.forEach((element: { [x: string]: string }) => {
-            this.transactionID = element['_id'].substring(17);
-            element['transactionID'] = this.transactionID;
-          });
-          this.listOfTransactionToDisplay = this.listOfTransaction;
         }
       }
     );
@@ -83,7 +76,7 @@ export class TransactionListComponent implements OnInit {
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
       this.service
-        .postMethodWithToken({}, URL, httpHeaders)
+        .postMethodWithToken({filterObject: this.filterObject,}, URL, httpHeaders)
         .then((res: any) => {
           if (res['success']) {
             this.listOfTransaction = res['result'];
@@ -100,6 +93,7 @@ export class TransactionListComponent implements OnInit {
             });
             this.listOfTransactionToDisplay = this.listOfTransaction;
           }
+          this.isLoading = false;
         });
     } catch (err) {
       this.isLoading = false;

@@ -2,17 +2,18 @@ import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { AppService } from 'src/app/app.service';
-import { API } from '../../../api'
+import { API } from '../../../api';
+import { InboxService } from '../inbox.service';
 
 @Component({
   selector: 'app-media-dialog',
   templateUrl: './media-dialog.component.html',
-  styleUrls: ['./media-dialog.component.scss']
+  styleUrls: ['./media-dialog.component.scss'],
 })
 export class MediaDialogComponent implements OnInit {
   @Output() closeActivityAtDialog: EventEmitter<any> = new EventEmitter();
   caption: string = '';
-
+  thumbnail: any;
 
   myHeaders = new Headers();
   formdata = new FormData();
@@ -29,16 +30,17 @@ export class MediaDialogComponent implements OnInit {
   defaultFileContent: any;
 
   constructor(
-    public dialogRef: MatDialogRef<MediaDialogComponent>, private toastrService: ToastrService,
+    public dialogRef: MatDialogRef<MediaDialogComponent>,
+    private toastrService: ToastrService,
     public service: AppService,
     public appService: AppService,
+    public inboxService: InboxService,
 
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     dialogRef.disableClose = true;
     console.log(data);
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
-
   }
   ngOnInit(): void {
     this.displayAttachedFile();
@@ -48,19 +50,28 @@ export class MediaDialogComponent implements OnInit {
     this.closeActivityAtDialog.emit(null);
   }
 
+  createThumnail() {
+    let videoDom = document.getElementsByTagName('video');
+    this.thumbnail = this.inboxService.capture(videoDom);
+    console.log(this.thumbnail)
+  }
+
   displayAttachedFile() {
     this.selectedFileContent1st = this.data.source['doc'];
     console.log(this.selectedFileContent1st);
-    console.log(this.defaultFileContent)
+    console.log(this.defaultFileContent);
     this.selectedFileContentName = this.selectedFileContent1st['name'];
-    this.selectedFileContentExtension = String(this.selectedFileContent1st['name']).split('.')[String(this.selectedFileContent1st['name']).split('.').length - 1];
+    this.selectedFileContentExtension = String(
+      this.selectedFileContent1st['name']
+    ).split('.')[
+      String(this.selectedFileContent1st['name']).split('.').length - 1
+    ];
     var reader = new FileReader();
     reader.onload = (event1: any) => {
-      this.defaultFileContent = event1.target.result
+      this.defaultFileContent = event1.target.result;
       // console.log(this.defaultFileContent);
-    }
+    };
     reader.readAsDataURL(this.selectedFileContent1st);
-
   }
 
   async sendMessage() {
@@ -74,13 +85,16 @@ export class MediaDialogComponent implements OnInit {
       contentType = 'Audio';
     } else if (this.selectedFileContentExtension == 'mp4') {
       contentType = 'Video';
-    } else if (this.selectedFileContentExtension == "doc" ||
-      this.selectedFileContentExtension == "pdf" ||
-      this.selectedFileContentExtension == "docx" ||
-      this.selectedFileContentExtension == "csv" ||
-      this.selectedFileContentExtension == "xls" ||
-      this.selectedFileContentExtension == "ods" ||
-      this.selectedFileContentExtension == "xlsx") {
+      console.log(this.thumbnail);
+    } else if (
+      this.selectedFileContentExtension == 'doc' ||
+      this.selectedFileContentExtension == 'pdf' ||
+      this.selectedFileContentExtension == 'docx' ||
+      this.selectedFileContentExtension == 'csv' ||
+      this.selectedFileContentExtension == 'xls' ||
+      this.selectedFileContentExtension == 'ods' ||
+      this.selectedFileContentExtension == 'xlsx'
+    ) {
       contentType = 'Document';
     }
     if (this.selectedFileContent1st != null) {
@@ -89,7 +103,8 @@ export class MediaDialogComponent implements OnInit {
     let content: any = {
       type: contentType,
       docName: this.selectedFileContentName ?? '',
-      text: this.caption
+      text: this.caption,
+      thumbnail: this.thumbnail,
     };
 
     this.formdata.set('sender', this.userDetail['userId']);
@@ -141,21 +156,20 @@ export class MediaDialogComponent implements OnInit {
   }
   showWarningToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.warning(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
   showSuccessToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.success(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
   showErrorToaster(message: string | undefined, title: string | undefined) {
     this.toastrService.error(message, title, {
-      titleClass: "titleClass",
-      messageClass: "messageClass"
-    },);
+      titleClass: 'titleClass',
+      messageClass: 'messageClass',
+    });
   }
-
 }

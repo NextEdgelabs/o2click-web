@@ -1,5 +1,12 @@
 import { HttpHeaders } from '@angular/common/http';
-import { Component, EventEmitter, Inject, OnInit, Output, Input } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  OnInit,
+  Output,
+  Input,
+} from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { API } from 'src/app/api';
@@ -19,7 +26,8 @@ export class NotificationComponent implements OnInit {
   employee: any;
   listOfNotifications: any = [];
   constructor(
-    private service: AppService, public notificationService: NotificationSocketioService,
+    private service: AppService,
+    public notificationService: NotificationSocketioService,
     private route: Router
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
@@ -27,11 +35,11 @@ export class NotificationComponent implements OnInit {
 
   ngOnInit(): void {
     this.notificationService.fetchNotification();
-    
+    console.log(this.notificationService);
   }
   close() {
     this.closeDropDwn.emit(true);
-    console.log(this.closeDropDwn.emit(true))
+    console.log(this.closeDropDwn.emit(true));
   }
   Onchange(event: any) {
     this.tabStatus = event.tab['textLabel'];
@@ -66,13 +74,21 @@ export class NotificationComponent implements OnInit {
   //   }
   // }
 
+  removeClickedMessageFromList(info: any) {
+    this.notificationService.listOfNotifications =
+      this.notificationService.listOfNotifications.filter(
+        (element: any) => element._id != info._id
+      );
+  }
+
   redirect(info: any) {
     this.isLoading = true;
+    this.removeClickedMessageFromList(info);
     try {
       let URL = '';
       let param = {
         id: info.featureId,
-        notificationId: info._id
+        notificationId: info._id,
       };
 
       URL = `${API.domain + API.endPoint.redirectToNotification}`;
@@ -95,11 +111,19 @@ export class NotificationComponent implements OnInit {
                 }
               }
             });
-            this.route.navigate(['/main/workorders/order-details', { id: data['result']['order'][0]._id }]);
+            this.route.navigate([
+              '/main/workorders/order-details',
+              { id: data['result']['order'][0]._id },
+            ]);
           }
           if (data['result']['transaction'].length != 0) {
-            this.isLoading = false; this.closeDropDwn.emit(true); console.log(this.closeDropDwn.emit(true))
-            this.route.navigate(['main/transaction/transaction-details', { id: data['result']['transaction'][0]._id }]);
+            this.isLoading = false;
+            this.closeDropDwn.emit(true);
+            console.log(this.closeDropDwn.emit(true));
+            this.route.navigate([
+              'main/transaction/transaction-details',
+              { id: data['result']['transaction'][0]._id },
+            ]);
             this.service.sidebarOptions.forEach((option: any) => {
               if (option != null && option != undefined) {
                 if (option['title'] == 'Transaction') {
@@ -111,8 +135,13 @@ export class NotificationComponent implements OnInit {
             });
           }
           if (data['result']['message'].length != 0) {
-            this.isLoading = false; this.closeDropDwn.emit(true); console.log(this.closeDropDwn.emit(true))
-            this.route.navigate(['/main/workorders/order-details', { id: data['result']['message'][0].workOrder, chatView: true }]);
+            this.isLoading = false;
+            this.closeDropDwn.emit(true);
+            console.log(this.closeDropDwn.emit(true));
+            this.route.navigate([
+              '/main/workorders/order-details',
+              { id: data['result']['message'][0].workOrder, chatView: true },
+            ]);
             this.service.sidebarOptions.forEach((option: any) => {
               if (option != null && option != undefined) {
                 if (option['title'] == 'Work Orders') {

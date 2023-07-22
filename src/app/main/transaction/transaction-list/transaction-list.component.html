@@ -1,5 +1,5 @@
 <!-- <div class="container">
-  <div class="container__Transaction">
+  <div class="container__Transaction" *ngIf = "!isLoading">
     <div class="header">
       <h1>Transaction</h1>
       <button class="btn" routerLink="/main/transaction/withdrawal-request">
@@ -25,7 +25,8 @@
       : { id: 'pagination', itemsPerPage: 10, currentPage: Page };">
         <div class="align">{{ info.transactionID }}</div>
         <div class="align">{{ info.transactionFor=='Work Order' ? info.service.name : info.transactionFor=='Refund'?'Refund': info.transactionFor=='Cashback'?'Cashback':0 }}</div>
-        <div class="align">{{ info.customer.fullName }}</div>
+        <div class="align" *ngIf="info.customer != null && info.customer != undefined">{{   info.customer.fullName }}</div>
+        <div class="align" *ngIf="info.employee != null && info.employee != undefined">{{ info.employee.fullName  }}</div>
         <div class="align list__item-4" style="display: flex">
           <img
             style="align-self: center; padding: 0.5rem"
@@ -156,7 +157,18 @@
                   : 0
               }}
             </div>
-            <div class="listItem listItem-3">{{ info.customer.fullName }}</div>
+            <div
+              class="listItem listItem-3"
+              *ngIf="info.customer != null && info.customer != undefined"
+            >
+              {{ info.customer.fullName }}
+            </div>
+            <div
+              class="listItem listItem-3"
+              *ngIf="info.employee != null && info.employee != undefined"
+            >
+              {{ info.employee.fullName }}
+            </div>
             <div class="listItem listItem-4">
               <img
                 style="align-self: center; margin-right: 0.5rem"

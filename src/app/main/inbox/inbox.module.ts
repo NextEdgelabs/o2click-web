@@ -11,6 +11,7 @@ import { DropdownComponent } from '../1component/dropdown/dropdown.component';
 import { MediaDialogComponent } from './media-dialog/media-dialog.component';
 import { EditMessageDialogComponent } from './edit-message-dialog/edit-message-dialog.component';
 import { AudioRecorderComponent } from './audio-recorder/audio-recorder.component';
+import { InboxService } from './inbox.service';
 
 @NgModule({
     declarations: [
@@ -29,6 +30,6 @@ import { AudioRecorderComponent } from './audio-recorder/audio-recorder.componen
         NgMultiSelectDropDownModule,
     ],
 
-    providers: [],
+    providers: [InboxService],
 })
 export class InboxModule { }

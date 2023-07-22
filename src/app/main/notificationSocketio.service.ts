@@ -41,7 +41,20 @@ export class NotificationSocketioService {
         .postMethodWithToken({}, URL, httpHeaders)
         .then((data: any) => {
           if (data['success']) {
-            this.listOfNotifications = data['result'];
+            // this.listOfNotifications = data['result'];
+            if (this.userDetails.role == 'Manager') {
+              data['result'].forEach((element: any) => {
+                if (element.manager != null && element.manager != undefined) {
+                  this.listOfNotifications.push(element);
+                }
+              });
+            } else {
+              data['result'].forEach((element: any) => {
+                if (element.manager == null && element.manager == undefined) {
+                  this.listOfNotifications.push(element);
+                }
+              });
+            }
             if (data['result'].length == 0) {
               this.data = false;
             } else {
@@ -63,6 +76,12 @@ export class NotificationSocketioService {
     return dateA < dateB ? 1 : -1;
   }
 
+  removeClickedMessageFromList(info: any) {
+    this.listOfNotifications = this.listOfNotifications.filter(
+      (element: any) => element._id != info._id
+    );
+  }
+
   setupSocketConnection() {
     this.socket.on('new-admin-notification', (notification: any) => {
       let isExist = false;
@@ -76,8 +95,8 @@ export class NotificationSocketioService {
       if (isExist) {
         this.listOfNotifications[index] = notification;
       } else {
-        if (notification['type'] == 'Message') {
-          if (this.userDetails.role == 'Admin') {
+        if (this.userDetails.role == 'Admin') {
+          if (notification['type'] == 'Message') {
             let messageToast = this.toastrService.success(
               `${notification['senderName']} ${notification['body']}.`,
               'New Message',
@@ -90,12 +109,22 @@ export class NotificationSocketioService {
               this.redirect(notification)
             );
           }
-        }
-
-        if (notification['type'] == 'Order') {
-          if (this.userDetails.role == 'Admin') {
+          if (notification['type'] == 'Transaction') {
+            let transactionToast = this.toastrService.success(
+              `${notification['body']}.`,
+              'Tap to view',
+              {
+                titleClass: 'titleClass',
+                messageClass: 'messageClass',
+              }
+            );
+            transactionToast.onTap.subscribe((action: any) =>
+              this.redirect(notification)
+            );
+          }
+          if (notification['type'] == 'Order') {
             let orderToast = this.toastrService.success(
-              `${notification['senderName']} ${notification['body']}.`,
+              `${notification['body']}.`,
               notification['title'],
               {
                 titleClass: 'titleClass',
@@ -106,8 +135,9 @@ export class NotificationSocketioService {
               this.redirect(notification)
             );
           }
+          this.listOfNotifications.push(notification);
+          console.log(this.listOfNotifications);
         }
-        this.listOfNotifications.push(notification);
       }
     });
     this.socket.on('new-manager-notification', (notification: any) => {
@@ -122,11 +152,8 @@ export class NotificationSocketioService {
       if (isExist) {
         this.listOfNotifications[index] = notification;
       } else {
-        if (notification['type'] == 'Message') {
-          if (
-            notification.manager == this.userDetails['userId'] &&
-            this.userDetails.role == 'Manager'
-          ) {
+        if (this.userDetails.role == 'Manager') {
+          if (notification['type'] == 'Message') {
             let messageToast = this.toastrService.success(
               `${notification['senderName']} ${notification['body']}.`,
               'New Message',
@@ -139,15 +166,10 @@ export class NotificationSocketioService {
               this.redirect(notification)
             );
           }
-        }
 
-        if (notification['type'] == 'Order') {
-          if (
-            notification.manager == this.userDetails['userId'] &&
-            this.userDetails.role == 'Manager'
-          ) {
+          if (notification['type'] == 'Order') {
             let orderToast = this.toastrService.success(
-              `${notification['senderName']} ${notification['body']}.`,
+              `${notification['body']}.`,
               notification['title'],
               {
                 titleClass: 'titleClass',
@@ -158,9 +180,9 @@ export class NotificationSocketioService {
               this.redirect(notification)
             );
           }
-        }
 
-        this.listOfNotifications.push(notification);
+          this.listOfNotifications.push(notification);
+        }
       }
     });
   }
@@ -171,6 +193,7 @@ export class NotificationSocketioService {
   }
 
   redirect(info: any) {
+    this.removeClickedMessageFromList(info);
     try {
       let URL = '';
       let param = {
@@ -201,7 +224,7 @@ export class NotificationSocketioService {
         }
         if (data['result']['transaction'].length != 0) {
           this.route.navigate([
-            'main/transaction/transaction-details',
+            'main/transaction/withdrawal-details',
             { id: data['result']['transaction'][0]._id },
           ]);
           this.as.sidebarOptions.forEach((option: any) => {
