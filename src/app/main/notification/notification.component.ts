@@ -5,6 +5,7 @@ import {
   Inject,
   OnInit,
   Output,
+  ChangeDetectorRef,
   Input,
 } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -12,6 +13,7 @@ import { Router } from '@angular/router';
 import { API } from 'src/app/api';
 import { AppService } from 'src/app/app.service';
 import { NotificationSocketioService } from '../notificationSocketio.service';
+import moment from 'moment';
 
 @Component({
   selector: 'app-notification',
@@ -22,21 +24,60 @@ export class NotificationComponent implements OnInit {
   @Output() closeDropDwn: EventEmitter<any> = new EventEmitter();
   isLoading: Boolean = false;
   userDetails: any;
+  // currentTime: any;
   tabStatus = '';
   employee: any;
   listOfNotifications: any = [];
   constructor(
     private service: AppService,
     public notificationService: NotificationSocketioService,
-    private route: Router
+    private route: Router,
+    public cdr: ChangeDetectorRef
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
+    // this.currentTime = moment().format();
   }
 
   ngOnInit(): void {
     this.notificationService.fetchNotification();
     console.log(this.notificationService);
+    this.setPeriodicRefresh(1);
   }
+
+  getMinimalisticRelativeTime(dateTime) {
+    if (!dateTime) {
+      return null;
+    }
+
+    const today = moment();
+
+    const time = moment(dateTime);
+
+    const diff = today.diff(time);
+
+    const duration = moment.duration(diff);
+    if (duration.years() > 0) {
+      return duration.years() + 'y';
+    } else if (duration.weeks() > 0) {
+      return duration.weeks() + 'w';
+    } else if (duration.days() > 0) {
+      return duration.days() + 'd';
+    } else if (duration.hours() > 0) {
+      return duration.hours() + 'h';
+    } else if (duration.minutes() > 0) {
+      return duration.minutes() + 'm';
+    } else if (duration.minutes() < 1) {
+      return '1s';
+    }
+    return duration;
+  }
+
+  setPeriodicRefresh(minutes) {
+    setInterval(() => {
+      this.cdr.markForCheck();
+    }, minutes * 10 * 6000);
+  }
+
   close() {
     this.closeDropDwn.emit(true);
     console.log(this.closeDropDwn.emit(true));

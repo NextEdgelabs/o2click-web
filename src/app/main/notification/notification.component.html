@@ -38,7 +38,9 @@
               <p>Tap to view</p>
             </div>
           </div>
-          <div class="time">1 minute ago</div>
+          <div class="time">
+            {{ getMinimalisticRelativeTime(info.createdAt) }} ago
+          </div>
         </div>
       </div>
     </ng-container>
