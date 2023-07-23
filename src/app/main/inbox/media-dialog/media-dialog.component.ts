@@ -50,10 +50,46 @@ export class MediaDialogComponent implements OnInit {
     this.closeActivityAtDialog.emit(null);
   }
 
-  createThumnail() {
-    let videoDom = document.getElementsByTagName('video');
-    this.thumbnail = this.inboxService.capture(videoDom);
-    console.log(this.thumbnail)
+  async getThumbnailForVideo(videoUrl, name) {
+    let fileName = name.split('.').slice(0, -1).join('.');
+    console.log(fileName)
+    const video = document.createElement('video');
+    const canvas = document.createElement('canvas');
+    video.style.display = 'none';
+    canvas.style.display = 'none';
+
+    // Trigger video load
+    await new Promise<void>((resolve, reject) => {
+      video.addEventListener('loadedmetadata', () => {
+        video.width = video.videoWidth;
+        video.height = video.videoHeight;
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        // Seek the video to 25%
+        video.currentTime = video.duration * 0.25;
+      });
+      video.addEventListener('seeked', () => resolve());
+      video.src = videoUrl;
+      console.log(video);
+    });
+
+    // Draw the thumbnailz
+    canvas
+      .getContext('2d')!
+      .drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+    const dataBlob = await new Promise((resolve) =>
+      canvas.toBlob(
+        (blob) =>
+          resolve(
+            new File([blob as BlobPart], `${fileName}.png`, {
+              type: 'image/jpeg',
+            })
+          ),
+        'image/png'
+      )
+    );
+    console.log(dataBlob);
+    this.thumbnail = dataBlob;
   }
 
   displayAttachedFile() {
@@ -61,17 +97,25 @@ export class MediaDialogComponent implements OnInit {
     console.log(this.selectedFileContent1st);
     console.log(this.defaultFileContent);
     this.selectedFileContentName = this.selectedFileContent1st['name'];
+
     this.selectedFileContentExtension = String(
       this.selectedFileContent1st['name']
     ).split('.')[
       String(this.selectedFileContent1st['name']).split('.').length - 1
     ];
+
     var reader = new FileReader();
     reader.onload = (event1: any) => {
       this.defaultFileContent = event1.target.result;
       // console.log(this.defaultFileContent);
     };
     reader.readAsDataURL(this.selectedFileContent1st);
+    console.log(this.selectedFileContent1st);
+    if (this.selectedFileContentExtension == 'mp4') {
+      let file = this.data.source['doc'];
+      const fileUrl = URL.createObjectURL(file);
+      this.getThumbnailForVideo(fileUrl, this.selectedFileContentName);
+    }
   }
 
   async sendMessage() {
@@ -85,7 +129,6 @@ export class MediaDialogComponent implements OnInit {
       contentType = 'Audio';
     } else if (this.selectedFileContentExtension == 'mp4') {
       contentType = 'Video';
-      console.log(this.thumbnail);
     } else if (
       this.selectedFileContentExtension == 'doc' ||
       this.selectedFileContentExtension == 'pdf' ||
@@ -104,9 +147,9 @@ export class MediaDialogComponent implements OnInit {
       type: contentType,
       docName: this.selectedFileContentName ?? '',
       text: this.caption,
-      thumbnail: this.thumbnail,
     };
 
+    this.formdata.set('thumbnail', this.thumbnail);
     this.formdata.set('sender', this.userDetail['userId']);
     this.formdata.set('sentBy', this.userDetail['role']);
     this.formdata.set('workOrderId', this.data['source']['workOrderId']);

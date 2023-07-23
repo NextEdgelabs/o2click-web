@@ -44,6 +44,7 @@ export class OrderDetailsComponent implements OnInit {
   workDetails: any = [];
   documents: any = [];
   audio: any = [];
+  tab: any;
   workOrderId: any;
   textMessage: string = '';
   selectedFileContent: any = [];
@@ -77,6 +78,7 @@ export class OrderDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.workOrderId = this._Activatedroute.snapshot.paramMap.get('id');
+    this.tab = this._Activatedroute.snapshot.paramMap.get('tab');
     this.chatView = this._Activatedroute.snapshot.paramMap.get('chatView');
     this.chatSockerService.workOrderId = this.workOrderId;
     this.chatSockerService.chatRoomId = this.workOrderId;
@@ -90,6 +92,31 @@ export class OrderDetailsComponent implements OnInit {
     this.chatSockerService.workOrderId = this.workOrderId;
     this.getDetails();
   }
+
+  backHandler() {
+    if (this.tab == 'New') {
+      this.route.navigate(['/main/workorders', { tab: 0 }]);
+    }
+    if (this.tab == 'Assigned') {
+      this.route.navigate(['/main/workorders', { tab: 1 }]);
+    }
+    if (this.tab == 'Inprogress') {
+      this.route.navigate(['/main/workorders', { tab: 2 }]);
+    }
+    if (this.tab == 'Stuck') {
+      this.route.navigate(['/main/workorders', { tab: 3 }]);
+    }
+    if (this.tab == 'Overdue') {
+      this.route.navigate(['/main/workorders', { tab: 4 }]);
+    }
+    if (this.tab == 'Completed') {
+      this.route.navigate(['/main/workorders', { tab: 5 }]);
+    }
+    if (this.tab == 'Cancelled') {
+      this.route.navigate(['/main/workorders', { tab: 6 }]);
+    }
+  }
+
   sanitize(url: string) {
     return this.domSanitizer.bypassSecurityTrustUrl(url);
   }
@@ -645,6 +672,7 @@ export class OrderDetailsComponent implements OnInit {
     let urlChunk = url.split('.');
     return urlChunk[urlChunk.length - 1];
   }
+
   openInsetDocumentDialog(event: any) {
     let param = {
       doc: event.target.files[0],

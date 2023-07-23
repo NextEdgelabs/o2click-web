@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AppService } from '../../../app.service';
 import { API } from '../../../api';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { HttpHeaders } from '@angular/common/http';
 
 @Component({
@@ -11,6 +11,7 @@ import { HttpHeaders } from '@angular/common/http';
 })
 export class WorkOrderListComponent implements OnInit {
   Page = 1;
+  value: any = 0;
   isLoading: boolean = false;
   tabStatus = '';
   data: any;
@@ -23,30 +24,60 @@ export class WorkOrderListComponent implements OnInit {
   overdueWorkOrder: any = [];
   completedWorkOrder: any = [];
   userDetail: any;
-  constructor(private service: AppService, private route: Router) {
+  constructor(
+    private service: AppService,
+    private ActivatedRoute: ActivatedRoute,
+    private route: Router
+  ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
   ngOnInit(): void {
-    this.getNewWorkOrder(event);
+    this.getNewWorkOrder(event, '');
     this.fetchSiteStats();
+    this.value = this.ActivatedRoute.snapshot.paramMap.get('tab');
+    if (this.value == 0) {
+      this.getNewWorkOrder(event, 'Pending');
+    }
+    if (this.value == 1) {
+      this.getNewWorkOrder(event, 'Assigned');
+    }
+    if (this.value == 2) {
+      this.getNewWorkOrder(event, 'Inprogress');
+    }
+    if (this.value == 3) {
+      this.getNewWorkOrder(event, 'Stuck');
+    }
+    if (this.value == 4) {
+      this.getNewWorkOrder(event, 'Overdue');
+    }
+    if (this.value == 5) {
+      this.getNewWorkOrder(event, 'Completed');
+    }
+    if (this.value == 6) {
+      this.getNewWorkOrder(event, 'Cancelled');
+    }
   }
 
   Onchange(event: any) {
     this.tabStatus = event.tab['textLabel'];
-    this.getNewWorkOrder(event);
+    this.getNewWorkOrder(event, '');
   }
 
-  getNewWorkOrder(event: any) {
+  getNewWorkOrder(event: any, onBackEvent: any) {
     this.isLoading = true;
     try {
       let URL = '';
 
-      if (this.tabStatus == '') {
-        var Currentstatus: any = 'Pending';
-      } else if (this.tabStatus == 'New') {
-        var Currentstatus: any = 'Pending';
+      if (onBackEvent != '') {
+        var Currentstatus: any = onBackEvent;
       } else {
-        var Currentstatus: any = event.tab['textLabel'];
+        if (this.tabStatus == '') {
+          var Currentstatus: any = 'Pending';
+        } else if (this.tabStatus == 'New') {
+          var Currentstatus: any = 'Pending';
+        } else {
+          var Currentstatus: any = event.tab['textLabel'];
+        }
       }
       console.log(this.tabStatus);
       let param = {
@@ -98,7 +129,10 @@ export class WorkOrderListComponent implements OnInit {
       console.log(err);
     }
   }
-  goToDetails(data: any) {
-    this.route.navigate(['/main/workorders/order-details', { id: data._id }]);
+  goToDetails(data: any, tab: any) {
+    this.route.navigate([
+      '/main/workorders/order-details',
+      { id: data._id, tab: tab },
+    ]);
   }
 }

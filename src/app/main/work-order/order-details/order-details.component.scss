@@ -21,8 +21,9 @@
 
     .user {
       display: grid;
-      grid-template-columns: max-content 1fr;
+      grid-template-columns: max-content max-content 1fr;
       padding: 1rem;
+      align-self: center;
 
       &__img {
         width: 5rem;

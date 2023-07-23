@@ -60,6 +60,7 @@
       style="height: 85vh"
       mat-align-tabs="start"
       animationDuration="0ms"
+      [selectedIndex]="value"
       (selectedTabChange)="Onchange($event)"
     >
       <!-- new workorders list -->
@@ -136,7 +137,7 @@
                     <div class="listItem listItem-4">{{ info.query }}</div>
                     <div
                       class="listItem listItem-5"
-                      (click)="goToDetails(info)"
+                      (click)="goToDetails(info, 'New')"
                     >
                       Details
                     </div>
@@ -261,7 +262,7 @@
                     <div class="listItem listItem-4">{{ info.query }}</div>
                     <div
                       class="listItem listItem-5"
-                      (click)="goToDetails(info)"
+                      (click)="goToDetails(info, 'Assigned')"
                     >
                       Details
                     </div>
@@ -386,7 +387,7 @@
                     <div class="listItem listItem-4">{{ info.query }}</div>
                     <div
                       class="listItem listItem-5"
-                      (click)="goToDetails(info)"
+                      (click)="goToDetails(info, 'Inprogress')"
                     >
                       Details
                     </div>
@@ -511,7 +512,7 @@
                     <div class="listItem listItem-4">{{ info.query }}</div>
                     <div
                       class="listItem listItem-5"
-                      (click)="goToDetails(info)"
+                      (click)="goToDetails(info, 'Stuck')"
                     >
                       Details
                     </div>
@@ -591,7 +592,7 @@
                     <div class="listItem listItem-4">{{ info.query }}</div>
                     <div
                       class="listItem listItem-5"
-                      (click)="goToDetails(info)"
+                      (click)="goToDetails(info, 'Overdue')"
                     >
                       Details
                     </div>
@@ -671,7 +672,7 @@
                     <div class="listItem listItem-4">{{ info.query }}</div>
                     <div
                       class="listItem listItem-5"
-                      (click)="goToDetails(info)"
+                      (click)="goToDetails(info, 'Completed')"
                     >
                       Details
                     </div>
@@ -751,7 +752,7 @@
                     <div class="listItem listItem-4">{{ info.query }}</div>
                     <div
                       class="listItem listItem-5"
-                      (click)="goToDetails(info)"
+                      (click)="goToDetails(info, 'Cancelled')"
                     >
                       Details
                     </div>
