@@ -76,7 +76,7 @@ import { PieChartComponent } from './1component/pie-chart/pie-chart.component';
 import { TagComponent } from './1component/tag/tag.component';
 import { NotificationComponent } from './notification/notification.component';
 import { ExpreesServiceModelComponent } from './dashboard/exprees-service-model/exprees-service-model.component';
-// import { QuillConfigModule } from 'ngx-quill/config';
+
 import { NotificationSocketioService } from './notificationSocketio.service';
 import { FileNameDialogComponent } from './report-individual/file-name-dialog/file-name-dialog.component';
 import { GenerateIndividualReportComponent } from './report-individual/generate-individual-report/generate-individual-report.component';
