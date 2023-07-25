@@ -32,6 +32,11 @@ export class UsersDetailsComponent implements OnInit {
     this.userId = this.ActivedRoute.snapshot.paramMap.get('id');
     this.getDetails();
   }
+
+  backHandler() {
+    this.route.navigate(['/main/users']);
+  }
+
   getDetails() {
     this.isLoading = true;
     try {

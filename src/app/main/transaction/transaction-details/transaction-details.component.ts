@@ -26,8 +26,16 @@ export class TransactionDetailsComponent implements OnInit {
     this.fetchTransactionDetailsWithId();
   }
 
+  backHandler(){
+    this.route.navigate(['/main/transaction'])
+  }
+
   goToUser(id: any) {
     this.route.navigate(['/main/users/users-details', { id: id }]);
+  }
+
+  goToEmployee(id: any) {
+    this.route.navigate(['/main/employees/employees-details', { id: id }]);
   }
 
   fetchTransactionDetailsWithId() {

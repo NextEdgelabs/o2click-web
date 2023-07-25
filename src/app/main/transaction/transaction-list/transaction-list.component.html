@@ -100,13 +100,27 @@
           Withdrawal Request
         </button>
       </div>
-      <img
-        class="container__transactionList__header__filter"
-        (click)="opneFilterModel()"
-        src="../../../../assets/svgIcons/filterIcon.svg"
-        alt=""
-        srcset=""
-      />
+
+      <div style="position: relative">
+        <div
+          *ngIf="service.filterObject != null"
+          style="position: absolute; right: 0px; top: -4px"
+        >
+          <img
+            class="filterDot"
+            src="../../../../assets/logo/redDot.svg"
+            alt
+            srcset
+          />
+        </div>
+        <img
+          class="container__transactionList__header__filter"
+          (click)="opneFilterModel()"
+          src="../../../../assets/svgIcons/filterIcon.svg"
+          alt=""
+          srcset=""
+        />
+      </div>
     </div>
   </div>
   <div class="container__transactionList__list">

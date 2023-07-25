@@ -1,11 +1,37 @@
 <div class="container">
-  <h1 style="grid-column: 1/-1; color: #3e3e3e; font-size: 1.8rem">
+  <h1
+    style="
+      grid-column: 1/-1;
+      color: #3e3e3e;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+    "
+  >
+    <img
+      style="
+        padding: 1rem;
+        height: 3.5rem;
+        cursor: pointer;
+        justify-self: center;
+        align-self: center;
+      "
+      src="../../../../assets/svgIcons/backArrow.svg"
+      alt=""
+      srcset=""
+      (click)="backHandler()"
+    />
     Edit Service
   </h1>
-  <form *ngIf="!isLoading" class="container__AddServiceform" (ngSubmit)="onSubmit(f)" #f="ngForm">
+  <form
+    *ngIf="!isLoading"
+    class="container__AddServiceform"
+    (ngSubmit)="onSubmit(f)"
+    #f="ngForm"
+  >
     <div
       class="mb-3 container__AddServiceform-0"
-      style="display: flex; grid-column: 1/-1;justify-self: center;"
+      style="display: flex; grid-column: 1/-1; justify-self: center"
     >
       <img
         class="img"

@@ -1,5 +1,19 @@
 <div class="container">
-  <h1 style="grid-column: 1/-1; color: #3e3e3e; font-size: 1.8rem">
+  <h1 style="grid-column: 1/-1; color: #3e3e3e; font-size: 1.8rem;display: flex;
+  align-items: center;">
+    <img
+      style="
+        padding: 1rem;
+        height: 3.5rem;
+        cursor: pointer;
+        justify-self: center;
+        align-self: center;
+      "
+      src="../../../../assets/svgIcons/backArrow.svg"
+      alt=""
+      srcset=""
+      (click)="backHandler()"
+    />
     Add Service
   </h1>
   <form class="container__AddServiceform" (ngSubmit)="onSubmit(f)" #f="ngForm">
@@ -18,7 +32,7 @@
         for="exampleInputEMail"
         >Add Photo</label
       >
-      <div style="display: flex; gap: 2rem;margin: 0.8rem 0;">
+      <div style="display: flex; gap: 2rem; margin: 0.8rem 0">
         <img
           class="img"
           *ngIf="defaultFileContent"

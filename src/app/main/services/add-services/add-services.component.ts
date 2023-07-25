@@ -27,6 +27,12 @@ export class AddServicesComponent implements OnInit {
   }
 
   ngOnInit(): void {}
+
+  
+  backHandler() {
+    this.route.navigate(['/main/services']);
+  }
+  
   selectFile(event: any) {
     this.selectedFileContent = event.target.files;
     this.selectedFileContent1st = event.target.files[0];

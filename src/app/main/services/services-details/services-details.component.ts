@@ -23,6 +23,10 @@ export class ServicesDetailsComponent implements OnInit {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
 
+  backHandler() {
+    this.route.navigate(['/main/services']);
+  }
+
   ngOnInit(): void {
     this.serviceId = this.ActivatedRoute.snapshot.paramMap.get('id');
     this.getDetails();

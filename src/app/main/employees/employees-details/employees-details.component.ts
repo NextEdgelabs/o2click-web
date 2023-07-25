@@ -31,6 +31,10 @@ export class EmployeesDetailsComponent implements OnInit {
     this.fetchWorkOrder();
   }
 
+  backHandler() {
+    this.route.navigate(['/main/employees']);
+  }
+
   getDetails() {
     this.isLoading = true;
     try {

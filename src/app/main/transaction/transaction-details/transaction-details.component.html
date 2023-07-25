@@ -5,8 +5,23 @@
       color: #3e3e3e;
       font-size: 1.8rem;
       align-self: center;
+      display: flex;
+      align-items: center;
     "
   >
+    <img
+      style="
+        padding: 1rem;
+        height: 3.5rem;
+        cursor: pointer;
+        justify-self: center;
+        align-self: center;
+      "
+      src="../../../../assets/svgIcons/backArrow.svg"
+      alt=""
+      srcset=""
+      (click)="backHandler()"
+    />
     Transaction Details
   </h1>
 
@@ -26,7 +41,15 @@
       >
       <div class="form-control">
         <p style="padding: 1rem">
-          {{ transaction.transactionFor=='Work Order' ? transaction.service.name : transaction.transactionFor=='Refund'?'Refund': transaction.transactionFor=='Cashback'?'Cashback':0 }}
+          {{
+            transaction.transactionFor == "Work Order"
+              ? transaction.service.name
+              : transaction.transactionFor == "Refund"
+              ? "Refund"
+              : transaction.transactionFor == "Cashback"
+              ? "Cashback"
+              : 0
+          }}
         </p>
       </div>
     </div>
@@ -42,9 +65,41 @@
       <label style="font-size: 1.3rem; color: #5e5e5e" for="exampleInputEMail"
         >Type</label
       >
-      <div class="form-control" style="justify-content:space-between">
-        <p style="padding: 1rem">User-{{ transaction.customer.fullName }}</p>
-        <button class="viewBtn" (click)="goToUser(transaction.customer._id)">View</button>
+      <div class="form-control" style="justify-content: space-between">
+        <p
+          style="padding: 1rem"
+          *ngIf="
+            transaction.customer != null && transaction.customer != undefined
+          "
+        >
+          User-{{ transaction.customer.fullName }}
+        </p>
+        <p
+          style="padding: 1rem"
+          *ngIf="
+            transaction.employee != null && transaction.employee != undefined
+          "
+        >
+          Employee-{{ transaction.employee.fullName }}
+        </p>
+        <button
+          class="viewBtn"
+          *ngIf="
+            transaction.customer != null && transaction.customer != undefined
+          "
+          (click)="goToUser(transaction.customer._id)"
+        >
+          View
+        </button>
+        <button
+          class="viewBtn"
+          *ngIf="
+            transaction.employee != null && transaction.employee != undefined
+          "
+          (click)="goToEmployee(transaction.employee._id)"
+        >
+          View
+        </button>
       </div>
     </div>
     <div class="mb-3 container__AddServiceform-5">
@@ -53,8 +108,20 @@
       >
       <div style="height: 8rem; display: flex" class="form-control">
         <div style="padding: 1rem; display: flex">
-          <div *ngIf="transaction.transactionType == 'Debit'" class="amountPara" style="color: #10b981">Received money</div>
-          <div *ngIf="transaction.transactionType == 'Credit'" class="amountPara" style="color: #EF4444">Debitted money</div>
+          <div
+            *ngIf="transaction.transactionType == 'Debit'"
+            class="amountPara"
+            style="color: #10b981"
+          >
+            Received money
+          </div>
+          <div
+            *ngIf="transaction.transactionType == 'Credit'"
+            class="amountPara"
+            style="color: #ef4444"
+          >
+            Debitted money
+          </div>
           <img
             style="align-self: center; margin-right: 1rem"
             *ngIf="transaction.transactionType == 'Debit'"
@@ -70,7 +137,7 @@
             srcset=""
           />
           <p class="amountPara">
-            {{ transaction.totalAmount | currency: "INR":"symbol" }}
+            {{ transaction.totalAmount | currency : "INR" : "symbol" }}
           </p>
           <img
             style="align-self: center; margin-right: 1rem"
@@ -78,7 +145,9 @@
             alt=""
             srcset=""
           />
-          <p class="amountPara">{{ transaction.walletAmount | currency: "INR":"symbol" }}</p>
+          <p class="amountPara">
+            {{ transaction.walletAmount | currency : "INR" : "symbol" }}
+          </p>
           <img
             style="align-self: center; margin-right: 1rem"
             src="../../../../assets/svgIcons/cashIcon.svg"
@@ -86,7 +155,7 @@
             srcset=""
           />
           <p class="amountPara">
-            {{ transaction.cashAmount | currency: "INR":"symbol" }}
+            {{ transaction.cashAmount | currency : "INR" : "symbol" }}
           </p>
           <p
             class="amountPara"

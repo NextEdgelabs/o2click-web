@@ -25,6 +25,11 @@ export class WithdrawalDetailsComponent implements OnInit {
     this.id = this._Activatedroute.snapshot.paramMap.get('id');
     this.getDetailsWithId();
   }
+
+  backHandler(){
+    this.route.navigate(['/main/transaction/withdrawal-request'])
+  }
+
   getDetailsWithId() {
     try {
       let URL = '';

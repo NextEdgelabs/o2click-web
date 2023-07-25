@@ -3,6 +3,19 @@
     <div class="user">
       <!-- [src]="workDetails.customer.avatar" -->
       <img
+        style="
+          padding: 1rem;
+          height: 3.5rem;
+          cursor: pointer;
+          justify-self: center;
+          align-self: center;
+        "
+        src="../../../../assets/svgIcons/backArrow.svg"
+        alt=""
+        srcset=""
+        (click)="backHandler()"
+      />
+      <img
         *ngIf="employeeDetails.imageUrl"
         class="user__img"
         [src]="employeeDetails.imageUrl"
@@ -45,7 +58,6 @@
         {{ employeeDetails.empAddress }}
       </p>
     </div>
-
 
     <div class="serviceBox" *ngIf="employeeDetails.employeeType == 'Manager'">
       <div class="serviceBox__title">Service Department:</div>
@@ -121,10 +133,10 @@
         <p class="para1">Upi Id</p>
         <p class="para2">{{ employeeDetails.upiId }}</p>
       </div>
-      <div class="Number" style="background-color: #f8f9fd">
+      <!-- <div class="Number" style="background-color: #f8f9fd">
         <p class="para1">Employee Report</p>
         <button class="align btn">Details</button>
-      </div>
+      </div> -->
     </div>
   </div>
 </div>
