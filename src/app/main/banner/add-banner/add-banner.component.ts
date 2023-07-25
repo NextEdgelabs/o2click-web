@@ -39,6 +39,10 @@ export class AddBannerComponent implements OnInit {
     this.fetchBannerPath();
   }
 
+  backHandler() {
+    this.route.navigate(['/main/banner']);
+  }
+
   cancel() {
     this.route.navigate(['main/banner']);
   }

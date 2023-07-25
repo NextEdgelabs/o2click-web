@@ -25,7 +25,7 @@ export class TransactionListComponent implements OnInit {
   data: any;
 
   constructor(
-    private service: AppService,
+    public service: AppService,
     private route: Router,
     private matDialog: MatDialog
   ) {
@@ -37,7 +37,7 @@ export class TransactionListComponent implements OnInit {
   }
   opneFilterModel() {
     const dialogConfigAssgin = new MatDialogConfig();
-    dialogConfigAssgin.data = { filterObject: this.filterObject };
+    dialogConfigAssgin.data = { filterObject: this.service.filterObject };
     dialogConfigAssgin.width = '60vw';
     dialogConfigAssgin.height = '70vh';
     dialogConfigAssgin.panelClass = 'custom-filter-container';
@@ -56,10 +56,10 @@ export class TransactionListComponent implements OnInit {
           return;
         } else {
           if (res['clear'] != null && res['clear'] != undefined) {
-            this.filterObject = null;
+            this.service.filterObject = null;
             this.fetchTransaction();
           } else {
-            this.filterObject = res['param'];
+            this.service.filterObject = res['param'];
             this.fetchTransaction();
           }
         }
@@ -76,7 +76,7 @@ export class TransactionListComponent implements OnInit {
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
       this.service
-        .postMethodWithToken({filterObject: this.filterObject,}, URL, httpHeaders)
+        .postMethodWithToken({filterObject: this.service.filterObject,}, URL, httpHeaders)
         .then((res: any) => {
           if (res['success']) {
             this.listOfTransaction = res['result'];

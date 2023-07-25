@@ -96,6 +96,11 @@ export class AddEmployeesComponent implements OnInit {
   ngOnInit(): void {
     this.getSerivcesData();
   }
+
+  backHandler() {
+    this.route.navigate(['/main/employees']);
+  }
+
   selectFile(event: any) {
     this.selectedFileContent = event.target.files;
     this.selectedFileContent1st = event.target.files[0];

@@ -45,6 +45,10 @@ export class BannerDetailsComponent implements OnInit {
     this.fetchBannerWithId();
     this.fetchBannerPath();
   }
+  backHandler() {
+    this.route.navigate(['/main/banner']);
+  }
+
 
   updateClicked() {
     this.isButtonClicked = true;

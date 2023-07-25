@@ -35,6 +35,10 @@ export class ServicesEditDetailsComponent implements OnInit {
     this.getDetails();
   }
 
+  backHandler() {
+    this.route.navigate(['/main/services']);
+  }
+
   getDetails() {
     this.isLoading = true;
     try {

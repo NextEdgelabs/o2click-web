@@ -201,3 +201,8 @@
   color: white;
   border-radius: 4px;
 }
+
+.filterDot {
+  width: 1.5rem;
+  filter: invert(18%) sepia(93%) saturate(7302%) hue-rotate(1deg) brightness(94%) contrast(117%);
+}

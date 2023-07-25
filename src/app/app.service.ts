@@ -20,7 +20,7 @@ export const firebaseConfig = {
 export class AppService {
   userDetail: any;
   userInfo: any;
-
+  filterObject:any;
   validUsersDetail: any;
   usersDetailForSignUp: any;
   information: any;
