@@ -32,7 +32,7 @@ const routes: Routes = [
     path:'report',
     component:ListIndividualReportComponent
   },
-  { path: '', pathMatch: 'full', redirectTo: 'main/employees' },
+  // { path: '', pathMatch: 'full', redirectTo: 'main/employees' },
 ];
 
 @NgModule({

@@ -11,7 +11,7 @@ import { environment } from 'src/environments/environment';
 export class NotificationSocketioService {
   socket: any;
   data: any;
-
+  unReadedMsg: any = [];
   isNotificationLoading: boolean = true;
 
   listOfNotifications: any = [];
@@ -29,6 +29,47 @@ export class NotificationSocketioService {
     this.userDetails = JSON.parse(localStorage.getItem('O2-click-WEB')!);
   }
   ngOnInit(): void {}
+
+  async fetchNewNotification() {
+    this.isNotificationLoading = true;
+    this.unReadedMsg = [];
+    try {
+      let URL = `${API.domain + API.endPoint.fetchNewNotifcationCount}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      await this.as
+        .postMethodWithToken({}, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success']) {
+            if (this.userDetails.role == 'Manager') {
+              data['result'].forEach((element: any) => {
+                if (element.manager != null && element.manager != undefined) {
+                  this.unReadedMsg.push(element);
+                }
+              });
+            } else {
+              data['result'].forEach((element: any) => {
+                if (element.manager == null && element.employee == null) {
+                  this.unReadedMsg.push(element);
+                }
+              });
+            }
+            if (data['result'].length == 0) {
+              this.data = false;
+            } else {
+              this.data = true;
+            }
+          }
+          // this.setupSocketConnection();
+          this.isNotificationLoading = false;
+        });
+    } catch (error) {
+      this.unReadedMsg = [];
+      this.isNotificationLoading = false;
+    }
+  }
+
   async fetchNotification() {
     this.isNotificationLoading = true;
     this.listOfNotifications = [];
@@ -41,7 +82,6 @@ export class NotificationSocketioService {
         .postMethodWithToken({}, URL, httpHeaders)
         .then((data: any) => {
           if (data['success']) {
-            // this.listOfNotifications = data['result'];
             if (this.userDetails.role == 'Manager') {
               data['result'].forEach((element: any) => {
                 if (element.manager != null && element.manager != undefined) {
@@ -50,7 +90,7 @@ export class NotificationSocketioService {
               });
             } else {
               data['result'].forEach((element: any) => {
-                if (element.manager == null && element.manager == undefined) {
+                if (element.manager == null && element.employee == null) {
                   this.listOfNotifications.push(element);
                 }
               });
@@ -62,7 +102,7 @@ export class NotificationSocketioService {
             }
           }
           this.setupSocketConnection();
-          this.isNotificationLoading = false;
+          this.fetchNewNotification();
         });
     } catch (error) {
       this.listOfNotifications = [];
@@ -74,12 +114,6 @@ export class NotificationSocketioService {
     var dateA = new Date(a.updatedAt).getTime();
     var dateB = new Date(b.updatedAt).getTime();
     return dateA < dateB ? 1 : -1;
-  }
-
-  removeClickedMessageFromList(info: any) {
-    this.listOfNotifications = this.listOfNotifications.filter(
-      (element: any) => element._id != info._id
-    );
   }
 
   setupSocketConnection() {
@@ -193,7 +227,7 @@ export class NotificationSocketioService {
   }
 
   redirect(info: any) {
-    this.removeClickedMessageFromList(info);
+    // this.removeClickedMessageFromList(info);
     try {
       let URL = '';
       let param = {

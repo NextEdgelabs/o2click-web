@@ -1,6 +1,6 @@
 export const API = {
   // domain: 'http://localhost:7200', //DEV
-  domain: 'https://api.o2click.in', //Prod 
+  domain: 'https://api.o2click.in', //Prod
 
   endPoint: {
     //TEMPLATES
@@ -19,11 +19,11 @@ export const API = {
 
     // // fetch Completed request
     // fetchCompletedRequest: '/api/adminService/fetchCompletedRequest',
-
+    fetchNewNotifcationCount: '/api/adminNotification/fetchNewNotification',
     //fetch work order
     fetchWorkOrders: '/api/adminService/fetchWorkOrders',
 
-    rejectWorkOrder: '/api/adminService/rejectWorkOrder',
+    rejectWorkOrder: '/api/adminOurService/rejectWorkOrder',
 
     //fetch past service
     fetchPastServices: '/api/adminService/fetchPastServices',

@@ -17,7 +17,11 @@ export class AppComponent {
   paramOnUrl: any;
   routeName: any;
   urlData: any;
-  constructor(private router: Router, public as: AppService, private routes: ActivatedRoute,) {
+  constructor(
+    private router: Router,
+    public as: AppService,
+    private routes: ActivatedRoute
+  ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
     this.routes.queryParamMap.subscribe((params) => {
       let allParam: any = { ...params.keys, ...params };
@@ -28,9 +32,9 @@ export class AppComponent {
     this.routeName = window.location.href.split('/')[3];
     console.log(this.routeName);
 
-
     this.router.events.subscribe((ev) => {
-      if (ev instanceof NavigationEnd) { /* Your code goes here on every router change */
+      if (ev instanceof NavigationEnd) {
+        /* Your code goes here on every router change */
         // console.log(ev);
         this.urlData = ev.url.split('/');
       }
@@ -50,7 +54,6 @@ export class AppComponent {
         this.isGetEmpLastLoginTimeLoading = false;
       } else {
         this.fetchEmployeelastLoginTime(this.userDetail['phone']);
-
       }
     }
   }
@@ -65,21 +68,55 @@ export class AppComponent {
       const httpHeaders = new HttpHeaders({
         Authorization: `Bearer ${this.userDetail['accessToken']}`,
       });
-      await this.as.postMethodWithToken(param, URL, httpHeaders).then((data: any) => {
-        if (data['success'] == true) {
-          this.lastActiveTime = data.result['lastActiveTime'];
-          console.log(new Date(this.lastActiveTime).getHours() + "<" + new Date().getHours())
-          if (new Date(this.lastActiveTime).getHours() < new Date().getHours()) {
-            this.router.navigate(['/' + urlPath[3] + '/' + urlPath[4], { expressView: true }]);
+      await this.as
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          if (data['success'] == true) {
+            this.lastActiveTime = data.result['lastActiveTime'];
+            console.log(
+              new Date(this.lastActiveTime).getHours() +
+                '<' +
+                new Date().getHours()
+            );
+            if (
+              new Date(this.lastActiveTime).getHours() < new Date().getHours()
+            ) {
+              this.router.navigate([
+                '/' + urlPath[3] + '/' + urlPath[4],
+                { expressView: true },
+              ]);
+            } else {
+              let route = '';
+              
+              if (urlPath[5].split(';')[1].split('=')[0] == 'id') {
+                if(urlPath[5].split(';')[2].split('=')[0] == 'tab'){
+                  this.router.navigate([
+                    route.split(';')[0],
+                    { id: urlPath[5].split(';')[1].split('=')[1] },
+                    {tab: urlPath[5].split(';')[2].split('=')[1]}
+                  ]);
+                }
+                else{
+                  for (let i = 3; i < urlPath.length; i++) {
+                    route += '/' + urlPath[i];
+                  }
+                  this.router.navigate([
+                    route.split(';')[0],
+                    { id: urlPath[5].split(';')[1].split('=')[1] },
+                  ]);
+                }
+              } else {
+                for (let i = 3; i < urlPath.length; i++) {
+                  route += '/' + urlPath[i];
+                }
+                this.router.navigate([route]);
+              }
+            }
+            this.isGetEmpLastLoginTimeLoading = false;
           } else {
-            this.router.navigate(['/' + urlPath[3] + '/' + urlPath[4]]);
+            this.isGetEmpLastLoginTimeLoading = false;
           }
-          this.isGetEmpLastLoginTimeLoading = false;
-
-        } else {
-          this.isGetEmpLastLoginTimeLoading = false;
-        }
-      });
+        });
     } catch (err) {
       console.log(err);
       this.isGetEmpLastLoginTimeLoading = false;
