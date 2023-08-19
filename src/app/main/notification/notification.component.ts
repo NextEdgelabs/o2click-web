@@ -26,6 +26,7 @@ export class NotificationComponent implements OnInit {
   userDetails: any;
   // currentTime: any;
   tabStatus = '';
+  count: any = [];
   employee: any;
   listOfNotifications: any = [];
   constructor(
@@ -40,7 +41,6 @@ export class NotificationComponent implements OnInit {
 
   ngOnInit(): void {
     this.notificationService.fetchNotification();
-    console.log(this.notificationService);
     this.setPeriodicRefresh(1);
   }
 
@@ -115,16 +115,16 @@ export class NotificationComponent implements OnInit {
   //   }
   // }
 
-  removeClickedMessageFromList(info: any) {
-    this.notificationService.listOfNotifications =
-      this.notificationService.listOfNotifications.filter(
-        (element: any) => element._id != info._id
-      );
+  handleClick(info: any) {
+    this.notificationService.unReadedMsg =
+      this.notificationService.unReadedMsg.filter((element) => {
+        element._id != info._id;
+      });
   }
 
   redirect(info: any) {
     this.isLoading = true;
-    this.removeClickedMessageFromList(info);
+    this.handleClick(info);
     try {
       let URL = '';
       let param = {

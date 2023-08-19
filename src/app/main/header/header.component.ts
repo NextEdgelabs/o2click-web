@@ -48,12 +48,13 @@ export class HeaderComponent implements OnInit {
     color: '#00000',
   };
   userDetail: any;
+  count: any = [];
   constructor(
     public routes: ActivatedRoute,
     private router: Router,
     public appService: AppService,
     private matDialog: MatDialog,
-    public notificationService: NotificationSocketioService,
+    public notificationService: NotificationSocketioService
   ) {
     this.userDetail = JSON.parse(localStorage.getItem('O2-click-WEB')!);
 
@@ -88,12 +89,11 @@ export class HeaderComponent implements OnInit {
         break;
     }
   }
-  closeDropDwnHandler(event:any){
-    this.closeDropDown=event;
+  closeDropDwnHandler(event: any) {
+    this.closeDropDown = event;
   }
   // openNotification() {
 
-    
   //   const dialogConfigAssgin = new MatDialogConfig();
   //   dialogConfigAssgin.data = {  };
   //   dialogConfigAssgin.width = '65vw';

@@ -5,7 +5,7 @@
       class="display-flex align-items-center justify-content-space-between"
     >
       <h2 class="m-0" style="font-size: 1.8rem">
-        Notification ( {{ notificationService.listOfNotifications.length }} )
+        Notification ( {{ notificationService.unReadedMsg.length }} )
       </h2>
       <!-- <div class="display-flex align-items-center" >
         <img
@@ -23,6 +23,7 @@
     <ng-container *ngIf="notificationService.listOfNotifications.length > 0">
       <div
         class="container"
+        [ngStyle]="{ color: info.isViewed ? 'red' : '' }"
         *ngFor="let info of notificationService.listOfNotifications"
         (click)="redirect(info)"
       >
@@ -39,7 +40,20 @@
             </div>
           </div>
           <div class="time">
-            {{ getMinimalisticRelativeTime(info.createdAt) }} ago
+            {{ getMinimalisticRelativeTime(info.createdAt) }} ago <br />
+            <div style="margin-top: 1rem; display: flex; align-items: center">
+              <div
+                *ngIf="info.isViewed == false"
+                style="
+                  width: 0.8rem;
+                  height: 0.8rem;
+                  background: #fa7c59;
+                  border-radius: 1rem;
+                  margin-right: 1rem;
+                "
+              ></div>
+              {{ !info.isViewed ? "unreaded" : "readed" }}
+            </div>
           </div>
         </div>
       </div>
