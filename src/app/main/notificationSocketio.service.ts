@@ -215,7 +215,7 @@ export class NotificationSocketioService {
             );
           }
 
-          this.listOfNotifications.push(notification);
+          this.listOfNotifications.unshift(notification);
           this.unReadedMsg.push(notification);
         }
       }
@@ -275,7 +275,13 @@ export class NotificationSocketioService {
         if (data['result']['message'].length != 0) {
           this.route.navigate([
             '/main/workorders/order-details',
-            { id: data['result']['message'][0].workOrder, chatView: true },
+            {
+              id: data['result']['message'][0].workOrder['_id'],
+              tab: data['result']['message'][0]['workOrder'][
+                'employeeServiceStatus'
+              ],
+              chatView: true,
+            },
           ]);
           this.as.sidebarOptions.forEach((option: any) => {
             if (option != null && option != undefined) {

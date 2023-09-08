@@ -108,6 +108,7 @@ export class ChatSocketioService {
       //     cmpt['lastMessage'] = message[0];
       //   }
       // });
+      this.fetchNewMessageCount()
       if (this.workOrderId == message[0]['chatRoom']['workOrder']) {
         let isExist = false;
         let index = -1;
@@ -120,6 +121,7 @@ export class ChatSocketioService {
         if (isExist) {
           this.listOfMessage[index] = message[0];
         } else {
+
           this.listOfMessage.push(message[0]);
         }
       }

@@ -180,7 +180,13 @@ export class NotificationComponent implements OnInit {
             console.log(this.closeDropDwn.emit(true));
             this.route.navigate([
               '/main/workorders/order-details',
-              { id: data['result']['message'][0].workOrder, chatView: true },
+              {
+                id: data['result']['message'][0]['workOrder']['_id'],
+                tab: data['result']['message'][0]['workOrder'][
+                  'employeeServiceStatus'
+                ],
+                chatView: true,
+              },
             ]);
             this.service.sidebarOptions.forEach((option: any) => {
               if (option != null && option != undefined) {
