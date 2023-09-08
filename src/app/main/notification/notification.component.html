@@ -5,7 +5,7 @@
       class="display-flex align-items-center justify-content-space-between"
     >
       <h2 class="m-0" style="font-size: 1.8rem">
-        Notification ( {{ notificationService.unReadedMsg.length }} )
+        Notification ( {{ notificationService.listOfNotifications.length }} )
       </h2>
       <!-- <div class="display-flex align-items-center" >
         <img
@@ -41,7 +41,7 @@
           </div>
           <div class="time">
             {{ getMinimalisticRelativeTime(info.createdAt) }} ago <br />
-            <div style="margin-top: 1rem; display: flex; align-items: center">
+            <div style="margin-top: 1rem; display: flex;justify-content: end; align-items: center">
               <div
                 *ngIf="info.isViewed == false"
                 style="
@@ -52,7 +52,7 @@
                   margin-right: 1rem;
                 "
               ></div>
-              {{ !info.isViewed ? "unreaded" : "readed" }}
+              {{ !info.isViewed ? "" : "readed" }}
             </div>
           </div>
         </div>

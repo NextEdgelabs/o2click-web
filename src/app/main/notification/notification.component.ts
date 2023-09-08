@@ -80,7 +80,6 @@ export class NotificationComponent implements OnInit {
 
   close() {
     this.closeDropDwn.emit(true);
-    console.log(this.closeDropDwn.emit(true));
   }
   Onchange(event: any) {
     this.tabStatus = event.tab['textLabel'];
@@ -116,10 +115,9 @@ export class NotificationComponent implements OnInit {
   // }
 
   handleClick(info: any) {
-    this.notificationService.unReadedMsg =
-      this.notificationService.unReadedMsg.filter((element) => {
-        element._id != info._id;
-      });
+    this.notificationService.unReadedMsg.filter((element) => {
+      element._id != info._id;
+    });
   }
 
   redirect(info: any) {
@@ -140,6 +138,7 @@ export class NotificationComponent implements OnInit {
         .postMethodWithToken(param, URL, httpHeaders)
         .then((data: any) => {
           console.log(data);
+
           if (data['result']['order'].length != 0) {
             this.isLoading = false;
             this.closeDropDwn.emit(true);

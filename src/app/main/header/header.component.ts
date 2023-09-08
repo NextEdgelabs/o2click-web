@@ -90,7 +90,7 @@ export class HeaderComponent implements OnInit {
     }
   }
   closeDropDwnHandler(event: any) {
-    this.closeDropDown = event;
+    this.closeDropDown = true;
   }
   // openNotification() {
 

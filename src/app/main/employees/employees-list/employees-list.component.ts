@@ -18,7 +18,11 @@ export class EmployeesListComponent implements OnInit {
   listOfEmployee: any = [];
   listOfEmployeesToDisplay: any = [];
   Page = 1;
+  limit = 100;
+  skip = 0;
+  count = 50;
   searchString: any = '';
+  isLoadingExtraData: boolean = false;
   isLoading: Boolean = false;
   userDetail: any;
   isGenerateReportLoading: boolean = false;
@@ -88,10 +92,14 @@ export class EmployeesListComponent implements OnInit {
           managers: true,
           value: this.value,
           searchString: this.searchString,
+          limit: this.limit,
+          skip: this.skip,
         };
       } else {
         param = {
           managers: false,
+          limit: this.limit,
+          skip: this.skip,
           value: this.value,
           searchString: this.searchString,
         };
@@ -113,6 +121,61 @@ export class EmployeesListComponent implements OnInit {
     } catch (err) {
       this.isLoading = false;
       console.log(err);
+    }
+  }
+  fetchExtraListData(load: boolean) {
+    this.isLoadingExtraData = load;
+    try {
+      var param;
+      if (this.userDetail['role'] == 'Admin') {
+        param = {
+          managers: true,
+          value: this.value,
+          searchString: this.searchString,
+          limit: this.limit,
+          skip: this.skip,
+        };
+      } else {
+        param = {
+          managers: false,
+          limit: this.limit,
+          skip: this.skip,
+          value: this.value,
+          searchString: this.searchString,
+        };
+      }
+      let URL = '';
+      URL = `${API.domain + API.endPoint.fetchAllEmployees}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetail['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          console.log(data);
+          if (data['success']) {
+            data['result'].forEach((corporate: any) => {
+              this.listOfEmployee.push(corporate);
+            });
+            this.listOfEmployeesToDisplay = [...this.listOfEmployee];
+          }
+          this.isLoadingExtraData = false;
+        });
+    } catch (err) {
+      this.isLoadingExtraData = false;
+      console.log(err);
+    }
+  }
+  pageChanged(event: any) {
+    this.Page = event;
+    console.log(event);
+
+    if (this.Page * this.count >= this.listOfEmployee.length - this.count * 3) {
+      this.skip = this.skip + this.limit;
+      if (!this.isLoadingExtraData) this.fetchExtraListData(false);
+    } else if (this.Page * this.count >= this.listOfEmployee.length) {
+      this.skip = this.skip + this.limit;
+      this.fetchExtraListData(true);
     }
   }
 

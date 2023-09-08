@@ -13,6 +13,7 @@ import { TransactionFilterComponent } from '../transaction-filter/transaction-fi
 })
 export class TransactionListComponent implements OnInit {
   Page = 1;
+  count = 50;
   transactionDetails: any = [];
   listOfTransaction: any = [];
   listOfTransactionToDisplay: any = [];
@@ -20,6 +21,10 @@ export class TransactionListComponent implements OnInit {
   transactionID: any = [];
   isLoading: Boolean = false;
   userDetails: any;
+
+  limit = 100;
+  skip = 0;
+  isLoadingExtraData: boolean = false;
 
   filterObject: any;
   data: any;
@@ -76,7 +81,15 @@ export class TransactionListComponent implements OnInit {
         Authorization: `Bearer ${this.userDetails['accessToken']}`,
       });
       this.service
-        .postMethodWithToken({filterObject: this.service.filterObject,}, URL, httpHeaders)
+        .postMethodWithToken(
+          {
+            filterObject: this.service.filterObject,
+            limit: this.limit,
+            skip: this.skip,
+          },
+          URL,
+          httpHeaders
+        )
         .then((res: any) => {
           if (res['success']) {
             this.listOfTransaction = res['result'];
@@ -98,6 +111,51 @@ export class TransactionListComponent implements OnInit {
     } catch (err) {
       this.isLoading = false;
       console.log(err);
+    }
+  }
+
+  fetchExtraListData(load: boolean) {
+    this.isLoadingExtraData = load;
+    try {
+      let param = {
+        limit: this.limit,
+        filterObject: this.service.filterObject,
+        skip: this.skip,
+      };
+      let URL = '';
+      URL = `${API.domain + API.endPoint.fetchAllTransaction}`;
+      const httpHeaders = new HttpHeaders({
+        Authorization: `Bearer ${this.userDetails['accessToken']}`,
+      });
+      this.service
+        .postMethodWithToken(param, URL, httpHeaders)
+        .then((data: any) => {
+          console.log(data);
+          if (data['success']) {
+            data['result'].forEach((corporate: any) => {
+              this.transactionID = corporate['_id'].substring(17);
+              corporate['transactionID'] = this.transactionID;
+              this.listOfTransaction.push(corporate);
+            });
+            this.listOfTransactionToDisplay = [...this.listOfTransaction];
+          }
+          this.isLoadingExtraData = false;
+        });
+    } catch (err) {
+      this.isLoadingExtraData = false;
+      console.log(err);
+    }
+  }
+  pageChanged(event: any) {
+    this.Page = event;
+    console.log(event);
+
+    if (this.Page * this.count >= this.listOfTransaction.length - this.count * 3) {
+      this.skip = this.skip + this.limit;
+      if (!this.isLoadingExtraData) this.fetchExtraListData(false);
+    } else if (this.Page * this.count >= this.listOfTransaction.length) {
+      this.skip = this.skip + this.limit;
+      this.fetchExtraListData(true);
     }
   }
 

@@ -169,8 +169,8 @@ export class NotificationSocketioService {
               this.redirect(notification)
             );
           }
-          this.listOfNotifications.push(notification);
-          console.log(this.listOfNotifications);
+          this.listOfNotifications.unshift(notification);
+          this.unReadedMsg.push(notification);
         }
       }
     });
@@ -216,6 +216,7 @@ export class NotificationSocketioService {
           }
 
           this.listOfNotifications.push(notification);
+          this.unReadedMsg.push(notification);
         }
       }
     });

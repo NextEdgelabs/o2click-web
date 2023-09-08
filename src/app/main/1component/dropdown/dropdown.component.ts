@@ -119,4 +119,8 @@ export class DropdownComponent implements OnInit {
       );
     }
   }
+
+  close(){
+    this.dropDownMenu!.nativeElement.classList.remove('show');
+  }
 }

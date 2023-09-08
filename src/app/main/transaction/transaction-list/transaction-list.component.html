@@ -153,7 +153,7 @@
                 | paginate
                   : {
                       id: 'pagination',
-                      itemsPerPage: 50,
+                      itemsPerPage: count,
                       currentPage: Page
                     };
               let i = index
@@ -226,10 +226,26 @@
     </div>
   </div>
 
-  <div class="container__transactionList__pagination">
+  <div
+    *ngIf="isLoadingExtraData"
+    class="text-right"
+    style="font-size: medium; margin: 1em"
+  >
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="20"
+      style="margin: 0 auto"
+    >
+    </mat-progress-spinner>
+  </div>
+  <div
+    *ngIf="!isLoadingExtraData"
+    class="container__transactionList__pagination"
+  >
     <pagination-controls
       style="grid-column: 1/-1; font-size: 1.3rem; justify-self: end"
       id="pagination"
+      (pageChange)="pageChanged($event)"
     ></pagination-controls>
   </div>
 </div>

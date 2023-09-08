@@ -391,17 +391,34 @@ export class OrderDetailsComponent implements OnInit {
               : new Date();
           for (const key in this.workDetails.customer['addresses']['0']) {
             this.address =
-              this.workDetails.customer['addresses']['0']['residence'] +
-              ' ' +
-              this.workDetails.customer['addresses']['0']['landmark'] +
-              ' ' +
-              this.workDetails.customer['addresses']['0']['area'] +
-              ' ' +
-              this.workDetails.customer['addresses']['0']['city'] +
-              ' ' +
-              this.workDetails.customer['addresses']['0']['state'] +
-              ' ' +
-              this.workDetails.customer['addresses']['0']['pincode'];
+              this.workDetails.customer['addresses']['0']['residence'] != ''
+                ? this.workDetails.customer['addresses']['0']['residence']
+                : '' +
+                    ' ' +
+                    this.workDetails.customer['addresses']['0']['landmark'] !=
+                  ''
+                ? this.workDetails.customer['addresses']['0']['landmark']
+                : '' +
+                    ' ' +
+                    this.workDetails.customer['addresses']['0']['area'] !=
+                  ''
+                ? this.workDetails.customer['addresses']['0']['area']
+                : '' +
+                    ' ' +
+                    this.workDetails.customer['addresses']['0']['city'] !=
+                  ''
+                ? this.workDetails.customer['addresses']['0']['city']
+                : '' +
+                    ' ' +
+                    this.workDetails.customer['addresses']['0']['state'] !=
+                  ''
+                ? this.workDetails.customer['addresses']['0']['state']
+                : '' +
+                    ' ' +
+                    this.workDetails.customer['addresses']['0']['pincode'] !=
+                  ''
+                ? this.workDetails.customer['addresses']['0']['pincode']
+                : '';
             console.log('hello', this.address);
           }
           this.customerStatus = data.result.customerServiceStatus;
