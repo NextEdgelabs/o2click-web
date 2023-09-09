@@ -75,6 +75,7 @@ export class ChatSocketioService {
   async fetchNewMessageCount() {
     this.isMessageLoading = true;
     this.listOfMessage = [];
+    this.newMessageCount = [];
     try {
       let URL = `${
         API.domain + API.endPoint.fetchNewMessageCount + `/${this.workOrderId}`
@@ -118,7 +119,7 @@ export class ChatSocketioService {
             isExist = true;
             index = i;
           }
-        });
+        }); 
         if (isExist) {
           this.listOfMessage[index] = message[0];
         } else {
