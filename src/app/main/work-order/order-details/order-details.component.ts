@@ -242,6 +242,11 @@ export class OrderDetailsComponent implements OnInit {
     this.isChatBoxOpen = false;
     this.defaultView = true;
     this.isDocumentViewOpen = false;
+    this.chatSockerService.fetchNewMessageCount();
+    this.route.navigate([
+      '/main/workorders/order-details',
+      { id: this.workOrderId, tab: this.tab },
+    ]);
   }
 
   assignTask() {
