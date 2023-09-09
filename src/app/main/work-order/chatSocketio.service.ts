@@ -36,7 +36,7 @@ export class ChatSocketioService {
   listOfMessage: Array<MessageInfo> = [];
   listOfMessageToDisplay: Array<MessageInfo> = [];
   userDetails: any;
-  newMessageCount: any;
+  newMessageCount: any = [];
   constructor(private http: HttpClient, public as: AppService) {
     this.socket = io(environment.SOCKET_ENDPOINT, {
       forceNew: true,
@@ -48,6 +48,7 @@ export class ChatSocketioService {
   async fetchMessageOfOrderChat() {
     this.isMessageLoading = true;
     this.listOfMessage = [];
+    this.newMessageCount = [];
     try {
       let URL = `${
         API.domain +
@@ -83,8 +84,8 @@ export class ChatSocketioService {
       });
       await this.as.getMethodWithToken(URL, httpHeaders).then((data: any) => {
         if (data['success']) {
-          this.newMessageCount = data['result'].length;
-          console.log("count", this.newMessageCount)
+          this.newMessageCount = data['result'];
+          console.log('count', this.newMessageCount);
         }
         this.setupSocketConnection();
         this.isMessageLoading = false;
@@ -108,7 +109,7 @@ export class ChatSocketioService {
       //     cmpt['lastMessage'] = message[0];
       //   }
       // });
-      this.fetchNewMessageCount()
+      // this.fetchNewMessageCount()
       if (this.workOrderId == message[0]['chatRoom']['workOrder']) {
         let isExist = false;
         let index = -1;
@@ -121,7 +122,7 @@ export class ChatSocketioService {
         if (isExist) {
           this.listOfMessage[index] = message[0];
         } else {
-
+          this.newMessageCount.push(message[0]);
           this.listOfMessage.push(message[0]);
         }
       }
